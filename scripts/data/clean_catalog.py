@@ -16,8 +16,9 @@ import uuid
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from enrichment import enrich
+from duplicate_review import review as review_duplicates
 
-VERSION = '1.1.0'
+VERSION = '1.4.0'
 UPSTREAM = {'cpu':'CPU','gpu':'GPU','motherboard':'Motherboard','ram':'RAM',
             'psu':'PSU','cpu_cooler':'CPUCooler','case':'PCCase',
             'ssd':'Storage','hdd':'Storage','storage_other':'Storage'}
@@ -52,7 +53,8 @@ RENAMES = {
  'storage':{'capacity':'capacity_gb','cache':'cache_mb'}}
 FORM = {'microatx':'MICRO_ATX','matx':'MICRO_ATX','miniitx':'MINI_ITX',
         'eatx':'E_ATX','extendedatx':'E_ATX','atx':'ATX','sfx':'SFX','sfxl':'SFX_L',
-        'flexatx':'FLEX_ATX','tfx':'TFX','ssieeb':'SSI_EEB','ssiceb':'SSI_CEB'}
+        'flexatx':'FLEX_ATX','tfx':'TFX','ssieeb':'SSI_EEB','ssiceb':'SSI_CEB',
+        'xlatx':'XL_ATX','thinminiitx':'THIN_MINI_ITX','minidtx':'MINI_DTX'}
 
 def get(d, path):
     for key in path.split('.'):
@@ -98,6 +100,12 @@ def form(v):
 def absent(v):
     return v is None or v=='' or v==[] or v=={}
 
+def release_year(value, snapshot_year):
+    """Do not guess typo corrections. Permit next-year announced products."""
+    if value is None:return None
+    if isinstance(value,bool) or not isinstance(value,int):return None
+    return value if 1900 <= value <= snapshot_year+1 else None
+
 def write_json(p,d):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(d,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
@@ -112,6 +120,7 @@ def write_csv(p, rows, keys):
 def run(root):
     source=root/'02_catalog'; out=root/'08_cleaned'; reports=root/'09_reports'
     manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+    snapshot_year=int(manifest.get('download_date_bangkok','9998')[:4])
     issues=[]; changes=[]; datasets=collections.defaultdict(list); dictionaries={}; hashes={}
     original_catalogs={f.parent.name:json.loads(f.read_text(encoding='utf-8')) for f in source.glob('*/parts.json')}
     corrections_path=root/'05_manual_data/verified_corrections.json'
@@ -179,6 +188,11 @@ def run(root):
                         value=sorted(set(value))
                 if isinstance(value,float) and not math.isfinite(value):
                     issue(cat,pid,path,'non_finite_number',str(value));value=None
+                if path=='metadata.releaseYear' and value is not None:
+                    valid_year=release_year(value,snapshot_year)
+                    if valid_year is None:
+                        issue(cat,pid,path,'invalid_release_year',old)
+                    value=valid_year
                 # ใช้ข้อกำหนดเชิงความหมายเฉพาะฟิลด์ ไม่เปลี่ยนศูนย์ของขั้วต่อ/ฟีเจอร์
                 positive=path in ('length','height','wattage','capacity','speed','memory','memory_bus','total_slot_width','max_video_card_length','max_cpu_cooler_height','max_psu_length','volume','modules.quantity','modules.capacity_gb','memory.max','memory.slots','cores.total','cores.threads','specifications.tdp','specifications.ppt','specifications.memory.maxSupport') or path.startswith('dimensions_mm.')
                 if isinstance(value,(int,float)) and not isinstance(value,bool):
@@ -203,7 +217,8 @@ def run(root):
             if cat=='cpu_cooler':
                 water=row.get('water_cooled');row['cooler_type']='liquid' if water is True else ('air' if water is False else 'unknown')
                 needed='radiator_size_mm' if water is True else ('height_mm' if water is False else None)
-                if needed and absent(row.get(needed)):issue(cat,pid,needed,'missing_conditional_measurement')
+                if needed and absent(row.get(needed)):
+                    issue(cat,pid,'radiator_size' if water is True else 'height','missing_conditional_measurement')
             if cat in ('ssd','hdd','sshd','storage_unknown'):
                 interface=str(row.get('interface') or '').upper()
                 row['interface_family']=next((x for x in ('SAS','SATA','PCIE') if x in interface.replace('PCI-E','PCIE')),None)
@@ -248,18 +263,32 @@ def run(root):
     write_json(reports/'enrichment_receipts.json',receipts)
     write_json(reports/'enrichment_conflicts.json',identity_conflicts)
     index={r['part_id']:r for rows in datasets.values() for r in rows}
+    duplicate_decisions,duplicate_counts=review_duplicates(duplicate_groups,index)
+    write_json(reports/'duplicate_review.json',duplicate_decisions)
+    write_csv(reports/'duplicate_review.csv',duplicate_decisions,
+              ['manufacturer','part_number','part_ids','status','different_fields','conflicting_fields','action','records'])
     queue={}
-    optional={'weight','memory_bus','specifications.ppt','volume'}
+    optional={'weight','memory_bus','specifications.ppt','volume','metadata.releaseYear'}
     for item in issues:
         key=(item['part_id'],item['field'])
         d=index[item['part_id']]
         task=queue.setdefault(key,dict(part_id=item['part_id'],category=item['category'],name=d['name'],field=item['field'],issue_codes=[],priority='supplemental' if item['field'] in optional else 'compatibility',manufacturer_url=d['manufacturer_url'],part_numbers=d.get('metadata__part_numbers'),status='unresolved'))
         task['issue_codes'].append(item['code'])
     write_json(reports/'review_queue.json',sorted(queue.values(),key=lambda x:(x['priority']!='compatibility',x['category'],x['part_id'],x['field'])))
+    write_csv(reports/'review_queue.csv',sorted(queue.values(),key=lambda x:(x['priority']!='compatibility',x['category'],x['part_id'],x['field'])),
+              ['part_id','category','name','field','issue_codes','priority','manufacturer_url','part_numbers','status'])
     write_json(out/'data_dictionary.json',dictionary)
+    # Reclassification can empty a category. Remove only known generated files
+    # so old records cannot remain in a stale category alongside their new one.
+    for previous in out.glob('*/parts.json'):
+        if previous.parent.name in REQUIRED and previous.parent.name not in datasets:
+            for name in ('parts.json','parts.csv','schema.json'):
+                generated=previous.parent/name
+                if generated.is_file():generated.unlink()
     write_csv(reports/'column_coverage.csv',coverage,['category','column','total_rows','nonempty_rows','nonempty_percent'])
     summary=dict(pipeline_version=VERSION,input_sha256=hashes,source_commit=manifest['commit'],input_rows=rows_in,output_rows=sum(counts.values()),counts=counts,issues_by_code=dict(sorted(collections.Counter(i['code'] for i in issues).items())),records_with_issues=sum(bool(v) for v in by_id.values()),changes=len(changes),possible_duplicate_groups=len(duplicate_groups),removed_records=0)
     summary['enrichment']={'field_updates':len(receipts),'manufacturer_verified_updates':sum(x['manufacturer_verified'] for x in receipts),'inherited_updates':sum(not x['manufacturer_verified'] for x in receipts),'donor_conflicts':len(identity_conflicts),'records_updated':sum(bool(v) for v in by_part.values()),'unresolved_field_tasks':len(queue)}
+    summary['duplicate_review']=duplicate_counts
     assert rows_in==sum(counts.values())
     write_json(reports/'summary.json',summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2))

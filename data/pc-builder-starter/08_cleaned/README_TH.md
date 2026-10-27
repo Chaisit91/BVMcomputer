@@ -1,4 +1,4 @@
-# ชุดสเปกที่ผ่านการเตรียมข้อมูล v1.1
+# ชุดสเปกที่ผ่านการเตรียมข้อมูล v1.4
 
 ## ใช้ชุดไหน
 แอปควรอ่าน 08_cleaned/<category>/parts.json แทน 02_catalog
@@ -58,7 +58,7 @@ python -m unittest discover -s tests -p "test_clean_catalog.py"
 ใช้ Python 3.10+ standard library ไม่มี dependency เพิ่ม
 --check สร้างผลใหม่ใน temp และเทียบ hash ทุก output เพื่อยืนยัน reproducibility
 schema.json เป็น output contract ที่สร้างจาก source schema + ชนิดที่พบ ไม่ใช่หลักฐานว่า upstream ถูกต้องทุกค่า
-ต้นฉบับ 01_raw และ 02_catalog ไม่ถูกแก้ไข; ไม่แก้ .gitignore และไม่มีการ stage/commit
+ต้นฉบับ 01_raw และ 02_catalog ไม่ถูกแก้ไข; ไม่มีการ stage/commit
 สิทธิ์ข้อมูล BuildCores ยังคง CC BY-NC-SA 4.0 ดู ../licenses/
 
 ## การเติมข้อมูล v1.1
@@ -72,3 +72,28 @@ schema.json เป็น output contract ที่สร้างจาก sourc
 - รายการ unresolved ทุกฟิลด์อยู่ใน 09_reports/review_queue.json แยก priority compatibility/supplemental พร้อมชื่อรุ่น/MPN/ลิงก์ผู้ผลิตถ้ามี
 - น้ำหนัก/memory bus/CPU PPT บางรายการเป็นข้อมูลเสริม ไม่ควรปิดการแสดงสินค้าทั้งตัวเพียงเพราะฟิลด์นี้ขาด แต่กฎใดที่ต้องใช้ค่าที่ขาดต้องให้ unknown
 - ทดสอบทั้งหมดด้วย python -m unittest discover -s tests
+
+## การตรวจเพิ่มเติม v1.2
+- เพิ่มฟิลด์เติมจาก exact-MPN โดยฟิลด์ใหม่ต้องมีสเปกแยกรุ่นครบและตรงกันทุกค่า; เก็บหลักฐาน donor เช่นเดิม
+- เพิ่ม manufacturer corrections จากเอกสาร NZXT H510 Series พร้อม URL/วันที่และหน่วย
+- ดูผลแยกกลุ่มที่อาจซ้ำใน ../09_reports/duplicate_review.csv และคิวแก้สเปกใน ../09_reports/review_queue.csv
+- ยังไม่มีการลบหรือรวมสินค้า; รายการสเปกตรงกันยังต้องยืนยันตัวตน ส่วนสเปกขัดกันต้องตรวจว่าคนละรุ่นหรือข้อมูลผิด
+
+## การตรวจเพิ่มเติม v1.3
+- ปีเปิดตัวต้องเป็นจำนวนเต็มในช่วง 1900 ถึงปีเก็บข้อมูลใน manifest + 1 (รองรับสินค้าประกาศล่วงหน้า)
+- ค่าปีผิดปกติเปลี่ยนเป็น null พร้อม invalid_release_year และค่าเดิมใน issues.json; ไม่เดาปีจากตัวเลขที่พิมพ์ผิด
+- ขอบเขตปีอิงวันที่เก็บชุดข้อมูล ไม่อิงนาฬิกาเครื่อง เพื่อให้รันซ้ำได้ผลเดิม
+- แก้ปี i7-7820X และ Threadripper 7970X ด้วยหลักฐานผู้ผลิตใน verified_corrections.json
+- จัดรูปแบบชื่อฟอร์มแฟกเตอร์ XL ATX / Thin Mini-ITX / Mini DTX ให้สม่ำเสมอ โดยไม่เปลี่ยนความหมาย
+- จำนวน needs_review อาจเพิ่มเพราะตรวจพบปัญหาที่กฎรุ่นก่อนยังไม่ครอบคลุม ไม่ได้แปลว่าข้อมูลเสียเพิ่ม
+
+## การตรวจเพิ่มเติม v1.4
+- ขยาย memory_bus configuration จากตารางผู้ผลิตสำหรับ GPU รุ่นเก่าและรุ่นที่มีความจุ VRAM ต่อท้ายชื่อ; ทุกกฎระบุ manufacturer/chipset/VRAM/type ตรงทุกค่า ไม่จับชื่อบางส่วน
+- official_reference_configuration ยังเป็นหลักฐานระดับ configuration ไม่ใช่การตรวจการ์ดแต่ละใบ; ไม่ใช้เติมขนาดการ์ด ขั้วต่อไฟ กำลังไฟ หรือ clock
+- storage_unknown สองรายการยืนยันจาก datasheet ตรง MPN แล้ว: Seagate ST12000DM0007 เป็น HDD 12 TB และ ADATA ASU800SS-2TT-C เป็น SATA SSD 2 TB (แปลง TB เป็น GB ฐานสิบ)
+- หมวด storage_unknown ไม่มี record เหลือ จึงไม่มี parts.json/csv/schema.json ของหมวดนั้น ผลลัพธ์เก่าที่ pipeline สร้างจะถูกล้างเมื่อหมวดว่าง โดยไม่แตะข้อมูลต้นฉบับ
+- คิว cooler ใช้ source path height/radiator_size สม่ำเสมอ แทนการใช้ชื่อคอลัมน์ output ปนกัน; issue ของฟิลด์เดียวจึงอยู่ task เดียว
+- ตรวจกลุ่มซ้ำด้วยค่าเชิงโครงสร้าง ไม่ใช้ repr ซึ่งอาจต่างเพียงลำดับ key ใน object หรือ 1 กับ 1.0
+- การเทียบ donor ของรายการประเภทที่รองรับไม่สนลำดับ/ค่าซ้ำ เช่น SFX กับ SFX-L แต่ยังคงจำนวนรายการขั้วต่อไฟ
+- ความสูง RAM Corsair ที่เติมอ้างอิงตารางมิติทางการตาม prefix SKU และ DDR generation; DOMINATOR TITANIUM ใช้ความสูงเมื่อใส่ stock top bar พร้อมระบุเงื่อนไขในหลักฐาน
+- บันทึกแหล่งที่ตรวจแล้วแต่ยังใช้แก้ไม่ได้ใน ../05_manual_data/source_review_log.json; ไม่ได้หมายความว่าตรวจแหล่งทั้งหมดในฐานแล้ว

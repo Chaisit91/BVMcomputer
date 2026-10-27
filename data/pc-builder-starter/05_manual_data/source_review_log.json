@@ -1,0 +1,13 @@
+{
+  "checked_on": "2026-10-27",
+  "scope": "Evidence attempts only. This is not an exhaustive review of the remaining catalog and does not close unresolved tasks.",
+  "attempts": [
+    {"part_id":"00487393-e98c-4e50-9519-d83f58497429","field":"supported_power_supply_form_factors","source_url":"https://www.silverstonetek.com/en/product/info/computer-chassis/SG11/","status":"access_failed","reason":"Official page returned HTTP 403; no correction based on third-party summaries."},
+    {"part_id":"075432e5-2925-4078-a139-ee6335cc6360","field":"supported_power_supply_form_factors","source_url":"https://hyte.com/store/y70/cs-hyte-y70-tm","status":"field_not_exposed","reason":"Readable official specs summary did not expose a PSU type. Case ATX motherboard form factor is not evidence of PSU type."},
+    {"part_id":"2b71e7ab-5fe2-43c3-bcba-7ef7fad882eb","field":"supported_power_supply_form_factors","source_url":"https://www.thermaltake.com/the-tower-250-mint-strawberry-mini-tower-chassis.html","status":"access_failed","reason":"Official redirect target could not be fetched by web reader."},
+    {"part_id":"18417cb7-56d1-42b0-b2b7-706d810f4f37","field":"supported_power_supply_form_factors","source_url":"https://en.sharkoon.com/product/39128","status":"insufficient_field_evidence","reason":"Official page/datasheet states case/motherboard ATX form factor and PSU length but does not explicitly confirm PSU form factor in the inspected text. Not inferred."},
+    {"part_id":"098347a8-0739-4d6d-a276-f8ca98dc623a","field":"height","source_url":"https://www.idcooling.com/product/detail?id=199&name=SE-902-SD","status":"variant_mismatch","reason":"Record says SE-902. Official results describe SE-902-SD and V2/V3, with different heights. Cannot apply one to the unspecified variant."},
+    {"part_id":"0aaeae5d-c1e4-4805-8a3d-22981b4fc4f4","field":"supported_power_supply_form_factors","source_url":"https://www.fractal-design.com/app/uploads/2022/12/Torrent_Product-Sheet_EN.pdf","status":"resolved","reason":"Recovered official product sheet explicitly listing FD-C-TOR1A-07; common ATX PSU specification confirmed despite web-page variant mismatch."},
+    {"part_id":"0e1f6dbd-d1e8-4563-b5e6-e2bb71f5ea36","field":"supported_power_supply_form_factors","source_url":"https://www.fractal-design.com/products/cases/meshify/meshify-2-lite/","status":"redirect_to_catalog","reason":"Original URL redirects to generic cases catalog; not an exact model specification."}
+  ]
+}

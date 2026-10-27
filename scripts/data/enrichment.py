@@ -20,6 +20,18 @@ SIGNATURES={'gpu':['chipset','memory','memory_type'],
  'psu':['wattage','form_factor'], 'cpu_cooler':['water_cooled','radiator_size'],
  'case':['form_factor']}
 
+# Additional fields require a complete, matching variant signature.
+EXTRA_FIELDS={
+ 'cpu':['cores.threads','specifications.tdp','specifications.ppt'],
+ 'ram':['speed','capacity','modules.quantity','modules.capacity_gb'],
+ 'gpu':['power_connectors'], 'psu':['connectors'],
+ 'case':['supported_motherboard_form_factors'],
+ 'ssd':['capacity','form_factor','interface','nvme'],
+ 'hdd':['capacity','form_factor','interface'],
+ 'storage_other':['capacity','form_factor','interface']}
+for _category in ('ssd','hdd','storage_other'):
+    SIGNATURES[_category]=['storage_type','capacity','form_factor','interface']
+
 def get(d,path):
     for k in path.split('.'):
         if not isinstance(d,dict):return None
@@ -35,7 +47,20 @@ def usable(v):
     if isinstance(v,bool):return True
     if isinstance(v,(int,float)):return v>0
     if isinstance(v,str):return v.strip().lower() not in ('','unknown','none','n/a')
+    if isinstance(v,dict):
+        # Connector counts: preserve zero counts but do not copy empty,
+        # negative, unknown, or all-zero connector maps as evidence.
+        return bool(v) and all(isinstance(x,(int,float)) and not isinstance(x,bool) and x>=0 for x in v.values()) and any(x>0 for x in v.values())
     return isinstance(v,list) and bool(v)
+
+def consensus_value(field,value):
+    # These lists describe supported types, not connector quantities.
+    # Order and repetitions must not create false donor disagreements.
+    if field in ('cpu_sockets','supported_power_supply_form_factors',
+                 'supported_motherboard_form_factors','specifications.memory.types'):
+        if isinstance(value,list) and all(isinstance(x,str) for x in value):
+            return sorted(set(value))
+    return value
 
 def mpns(d):
     values=list(get(d,'metadata.part_numbers') or [])
@@ -57,11 +82,16 @@ def enrich(catalogs,corrections,reference_rules=()):
             donors={x['opendb_id']:x for mpn in mpns(d) for x in index[(cat,maker,mpn)] if x['opendb_id']!=d['opendb_id']}
             # MPN ในฐานชุมชนอาจถูกผูกผิด ถ้ามีสเปกแยก variant ขัดกันต้องไม่เป็น donor
             donors={pid:x for pid,x in donors.items() if not any(usable(get(d,k)) and usable(get(x,k)) and get(d,k)!=get(x,k) for k in SIGNATURES.get(cat,[]))}
-            for field in FIELDS.get(cat,[]):
+            for field in FIELDS.get(cat,[])+EXTRA_FIELDS.get(cat,[]):
+                if field in ('power_connectors','connectors') and isinstance(get(d,field),dict) and get(d,field):continue
                 if usable(get(d,field)):continue
                 options={}
                 for donor in donors.values():
+                    if field in EXTRA_FIELDS.get(cat,[]) and not all(
+                        usable(get(d,k)) and get(d,k)==get(donor,k)
+                        for k in SIGNATURES.get(cat,[]) if k!=field):continue
                     value=get(donor,field)
+                    value=consensus_value(field,value)
                     if usable(value):options.setdefault(json.dumps(value,sort_keys=True),[]).append(donor['opendb_id'])
                 if len(options)>1:
                     conflicts.append(dict(part_id=d['opendb_id'],field=field,options=[dict(value=json.loads(k),donor_ids=sorted(v)) for k,v in sorted(options.items())]));continue

@@ -1,4 +1,6 @@
 # Logs
+.tmp/
+__pycache__/
 logs
 *.log
 npm-debug.log*

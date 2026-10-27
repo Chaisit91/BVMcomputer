@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "case cleaned v1.1.0",
+  "title": "case cleaned v1.4.0",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -133,6 +133,14 @@
   },
   {
     "manufacturer": "adata",
+    "part_number": "asu800ss-2tt-c",
+    "part_ids": [
+      "44a641c8-d7c7-4850-b4a4-22fcc58bd76d",
+      "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c"
+    ]
+  },
+  {
+    "manufacturer": "adata",
     "part_number": "asx8200pnp-512gt-c",
     "part_ids": [
       "4fba24af-e981-4ec9-95ad-4667a52a4393",
@@ -11286,6 +11294,14 @@
     "part_ids": [
       "293a6e98-1ce7-4089-aaa9-791e12ee44be",
       "50d4a37a-071c-4baa-9c27-916d54a2e22d"
+    ]
+  },
+  {
+    "manufacturer": "seagate",
+    "part_number": "st12000dm0007",
+    "part_ids": [
+      "6b6b9644-931c-46cd-af54-77f855c6097a",
+      "b1776d03-4906-49c7-80dc-939a1b62c815"
     ]
   },
   {

@@ -1,8 +1,8 @@
 {
-  "pipeline_version": "1.1.0",
+  "pipeline_version": "1.4.0",
   "input_sha256": {
-    "05_manual_data/verified_corrections.json": "441af505b24ce0af8621d308e6c209c64ed6e88a189aabe75928d5bce22fb8a4",
-    "05_manual_data/gpu_reference_rules.json": "0eea8653d9ef916629dedb6f7a10a83ba2690717a280c0ad153898c1107988b7",
+    "05_manual_data/verified_corrections.json": "f9907784b5f124758ff415a0d878df5600c8d11a1a3796c3911e22a722df5fc8",
+    "05_manual_data/gpu_reference_rules.json": "0994d5d9dcf79c57e89225c6272a1f98ef6c7ac4a2e7d61d735182525aac8136",
     "02_catalog\\case\\parts.json": "80c4df030732a9e25f6ee2d2f4822600751824011338029b56bf931f4398ba5f",
     "02_catalog\\cpu\\parts.json": "dbe41c8ce0f67c7a7bd261cba3e06cd9a291b508a4cafa78a959f0f669cbcc26",
     "02_catalog\\cpu_cooler\\parts.json": "28c844c844aafcdb17335f7a18921c3db03a08ffafa4a2408ee63091683c2a51",
@@ -22,31 +22,36 @@
     "cpu": 789,
     "cpu_cooler": 2423,
     "gpu": 3865,
-    "hdd": 967,
+    "hdd": 968,
     "motherboard": 3701,
     "psu": 3301,
     "ram": 4876,
-    "ssd": 2514,
-    "sshd": 22,
-    "storage_unknown": 2
+    "ssd": 2515,
+    "sshd": 22
   },
   "issues_by_code": {
-    "conflicting_enrichment_evidence": 17,
+    "conflicting_enrichment_evidence": 16,
+    "invalid_release_year": 92,
     "missing_conditional_measurement": 14,
-    "missing_required_for_initial_checks": 5845,
-    "nonpositive_measurement": 2721,
-    "source_unit_requires_verification": 1560
+    "missing_required_for_initial_checks": 5816,
+    "nonpositive_measurement": 1210,
+    "source_unit_requires_verification": 1545
   },
-  "records_with_issues": 6761,
-  "changes": 26844,
-  "possible_duplicate_groups": 1521,
+  "records_with_issues": 5303,
+  "changes": 25438,
+  "possible_duplicate_groups": 1523,
   "removed_records": 0,
   "enrichment": {
-    "field_updates": 844,
-    "manufacturer_verified_updates": 402,
-    "inherited_updates": 442,
-    "donor_conflicts": 17,
-    "records_updated": 792,
-    "unresolved_field_tasks": 10099
+    "field_updates": 2405,
+    "manufacturer_verified_updates": 1961,
+    "inherited_updates": 444,
+    "donor_conflicts": 16,
+    "records_updated": 2330,
+    "unresolved_field_tasks": 8633
+  },
+  "duplicate_review": {
+    "different_specs_keep_separate": 1327,
+    "equivalent_specs_review_identity": 155,
+    "incomplete_specs_review": 41
   }
 }

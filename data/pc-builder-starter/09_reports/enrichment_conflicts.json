@@ -19,30 +19,6 @@
     ]
   },
   {
-    "part_id": "336024ff-6df8-4710-bd5f-b3c8ef276dd4",
-    "field": "supported_power_supply_form_factors",
-    "options": [
-      {
-        "value": [
-          "SFX",
-          "SFX-L"
-        ],
-        "donor_ids": [
-          "81721d18-7067-4bde-8b98-0f9c8cb25af9"
-        ]
-      },
-      {
-        "value": [
-          "SFX-L",
-          "SFX"
-        ],
-        "donor_ids": [
-          "44ab0fa6-87df-4b80-888c-e9e000d067ec"
-        ]
-      }
-    ]
-  },
-  {
     "part_id": "4c2afff4-077f-42f5-b36a-96850ca4a8ce",
     "field": "max_cpu_cooler_height",
     "options": [
