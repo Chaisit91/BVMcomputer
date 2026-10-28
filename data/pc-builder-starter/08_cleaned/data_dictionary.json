@@ -397,7 +397,6 @@
     "description": "Derived/provenance column; see README_TH.md",
     "source_type": null,
     "observed_types": [
-      "NoneType",
       "str"
     ]
   },
@@ -1900,7 +1899,6 @@
     "description": "Derived/provenance column; see README_TH.md",
     "source_type": null,
     "observed_types": [
-      "NoneType",
       "str"
     ]
   },
@@ -4170,7 +4168,6 @@
     "description": "Derived/provenance column; see README_TH.md",
     "source_type": null,
     "observed_types": [
-      "NoneType",
       "str"
     ]
   },
@@ -5128,7 +5125,6 @@
     "description": "Derived/provenance column; see README_TH.md",
     "source_type": null,
     "observed_types": [
-      "NoneType",
       "str"
     ]
   },
@@ -5850,7 +5846,6 @@
     "description": "Derived/provenance column; see README_TH.md",
     "source_type": null,
     "observed_types": [
-      "NoneType",
       "str"
     ]
   },

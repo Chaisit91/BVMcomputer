@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "case cleaned v1.4.0",
+  "title": "case cleaned v1.5.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -103,8 +103,7 @@
     "dimensions_mm__width": {
       "type": [
         "integer",
-        "null",
-        "number"
+        "null"
       ]
     },
     "enrichment_evidence": {
@@ -121,13 +120,11 @@
     },
     "external_3_5_bays": {
       "type": [
-        "integer",
         "null"
       ]
     },
     "external_5_25_bays": {
       "type": [
-        "integer",
         "null"
       ]
     },
@@ -264,15 +261,13 @@
     "max_cpu_cooler_height_mm": {
       "type": [
         "integer",
-        "null",
-        "number"
+        "null"
       ]
     },
     "max_gpu_length_mm": {
       "type": [
         "integer",
-        "null",
-        "number"
+        "null"
       ]
     },
     "max_psu_length_mm": {
@@ -409,7 +404,6 @@
     },
     "source_weight_lb": {
       "type": [
-        "integer",
         "null",
         "number"
       ]
@@ -434,7 +428,6 @@
     },
     "volume_l": {
       "type": [
-        "integer",
         "null",
         "number"
       ]

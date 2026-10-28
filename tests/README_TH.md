@@ -1,0 +1,54 @@
+# Test cases สำหรับ clean data
+
+## เทสชุดข้อมูลใช้งานจริง
+
+แยกอยู่ใน `test_cleaned_dataset.py` เป็นการอ่านข้อมูลเพื่อตรวจสอบเท่านั้น ไม่แก้ไฟล์ ไม่เรียกเว็บ และไม่รัน pipeline ทับข้อมูล
+
+| เคส | สิ่งที่ตรวจ | เงื่อนไขผ่าน |
+|---|---|---|
+| TC01 | จำนวนรายการ | จำนวนรายหมวดและยอดรวมตรง summary; เก็บไว้ + ตัดออก = ต้นฉบับ |
+| TC02 | รหัสสินค้าและการคัดออก | ไม่มี ID ซ้ำ ไม่มีรายการหาย และรายการเก็บไว้ไม่ปนรายการตัดออก |
+| TC03 | สถานะชุดใช้งาน | ทุกแถวเป็น no_issues_detected และไม่มี quality_issue_codes |
+| TC04 | เหตุผลที่ตัดออก | ทุกรายการมีเหตุผลตรงกับ issues.json และไม่มี issue ที่ตกหล่นจากรายการตัดออก |
+| TC05 | Schema | คอลัมน์และชนิดค่าของทุกแถวตรง schema ของหมวด |
+| TC06 | JSON เทียบ CSV | จำนวนแถว ลำดับ และค่าตรงกัน รวม null, ศูนย์, list และ object |
+| TC07 | ที่มา | ID ถูกแบบ UUID และย้อนกลับไปยัง source category, commit และรหัสต้นฉบับได้ |
+| TC08 | ไฟล์ผลลัพธ์เก่าค้าง | ทุกหมวดมี JSON/CSV/schema ครบชุด และไม่มีไฟล์หมวดว่างค้าง |
+
+เกณฑ์นี้ตรวจตามสัญญาของชุด clean ปัจจุบัน ไม่บังคับให้ฟิลด์เสริมทุกช่องมีค่า และไม่ยืนยันสเปกกับผู้ผลิตหรือทดสอบความเข้ากันได้
+
+## เทสกฎและกรณีจำลอง
+
+- `test_clean_catalog.py`: ปีเปิดตัว การจัดรูปแบบ การคัดรายการผิดออก การย้ายหมวด และคิวตรวจ cooler
+- `test_enrichment.py`: การเติมค่าจากหลักฐาน การกันผิดรุ่น การรักษาค่าขั้วต่อ และตรวจตาราง GPU reference
+- `test_duplicate_review.py`: การแยกรุ่นซ้ำ ข้อมูลขาด และการกัน false conflict
+
+เทสกฎใช้โฟลเดอร์ชั่วคราว ส่วนเทสชุดข้อมูลจริงอ่านจาก `data/pc-builder-starter` จึงควรสร้างชุด cleaned ให้เสร็จก่อน
+
+## วิธีรันจาก root โปรเจกต์ใน PowerShell
+
+รันทั้งหมด:
+
+```powershell
+.\.tmp\python\python.exe -B -m unittest discover -s tests -v
+```
+
+รันเฉพาะเทสชุดข้อมูลจริง 8 เคส:
+
+```powershell
+.\.tmp\python\python.exe -B tests/test_cleaned_dataset.py
+```
+
+รันเฉพาะ TC06:
+
+```powershell
+.\.tmp\python\python.exe -B tests/test_cleaned_dataset.py CleanedDatasetTests.test_tc06_csv_matches_json_without_losing_lists_or_zeroes -v
+```
+
+ถ้าติดตั้ง Python 3.10+ ไว้แล้ว ใช้ `python` แทน `.\.tmp\python\python.exe` ได้ ไม่ต้องติดตั้ง library เพิ่ม
+
+การตรวจว่าผล pipeline รันซ้ำได้ตรงกันยังเป็นอีกคำสั่งหนึ่ง:
+
+```powershell
+.\.tmp\python\python.exe -B scripts/data/clean_catalog.py --check
+```

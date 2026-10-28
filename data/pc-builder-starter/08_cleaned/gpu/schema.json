@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "gpu cleaned v1.4.0",
+  "title": "gpu cleaned v1.5.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -419,8 +419,7 @@
     },
     "source_weight_g": {
       "type": [
-        "null",
-        "number"
+        "null"
       ]
     },
     "tdp_w": {

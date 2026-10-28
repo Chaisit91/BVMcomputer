@@ -18,7 +18,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from enrichment import enrich
 from duplicate_review import review as review_duplicates
 
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 UPSTREAM = {'cpu':'CPU','gpu':'GPU','motherboard':'Motherboard','ram':'RAM',
             'psu':'PSU','cpu_cooler':'CPUCooler','case':'PCCase',
             'ssd':'Storage','hdd':'Storage','storage_other':'Storage'}
@@ -237,15 +237,20 @@ def run(root):
         # conflict ของ donor ไม่ใช่เหตุให้เติมค่า; คง unknown และแสดงหลักฐานแยก
         issue(category_by_id[conflict['part_id']],conflict['part_id'],conflict['field'],'conflicting_enrichment_evidence',conflict['options'])
     for item in issues:by_id[item['part_id']].append(item['code'])
-    coverage=[]; dictionary=[]; counts={}
+    coverage=[]; dictionary=[]; counts={}; excluded=[]
     for cat,rows in sorted(datasets.items()):
         for row in rows:
             row['quality_issue_codes']=sorted(set(by_id[row['part_id']]))
             row['quality_status']='needs_review' if row['quality_issue_codes'] else 'no_issues_detected'
             # ไม่ใช้ชื่อ ready/compatible เพราะ cleaning ยังไม่ใช่การยืนยันสเปกจากผู้ผลิต
         keys=sorted(set().union(*(r.keys() for r in rows)))
+        excluded.extend(dict(part_id=r['part_id'],category=cat,name=r['name'],
+                             source_record=r['source_record'],quality_issue_codes=r['quality_issue_codes'])
+                        for r in rows if r['quality_issue_codes'])
+        rows=[r for r in rows if not r['quality_issue_codes']]
         rows=[{k:r.get(k) for k in keys} for r in sorted(rows,key=lambda r:r['part_id'])]
         counts[cat]=len(rows)
+        if not rows:continue
         write_json(out/cat/'parts.json',rows)
         write_csv(out/cat/'parts.csv',rows,keys)
         json_types={'NoneType':'null','str':'string','int':'integer','float':'number','bool':'boolean','list':'array','dict':'object'}
@@ -259,6 +264,7 @@ def run(root):
             dictionary.append(dict(category=cat,column=key,**{**info,'observed_types':sorted(info['observed_types'])}))
     duplicate_groups=[dict(manufacturer=k[0],part_number=k[1],part_ids=sorted(set(v))) for k,v in sorted(duplicates.items()) if len(set(v))>1]
     write_json(reports/'issues.json',issues);write_json(reports/'changes.json',changes)
+    write_json(reports/'excluded_records.json',sorted(excluded,key=lambda r:r['part_id']))
     write_json(reports/'possible_duplicates.json',duplicate_groups)
     write_json(reports/'enrichment_receipts.json',receipts)
     write_json(reports/'enrichment_conflicts.json',identity_conflicts)
@@ -281,15 +287,15 @@ def run(root):
     # Reclassification can empty a category. Remove only known generated files
     # so old records cannot remain in a stale category alongside their new one.
     for previous in out.glob('*/parts.json'):
-        if previous.parent.name in REQUIRED and previous.parent.name not in datasets:
+        if previous.parent.name in REQUIRED and not counts.get(previous.parent.name):
             for name in ('parts.json','parts.csv','schema.json'):
                 generated=previous.parent/name
                 if generated.is_file():generated.unlink()
     write_csv(reports/'column_coverage.csv',coverage,['category','column','total_rows','nonempty_rows','nonempty_percent'])
-    summary=dict(pipeline_version=VERSION,input_sha256=hashes,source_commit=manifest['commit'],input_rows=rows_in,output_rows=sum(counts.values()),counts=counts,issues_by_code=dict(sorted(collections.Counter(i['code'] for i in issues).items())),records_with_issues=sum(bool(v) for v in by_id.values()),changes=len(changes),possible_duplicate_groups=len(duplicate_groups),removed_records=0)
+    summary=dict(pipeline_version=VERSION,input_sha256=hashes,source_commit=manifest['commit'],input_rows=rows_in,output_rows=sum(counts.values()),counts=counts,issues_by_code=dict(sorted(collections.Counter(i['code'] for i in issues).items())),records_with_issues=sum(bool(v) for v in by_id.values()),changes=len(changes),possible_duplicate_groups=len(duplicate_groups),removed_records=len(excluded),selection_policy='exclude_all_records_with_quality_issues')
     summary['enrichment']={'field_updates':len(receipts),'manufacturer_verified_updates':sum(x['manufacturer_verified'] for x in receipts),'inherited_updates':sum(not x['manufacturer_verified'] for x in receipts),'donor_conflicts':len(identity_conflicts),'records_updated':sum(bool(v) for v in by_part.values()),'unresolved_field_tasks':len(queue)}
     summary['duplicate_review']=duplicate_counts
-    assert rows_in==sum(counts.values())
+    assert rows_in==sum(counts.values())+len(excluded)
     write_json(reports/'summary.json',summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
     return summary

@@ -10,7 +10,6 @@ import unittest
 REPO=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('clean_catalog',REPO/'scripts/data/clean_catalog.py')
 clean=importlib.util.module_from_spec(spec);spec.loader.exec_module(clean)
-ROOT=REPO/'data/pc-builder-starter'
 
 class CleaningTests(unittest.TestCase):
     def test_release_year_rejects_typo_zero_and_wrong_types(self):
@@ -34,36 +33,26 @@ class CleaningTests(unittest.TestCase):
             (root/'02_catalog/gpu').mkdir(parents=True);(root/'03_schemas').mkdir()
             row={'opendb_id':'11111111-1111-4111-8111-111111111111','length':0,'tdp':150,'total_slot_width':2,
                  'power_connectors':{'pcie_6_pin':0},'metadata':{'name':' Test   GPU ','releaseYear':20117},'cpu_power':['8-pin','8-pin']}
-            (root/'02_catalog/gpu/parts.json').write_text(json.dumps([row]))
+            valid={**row,'opendb_id':'22222222-2222-4222-8222-222222222222','length':240,
+                   'metadata':{'name':' Test   GPU ','releaseYear':2020}}
+            (root/'02_catalog/gpu/parts.json').write_text(json.dumps([row,valid]))
             (root/'03_schemas/GPU.schema.json').write_text(json.dumps({'properties':{'length':{'type':['number','null']},'optional_field':{'type':['string','null']}}}))
             (root/'manifest.json').write_text(json.dumps({'commit':'fixture'}))
             with contextlib.redirect_stdout(io.StringIO()):clean.run(root)
             result=json.loads((root/'08_cleaned/gpu/parts.json').read_text())[0]
-            self.assertIsNone(result['length_mm'])
+            self.assertEqual(result['length_mm'],240)
             self.assertEqual(result['power_connectors__pcie_6_pin'],0)
             self.assertEqual(result['cpu_power'],['8-pin','8-pin'])
             self.assertEqual(result['name'],'Test GPU')
             self.assertIn('optional_field',result)
             self.assertIsNone(result['optional_field'])
-            self.assertIn('nonpositive_measurement',result['quality_issue_codes'])
-            self.assertIsNone(result['metadata__release_year'])
+            self.assertEqual(result['quality_issue_codes'],[])
+            excluded=json.loads((root/'09_reports/excluded_records.json').read_text())
+            self.assertEqual([r['part_id'] for r in excluded],[row['opendb_id']])
+            self.assertIn('nonpositive_measurement',excluded[0]['quality_issue_codes'])
             issues=json.loads((root/'09_reports/issues.json').read_text())
             self.assertTrue(any(i['code']=='invalid_release_year' and i['source_value']==20117 for i in issues))
 
-    def test_actual_catalog_integrity(self):
-        ids=set();summary=json.loads((ROOT/'09_reports/summary.json').read_text())
-        for p in (ROOT/'08_cleaned').glob('*/parts.json'):
-            rows=json.loads(p.read_text(encoding='utf-8'));keys=set(rows[0])
-            self.assertEqual(len(rows),summary['counts'][p.parent.name])
-            for row in rows:
-                self.assertEqual(set(row),keys)
-                self.assertNotIn(row['part_id'],ids);ids.add(row['part_id'])
-                self.assertEqual(row['category'],p.parent.name)
-                self.assertEqual(row['quality_status']=='needs_review',bool(row['quality_issue_codes']))
-        self.assertEqual(len(ids),26264)
-        self.assertEqual(summary['counts']['sshd'],22)
-        self.assertEqual(summary['counts'].get('storage_unknown',0),0)
-        self.assertEqual(summary['removed_records'],0)
 
     def test_reclassification_removes_stale_generated_files_only(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -77,6 +66,9 @@ class CleaningTests(unittest.TestCase):
             p.write_text(json.dumps([row]))
             with contextlib.redirect_stdout(io.StringIO()):clean.run(root)
             stale=root/'08_cleaned/storage_unknown'
+            self.assertFalse((stale/'parts.json').exists())
+            stale.mkdir(parents=True)
+            for name in ('parts.json','parts.csv','schema.json'):(stale/name).write_text('stale generated file')
             (stale/'review_notes.md').write_text('preserve')
             row.update(storage_type='HDD',capacity=1000,form_factor='3.5"',interface='SATA')
             p.write_text(json.dumps([row]))

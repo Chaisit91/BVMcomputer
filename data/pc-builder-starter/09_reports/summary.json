@@ -1,5 +1,5 @@
 {
-  "pipeline_version": "1.4.0",
+  "pipeline_version": "1.5.0",
   "input_sha256": {
     "05_manual_data/verified_corrections.json": "f9907784b5f124758ff415a0d878df5600c8d11a1a3796c3911e22a722df5fc8",
     "05_manual_data/gpu_reference_rules.json": "0994d5d9dcf79c57e89225c6272a1f98ef6c7ac4a2e7d61d735182525aac8136",
@@ -16,17 +16,17 @@
   },
   "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
   "input_rows": 26264,
-  "output_rows": 26264,
+  "output_rows": 20961,
   "counts": {
-    "case": 3804,
-    "cpu": 789,
-    "cpu_cooler": 2423,
-    "gpu": 3865,
-    "hdd": 968,
-    "motherboard": 3701,
-    "psu": 3301,
-    "ram": 4876,
-    "ssd": 2515,
+    "case": 47,
+    "cpu": 172,
+    "cpu_cooler": 2243,
+    "gpu": 3361,
+    "hdd": 966,
+    "motherboard": 3688,
+    "psu": 3159,
+    "ram": 4803,
+    "ssd": 2500,
     "sshd": 22
   },
   "issues_by_code": {
@@ -40,7 +40,8 @@
   "records_with_issues": 5303,
   "changes": 25438,
   "possible_duplicate_groups": 1523,
-  "removed_records": 0,
+  "removed_records": 5303,
+  "selection_policy": "exclude_all_records_with_quality_issues",
   "enrichment": {
     "field_updates": 2405,
     "manufacturer_verified_updates": 1961,

@@ -1,4 +1,12 @@
-# ชุดสเปกที่ผ่านการเตรียมข้อมูล v1.4
+# ชุดสเปกที่ผ่านการเตรียมข้อมูล v1.5
+
+## ชุดใช้งานตั้งแต่ v1.5
+- 08_cleaned เก็บเฉพาะรายการที่ quality_issue_codes ว่าง ตามกฎ clean ปัจจุบัน
+- รายการติดธงถูกตัดออกจาก JSON/CSV ทุกหมวด; schema และ coverage คำนวณจากรายการที่เหลือ
+- รายชื่อที่ตัดออกพร้อมเหตุผลอยู่ใน ../09_reports/excluded_records.json; ข้อมูลต้นฉบับ 01_raw และ 02_catalog ยังเก็บไว้
+- รันซ้ำจะกรองเหมือนเดิม ถ้าแก้ข้อมูลจนผ่านกฎ รายการจะกลับเข้าชุดใช้งานได้
+- ฟิลด์เสริมที่ต้นทางไม่ระบุยังเป็น null ได้ เกณฑ์นี้ไม่ได้บังคับให้ทุกคอลัมน์มีค่า และยังไม่ได้ยืนยันตัวตนของรายการอาจซ้ำ
+- issues/review_queue/duplicate_review เป็น audit ของข้อมูลทั้งหมดก่อนคัดออก
 
 ## ใช้ชุดไหน
 แอปควรอ่าน 08_cleaned/<category>/parts.json แทน 02_catalog
@@ -9,7 +17,7 @@ CSV มีคอลัมน์ตรงกับ JSON; ค่า list/object �
 ## หมวด
 cpu, gpu, motherboard, ram, psu, cpu_cooler, case, ssd, hdd, sshd, storage_unknown
 Storage แยกจาก storage_type ที่ระบุเท่านั้น ไม่เดาจากชื่อ
-CPU อื่นนอก AM4/AM5/LGA1700 ยังเก็บครบ โดย demo_scope=other_or_unknown
+CPU อื่นนอก AM4/AM5/LGA1700 ที่ผ่านกฎ clean ยังเก็บไว้ โดย demo_scope=other_or_unknown
 RAM แยก module_format เป็น DIMM/SO_DIMM เฉพาะเมื่อ form_factor ระบุ
 Cooler แยก cooler_type=air/liquid/unknown จาก water_cooled ที่เป็น boolean จริง
 

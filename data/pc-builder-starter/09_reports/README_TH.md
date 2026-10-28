@@ -1,8 +1,14 @@
 # รายงาน cleaning
 
+## นโยบายคัดชุดใช้งาน v1.5
+08_cleaned มีเฉพาะรายการที่ไม่ติดธงตามกฎ clean ปัจจุบัน รายงาน issues/review_queue/duplicate_review ยังอ้างอิงข้อมูลก่อนคัดออกเพื่อการ audit
+summary.output_rows และ counts นับเฉพาะรายการที่เก็บไว้; removed_records นับรายการที่ตัดจากชุดใช้งาน ไม่ได้ลบต้นฉบับ
+input_rows = output_rows + removed_records; excluded_records.json เก็บรหัสสินค้า หมวด ชื่อ ที่มา และเหตุผลที่ตัดออก
+ฟิลด์เสริมยังเป็น null ได้ เกณฑ์นี้ไม่ได้บังคับให้ทุกคอลัมน์มีค่า
+
 ดู summary.json เป็นจุดเริ่มต้น แล้วค้น issues.json ด้วย part_id
 changes.json เก็บค่าก่อน/หลัง; possible_duplicates.json เป็นกลุ่มรอตรวจ ไม่ได้ลบทิ้ง
-ไม่มีสินค้าถูกตัดออกจากชุด cleaned; รายการที่มีปัญหาถูก flag ใน quality_status
+ตั้งแต่ v1.5 สินค้าที่ติดธงถูกตัดออกจาก 08_cleaned โดยต้นฉบับยังเก็บไว้
 
 ## การตรวจรอบ 2026-10-27 (pipeline 1.2)
 

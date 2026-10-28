@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "cpu_cooler cleaned v1.4.0",
+  "title": "cpu_cooler cleaned v1.5.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -334,9 +334,7 @@
     },
     "source_weight_g": {
       "type": [
-        "integer",
-        "null",
-        "number"
+        "null"
       ]
     },
     "water_cooled": {

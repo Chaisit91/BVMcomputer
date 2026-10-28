@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "psu cleaned v1.4.0",
+  "title": "psu cleaned v1.5.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -352,8 +352,7 @@
     },
     "source_weight_g": {
       "type": [
-        "null",
-        "number"
+        "null"
       ]
     },
     "wattage_w": {
