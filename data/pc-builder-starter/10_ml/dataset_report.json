@@ -1,0 +1,186 @@
+{
+  "blender_version": "4.5.0",
+  "target": "median Blender samples_per_minute per hardware/cohort",
+  "minimum_distinct_submissions": 5,
+  "counts": {
+    "submissions_scanned": 434257,
+    "non_v4_submission": 87848,
+    "different_blender_version": 902027,
+    "unmatched_or_ambiguous_catalog_model": 58155,
+    "accepted_measurements": 71933,
+    "unknown_or_multiple_cpu_sockets": 6,
+    "unsupported_backend": 4905,
+    "cpu_thread_count_mismatch": 1131,
+    "sparse_hardware_cohorts": 639
+  },
+  "rows": 864,
+  "hardware_by_kind": {
+    "cpu": 103,
+    "gpu": 58
+  },
+  "source_archive": "blender-opendata-2026-10-23.zip",
+  "source_sha256": "1761d5feb9549a1786cfcb0883fde8f6222bf78aaa6c1310d9edbab00b77ba9e",
+  "catalog_sha256": {
+    "cpu": "4e85f5d81b0974ed39d1ef139e2242f77887c05a2e87999e37d3f2b15cdcc9b3",
+    "gpu": "8a5e96241c42299365650b9ca4751fa1e6a51f207bd7d6678e956939608cc1fe"
+  },
+  "rejected_catalog_models": {
+    "gpu:arca770": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforce210": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegt1030": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegt710": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegt730": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegtx1050": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegtx1060": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegtx1070ti": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegtx1650": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcegtx960": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx2060": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx3050": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx3060": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx3060ti": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx3080": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx4060ti": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx4070": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:geforcertx5060ti": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx470": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx480": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx550": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx5500xt": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx560": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx570": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx580": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx6500xt": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx7900xtx": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:radeonrx9060xt": "ambiguous_gpu_capacity_or_memory_type",
+    "gpu:rtxpro5000blackwell": "ambiguous_gpu_capacity_or_memory_type"
+  },
+  "unmatched_devices": [
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5060 Ti', 'type': 'OPTIX'}]",
+      1965
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3060', 'type': 'OPTIX'}]",
+      1893
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3080', 'type': 'OPTIX'}]",
+      1737
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 4060 Laptop GPU', 'type': 'OPTIX'}]",
+      1737
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 4050 Laptop GPU', 'type': 'OPTIX'}]",
+      1206
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 4060 Ti', 'type': 'OPTIX'}]",
+      996
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5060 Laptop GPU', 'type': 'OPTIX'}]",
+      906
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 4070', 'type': 'OPTIX'}]",
+      786
+    ],
+    [
+      "[{'name': 'Apple M4', 'type': 'CPU'}]",
+      774
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5080 Laptop GPU', 'type': 'OPTIX'}]",
+      750
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5070 Laptop GPU', 'type': 'OPTIX'}]",
+      699
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3060 Ti', 'type': 'OPTIX'}]",
+      696
+    ],
+    [
+      "[{'name': 'Intel Core Ultra 9 275HX', 'type': 'CPU'}]",
+      687
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 4070 Laptop GPU', 'type': 'OPTIX'}]",
+      675
+    ],
+    [
+      "[{'is_display': False, 'name': 'AMD Radeon RX 7900 XTX', 'type': 'HIP'}]",
+      659
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5070 Ti Laptop GPU', 'type': 'OPTIX'}]",
+      648
+    ],
+    [
+      "[{'is_display': False, 'name': 'AMD Radeon RX 9060 XT', 'type': 'HIP'}]",
+      636
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA RTX PRO 6000 Blackwell Workstation Edition', 'type': 'OPTIX'}]",
+      615
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3050 Laptop GPU', 'type': 'OPTIX'}]",
+      594
+    ],
+    [
+      "[{'is_display': False, 'name': 'AMD Radeon(TM) Graphics', 'type': 'HIP'}]",
+      540
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3050 6GB Laptop GPU', 'type': 'OPTIX'}]",
+      528
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3060 Laptop GPU', 'type': 'OPTIX'}]",
+      526
+    ],
+    [
+      "[{'name': 'Apple M4 Pro', 'type': 'CPU'}]",
+      510
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 2060', 'type': 'OPTIX'}]",
+      504
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5090 Laptop GPU', 'type': 'OPTIX'}]",
+      459
+    ],
+    [
+      "[{'name': 'AMD Ryzen Threadripper 7970X 32-Cores', 'type': 'CPU'}]",
+      441
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce GTX 1650', 'type': 'OPTIX'}]",
+      438
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 3050', 'type': 'OPTIX'}]",
+      435
+    ],
+    [
+      "[{'is_display': False, 'name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'type': 'OPTIX'}]",
+      435
+    ],
+    [
+      "[{'name': 'Apple M4 Max', 'type': 'CPU'}]",
+      402
+    ]
+  ],
+  "limitations": [
+    "Rendering workload only; not gaming FPS or user preference.",
+    "Crowdsourced measurements may contain overclocks, power limits and unverifiable submissions.",
+    "GPU board variants use median catalog specs; ambiguous memory variants are excluded.",
+    "Strict filtering of the catalog limits CPU model coverage."
+  ]
+}
