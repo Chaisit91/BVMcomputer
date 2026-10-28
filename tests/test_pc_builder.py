@@ -126,7 +126,8 @@ class PCBuilderTests(unittest.TestCase):
         ssd = part('ssd', form_factor='M.2-2280', interface_family='PCIE')
         self.assertEqual(self.check('m2_slot_count', [self.board, ssd]), 'fail')
         self.board['m2_slots'] = [dict(size='2280', interface='PCIe 4.0 x4')]
-        self.assertEqual(self.check('m2_interface_size', [self.board, ssd]), 'unknown')
+        self.assertEqual(self.check('m2_interface_size', [self.board, ssd]), 'pass')
+        self.assertEqual(self.check('m2_key_shared_resources', [self.board, ssd]), 'unknown')
 
 
     def test_pc15_cpu_qvl_evidence_and_bios_both_required(self):
@@ -142,6 +143,40 @@ class PCBuilderTests(unittest.TestCase):
         self.assertEqual(recommend([self.gpu], [self.psu], 'gpu'), [])
         self.board['pcie_slots'] = [dict(lanes=4, quantity=1)]
         self.assertEqual(self.check('gpu_pcie_slot', [self.board, self.gpu]), 'unknown')
+
+    def test_pc17_m2_assignment_not_greedy_and_interface_mismatch(self):
+        pcie = part('ssd', form_factor='M.2-2280', interface_family='PCIE')
+        sata = dict(pcie, part_id='sata', interface_family='SATA')
+        self.board['m2_slots'] = [dict(size='2280', interface='PCIe / SATA'), dict(size='2280', interface='PCIe')]
+        self.assertEqual(self.check('m2_interface_size', [self.board, pcie, sata]), 'pass')
+        self.board['m2_slots'][0]['interface'] = 'PCIe'
+        self.assertEqual(self.check('m2_interface_size', [self.board, pcie, sata]), 'fail')
+
+    def test_pc18_partial_known_power_and_bios_versions(self):
+        self.cpu['max_power_w'] = 800
+        self.assertEqual(self.check('psu_verified_load_exceeds_rating', [self.cpu, self.psu]), 'fail')
+        self.board['verified_cpu_support'] = {'cpu': dict(supported=True, compatible_bios_versions=['2001', '3001'])}
+        result = evaluate([self.cpu, self.board], {'motherboard': '3001'})
+        self.assertEqual(next(c['status'] for c in result['checks'] if c['code'] == 'cpu_support_bios'), 'pass')
+        result = evaluate([self.cpu, self.board], {'motherboard': '9999'})
+        self.assertEqual(next(c['status'] for c in result['checks'] if c['code'] == 'cpu_support_bios'), 'unknown')
+
+    def test_pc19_replace_one_storage_and_display_path(self):
+        old = part('hdd', interface_family='SATA', form_factor='3.5"')
+        new = dict(old, part_id='new')
+        self.assertEqual(recommend([new], [old, self.case], 'hdd'), [])
+        self.assertEqual(len(recommend([new], [old, self.case], 'hdd', replace_part_id='hdd')), 1)
+        self.cpu['has_integrated_graphics'] = True
+        self.board['has_display_output'] = True
+        self.assertEqual(self.check('display_path', [self.cpu, self.board]), 'pass')
+
+    def test_pc20_additional_eps_is_not_automatically_required(self):
+        self.board['power_connectors__cpu_power'] = ['8-pin', '8-pin']
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'unknown')
+        self.board['required_cpu_power_connectors'] = 2
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'fail')
+        self.board['required_cpu_power_connectors'] = 1
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'pass')
 
 
 if __name__ == '__main__':

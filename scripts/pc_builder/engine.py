@@ -5,16 +5,20 @@ manufacturer data, never predictions. No third-party Python dependencies.
 """
 import math
 import re
+from storage import match_m2
 
 CATEGORIES = {'cpu', 'gpu', 'motherboard', 'ram', 'case', 'psu', 'cpu_cooler', 'ssd', 'hdd'}
 MULTIPLE = {'ram', 'ssd', 'hdd'}
 
 
 def number(value):
-    return isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+    try:
+        return isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
+    except OverflowError:
+        return False
 
 
-def evaluate(parts):
+def evaluate(parts, installed_bios=None):
     """Evaluate the entire selection, independent of the order parts were chosen."""
     checks = []
     by = {category: [] for category in CATEGORIES}
@@ -52,7 +56,10 @@ def evaluate(parts):
         # A complete, verified CPU QVL and installed BIOS are distinct evidence.
         support = board.get('verified_cpu_support')
         entry = support.get(cpu['part_id']) if isinstance(support, dict) else None
-        add('cpu_support_bios', 'pass' if isinstance(entry, dict) and entry.get('supported') is True and entry.get('bios_verified') is True
+        bios = (installed_bios or {}).get(board['part_id'])
+        supported_bios = entry.get('compatible_bios_versions', []) if isinstance(entry, dict) else []
+        add('cpu_support_bios', 'pass' if isinstance(entry, dict) and entry.get('supported') is True and
+            (entry.get('bios_verified') is True or (bios is not None and bios in supported_bios))
             else 'fail' if isinstance(entry, dict) and entry.get('supported') is False else 'unknown',
             [cpu, board], 'Requires official CPU support and verified installed BIOS')
     for ram in by['ram']:
@@ -119,11 +126,22 @@ def evaluate(parts):
         limit('psu_length', [psu, case], psu.get('length_mm'), case.get('max_psu_length_mm'))
     if psu and board:
         main = board.get('power_connectors__main_power')
-        test('board_main_power', [psu, board], [main, psu.get('connectors__atx_24_pin')],
-             lambda: main == '24-pin' and psu['connectors__atx_24_pin'] >= 1, 'Only native 24-pin boards supported')
+        main = re.sub(r'[^a-z0-9]', '', str(main).lower()) if main else None
+        if main == '24pin':
+            limit('board_main_power', [psu, board], 1, psu.get('connectors__atx_24_pin'))
+        else:
+            add('board_main_power', 'unknown', [psu, board], 'Missing or nonstandard main power socket; requires manufacturer cable layout')
         eps = board.get('power_connectors__cpu_power')
-        if eps and all(x == '8-pin' for x in eps):
-            limit('cpu_power_connectors', [psu, board], len(eps), psu.get('connectors__eps_8_pin'))
+        pins = [re.sub(r'[^a-z0-9]', '', str(x).lower()) for x in eps] if isinstance(eps, list) else []
+        if pins and all(x == '8pin' for x in pins):
+            required = board.get('required_cpu_power_connectors')
+            # Catalog lists physical sockets; extra EPS sockets can be optional.
+            # A manufacturer-verified minimum is needed before rejecting on count.
+            demand = required if number(required) else len(pins)
+            limit('cpu_power_connectors', [psu, board], demand, psu.get('connectors__eps_8_pin'))
+            if checks[-1]['status'] == 'fail' and required is None and len(pins) > 1:
+                checks[-1]['status'] = 'unknown'
+                checks[-1]['detail'] += '; additional EPS sockets may be optional; verify manual'
         else:
             add('cpu_power_connectors', 'unknown', [psu, board], 'EPS 4-pin/optional sockets require verified connector layout')
     if psu and gpu:
@@ -142,6 +160,9 @@ def evaluate(parts):
         loads = [p.get('max_power_w') for p in parts if p['category'] != 'psu']
         complete = all(by[c] for c in ('cpu', 'motherboard', 'ram', 'case', 'cpu_cooler'))
         # GPU optional (integrated graphics); display capability checked below.
+        known_load = sum(v for v in loads if number(v))
+        if number(psu.get('wattage_w')) and known_load > psu['wattage_w']:
+            add('psu_verified_load_exceeds_rating', 'fail', parts, f'Known maximum-load budget alone requires {known_load}W')
         if complete and all(number(v) for v in loads) and number(psu.get('wattage_w')):
             limit('psu_power_budget', parts, math.ceil(sum(loads) * 1.25), psu['wattage_w'])
         else:
@@ -159,7 +180,10 @@ def evaluate(parts):
     if board and m2:
         slots = board.get('m2_slots')
         limit('m2_slot_count', m2 + [board], len(m2), len(slots) if isinstance(slots, list) else None)
-        add('m2_interface_size', 'unknown', m2 + [board], 'Requires assignment of each drive to a supported key, length, interface and shared resources')
+        match = match_m2(m2, slots)
+        add('m2_interface_size', match['status'], m2 + [board],
+            'Interface/length assignment: ' + str(match['assignment']))
+        add('m2_key_shared_resources', 'unknown', m2 + [board], 'Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation')
     if psu and sata:
         limit('sata_power', sata + [psu], len([p for p in sata if p not in m2]), psu.get('connectors__sata'))
     if case:
@@ -171,14 +195,23 @@ def evaluate(parts):
         if drive not in sata and drive not in m2:
             add('storage_interface', 'unknown', [drive], 'Unsupported storage interface or form factor')
     if cpu and not gpu:
-        add('display_path', 'unknown', [cpu] + ([board] if board else []), 'Without discrete GPU, verify CPU integrated graphics and motherboard display outputs')
+        display = cpu.get('has_integrated_graphics') is True and board and board.get('has_display_output') is True
+        add('display_path', 'pass' if display else 'unknown', [cpu] + ([board] if board else []),
+            'Requires CPU integrated graphics and motherboard display output, or select a discrete GPU')
     checks.sort(key=lambda x: (x['code'], x['part_ids']))
     status = 'fail' if any(c['status'] == 'fail' for c in checks) else 'unknown' if any(c['status'] == 'unknown' for c in checks) else 'pass' if checks else 'unknown'
-    return dict(status=status, checks=checks, missing_categories=sorted(c for c in ('cpu', 'motherboard', 'ram', 'case', 'psu', 'cpu_cooler') if not by[c]),
+    known = [p for p in parts if p['category'] != 'psu' and number(p.get('max_power_w'))]
+    power = dict(known_max_load_w=sum(p['max_power_w'] for p in known),
+                 missing_load_part_ids=sorted(p['part_id'] for p in parts if p['category'] != 'psu' and not number(p.get('max_power_w'))),
+                 headroom_fraction=.25, psu_wattage_w=psu.get('wattage_w') if psu else None,
+                 assumptions=['Manufacturer/default power limits enforced; excludes overclock/unlimited settings',
+                              'Only listed loads counted; include fans and accessories in supplied maximum loads'])
+    evidence = sorted([e for p in parts for e in p.get('compatibility_evidence', [])], key=lambda e: (e['part_id'], e['field']))
+    return dict(status=status, checks=checks, power=power, evidence=evidence, missing_categories=sorted(c for c in ('cpu', 'motherboard', 'ram', 'case', 'psu', 'cpu_cooler') if not by[c]),
                 scope='checked constraints only; not a complete-build certification')
 
 
-def recommend(catalog, selected, category, scores=None, include_unknown=True):
+def recommend(catalog, selected, category, scores=None, include_unknown=True, replace_part_id=None, installed_bios=None):
     """Replace a single category, append RAM/storage; filter against WHOLE build.
 
     scores is an explicit part_id -> score map from ONE comparable workload/cohort.
@@ -186,14 +219,17 @@ def recommend(catalog, selected, category, scores=None, include_unknown=True):
     """
     if category not in CATEGORIES:
         raise ValueError('Unsupported category')
-    evaluate(selected)
+    evaluate(selected, installed_bios)
+    if replace_part_id is not None and not any(p['part_id'] == replace_part_id and p['category'] == category for p in selected):
+        raise ValueError('replace_part_id must be selected and belong to requested category')
     base = [p for p in selected if category in MULTIPLE or p['category'] != category]
+    base = [p for p in base if p['part_id'] != replace_part_id]
     ids = {p['part_id'] for p in base}
     rows = []
     for p in catalog:
         if p.get('category') != category or p['part_id'] in ids:
             continue
-        result = evaluate(base + [p])
+        result = evaluate(base + [p], installed_bios)
         if result['status'] == 'fail' or (not include_unknown and result['status'] != 'pass'):
             continue
         score = (scores or {}).get(p['part_id'])

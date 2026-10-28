@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from engine import CATEGORIES, evaluate, recommend
+from engine import CATEGORIES
+from service import BuilderService
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -16,32 +17,33 @@ def main():
     parser.add_argument('--category', choices=sorted(CATEGORIES), help='Category to recommend; omit to evaluate only')
     parser.add_argument('--cohort', help='Exact benchmark cohort from 10_ml/join_manifest.json; no cross-cohort scores')
     parser.add_argument('--strict', action='store_true', help='Hide unknown results')
+    parser.add_argument('--without-model', action='store_true')
+    parser.add_argument('--budget-thb', type=float)
+    parser.add_argument('--in-stock-only', action='store_true')
+    parser.add_argument('--replace-part-id')
     parser.add_argument('--limit', type=int, default=10)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    if args.limit < 1:
-        parser.error('--limit must be positive')
-    catalog = []
-    for category in sorted(CATEGORIES):
-        path = ROOT / 'data/pc-builder-starter/08_cleaned' / category / 'parts.json'
-        catalog.extend(json.loads(path.read_text(encoding='utf-8')))
-    index = {p['part_id']: p for p in catalog}
-    if any(pid not in index for pid in args.selected):
-        parser.error('Unknown selected part_id')
-    selected = [index[pid] for pid in args.selected]
-    scores = {}
-    if args.cohort:
-        manifest = json.loads((ROOT / 'data/pc-builder-starter/10_ml/join_manifest.json').read_text(encoding='utf-8'))
-        matches = [r for r in manifest if r['cohort'] == args.cohort]
-        if not matches or (args.category and any(r['hardware_id'].split(':')[0] != args.category for r in matches)):
-            parser.error('Cohort not found or does not match requested category')
-        scores = {pid: r['target_median'] for r in matches for pid in r['part_ids']}
     try:
-        result = dict(selection=evaluate(selected), ranking_context=args.cohort,
-                      ranking_source='measured Blender median' if scores else 'unscored; stable ID order')
+        root = ROOT / 'data/pc-builder-starter'
+        model = root / '10_ml/scorer'
+        service = BuilderService(root, None if args.without_model or not model.exists() else model)
+        payload = dict(selected_ids=args.selected)
+        if args.budget_thb is not None:
+            payload['budget_thb'] = args.budget_thb
         if args.category:
-            rows = recommend(catalog, selected, args.category, scores, not args.strict)
-            result.update(candidate_count=len(rows), candidates=rows[:args.limit])
+            payload.update(category=args.category, limit=args.limit, include_unknown=not args.strict,
+                           in_stock_only=args.in_stock_only)
+            if args.replace_part_id:
+                payload['replace_part_id'] = args.replace_part_id
+            if args.cohort:
+                context = next((c for c in service.scorer.workloads() if c['cohort'] == args.cohort), None)
+                if context is None:
+                    raise ValueError('Cohort not found')
+                payload['workload_id'] = context['workload_id']
+        elif args.cohort or args.replace_part_id or args.in_stock_only:
+            raise ValueError('Recommendation options require --category')
+        result = service.request('recommend' if args.category else 'evaluate', payload)
     except ValueError as error:
         parser.error(str(error))
     encoded = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n'

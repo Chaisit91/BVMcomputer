@@ -1,4 +1,19 @@
-# Test cases สำหรับ clean data
+# Test cases สำหรับ clean data, ML และระบบจัดสเปค
+
+## ตัวคัดอุปกรณ์และการเชื่อม Backend
+
+- `test_pc_builder.py`: PC01–PC20 ตรวจ socket/BIOS, RAM, case, cooler, PSU/สายไฟ,
+  งบกำลังไฟ, M.2 assignment แบบไม่ greedy, storage หลายลูก, เปลี่ยนรายการ, missing/NaN และการเรียงคะแนน
+- `test_builder_service.py`: API01–API11 ตรวจคำขอ JSON, HTTP จริง, pagination, ข้อมูลผิด,
+  ป้องกันส่งคะแนน/สเปกมาทับ, หลักฐานตรง ID, ราคาเก่า/stock/งบ, โหลดโมเดลและ domain guards
+- เทสโมเดลจริงต้องมี CatBoost และ scorer artifact; ถ้ายังไม่ได้ติดตั้งจะ skip เฉพาะกลุ่มนั้น
+- `scripts/pc_builder/integration_demo.py` ทดลองข้อมูลจริงครบ 9 หมวดและสร้าง request/response ตัวอย่าง
+
+```powershell
+.tmp/python/python.exe -B -m unittest discover -s tests -p 'test_*builder*.py' -v
+```
+
+ดู [วิธีเชื่อม API](../docs/pc-builder-api_TH.md) และขอบเขตที่ยังต้องยืนยันก่อนประกอบจริง
 
 ## เทสชุดข้อมูลใช้งานจริง
 

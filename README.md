@@ -1,6 +1,6 @@
 # BVMcomputer
 
-ตัวคัดอุปกรณ์จัดสเปค: [วิธีใช้และขอบเขต](docs/pc-builder_TH.md) · [ผลตัวอย่างจากข้อมูลจริง](docs/pc-builder-demo.json)
+ตัวคัดอุปกรณ์จัดสเปค: [วิธีใช้และขอบเขต](docs/pc-builder_TH.md) · [เชื่อม Backend เดิม](docs/pc-builder-api_TH.md) · [ตัวอย่าง API จากข้อมูลจริง](docs/pc-builder-integration-demo.json)
 ## ข้อมูลสำหรับจัดสเปกคอมพิวเตอร์
 
 ข้อมูลตั้งต้นอยู่ที่ [data/pc-builder-starter/README_TH.md](data/pc-builder-starter/README_TH.md) มีสเปกแยกหมวด ไฟล์ JSON/JSONL/CSV และตัวอย่าง Python พร้อมคอมเมนต์ภาษาไทย

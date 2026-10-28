@@ -1,6 +1,8 @@
 # ตัวคัดอุปกรณ์และเรียงตัวเลือก รุ่นทดลอง
 
-ใช้งานจริงแบบ Python/JSON ผ่าน `scripts/pc_builder/cli.py` ยังไม่เชื่อมหน้าเว็บหรือ Backend API
+มี Python/JSON และ local HTTP API สำหรับลองเชื่อม Backend เดิม โดยไม่แก้หน้าเว็บ
+ดู [วิธีเชื่อมและ request/response](pc-builder-api_TH.md) และ [ผลจากข้อมูลจริง](pc-builder-integration-demo.json)
+CLI และ HTTP ใช้ service ตัวเดียวกัน จึงโหลดหลักฐานผู้ผลิต/โมเดล/ราคาแบบเดียวกัน
 รับ `part_id` จาก `08_cleaned` โดยไม่แก้ข้อมูลต้นฉบับ
 
 ```powershell
@@ -26,19 +28,22 @@
 
 | ส่วน | ตรวจอัตโนมัติ | ยังต้องใช้หลักฐานเพิ่ม |
 |---|---|---|
-| CPU/board | socket | CPU support list และ BIOS ที่ติดตั้งจริง |
+| CPU/board | socket; รองรับ CPU QVL พร้อม BIOS เวอร์ชันที่ยืนยันแล้วเมื่อมีหลักฐาน | ยังไม่มี CPU QVL สำหรับทุกบอร์ด; ต้องระบุ BIOS ที่ติดตั้งจริง |
 | RAM | DDR ของ CPU/board, รวมจำนวนแผงและความจุทุก kit | module format หากไม่มีรายการรองรับ, ECC/registered, ผสม kit |
 | GPU/board | PCIe lane ตามข้อมูลที่มี | ขนาด slot จริง, lane sharing และข้อจำกัดจากคู่มือ |
 | case | board/PSU form factor, GPU ยาว/จำนวนช่อง, PSU ยาว, air cooler สูง | GPU สูง/สายไฟ, เงื่อนไข radiator, clearance กับ RAM |
 | cooler | socket และความสูงแบบ air | ความสามารถระบายความร้อนจริง, liquid layout |
-| PSU | จำนวนสาย CPU/GPU/SATA/24-pin และประมาณโหลดเมื่อมีข้อมูลครบ | peak/transient, อุปกรณ์เพิ่มเติม, adapter และ cable compatibility |
-| storage | จำนวน SATA/M.2, ช่องใส่ 2.5/3.5 รวมทุกลูก | M.2 key/interface/length ต่อ slot, พอร์ตที่ถูก disable |
+| PSU | จำนวนสาย CPU/GPU/SATA/24-pin และประมาณโหลดเมื่อมีข้อมูลครบ; extra EPS ที่อาจเป็น optional ยังไม่ตัดสิน fail โดยไม่มี minimum ที่ยืนยัน | peak/transient, อุปกรณ์เพิ่มเติม, adapter และ cable compatibility |
+| storage | จำนวน SATA/M.2, จับคู่ interface/length ของ M.2 แต่ละลูกต่อช่อง, ช่องใส่ 2.5/3.5 รวมทุกลูก | M.2 key, เงื่อนไขตาม CPU และพอร์ตที่ถูก disable |
 
 PSU ไม่ใช้ TDP แทนไฟสูงสุด: เมื่อข้อมูลไม่ครบให้ `unknown` แม้ wattage สูง
 หาก TDP CPU/GPU รวมเกิน wattage จะตัดออกเบื้องต้น เมื่อมี `max_power_w` ที่ตรวจสอบแล้ว
 ของทุกชิ้นและหมวดหลักครบ จะตรวจ `ceil(sum(max_power_w) * 1.25)` เป็นนโยบายสำรอง 25%
 ต้องรวมพัดลม/อุปกรณ์เสริมในโหลดที่ให้มาเอง; ไม่ใช่มาตรฐานรับประกันหรือผลทดสอบ transient
-ยังไม่กำหนด max_power_w จากการเดาหรือ ML ให้แค็ตตาล็อก
+ไม่กำหนด max_power_w จากการเดาหรือ ML มีหลักฐานเพิ่มเติมแบบ exact ID ที่
+`05_manual_data/compatibility_evidence.json` ปัจจุบัน 4 fields จาก Intel/ASUS สำหรับสินค้า 2 รายการ
+CPU ตัวอย่างใช้ Maximum Turbo Power ภายใต้ default power limits ไม่ใช่ขีดจำกัดเมื่อปลดล็อก power/โอเวอร์คล็อก
+ไม่แก้ cleaned catalog และส่ง provenance กลับพร้อมผลตรวจ
 
 ## การจัดอันดับและขอบเขต ML
 
@@ -52,18 +57,22 @@ CLI รับ `--cohort` เป็นค่าตรงจาก `10_ml/join_man
 เป็นค่าที่วัดได้จากรุ่นอ้างอิง ไม่ใช่คะแนน FPS หรือผลทดสอบการ์ดแต่งทุกแบรนด์
 ดู `ranking_context` ใน demo สำหรับตัวอย่างค่า cohort; คัดลอกค่านั้นเข้า CLI ได้
 
-รุ่นนี้ยังไม่โหลด/เสิร์ฟ CatBoost ที่เคยทดลองและไม่คาดเดาคะแนนรุ่นที่ไม่มี benchmark
-ขั้นต่อไปต้องสร้าง scorer สำหรับ workload ที่ลูกค้าเลือก ตรวจ holdout และบันทึกโมเดลพร้อม feature/context
-ก่อนต่อเข้าจุดรับ scores นี้ หมวด board/case/PSU ไม่ควรใช้ wattage/ราคาแทนประสิทธิภาพ:
+รุ่นนี้โหลด CatBoost pooled ที่ส่งออกจากผลทดลอง seed 42 ได้แล้ว ใช้เฉพาะ train 99 รุ่น
+และตรวจบันทึก/โหลดว่าคะแนน test 31 รุ่นตรงกับผลเดิม ไม่ใช่การประเมินอิสระใหม่
+เลือกคะแนนวัดจริงก่อนสำหรับรุ่นเดียวกัน จากนั้นทำนายเฉพาะ context/signature/ช่วงตัวเลขใน training domain
+แสดง source measured/predicted/unscored ชัดเจน ไม่ทำนาย configuration ที่กำกวมหรืออ้างว่าเป็นคะแนน FPS
+หมวด board/case/PSU ไม่ควรใช้ wattage/ราคาแทนประสิทธิภาพ:
 ต้องกำหนดเกณฑ์ความเหมาะสม เช่น พอร์ต, เสียง, ความร้อน, พื้นที่และงบก่อน
-ยังไม่ทำ budget feasibility/ราคาปัจจุบัน/stock หรือ UI จัดสเปค
+มีตัวอ่าน feed ราคา/stock และตรวจยอดที่ทราบในงบแล้ว แต่ feed ปัจจุบันยังว่าง
+จึงยังทำ full-build budget feasibility ไม่ได้ และยังไม่มีคะแนนความเหมาะสมครบทุกหมวด
 
 ## หลักฐานเพิ่มเติมที่ engine รองรับ
 
-- board.`verified_cpu_support[cpu_part_id]`: `{supported: true, bios_verified: true}`
-  ต้องมาจาก CPU QVL และตรวจ BIOS จริง; `supported: false` เป็นข้อขัดแย้งเฉพาะรุ่น
+- board.`verified_cpu_support[cpu_part_id]`: `{supported: true, compatible_bios_versions: ["2001", "3001"]}`
+  ต้องมาจาก CPU QVL และส่ง installed_bios จริงในคำขอ; `supported: false` เป็นข้อขัดแย้งเฉพาะรุ่น
   ไม่ตีความรายการที่ขาดว่าไม่รองรับ
 - board.`supported_module_formats`: เช่น `["DIMM"]` จากผู้ผลิต
 - part.`max_power_w`: โหลดสูงสุดที่ตรวจสอบแล้ว ห้ามแทนด้วย TDP
 
-ค่านี้เป็นข้อมูลเสริมสำหรับผู้เรียก API ไม่ได้เติมลง clean catalog โดยอัตโนมัติ
+ข้อมูลเสริมอยู่ฝั่ง server ผ่าน evidence file ที่ตรวจ identity และ source ไม่รับ override จากคำขอลูกค้า
+ไม่ได้เติมลง clean catalog โดยอัตโนมัติ

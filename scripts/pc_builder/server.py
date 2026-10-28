@@ -1,0 +1,115 @@
+"""Loopback-only HTTP adapter for testing from an existing backend.
+
+Use a production application server/authenticated reverse proxy for deployment.
+This adapter does not serve or modify any frontend assets.
+"""
+import argparse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import sys
+import threading
+from urllib.parse import parse_qs, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from service import BuilderService
+from engine import CATEGORIES
+
+ROOT = Path(__file__).resolve().parents[2] / 'data/pc-builder-starter'
+
+
+def handler_for(service):
+    lock = threading.Lock()
+    class Handler(BaseHTTPRequestHandler):
+        server_version = 'PCBuilderLocal/1'
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(15)
+
+        def send_json(self, status, body):
+            data = (json.dumps(body, ensure_ascii=False, allow_nan=False) + '\n').encode('utf-8')
+            self.send_response(status)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Connection', 'close')
+            self.end_headers()
+            self.wfile.write(data)
+            self.close_connection = True
+
+        def do_GET(self):
+            parsed = urlsplit(self.path)
+            try:
+                if parsed.path == '/health' and not parsed.query:
+                    body = service.health()
+                elif parsed.path == '/v1/categories' and not parsed.query:
+                    body = dict(categories=sorted(CATEGORIES))
+                elif parsed.path == '/v1/workloads' and not parsed.query:
+                    body = dict(workloads=service.scorer.workloads())
+                elif parsed.path == '/v1/parts':
+                    args = parse_qs(parsed.query, keep_blank_values=True)
+                    if set(args) - {'category', 'offset', 'limit'} or any(len(v) != 1 for v in args.values()):
+                        raise ValueError('Unknown or repeated query parameters')
+                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]))
+                else:
+                    self.send_json(404, dict(error='not_found')); return
+                self.send_json(200, body)
+            except ValueError as error:
+                self.send_json(400, dict(error='invalid_request', detail=str(error)))
+
+        def do_POST(self):
+            if self.path not in ('/v1/evaluate', '/v1/recommend'):
+                self.send_json(404, dict(error='not_found')); return
+            if self.headers.get_content_type() != 'application/json':
+                self.send_json(415, dict(error='content_type_must_be_application_json')); return
+            if self.headers.get('Transfer-Encoding'):
+                self.send_json(400, dict(error='chunked_requests_not_supported')); return
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+                if length <= 0:
+                    raise ValueError('JSON body is required')
+                if length > 65536:
+                    self.send_json(413, dict(error='request_too_large')); return
+                raw = self.rfile.read(length)
+                if len(raw) != length:
+                    raise ValueError('Incomplete request body')
+                def bad_constant(value):
+                    raise ValueError('Nonfinite JSON number: ' + value)
+                payload = json.loads(raw, parse_constant=bad_constant)
+                with lock:
+                    body = service.request(self.path.rsplit('/', 1)[1], payload)
+                self.send_json(200, body)
+            except (ValueError, UnicodeDecodeError) as error:
+                self.send_json(400, dict(error='invalid_request', detail=str(error)))
+            except Exception:
+                # No catalog paths, traces or model internals in the HTTP response.
+                self.send_json(500, dict(error='internal_error'))
+
+        def log_message(self, format, *args):
+            pass
+    return Handler
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--without-model', action='store_true')
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error('Port must be 1..65535')
+    model_dir = ROOT / '10_ml/scorer'
+    if args.without_model or not model_dir.exists():
+        model_dir = None
+    service = BuilderService(ROOT, model_dir)
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), handler_for(service))
+    print(f'PC builder local API http://127.0.0.1:{args.port} (model={model_dir is not None})', flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == '__main__':
+    main()
