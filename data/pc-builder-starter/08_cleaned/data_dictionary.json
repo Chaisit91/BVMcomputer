@@ -11,6 +11,16 @@
   },
   {
     "category": "case",
+    "column": "clearance_rules",
+    "source_path": null,
+    "description": "Conditional upper limits activated by selected radiator_mount_id; does not certify cable clearance.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "case",
     "column": "color",
     "source_path": "color",
     "description": "The color(s) of this product. Each color of the product should be included in the array. Do not use RGB here to describe lighting; use the Lighting field for RGB, ARGB, display, or fixed-color lighting. Includes exterior and interior colors",
@@ -18,6 +28,16 @@
       "array",
       "null"
     ],
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "case",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
     "observed_types": [
       "list"
     ]
@@ -453,6 +473,16 @@
   },
   {
     "category": "case",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "case",
     "column": "max_psu_length_mm",
     "source_path": "max_psu_length",
     "description": "The maximum supported power supply length in mm",
@@ -608,6 +638,26 @@
   },
   {
     "category": "case",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "case",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "case",
     "column": "power_supply",
     "source_path": "power_supply",
     "description": "If included with the case, could detail the PSU model.",
@@ -666,6 +716,16 @@
     "source_type": null,
     "observed_types": [
       "str"
+    ]
+  },
+  {
+    "category": "case",
+    "column": "radiator_mounts",
+    "source_path": null,
+    "description": "Verified radiator positions, nominal sizes and maximum fan+radiator stack.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -847,6 +907,16 @@
     "source_type": null,
     "observed_types": [
       "str"
+    ]
+  },
+  {
+    "category": "cpu",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
+    "observed_types": [
+      "list"
     ]
   },
   {
@@ -1074,6 +1144,17 @@
   },
   {
     "category": "cpu",
+    "column": "has_integrated_graphics",
+    "source_path": null,
+    "description": "Verified presence of integrated graphics.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType",
+      "bool"
+    ]
+  },
+  {
+    "category": "cpu",
     "column": "identifiers__identifiers",
     "source_path": "identifiers.identifiers",
     "description": "Canonical product identifiers",
@@ -1156,6 +1237,17 @@
       "number",
       "null"
     ],
+    "observed_types": [
+      "NoneType",
+      "int"
+    ]
+  },
+  {
+    "category": "cpu",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
     "observed_types": [
       "NoneType",
       "int"
@@ -1330,6 +1422,17 @@
   },
   {
     "category": "cpu",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType",
+      "str"
+    ]
+  },
+  {
+    "category": "cpu",
     "column": "power_limit_source_w",
     "source_path": "specifications.ppt",
     "description": "The Package Power Tracking limit of the CPU in Watts (maximum sustained power consumption)",
@@ -1340,6 +1443,17 @@
     "observed_types": [
       "NoneType",
       "int"
+    ]
+  },
+  {
+    "category": "cpu",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType",
+      "str"
     ]
   },
   {
@@ -1630,6 +1744,16 @@
   },
   {
     "category": "cpu_cooler",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
     "column": "cooler_type",
     "source_path": null,
     "description": "Derived/provenance column; see README_TH.md",
@@ -1687,6 +1811,16 @@
     "observed_types": [
       "NoneType",
       "int"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
+    "column": "fan_thickness_mm",
+    "source_path": null,
+    "description": "Installed fan stack thickness along radiator axis; include push/pull layers, in mm.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -1954,6 +2088,16 @@
   },
   {
     "category": "cpu_cooler",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
     "column": "metadata__last_manually_spec_verified_at",
     "source_path": "metadata.last_manually_spec_verified_at",
     "description": "ISO 8601 timestamp of when the part specs were last manually verified by a human",
@@ -2124,6 +2268,26 @@
   },
   {
     "category": "cpu_cooler",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
     "column": "quality_issue_codes",
     "source_path": null,
     "description": "Derived/provenance column; see README_TH.md",
@@ -2154,6 +2318,26 @@
     "observed_types": [
       "NoneType",
       "int"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
+    "column": "radiator_thickness_mm",
+    "source_path": null,
+    "description": "Radiator thickness excluding fans, in mm.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "cpu_cooler",
+    "column": "ram_clearance_mm",
+    "source_path": null,
+    "description": "Verified RAM clearance for the unmodified cooler/fan arrangement, in mm.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -2303,6 +2487,16 @@
       "array",
       "null"
     ],
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "gpu",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
     "observed_types": [
       "list"
     ]
@@ -2521,6 +2715,16 @@
   },
   {
     "category": "gpu",
+    "column": "height_mm",
+    "source_path": null,
+    "description": "Card height perpendicular to the PCIe edge, in mm.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "gpu",
     "column": "identifiers__identifiers",
     "source_path": "identifiers.identifiers",
     "description": "Canonical product identifiers",
@@ -2634,6 +2838,16 @@
     "source_type": null,
     "observed_types": [
       "list"
+    ]
+  },
+  {
+    "category": "gpu",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -2806,6 +3020,26 @@
   },
   {
     "category": "gpu",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "gpu",
+    "column": "power_connector_location",
+    "source_path": null,
+    "description": "Power connector position.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "gpu",
     "column": "power_connectors__pcie_12_v_2x6",
     "source_path": "power_connectors.pcie_12V_2x6",
     "description": "Number of 12V_2x6 PCIe connectors (12V-2x6/ATX 3.1, 600W)",
@@ -2858,6 +3092,16 @@
     "observed_types": [
       "NoneType",
       "int"
+    ]
+  },
+  {
+    "category": "gpu",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -2963,6 +3207,16 @@
     ],
     "observed_types": [
       "int"
+    ]
+  },
+  {
+    "category": "gpu",
+    "column": "thickness_mm",
+    "source_path": null,
+    "description": "Physical thickness across expansion slots, in mm.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -3229,6 +3483,16 @@
   },
   {
     "category": "hdd",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "hdd",
     "column": "enrichment_evidence",
     "source_path": null,
     "description": "Derived/provenance column; see README_TH.md",
@@ -3478,6 +3742,16 @@
   },
   {
     "category": "hdd",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "hdd",
     "column": "metadata__last_manually_spec_verified_at",
     "source_path": "metadata.last_manually_spec_verified_at",
     "description": "ISO 8601 timestamp of when the part specs were last manually verified by a human",
@@ -3612,6 +3886,26 @@
     "source_type": null,
     "observed_types": [
       "str"
+    ]
+  },
+  {
+    "category": "hdd",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "hdd",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -3806,6 +4100,16 @@
       "array",
       "null"
     ],
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "motherboard",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
     "observed_types": [
       "list"
     ]
@@ -4094,6 +4398,17 @@
   },
   {
     "category": "motherboard",
+    "column": "has_display_output",
+    "source_path": null,
+    "description": "Verified motherboard display output; requires suitable CPU.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType",
+      "bool"
+    ]
+  },
+  {
+    "category": "motherboard",
     "column": "identifiers__identifiers",
     "source_path": "identifiers.identifiers",
     "description": "Canonical product identifiers",
@@ -4204,6 +4519,16 @@
     "observed_types": [
       "NoneType",
       "int"
+    ]
+  },
+  {
+    "category": "motherboard",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -4430,6 +4755,16 @@
   },
   {
     "category": "motherboard",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "motherboard",
     "column": "power_connectors__cpu_power",
     "source_path": "power_connectors.cpu_power",
     "description": "CPU power connector specifications (e.g., ['8-pin', '8-pin'] for dual 8-pin)",
@@ -4453,6 +4788,16 @@
     "observed_types": [
       "NoneType",
       "str"
+    ]
+  },
+  {
+    "category": "motherboard",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -4501,6 +4846,16 @@
     "observed_types": [
       "NoneType",
       "str"
+    ]
+  },
+  {
+    "category": "motherboard",
+    "column": "required_cpu_power_connectors",
+    "source_path": null,
+    "description": "Verified minimum native 8-pin EPS count, not physical socket count.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -4632,6 +4987,17 @@
   },
   {
     "category": "motherboard",
+    "column": "supported_module_formats",
+    "source_path": null,
+    "description": "Verified module formats. SO_DIMM is canonical.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType",
+      "list"
+    ]
+  },
+  {
+    "category": "motherboard",
     "column": "usb_headers__usb_2_0",
     "source_path": "usb_headers.usb_2_0",
     "description": "Number of USB 2.0 headers",
@@ -4730,6 +5096,16 @@
   },
   {
     "category": "psu",
+    "column": "atx_version",
+    "source_path": null,
+    "description": "Manufacturer ATX power specification version; not transient test certification.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "psu",
     "column": "category",
     "source_path": null,
     "description": "Derived/provenance column; see README_TH.md",
@@ -4747,6 +5123,16 @@
       "array",
       "null"
     ],
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "psu",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
     "observed_types": [
       "list"
     ]
@@ -4805,6 +5191,16 @@
     "observed_types": [
       "NoneType",
       "int"
+    ]
+  },
+  {
+    "category": "psu",
+    "column": "connectors__pcie_12v_2x6",
+    "source_path": null,
+    "description": "Native verified 12V-2x6 output/cable count; do not assume adapters.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -5326,6 +5722,16 @@
   },
   {
     "category": "psu",
+    "column": "rated_12v_power_w",
+    "source_path": null,
+    "description": "Combined rated +12V output in W.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "psu",
     "column": "source_category",
     "source_path": null,
     "description": "Derived/provenance column; see README_TH.md",
@@ -5415,6 +5821,16 @@
       "array",
       "null"
     ],
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "ram",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
     "observed_types": [
       "list"
     ]
@@ -5706,6 +6122,16 @@
   },
   {
     "category": "ram",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "ram",
     "column": "metadata__last_manually_spec_verified_at",
     "source_path": "metadata.last_manually_spec_verified_at",
     "description": "ISO 8601 timestamp of when the part specs were last manually verified by a human",
@@ -5881,6 +6307,26 @@
   },
   {
     "category": "ram",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "ram",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "ram",
     "column": "profile_support",
     "source_path": "profile_support",
     "description": "Overclocking profile support tags (xmp_only, expo_only)",
@@ -6013,6 +6459,16 @@
   },
   {
     "category": "ram",
+    "column": "speed_mts",
+    "source_path": null,
+    "description": "Verified data rate in MT/s; never inferred from source_speed_mhz.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "ram",
     "column": "timings",
     "source_path": "timings",
     "description": "The complete timing specification of the RAM (e.g., 30-36-36-76). Looks for hints of this in the product name.",
@@ -6075,6 +6531,16 @@
     "source_type": null,
     "observed_types": [
       "str"
+    ]
+  },
+  {
+    "category": "ssd",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
+    "observed_types": [
+      "list"
     ]
   },
   {
@@ -6331,6 +6797,16 @@
   },
   {
     "category": "ssd",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "ssd",
     "column": "metadata__last_manually_spec_verified_at",
     "source_path": "metadata.last_manually_spec_verified_at",
     "description": "ISO 8601 timestamp of when the part specs were last manually verified by a human",
@@ -6466,6 +6942,26 @@
     "source_type": null,
     "observed_types": [
       "str"
+    ]
+  },
+  {
+    "category": "ssd",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "ssd",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {
@@ -6584,6 +7080,16 @@
   },
   {
     "category": "sshd",
+    "column": "compatibility_evidence",
+    "source_path": null,
+    "description": "Exact-ID field evidence with source URL/date and conditions.",
+    "source_type": null,
+    "observed_types": [
+      "list"
+    ]
+  },
+  {
+    "category": "sshd",
     "column": "enrichment_evidence",
     "source_path": null,
     "description": "Derived/provenance column; see README_TH.md",
@@ -6830,6 +7336,16 @@
   },
   {
     "category": "sshd",
+    "column": "max_power_w",
+    "source_path": null,
+    "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "sshd",
     "column": "metadata__last_manually_spec_verified_at",
     "source_path": "metadata.last_manually_spec_verified_at",
     "description": "ISO 8601 timestamp of when the part specs were last manually verified by a human",
@@ -6960,6 +7476,26 @@
     "source_type": null,
     "observed_types": [
       "str"
+    ]
+  },
+  {
+    "category": "sshd",
+    "column": "power_basis",
+    "source_path": null,
+    "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
+    ]
+  },
+  {
+    "category": "sshd",
+    "column": "power_profile",
+    "source_path": null,
+    "description": "Operating profile for max_power_w.",
+    "source_type": null,
+    "observed_types": [
+      "NoneType"
     ]
   },
   {

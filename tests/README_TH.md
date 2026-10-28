@@ -1,5 +1,15 @@
 # Test cases สำหรับ clean data, ML และระบบจัดสเปค
 
+## Schema และตารางความสัมพันธ์ v1.6
+
+`test_catalog_extensions.py` ตรวจ nullable typed fields, หน่วย RAM, nested evidence,
+conditional radiator/GPU/RAM clearance, 12V-2x6, QVL/BIOS, slot double booking/resource sharing,
+ตารางว่างที่ยังมี schema และการเรียง benchmark หมวดอื่นที่คะแนนน้อยดีกว่า
+
+```powershell
+.tmp/python/python.exe -B -m unittest discover -s tests -p test_catalog_extensions.py -v
+```
+
 ## ตัวคัดอุปกรณ์และการเชื่อม Backend
 
 - `test_pc_builder.py`: PC01–PC20 ตรวจ socket/BIOS, RAM, case, cooler, PSU/สายไฟ,

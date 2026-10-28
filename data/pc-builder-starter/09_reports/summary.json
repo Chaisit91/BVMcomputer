@@ -1,5 +1,5 @@
 {
-  "pipeline_version": "1.5.0",
+  "pipeline_version": "1.6.0",
   "input_sha256": {
     "05_manual_data/verified_corrections.json": "f9907784b5f124758ff415a0d878df5600c8d11a1a3796c3911e22a722df5fc8",
     "05_manual_data/gpu_reference_rules.json": "0994d5d9dcf79c57e89225c6272a1f98ef6c7ac4a2e7d61d735182525aac8136",
@@ -12,7 +12,8 @@
     "02_catalog\\psu\\parts.json": "82f80a99ec078eaaaae1fda81a5d731276b48beaa702bab731247147f609b7a6",
     "02_catalog\\ram\\parts.json": "1f887b462ced310e81b65e7a51647df7057f86780aaab5a4956bcc76e56c9695",
     "02_catalog\\ssd\\parts.json": "afed0e2810e90035f5d9b9bb4e9add577f4b21e26830ea1ef10059b076d69206",
-    "02_catalog\\storage_other\\parts.json": "2017e4a2652fd9ad42c4295350a74255fd2b9b63bbdd7b9b6db347984881903e"
+    "02_catalog\\storage_other\\parts.json": "2017e4a2652fd9ad42c4295350a74255fd2b9b63bbdd7b9b6db347984881903e",
+    "05_manual_data/compatibility_evidence.json": "ef544c8854353aa0ba575a2714659a90f4fa9ec5439a06aa0c59201014ab0f0e"
   },
   "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
   "input_rows": 26264,

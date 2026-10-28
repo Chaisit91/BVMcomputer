@@ -41,9 +41,10 @@ PSU ไม่ใช้ TDP แทนไฟสูงสุด: เมื่อข
 ของทุกชิ้นและหมวดหลักครบ จะตรวจ `ceil(sum(max_power_w) * 1.25)` เป็นนโยบายสำรอง 25%
 ต้องรวมพัดลม/อุปกรณ์เสริมในโหลดที่ให้มาเอง; ไม่ใช่มาตรฐานรับประกันหรือผลทดสอบ transient
 ไม่กำหนด max_power_w จากการเดาหรือ ML มีหลักฐานเพิ่มเติมแบบ exact ID ที่
-`05_manual_data/compatibility_evidence.json` ปัจจุบัน 4 fields จาก Intel/ASUS สำหรับสินค้า 2 รายการ
+`05_manual_data/compatibility_evidence.json` ปัจจุบัน 6 fields จาก Intel/ASUS สำหรับสินค้า 2 รายการ
 CPU ตัวอย่างใช้ Maximum Turbo Power ภายใต้ default power limits ไม่ใช่ขีดจำกัดเมื่อปลดล็อก power/โอเวอร์คล็อก
-ไม่แก้ cleaned catalog และส่ง provenance กลับพร้อมผลตรวจ
+ตั้งแต่ cleaner v1.6 ค่าเหล่านี้อยู่ใน cleaned catalog พร้อม typed optional fields อื่นและ provenance
+runtime ตรวจหลักฐานซ้ำแบบ idempotent และส่งแหล่งข้อมูลกลับพร้อมผลตรวจ
 
 ## การจัดอันดับและขอบเขต ML
 
@@ -75,4 +76,5 @@ CLI รับ `--cohort` เป็นค่าตรงจาก `10_ml/join_man
 - part.`max_power_w`: โหลดสูงสุดที่ตรวจสอบแล้ว ห้ามแทนด้วย TDP
 
 ข้อมูลเสริมอยู่ฝั่ง server ผ่าน evidence file ที่ตรวจ identity และ source ไม่รับ override จากคำขอลูกค้า
-ไม่ได้เติมลง clean catalog โดยอัตโนมัติ
+cleaner v1.6 ใส่คอลัมน์และค่าที่มีหลักฐานใน cleaned catalog แล้ว พร้อมตาราง `11_relations`
+ดู [schema v1.6 และตัวอย่างการเติม](../data/pc-builder-starter/11_relations/README_TH.md)

@@ -1,11 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "case cleaned v1.5.0",
+  "title": "case cleaned v1.6.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "category",
+    "clearance_rules",
     "color",
+    "compatibility_evidence",
     "dimensions",
     "dimensions_mm__depth",
     "dimensions_mm__height",
@@ -39,6 +41,7 @@
     "manufacturer_verified_fields",
     "max_cpu_cooler_height_mm",
     "max_gpu_length_mm",
+    "max_power_w",
     "max_psu_length_mm",
     "metadata__last_manually_spec_verified_at",
     "metadata__manufacturer",
@@ -51,11 +54,14 @@
     "name",
     "part_id",
     "pipeline_version",
+    "power_basis",
+    "power_profile",
     "power_supply",
     "power_supply_included",
     "power_supply_shroud",
     "quality_issue_codes",
     "quality_status",
+    "radiator_mounts",
     "riser_expansion_slots",
     "side_panel",
     "source_category",
@@ -74,11 +80,61 @@
         "string"
       ]
     },
+    "clearance_rules": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Conditional upper limits activated by selected radiator_mount_id; does not certify cable clearance.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "radiator_mount_id"
+        ],
+        "properties": {
+          "radiator_mount_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "max_gpu_length_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "max_gpu_height_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "max_gpu_thickness_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
     "color": {
       "type": [
         "array",
         "null"
       ]
+    },
+    "compatibility_evidence": {
+      "type": [
+        "array"
+      ],
+      "description": "Exact-ID field evidence with source URL/date and conditions.",
+      "items": {
+        "type": "object"
+      }
     },
     "dimensions": {
       "type": [
@@ -270,6 +326,14 @@
         "null"
       ]
     },
+    "max_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+      "minimum": 0
+    },
     "max_psu_length_mm": {
       "type": [
         "integer",
@@ -342,6 +406,27 @@
         "string"
       ]
     },
+    "power_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+      "minLength": 1
+    },
+    "power_profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating profile for max_power_w.",
+      "enum": [
+        "manufacturer_defaults",
+        "configured_limit",
+        "measured_peak",
+        null
+      ]
+    },
     "power_supply": {
       "type": [
         "null",
@@ -371,6 +456,48 @@
         "null",
         "string"
       ]
+    },
+    "radiator_mounts": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Verified radiator positions, nominal sizes and maximum fan+radiator stack.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mount_id",
+          "position",
+          "supported_sizes_mm",
+          "max_stack_thickness_mm"
+        ],
+        "properties": {
+          "mount_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supported_sizes_mm": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 1
+          },
+          "max_stack_thickness_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          }
+        }
+      }
     },
     "riser_expansion_slots": {
       "type": [

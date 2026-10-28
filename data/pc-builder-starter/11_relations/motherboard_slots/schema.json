@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "motherboard_id",
+    "slot_id",
+    "slot_index",
+    "kind",
+    "slot_name",
+    "physical_lanes",
+    "electrical_lanes",
+    "pcie_generation",
+    "key",
+    "size_expression",
+    "supported_sizes",
+    "interfaces",
+    "source_url",
+    "checked_at",
+    "note",
+    "verification_status"
+  ],
+  "properties": {
+    "motherboard_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slot_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kind": {
+      "enum": [
+        "M2",
+        "PCIE",
+        "SATA"
+      ]
+    },
+    "slot_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "physical_lanes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "electrical_lanes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "pcie_generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "size_expression": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supported_sizes": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "interfaces": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "enum": [
+          "PCIE",
+          "SATA"
+        ]
+      }
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checked_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_status": {
+      "enum": [
+        "source_catalog",
+        "manufacturer_verified"
+      ]
+    }
+  }
+}

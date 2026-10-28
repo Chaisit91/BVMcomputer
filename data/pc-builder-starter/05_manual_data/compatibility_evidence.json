@@ -23,7 +23,9 @@
       "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
       "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
       "field": "supported_module_formats",
-      "value": ["DIMM"],
+      "value": [
+        "DIMM"
+      ],
       "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
       "checked_at": "2026-10-28",
       "note": "Exact motherboard specification states 2 x DIMM, max 64GB, DDR4. Does not establish CPU QVL/BIOS support."
@@ -36,6 +38,24 @@
       "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
       "checked_at": "2026-10-28",
       "note": "Rear HDMI output listed; operation requires compatible CPU with integrated graphics."
+    },
+    {
+      "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+      "expected_name": "Intel Core i9 13900T OEM/Tray",
+      "field": "power_profile",
+      "value": "manufacturer_defaults",
+      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+      "checked_at": "2026-10-28",
+      "note": "Manufacturer Maximum Turbo Power, applicable only with Intel default power limits enforced. Not an overclock/unlimited-power or electrical-transient guarantee. Base power 35W is not used as maximum."
+    },
+    {
+      "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+      "expected_name": "Intel Core i9 13900T OEM/Tray",
+      "field": "power_basis",
+      "value": "maximum_turbo_power",
+      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+      "checked_at": "2026-10-28",
+      "note": "Manufacturer Maximum Turbo Power, applicable only with Intel default power limits enforced. Not an overclock/unlimited-power or electrical-transient guarantee. Base power 35W is not used as maximum."
     }
   ]
 }

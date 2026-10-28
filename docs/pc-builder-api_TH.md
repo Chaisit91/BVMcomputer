@@ -70,9 +70,10 @@ console.log(result.candidates);
 |---|---|---|
 | `selected_ids` | ทั้งคู่ | array ของ part ID; ค่าเริ่มต้น `[]` |
 | `installed_bios` | ทั้งคู่ | `{motherboard_id: "version"}` สำหรับบอร์ดที่เลือกแล้ว; ต้องตรงกับรายการ BIOS ที่ตรวจสอบไว้ ไม่เปรียบเทียบเวอร์ชันเป็นข้อความมาก/น้อย |
+| `build_options` | ทั้งคู่ | ตำแหน่ง radiator และ slot assignments พร้อม case_id/motherboard_id ที่เลือก; ดู schema v1.6 ด้านล่าง |
 | `budget_thb` | ทั้งคู่ | จำนวนบวก; ไม่ใส่เมื่อไม่ตรวจงบ |
 | `category` | recommend | หนึ่งใน 9 หมวด |
-| `workload_id` | recommend | จาก `/v1/workloads` และชนิด CPU/GPU ต้องตรงหมวด; ไม่ใส่คือไม่มีคะแนน เรียง ID คงที่ |
+| `workload_id` | recommend | จาก `/v1/workloads` และ category ต้องตรงหมวด; ไม่ใส่คือไม่มีคะแนน เรียง ID คงที่ |
 | `include_unknown` | recommend | boolean เริ่มต้น true; false แสดงเฉพาะตัวผ่านกฎที่ตรวจได้ |
 | `replace_part_id` | recommend | ระบุ ID เดิมในชุดและหมวดเดียวกันเพื่อเปลี่ยน RAM/SSD/HDD หนึ่งรายการ; หมวดชิ้นเดี่ยวเปลี่ยนชิ้นเดิมให้อัตโนมัติ |
 | `in_stock_only` | recommend | true ตัดของที่ไม่มีข้อมูล stock หรือ stock เป็นศูนย์ |
@@ -88,7 +89,7 @@ console.log(result.candidates);
 - `checks`: code, status, part_ids และรายละเอียด; `evidence`: แหล่งข้อมูลของ field เพิ่มเติม
 - `power.known_max_load_w` รวมเฉพาะโหลดที่มีหลักฐาน ไม่ใช่โหลดรวมทั้งเครื่องหากยังมี `missing_load_part_ids`
   สมมติฐานคือ default power limits ไม่โอเวอร์คล็อก และต้องนับพัดลม/อุปกรณ์เสริมเอง
-- `score_detail.source`: `measured`, `predicted` หรือ `unscored`; `performance_score` มากดีกว่า
+- `score_detail.source`: `measured`, `predicted` หรือ `unscored`; ทิศทางคะแนนดู ranking_context.higher_is_better
   measured ใช้ median ของฮาร์ดแวร์รุ่นอ้างอิง ไม่ใช่ผลทดสอบการ์ดแต่งทุกแบรนด์
 - การเรียงใช้คะแนนมากไปน้อยร่วมกันใน workload เดียว; เลือก measured ก่อน prediction **สำหรับรุ่นเดียวกัน**
   ไม่ได้วาง measured ทั้งหมดไว้เหนือ predicted ที่คะแนนสูงกว่า
@@ -133,3 +134,7 @@ export ใช้ CatBoost pooled ที่เลือกจาก validation se
 ตัวอย่าง request/response จริง: `docs/pc-builder-integration-demo.json`
 ยังขาดหลักฐาน CPU QVL/BIOS และเงื่อนไขติดตั้งอีกหลายรุ่น จึงยังมี unknown จำนวนมาก
 ไม่ลด unknown โดยสมมติว่าอุปกรณ์เข้ากันได้
+
+รายละเอียด [คอลัมน์/ตาราง v1.6 และ build_options](../data/pc-builder-starter/11_relations/README_TH.md)
+เพิ่ม benchmark ที่วัดจริงสำหรับหมวดอื่นผ่านตารางได้แล้ว; API จะเรียงตาม higher_is_better พร้อมหน่วยจริง
+ข้อมูลเริ่มต้นยังมีเฉพาะ Blender CPU/GPU จึงยังไม่มีคะแนนของหมวดอื่นจนกว่าจะเติมผลวัดที่มีแหล่งอ้างอิง

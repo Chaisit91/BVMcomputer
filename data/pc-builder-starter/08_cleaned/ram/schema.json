@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ram cleaned v1.5.0",
+  "title": "ram cleaned v1.6.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "cas_latency",
     "category",
     "color",
+    "compatibility_evidence",
     "ecc",
     "enrichment_evidence",
     "form_factor",
@@ -30,6 +31,7 @@
     "manufacturer",
     "manufacturer_url",
     "manufacturer_verified_fields",
+    "max_power_w",
     "metadata__last_manually_spec_verified_at",
     "metadata__manufacturer",
     "metadata__manufacturer_color",
@@ -44,6 +46,8 @@
     "name",
     "part_id",
     "pipeline_version",
+    "power_basis",
+    "power_profile",
     "profile_support",
     "quality_issue_codes",
     "quality_status",
@@ -55,6 +59,7 @@
     "source_record",
     "source_speed_mhz",
     "source_weight_g",
+    "speed_mts",
     "timings",
     "voltage_v"
   ],
@@ -76,6 +81,15 @@
         "array",
         "null"
       ]
+    },
+    "compatibility_evidence": {
+      "type": [
+        "array"
+      ],
+      "description": "Exact-ID field evidence with source URL/date and conditions.",
+      "items": {
+        "type": "object"
+      }
     },
     "ecc": {
       "type": [
@@ -208,6 +222,14 @@
         "null"
       ]
     },
+    "max_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+      "minimum": 0
+    },
     "metadata__last_manually_spec_verified_at": {
       "type": [
         "null",
@@ -292,6 +314,27 @@
         "string"
       ]
     },
+    "power_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+      "minLength": 1
+    },
+    "power_profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating profile for max_power_w.",
+      "enum": [
+        "manufacturer_defaults",
+        "configured_limit",
+        "measured_peak",
+        null
+      ]
+    },
     "profile_support": {
       "type": [
         "array",
@@ -356,6 +399,14 @@
       "type": [
         "null"
       ]
+    },
+    "speed_mts": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Verified data rate in MT/s; never inferred from source_speed_mhz.",
+      "exclusiveMinimum": 0
     },
     "timings": {
       "type": [

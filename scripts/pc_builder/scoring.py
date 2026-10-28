@@ -9,15 +9,25 @@ def sha(path):
 
 
 class Scorer:
-    def __init__(self, root, model_dir=None):
+    def __init__(self, root, model_dir=None, extra_benchmarks=None):
         self.root = root
         self.manifest = json.loads((root / '10_ml/join_manifest.json').read_text(encoding='utf-8'))
         self.contexts = {}
+        self.extra_benchmarks = extra_benchmarks or []
         for row in self.manifest:
             cohort = row['cohort']; kind, version, backend, scene, os_name, script = cohort.split('|')
             wid = hashlib.sha256(cohort.encode()).hexdigest()[:16]
             self.contexts[wid] = dict(workload_id=wid, cohort=cohort, kind=kind, version=version, backend=backend,
                                       scene=row['scene_label'], os=os_name, unit='samples_per_minute', higher_is_better=True)
+        for row in self.extra_benchmarks:
+            wid = row['workload_id']; ctx = row['measurement_context']
+            if wid in self.contexts:
+                if (self.contexts[wid]['kind'], self.contexts[wid]['unit'], self.contexts[wid]['higher_is_better']) != (row['category'], row['unit'], row['higher_is_better']):
+                    raise ValueError('Conflicting workload category/unit/direction')
+                continue
+            self.contexts[wid] = dict(workload_id=wid, cohort=ctx.get('cohort'), kind=row['category'],
+                version=ctx.get('version'), backend=ctx.get('backend', 'measured'), scene=ctx.get('scene_label', wid),
+                os=ctx.get('os'), unit=row['unit'], higher_is_better=row['higher_is_better'])
         self.metadata = None; self.models = []; self.model_dir = model_dir; self.model = None
         if model_dir:
             self.metadata = json.loads((model_dir / 'metadata.json').read_text(encoding='utf-8'))
@@ -34,7 +44,7 @@ class Scorer:
             self.models = json.loads((model_dir / 'catalog_features.json').read_text(encoding='utf-8'))
 
     def workloads(self):
-        return sorted(self.contexts.values(), key=lambda c: (c['kind'], c['backend'], c['scene'], c['os'], c['workload_id']))
+        return sorted(self.contexts.values(), key=lambda c: tuple(str(c.get(f) or '') for f in ('kind', 'backend', 'scene', 'os', 'workload_id')))
 
     def context(self, workload_id):
         if workload_id not in self.contexts:
@@ -44,11 +54,16 @@ class Scorer:
     def score(self, category, workload_id):
         context = self.context(workload_id)
         if context['kind'] != category:
-            raise ValueError('workload_id must match requested CPU/GPU category')
+            raise ValueError('workload_id must match requested category')
         cohort = context['cohort']
         result = {pid: dict(score=row['target_median'], source='measured', hardware_id=row['hardware_id'],
                             unit='samples_per_minute', n_measurements=row['n_measurements'])
                   for row in self.manifest if row['cohort'] == cohort for pid in row['part_ids']}
+        for row in self.extra_benchmarks:
+            if row['workload_id'] == workload_id:
+                for pid in row['part_ids']:
+                    result[pid] = dict(score=row['score'], source='measured', hardware_id=row['hardware_id'],
+                                      unit=row['unit'], n_measurements=row['n_measurements'], source_url=row['source_url'])
         if not self.metadata or cohort not in self.metadata['contexts']:
             return result
         domain = self.metadata['domains'][category]

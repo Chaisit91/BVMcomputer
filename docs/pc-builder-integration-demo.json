@@ -5,7 +5,13 @@
     "catalog_count": 20939,
     "model_enabled": true,
     "offers_count": 0,
-    "evidence_fields": 4
+    "evidence_fields": 6,
+    "relation_counts": {
+      "cpu_motherboard_support": 0,
+      "motherboard_slots": 23629,
+      "slot_resource_rules": 0,
+      "benchmark_results": 864
+    }
   },
   "coverage": [
     {
@@ -192,7 +198,8 @@
               "source": "measured",
               "hardware_id": "cpu:amdryzen99950x3d",
               "unit": "samples_per_minute",
-              "n_measurements": 456
+              "n_measurements": 456,
+              "source_url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
             },
             "offer": null,
             "budget": {
@@ -277,7 +284,8 @@
               "source": "measured",
               "hardware_id": "cpu:amdryzen99950x",
               "unit": "samples_per_minute",
-              "n_measurements": 134
+              "n_measurements": 134,
+              "source_url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
             },
             "offer": null,
             "budget": {
@@ -391,7 +399,7 @@
           "unit": "samples_per_minute",
           "higher_is_better": true
         },
-        "ranking_basis": "Blender throughput, measured first per model then guarded predictions",
+        "ranking_basis": "Comparable workload score; measured preferred per hardware, guarded ML only for supported Blender contexts",
         "feasibility": "No full-build budget guarantee; all candidates evaluated against current selection only"
       }
     },
@@ -860,7 +868,7 @@
           "unit": "samples_per_minute",
           "higher_is_better": true
         },
-        "ranking_basis": "Blender throughput, measured first per model then guarded predictions",
+        "ranking_basis": "Comparable workload score; measured preferred per hardware, guarded ML only for supported Blender contexts",
         "feasibility": "No full-build budget guarantee; all candidates evaluated against current selection only"
       }
     }

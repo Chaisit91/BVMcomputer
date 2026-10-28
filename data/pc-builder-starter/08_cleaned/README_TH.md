@@ -1,4 +1,15 @@
-# ชุดสเปกที่ผ่านการเตรียมข้อมูล v1.5
+# ชุดสเปกที่ผ่านการเตรียมข้อมูล v1.6
+
+## คอลัมน์และตารางเพิ่มเติม v1.6
+
+- เพิ่ม typed optional fields สำหรับ power profile, RAM MT/s, GPU dimensions,
+  radiator/fan/RAM clearance และ PSU +12V/12V-2x6; ข้อมูลไม่มีหลักฐานเป็น null
+- เติมค่าจาก `05_manual_data/compatibility_evidence.json` พร้อม provenance ใน compatibility_evidence
+- schema ระบุชนิดที่รองรับแม้ทั้งคอลัมน์ยังเป็น null ไม่อนุมาน MT/s จากช่อง speed เดิม
+- จำนวน retained/excluded ไม่เปลี่ยนเพียงเพราะเพิ่มคอลัมน์เสริม
+- รายชื่อและคอลัมน์จริง: [dataset_columns_TH.md](../../../docs/dataset_columns_TH.md)
+- ตาราง CPU support/slots/slot sharing/benchmark: [11_relations](../11_relations/README_TH.md)
+- สร้าง catalog ใหม่ด้วย `python scripts/data/clean_catalog.py` แล้วสร้างตารางด้วย `python scripts/data/relation_tables.py`
 
 ## ชุดใช้งานตั้งแต่ v1.5
 - 08_cleaned เก็บเฉพาะรายการที่ quality_issue_codes ว่าง ตามกฎ clean ปัจจุบัน
@@ -15,7 +26,7 @@ CSV มีคอลัมน์ตรงกับ JSON; ค่า list/object �
 ไม่สร้างคอลัมน์ราคา/FPS/BIOS ปลอม ข้อมูลเหล่านี้ต้องใช้ตารางแยกและแหล่งจริง
 
 ## หมวด
-cpu, gpu, motherboard, ram, psu, cpu_cooler, case, ssd, hdd, sshd, storage_unknown
+cpu, gpu, motherboard, ram, psu, cpu_cooler, case, ssd, hdd, sshd
 Storage แยกจาก storage_type ที่ระบุเท่านั้น ไม่เดาจากชื่อ
 CPU อื่นนอก AM4/AM5/LGA1700 ที่ผ่านกฎ clean ยังเก็บไว้ โดย demo_scope=other_or_unknown
 RAM แยก module_format เป็น DIMM/SO_DIMM เฉพาะเมื่อ form_factor ระบุ

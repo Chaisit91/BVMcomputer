@@ -146,7 +146,7 @@ class RealScorerTests(unittest.TestCase):
     def test_api09_real_evidence_loaded_and_cpu_default_power(self):
         cpu = self.service.index['01c38047-7ff9-4c99-9e81-402b8aa3bb58']
         self.assertEqual(cpu['max_power_w'], 106)
-        self.assertEqual(self.service.health()['evidence_fields'], 4)
+        self.assertEqual(self.service.health()['evidence_fields'], 6)
 
     def test_api10_no_unsupported_domain_prediction_or_measurement_overwrite(self):
         scorer = self.service.scorer

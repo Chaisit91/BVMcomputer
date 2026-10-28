@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "hdd cleaned v1.5.0",
+  "title": "hdd cleaned v1.6.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "cache_mb",
     "capacity_gb",
     "category",
+    "compatibility_evidence",
     "enrichment_evidence",
     "form_factor",
     "general_product_information__adorama_sku",
@@ -28,6 +29,7 @@
     "manufacturer",
     "manufacturer_url",
     "manufacturer_verified_fields",
+    "max_power_w",
     "metadata__last_manually_spec_verified_at",
     "metadata__manufacturer",
     "metadata__name",
@@ -39,6 +41,8 @@
     "nvme",
     "part_id",
     "pipeline_version",
+    "power_basis",
+    "power_profile",
     "quality_issue_codes",
     "quality_status",
     "source_category",
@@ -65,6 +69,15 @@
         "null",
         "string"
       ]
+    },
+    "compatibility_evidence": {
+      "type": [
+        "array"
+      ],
+      "description": "Exact-ID field evidence with source URL/date and conditions.",
+      "items": {
+        "type": "object"
+      }
     },
     "enrichment_evidence": {
       "type": [
@@ -184,6 +197,14 @@
         "null"
       ]
     },
+    "max_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+      "minimum": 0
+    },
     "metadata__last_manually_spec_verified_at": {
       "type": [
         "null"
@@ -247,6 +268,27 @@
       "type": [
         "null",
         "string"
+      ]
+    },
+    "power_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+      "minLength": 1
+    },
+    "power_profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating profile for max_power_w.",
+      "enum": [
+        "manufacturer_defaults",
+        "configured_limit",
+        "measured_peak",
+        null
       ]
     },
     "quality_issue_codes": {

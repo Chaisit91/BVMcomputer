@@ -6,7 +6,7 @@ No records are deleted and no contradictory values are overwritten.
 from collections import Counter
 
 IGNORED={'part_id','source_record','source_commit','source_category','pipeline_version',
-         'enrichment_evidence','manufacturer_verified_fields','inherited_fields',
+         'enrichment_evidence','manufacturer_verified_fields','inherited_fields','compatibility_evidence',
          'name','manufacturer','manufacturer_url','quality_status','quality_issue_codes'}
 
 def specifications(row):

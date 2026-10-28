@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "counts": {
+    "cpu_motherboard_support": 0,
+    "motherboard_slots": 23629,
+    "slot_resource_rules": 0,
+    "benchmark_results": 864
+  },
+  "input_sha256": {
+    "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
+    "08_cleaned\\case\\schema.json": "44c7c797abac34c2db4449ef0ac178e176516fb90f8ba2f3fa11089e9700e0e1",
+    "08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "08_cleaned\\cpu\\schema.json": "c730a6100bd40a3d26d217817e2b7035193ff071034b234721f00cac8cfa4506",
+    "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
+    "08_cleaned\\cpu_cooler\\schema.json": "e3381f34feb65560258c4c37de4a184c6600ce5f0a61c3255b472cdf01aedf3e",
+    "08_cleaned\\data_dictionary.json": "6b7c109e8261c577236435bf5350ec5c228f2a200708f636107ba0b9b16bd2a9",
+    "08_cleaned\\gpu\\parts.json": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74",
+    "08_cleaned\\gpu\\schema.json": "93bb745e8b311e41ae46e110f3a714b1886fc6c28a3ad875f70da9e693ec1135",
+    "08_cleaned\\hdd\\parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3",
+    "08_cleaned\\hdd\\schema.json": "5881f534d7651dc1f080f4ef61e6efca878ddc6ea7475678da9e39bdc7e56708",
+    "08_cleaned\\motherboard\\parts.json": "8f382d528b92834bdd84568ecbb1cce955e6ae2cec579a8c42f65393720a77b4",
+    "08_cleaned\\motherboard\\schema.json": "7abe2bfbe8b0864b980ab54c91e2649dd96b838eec5448a952ba1be1f83821e7",
+    "08_cleaned\\psu\\parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
+    "08_cleaned\\psu\\schema.json": "7af65fd153a1c0dd2af2a5312f2cb18e82f5cfb59b8a705c11e16f252eb81a81",
+    "08_cleaned\\ram\\parts.json": "009873a7712d38700c4be5dfbf19f939612ab4a3283c89fc2b7a7b06f703f84b",
+    "08_cleaned\\ram\\schema.json": "3c985cacf681c965a127bc4522a2f2dc695df8b8b733768bc7953fb84b3575b4",
+    "08_cleaned\\ssd\\parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0",
+    "08_cleaned\\ssd\\schema.json": "aa83984466368907e5b3963a342b7c825890bbcf077f112aa94aac94790e5306",
+    "08_cleaned\\sshd\\parts.json": "1f7231e405045b6b640de29fd4600774f5a118b1f3ec2d9b7dd8d1b1f5c431c2",
+    "08_cleaned\\sshd\\schema.json": "518aae541dda49df4e183751baa1eba34b79ee3cd8696a178daaf6050712477c",
+    "05_manual_data\\relations\\benchmark_results.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "05_manual_data\\relations\\cpu_motherboard_support.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "05_manual_data\\relations\\motherboard_slots.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "05_manual_data\\relations\\slot_resource_rules.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "10_ml/join_manifest.json": "c8428b5a4b84d11db97da20dbc2fd40774bb28edd8b7741392c375e15f0a51fd"
+  }
+}

@@ -1,6 +1,8 @@
 ﻿category,column,total_rows,nonempty_rows,nonempty_percent
 case,category,47,47,100.0
+case,clearance_rules,47,0,0.0
 case,color,47,41,87.23
+case,compatibility_evidence,47,0,0.0
 case,dimensions,47,35,74.47
 case,dimensions_mm__depth,47,17,36.17
 case,dimensions_mm__height,47,17,36.17
@@ -34,6 +36,7 @@ case,manufacturer_url,47,12,25.53
 case,manufacturer_verified_fields,47,15,31.91
 case,max_cpu_cooler_height_mm,47,47,100.0
 case,max_gpu_length_mm,47,47,100.0
+case,max_power_w,47,0,0.0
 case,max_psu_length_mm,47,21,44.68
 case,metadata__last_manually_spec_verified_at,47,10,21.28
 case,metadata__manufacturer,47,47,100.0
@@ -46,11 +49,14 @@ case,metadata__variant,47,13,27.66
 case,name,47,47,100.0
 case,part_id,47,47,100.0
 case,pipeline_version,47,47,100.0
+case,power_basis,47,0,0.0
+case,power_profile,47,0,0.0
 case,power_supply,47,36,76.6
 case,power_supply_included,47,9,19.15
 case,power_supply_shroud,47,10,21.28
 case,quality_issue_codes,47,0,0.0
 case,quality_status,47,47,100.0
+case,radiator_mounts,47,0,0.0
 case,riser_expansion_slots,47,4,8.51
 case,side_panel,47,47,100.0
 case,source_category,47,47,100.0
@@ -65,6 +71,7 @@ cpu,cache__l1,172,164,95.35
 cpu,cache__l2,172,172,100.0
 cpu,cache__l3,172,172,100.0
 cpu,category,172,172,100.0
+cpu,compatibility_evidence,172,1,0.58
 cpu,core_count,172,172,100.0
 cpu,core_family,172,171,99.42
 cpu,cores__efficiency,172,164,95.35
@@ -82,6 +89,7 @@ cpu,general_product_information__lttstore_sku,172,0,0.0
 cpu,general_product_information__manufacturer_url,172,159,92.44
 cpu,general_product_information__newegg_sku,172,0,0.0
 cpu,general_product_information__walmart_sku,172,0,0.0
+cpu,has_integrated_graphics,172,1,0.58
 cpu,identifiers__identifiers,172,170,98.84
 cpu,identifiers__retailer_listings,172,163,94.77
 cpu,identifiers__version,172,170,98.84
@@ -90,6 +98,7 @@ cpu,manufacturer,172,171,99.42
 cpu,manufacturer_url,172,159,92.44
 cpu,manufacturer_verified_fields,172,1,0.58
 cpu,max_memory_gb,172,172,100.0
+cpu,max_power_w,172,1,0.58
 cpu,metadata__last_manually_spec_verified_at,172,6,3.49
 cpu,metadata__manufacturer,172,171,99.42
 cpu,metadata__name,172,172,100.0
@@ -103,7 +112,9 @@ cpu,part_id,172,172,100.0
 cpu,performance_base_clock_ghz,172,172,100.0
 cpu,performance_boost_clock_ghz,172,172,100.0
 cpu,pipeline_version,172,172,100.0
+cpu,power_basis,172,1,0.58
 cpu,power_limit_source_w,172,161,93.6
+cpu,power_profile,172,1,0.58
 cpu,quality_issue_codes,172,0,0.0
 cpu,quality_status,172,172,100.0
 cpu,series,172,172,100.0
@@ -127,11 +138,13 @@ cpu,tdp_w,172,172,100.0
 cpu,thread_count,172,172,100.0
 cpu_cooler,category,2243,2243,100.0
 cpu_cooler,color,2243,1768,78.82
+cpu_cooler,compatibility_evidence,2243,0,0.0
 cpu_cooler,cooler_type,2243,2243,100.0
 cpu_cooler,cpu_sockets,2243,2243,100.0
 cpu_cooler,enrichment_evidence,2243,18,0.8
 cpu_cooler,fan_quantity,2243,427,19.04
 cpu_cooler,fan_size_mm,2243,437,19.48
+cpu_cooler,fan_thickness_mm,2243,0,0.0
 cpu_cooler,fanless,2243,2227,99.29
 cpu_cooler,general_product_information__adorama_sku,2243,0,0.0
 cpu_cooler,general_product_information__amazon_sku,2243,0,0.0
@@ -153,6 +166,7 @@ cpu_cooler,manufacturer_url,2243,363,16.18
 cpu_cooler,manufacturer_verified_fields,2243,0,0.0
 cpu_cooler,max_fan_rpm,2243,1755,78.24
 cpu_cooler,max_noise_dba,2243,863,38.48
+cpu_cooler,max_power_w,2243,0,0.0
 cpu_cooler,metadata__last_manually_spec_verified_at,2243,143,6.38
 cpu_cooler,metadata__manufacturer,2243,2243,100.0
 cpu_cooler,metadata__manufacturer_color,2243,393,17.52
@@ -166,9 +180,13 @@ cpu_cooler,min_noise_dba,2243,2043,91.08
 cpu_cooler,name,2243,2243,100.0
 cpu_cooler,part_id,2243,2243,100.0
 cpu_cooler,pipeline_version,2243,2243,100.0
+cpu_cooler,power_basis,2243,0,0.0
+cpu_cooler,power_profile,2243,0,0.0
 cpu_cooler,quality_issue_codes,2243,0,0.0
 cpu_cooler,quality_status,2243,2243,100.0
 cpu_cooler,radiator_size_mm,2243,1246,55.55
+cpu_cooler,radiator_thickness_mm,2243,0,0.0
+cpu_cooler,ram_clearance_mm,2243,0,0.0
 cpu_cooler,source_category,2243,2243,100.0
 cpu_cooler,source_commit,2243,2243,100.0
 cpu_cooler,source_record,2243,2243,100.0
@@ -181,6 +199,7 @@ gpu,category,3361,3361,100.0
 gpu,chipset,3361,3361,100.0
 gpu,chipset_manufacturer,3361,3361,100.0
 gpu,color,3361,3014,89.68
+gpu,compatibility_evidence,3361,0,0.0
 gpu,cooling,3361,3352,99.73
 gpu,core_count,3361,2473,73.58
 gpu,display_outputs,3361,2,0.06
@@ -197,6 +216,7 @@ gpu,general_product_information__lttstore_sku,3361,0,0.0
 gpu,general_product_information__manufacturer_url,3361,984,29.28
 gpu,general_product_information__newegg_sku,3361,0,0.0
 gpu,general_product_information__walmart_sku,3361,0,0.0
+gpu,height_mm,3361,0,0.0
 gpu,identifiers__identifiers,3361,3324,98.9
 gpu,identifiers__retailer_listings,3361,1785,53.11
 gpu,identifiers__version,3361,3360,99.97
@@ -207,6 +227,7 @@ gpu,lighting,3361,950,28.27
 gpu,manufacturer,3361,3360,99.97
 gpu,manufacturer_url,3361,984,29.28
 gpu,manufacturer_verified_fields,3361,1890,56.23
+gpu,max_power_w,3361,0,0.0
 gpu,memory_bus_bits,3361,3361,100.0
 gpu,memory_type,3361,3361,100.0
 gpu,metadata__last_manually_spec_verified_at,3361,404,12.02
@@ -220,10 +241,13 @@ gpu,metadata__variant,3361,3030,90.15
 gpu,name,3361,3361,100.0
 gpu,part_id,3361,3361,100.0
 gpu,pipeline_version,3361,3361,100.0
+gpu,power_basis,3361,0,0.0
+gpu,power_connector_location,3361,0,0.0
 gpu,power_connectors__pcie_12_v_2x6,3361,3295,98.04
 gpu,power_connectors__pcie_12_vhpwr,3361,3281,97.62
 gpu,power_connectors__pcie_6_pin,3361,3280,97.59
 gpu,power_connectors__pcie_8_pin,3361,3333,99.17
+gpu,power_profile,3361,0,0.0
 gpu,quality_issue_codes,3361,0,0.0
 gpu,quality_status,3361,3361,100.0
 gpu,radiator_size,3361,119,3.54
@@ -233,6 +257,7 @@ gpu,source_effective_memory_clock_mhz,3361,3359,99.94
 gpu,source_record,3361,3361,100.0
 gpu,source_weight_g,3361,0,0.0
 gpu,tdp_w,3361,3361,100.0
+gpu,thickness_mm,3361,0,0.0
 gpu,total_slot_width,3361,3361,100.0
 gpu,video_outputs__displayport_1_4a,3361,3317,98.69
 gpu,video_outputs__displayport_2_1,3361,3276,97.47
@@ -252,6 +277,7 @@ gpu,vram_gb,3361,3361,100.0
 hdd,cache_mb,966,41,4.24
 hdd,capacity_gb,966,966,100.0
 hdd,category,966,966,100.0
+hdd,compatibility_evidence,966,0,0.0
 hdd,enrichment_evidence,966,1,0.1
 hdd,form_factor,966,966,100.0
 hdd,general_product_information__adorama_sku,966,0,0.0
@@ -273,6 +299,7 @@ hdd,lighting,966,0,0.0
 hdd,manufacturer,966,966,100.0
 hdd,manufacturer_url,966,1,0.1
 hdd,manufacturer_verified_fields,966,1,0.1
+hdd,max_power_w,966,0,0.0
 hdd,metadata__last_manually_spec_verified_at,966,0,0.0
 hdd,metadata__manufacturer,966,966,100.0
 hdd,metadata__name,966,966,100.0
@@ -284,6 +311,8 @@ hdd,name,966,966,100.0
 hdd,nvme,966,965,99.9
 hdd,part_id,966,966,100.0
 hdd,pipeline_version,966,966,100.0
+hdd,power_basis,966,0,0.0
+hdd,power_profile,966,0,0.0
 hdd,quality_issue_codes,966,0,0.0
 hdd,quality_status,966,966,100.0
 hdd,source_category,966,966,100.0
@@ -300,6 +329,7 @@ motherboard,bios_features__flashback,3688,3672,99.57
 motherboard,category,3688,3688,100.0
 motherboard,chipset,3688,3688,100.0
 motherboard,color,3688,3399,92.16
+motherboard,compatibility_evidence,3688,1,0.03
 motherboard,display_outputs,3688,3,0.08
 motherboard,ecc_support,3688,3682,99.84
 motherboard,enrichment_evidence,3688,2,0.05
@@ -321,6 +351,7 @@ motherboard,general_product_information__lttstore_sku,3688,0,0.0
 motherboard,general_product_information__manufacturer_url,3688,563,15.27
 motherboard,general_product_information__newegg_sku,3688,0,0.0
 motherboard,general_product_information__walmart_sku,3688,0,0.0
+motherboard,has_display_output,3688,1,0.03
 motherboard,identifiers__identifiers,3688,3656,99.13
 motherboard,identifiers__retailer_listings,3688,1604,43.49
 motherboard,identifiers__version,3688,3685,99.92
@@ -331,6 +362,7 @@ motherboard,manufacturer,3688,3688,100.0
 motherboard,manufacturer_url,3688,563,15.27
 motherboard,manufacturer_verified_fields,3688,0,0.0
 motherboard,max_memory_gb,3688,3688,100.0
+motherboard,max_power_w,3688,0,0.0
 motherboard,memory_slot_count,3688,3688,100.0
 motherboard,metadata__last_manually_spec_verified_at,3688,225,6.1
 motherboard,metadata__manufacturer,3688,3688,100.0
@@ -348,12 +380,15 @@ motherboard,other_headers__thunderbolt,3688,396,10.74
 motherboard,part_id,3688,3688,100.0
 motherboard,pcie_slots,3688,3679,99.76
 motherboard,pipeline_version,3688,3688,100.0
+motherboard,power_basis,3688,0,0.0
 motherboard,power_connectors__cpu_power,3688,577,15.65
 motherboard,power_connectors__main_power,3688,577,15.65
+motherboard,power_profile,3688,0,0.0
 motherboard,quality_issue_codes,3688,0,0.0
 motherboard,quality_status,3688,3688,100.0
 motherboard,raid_support,3688,3682,99.84
 motherboard,ram_type,3688,3688,100.0
+motherboard,required_cpu_power_connectors,3688,0,0.0
 motherboard,rgb_headers__argb_5v,3688,555,15.05
 motherboard,rgb_headers__rgb_12v,3688,498,13.5
 motherboard,socket,3688,3688,100.0
@@ -364,6 +399,7 @@ motherboard,source_weight_g,3688,0,0.0
 motherboard,storage_devices__sata_3_gb_s,3688,3560,96.53
 motherboard,storage_devices__sata_6_gb_s,3688,3688,100.0
 motherboard,storage_devices__u2,3688,3562,96.58
+motherboard,supported_module_formats,3688,1,0.03
 motherboard,usb_headers__usb_2_0,3688,3688,100.0
 motherboard,usb_headers__usb_3_2_gen_1,3688,3688,100.0
 motherboard,usb_headers__usb_3_2_gen_2,3688,3593,97.42
@@ -371,12 +407,15 @@ motherboard,usb_headers__usb_3_2_gen_2x2,3688,3592,97.4
 motherboard,usb_headers__usb_4,3688,3560,96.53
 motherboard,usb_headers__usb_4_80g,3688,343,9.3
 motherboard,wireless_networking,3688,512,13.88
+psu,atx_version,3159,0,0.0
 psu,category,3159,3159,100.0
 psu,color,3159,1853,58.66
+psu,compatibility_evidence,3159,0,0.0
 psu,connectors__atx_24_pin,3159,3158,99.97
 psu,connectors__eps_8_pin,3159,3158,99.97
 psu,connectors__floppy_4_pin,3159,3125,98.92
 psu,connectors__molex_4_pin,3159,3155,99.87
+psu,connectors__pcie_12v_2x6,3159,0,0.0
 psu,connectors__pcie_12vhpwr,3159,3159,100.0
 psu,connectors__pcie_6_plus_2_pin,3159,3159,100.0
 psu,connectors__sata,3159,3158,99.97
@@ -418,6 +457,7 @@ psu,part_id,3159,3159,100.0
 psu,pipeline_version,3159,3159,100.0
 psu,quality_issue_codes,3159,0,0.0
 psu,quality_status,3159,3159,100.0
+psu,rated_12v_power_w,3159,0,0.0
 psu,source_category,3159,3159,100.0
 psu,source_commit,3159,3159,100.0
 psu,source_record,3159,3159,100.0
@@ -426,6 +466,7 @@ psu,wattage_w,3159,3159,100.0
 ram,cas_latency,4803,4802,99.98
 ram,category,4803,4803,100.0
 ram,color,4803,4622,96.23
+ram,compatibility_evidence,4803,0,0.0
 ram,ecc,4803,4785,99.63
 ram,enrichment_evidence,4803,32,0.67
 ram,form_factor,4803,4803,100.0
@@ -449,6 +490,7 @@ ram,lighting,4803,1817,37.83
 ram,manufacturer,4803,4803,100.0
 ram,manufacturer_url,4803,838,17.45
 ram,manufacturer_verified_fields,4803,9,0.19
+ram,max_power_w,4803,0,0.0
 ram,metadata__last_manually_spec_verified_at,4803,477,9.93
 ram,metadata__manufacturer,4803,4803,100.0
 ram,metadata__manufacturer_color,4803,2064,42.97
@@ -463,6 +505,8 @@ ram,module_format,4803,4803,100.0
 ram,name,4803,4803,100.0
 ram,part_id,4803,4803,100.0
 ram,pipeline_version,4803,4803,100.0
+ram,power_basis,4803,0,0.0
+ram,power_profile,4803,0,0.0
 ram,profile_support,4803,1253,26.09
 ram,quality_issue_codes,4803,0,0.0
 ram,quality_status,4803,4803,100.0
@@ -474,11 +518,13 @@ ram,source_commit,4803,4803,100.0
 ram,source_record,4803,4803,100.0
 ram,source_speed_mhz,4803,4803,100.0
 ram,source_weight_g,4803,0,0.0
+ram,speed_mts,4803,0,0.0
 ram,timings,4803,3241,67.48
 ram,voltage_v,4803,1217,25.34
 ssd,cache_mb,2500,24,0.96
 ssd,capacity_gb,2500,2500,100.0
 ssd,category,2500,2500,100.0
+ssd,compatibility_evidence,2500,0,0.0
 ssd,enrichment_evidence,2500,1,0.04
 ssd,form_factor,2500,2500,100.0
 ssd,general_product_information__adorama_sku,2500,0,0.0
@@ -500,6 +546,7 @@ ssd,lighting,2500,4,0.16
 ssd,manufacturer,2500,2500,100.0
 ssd,manufacturer_url,2500,20,0.8
 ssd,manufacturer_verified_fields,2500,1,0.04
+ssd,max_power_w,2500,0,0.0
 ssd,metadata__last_manually_spec_verified_at,2500,17,0.68
 ssd,metadata__manufacturer,2500,2500,100.0
 ssd,metadata__name,2500,2500,100.0
@@ -511,6 +558,8 @@ ssd,name,2500,2500,100.0
 ssd,nvme,2500,2500,100.0
 ssd,part_id,2500,2500,100.0
 ssd,pipeline_version,2500,2500,100.0
+ssd,power_basis,2500,0,0.0
+ssd,power_profile,2500,0,0.0
 ssd,quality_issue_codes,2500,0,0.0
 ssd,quality_status,2500,2500,100.0
 ssd,source_category,2500,2500,100.0
@@ -521,6 +570,7 @@ ssd,storage_type,2500,2500,100.0
 sshd,cache_mb,22,0,0.0
 sshd,capacity_gb,22,22,100.0
 sshd,category,22,22,100.0
+sshd,compatibility_evidence,22,0,0.0
 sshd,enrichment_evidence,22,0,0.0
 sshd,form_factor,22,22,100.0
 sshd,general_product_information__adorama_sku,22,0,0.0
@@ -542,6 +592,7 @@ sshd,lighting,22,0,0.0
 sshd,manufacturer,22,22,100.0
 sshd,manufacturer_url,22,0,0.0
 sshd,manufacturer_verified_fields,22,0,0.0
+sshd,max_power_w,22,0,0.0
 sshd,metadata__last_manually_spec_verified_at,22,0,0.0
 sshd,metadata__manufacturer,22,22,100.0
 sshd,metadata__name,22,22,100.0
@@ -553,6 +604,8 @@ sshd,name,22,22,100.0
 sshd,nvme,22,22,100.0
 sshd,part_id,22,22,100.0
 sshd,pipeline_version,22,22,100.0
+sshd,power_basis,22,0,0.0
+sshd,power_profile,22,0,0.0
 sshd,quality_issue_codes,22,0,0.0
 sshd,quality_status,22,22,100.0
 sshd,source_category,22,22,100.0

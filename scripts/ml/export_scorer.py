@@ -23,6 +23,13 @@ def main():
     import pandas as pd
     from catboost import CatBoostRegressor
     rows = json.loads((OUTPUT / 'dataset.json').read_text(encoding='utf-8'))
+    index, rejected = catalog_index(ROOT)
+    by_hardware = {m['hardware_id']: m for m in index.values()}
+    stable = NUMERIC + ['kind', 'maker', 'architecture', 'memory_type']
+    for row in rows:
+        current = by_hardware.get(row['hardware_id'])
+        if current is None or any(current['features'][f] != row[f] for f in stable):
+            raise ValueError('Catalog feature values changed; prepare and evaluate a new dataset before export')
     split = split_hardware(rows, 42)
     train = pd.DataFrame([r for r in rows if split[r['hardware_id']] == 'train'])
     trials = json.loads((OUTPUT / 'results/trials.json').read_text(encoding='utf-8'))
@@ -34,7 +41,6 @@ def main():
     model.fit(native_features(train), np.log1p(train['target']))
     output = OUTPUT / 'scorer'; output.mkdir(parents=True, exist_ok=True)
     path = output / 'catboost.cbm'; model.save_model(str(path))
-    index, rejected = catalog_index(ROOT)
     write_json(output / 'catalog_features.json', sorted(index.values(), key=lambda r: r['hardware_id']))
     # Limits/vocabularies come ONLY from the fit partition, not held-out rows.
     domains = {}
@@ -52,6 +58,7 @@ def main():
                     selected_parameters=dict(depth=depth, iterations=300, learning_rate=.05),
                     existing_test_metrics=selected['test'],
                     dataset_sha256=digest(OUTPUT / 'dataset.json'), model_sha256=digest(path),
+                    catalog_feature_compatibility='All original measured hardware feature values match current catalog; optional schema extension only',
                     feature_catalog_sha256=digest(output / 'catalog_features.json'),
                     catalog_sha256={kind: digest(ROOT / '08_cleaned' / kind / 'parts.json') for kind in ('cpu', 'gpu')},
                     rejected_catalog_models=len(rejected), versions={p: importlib.metadata.version(p) for p in ('catboost', 'numpy', 'pandas')})

@@ -17,8 +17,9 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from enrichment import enrich
 from duplicate_review import review as review_duplicates
+from catalog_extensions import EXTRA, apply_evidence
 
-VERSION = '1.5.0'
+VERSION = '1.6.0'
 UPSTREAM = {'cpu':'CPU','gpu':'GPU','motherboard':'Motherboard','ram':'RAM',
             'psu':'PSU','cpu_cooler':'CPUCooler','case':'PCCase',
             'ssd':'Storage','hdd':'Storage','storage_other':'Storage'}
@@ -237,6 +238,17 @@ def run(root):
         # conflict ของ donor ไม่ใช่เหตุให้เติมค่า; คง unknown และแสดงหลักฐานแยก
         issue(category_by_id[conflict['part_id']],conflict['part_id'],conflict['field'],'conflicting_enrichment_evidence',conflict['options'])
     for item in issues:by_id[item['part_id']].append(item['code'])
+    for cat,rows in datasets.items():
+        for row in rows:
+            for key in EXTRA.get(cat,{}):
+                if key in row:raise ValueError('Extension column collision '+cat+' '+key)
+                row[key]=[] if key=='compatibility_evidence' else None
+    evidence_path=root/'05_manual_data/compatibility_evidence.json'
+    if evidence_path.exists():
+        hashes['05_manual_data/compatibility_evidence.json']=hashlib.sha256(evidence_path.read_bytes()).hexdigest()
+        enriched=apply_evidence([row for rows in datasets.values() for row in rows],json.loads(evidence_path.read_text(encoding='utf-8')))
+        datasets=collections.defaultdict(list)
+        for row in enriched:datasets[row['category']].append(row)
     coverage=[]; dictionary=[]; counts={}; excluded=[]
     for cat,rows in sorted(datasets.items()):
         for row in rows:
@@ -256,11 +268,12 @@ def run(root):
         json_types={'NoneType':'null','str':'string','int':'integer','float':'number','bool':'boolean','list':'array','dict':'object'}
         # Contract ครอบคลุมคอลัมน์ทั้งหมด; null รองรับข้อมูลที่ยังไม่มี ไม่สร้างค่า default เทียม
         properties={k:{'type':sorted(set(['null']+[json_types[type(r[k]).__name__] for r in rows]))} for k in keys}
+        properties.update(EXTRA.get(cat,{}))
         write_json(out/cat/'schema.json',{'$schema':'https://json-schema.org/draft/2020-12/schema','title':cat+' cleaned v'+VERSION,'type':'object','additionalProperties':False,'required':keys,'properties':properties})
         for key in keys:
             count=sum(not absent(r[key]) for r in rows)
             coverage.append(dict(category=cat,column=key,total_rows=len(rows),nonempty_rows=count,nonempty_percent=round(count/len(rows)*100,2)))
-            info=dictionaries[cat].get(key,{'source_path':None,'description':'Derived/provenance column; see README_TH.md','source_type':None,'observed_types':set(type(r[key]).__name__ for r in rows)})
+            info=dictionaries[cat].get(key,{'source_path':None,'description':EXTRA.get(cat,{}).get(key,{}).get('description','Derived/provenance column; see README_TH.md'),'source_type':None,'observed_types':set(type(r[key]).__name__ for r in rows)})
             dictionary.append(dict(category=cat,column=key,**{**info,'observed_types':sorted(info['observed_types'])}))
     duplicate_groups=[dict(manufacturer=k[0],part_number=k[1],part_ids=sorted(set(v))) for k,v in sorted(duplicates.items()) if len(set(v))>1]
     write_json(reports/'issues.json',issues);write_json(reports/'changes.json',changes)
@@ -309,7 +322,7 @@ def main():
         with tempfile.TemporaryDirectory() as temp:
             tmp=Path(temp)
             for name in ('02_catalog','03_schemas'):shutil.copytree(root/name,tmp/name)
-            for filename in ('verified_corrections.json','gpu_reference_rules.json'):
+            for filename in ('verified_corrections.json','gpu_reference_rules.json','compatibility_evidence.json'):
                 corrections_path=root/'05_manual_data'/filename
                 if corrections_path.exists():
                     (tmp/'05_manual_data').mkdir(exist_ok=True);shutil.copy2(corrections_path,tmp/'05_manual_data'/filename)

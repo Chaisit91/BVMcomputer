@@ -18,9 +18,14 @@ def number(value):
         return False
 
 
-def evaluate(parts, installed_bios=None):
+def evaluate(parts, installed_bios=None, build_options=None):
     """Evaluate the entire selection, independent of the order parts were chosen."""
     checks = []
+    options = build_options or {}
+    def power_load(p):
+        # Runtime operates under manufacturer defaults; a measured/configured cap
+        # is not an active hardware limit merely because it is in the dataset.
+        return p.get('max_power_w') if p.get('power_profile') in (None, 'manufacturer_defaults') else None
     by = {category: [] for category in CATEGORIES}
 
     def add(code, status, involved, detail):
@@ -59,7 +64,7 @@ def evaluate(parts, installed_bios=None):
         bios = (installed_bios or {}).get(board['part_id'])
         supported_bios = entry.get('compatible_bios_versions', []) if isinstance(entry, dict) else []
         add('cpu_support_bios', 'pass' if isinstance(entry, dict) and entry.get('supported') is True and
-            (entry.get('bios_verified') is True or (bios is not None and bios in supported_bios))
+            (entry.get('bios_verified') is True or (bios is not None and (bios in supported_bios or bios == entry.get('minimum_bios_version'))))
             else 'fail' if isinstance(entry, dict) and entry.get('supported') is False else 'unknown',
             [cpu, board], 'Requires official CPU support and verified installed BIOS')
     for ram in by['ram']:
@@ -107,6 +112,13 @@ def evaluate(parts, installed_bios=None):
         limit('gpu_length', [gpu, case], gpu.get('length_mm'), case.get('max_gpu_length_mm'))
         limit('gpu_slots', [gpu, case], gpu.get('total_slot_width'), case.get('expansion_slots'))
         add('gpu_clearance', 'unknown', [gpu, case], 'Height, power-cable bend and radiator-dependent clearance require verification')
+        if cooler and cooler.get('water_cooled') is True and options.get('case_id') == case['part_id']:
+            for rule in case.get('clearance_rules') or []:
+                if rule['radiator_mount_id'] == options.get('radiator_mount_id'):
+                    for dimension in ('length', 'height', 'thickness'):
+                        key = 'max_gpu_' + dimension + '_mm'
+                        if rule.get(key) is not None:
+                            limit('gpu_' + dimension + '_with_radiator', [gpu, case, cooler], gpu.get(dimension + '_mm'), rule[key])
     if cooler and cpu:
         sockets = cooler.get('cpu_sockets')
         test('cooler_socket', [cooler, cpu], [sockets or None, cpu.get('socket')],
@@ -117,8 +129,22 @@ def evaluate(parts, installed_bios=None):
             limit('cooler_height', [cooler, case], cooler.get('height_mm'), case.get('max_cpu_cooler_height_mm'))
         else:
             add('radiator_fit', 'unknown', [cooler, case], 'Radiator location, thickness, fans and GPU clearance need verified layout')
+            mount_id = options.get('radiator_mount_id') if options.get('case_id') == case['part_id'] else None
+            if mount_id is not None:
+                mounts = case.get('radiator_mounts')
+                mount = next((m for m in mounts or [] if m['mount_id'] == mount_id), None)
+                if mounts is None:
+                    add('radiator_mount', 'unknown', [cooler, case], 'No verified radiator mounts')
+                elif mount is None:
+                    add('radiator_mount', 'fail', [cooler, case], 'Selected radiator mount not supported')
+                else:
+                    test('radiator_nominal_size', [cooler, case], [cooler.get('radiator_size_mm')],
+                         lambda: cooler['radiator_size_mm'] in mount['supported_sizes_mm'], 'Nominal radiator size at selected mount')
+                    thicknesses = [cooler.get('radiator_thickness_mm'), cooler.get('fan_thickness_mm')]
+                    limit('radiator_stack_thickness', [cooler, case], sum(thicknesses) if all(number(v) for v in thicknesses) else None, mount.get('max_stack_thickness_mm'))
         if by['ram']:
-            add('cooler_ram_clearance', 'unknown', [cooler] + by['ram'], 'Requires cooler RAM clearance and fan position')
+            height = max(p['height_mm'] for p in by['ram']) if all(number(p.get('height_mm')) for p in by['ram']) else None
+            limit('cooler_ram_clearance', [cooler] + by['ram'], height, cooler.get('ram_clearance_mm'))
     if psu and case:
         forms = case.get('supported_power_supply_form_factors')
         test('psu_case_form', [psu, case], [forms or None, psu.get('form_factor')],
@@ -157,7 +183,7 @@ def evaluate(parts, installed_bios=None):
         else:
             add('gpu_power_connectors', 'unknown', [gpu, psu], 'Missing GPU connector counts')
     if psu:
-        loads = [p.get('max_power_w') for p in parts if p['category'] != 'psu']
+        loads = [power_load(p) for p in parts if p['category'] != 'psu']
         complete = all(by[c] for c in ('cpu', 'motherboard', 'ram', 'case', 'cpu_cooler'))
         # GPU optional (integrated graphics); display capability checked below.
         known_load = sum(v for v in loads if number(v))
@@ -171,6 +197,31 @@ def evaluate(parts, installed_bios=None):
                 add('psu_power_lower_bound', 'fail', parts, f'CPU/GPU TDP alone ({tdp}W) exceeds PSU rating')
             add('psu_power_budget', 'unknown', parts, 'Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals')
     storage = by['ssd'] + by['hdd']
+    if board and options.get('motherboard_id') == board['part_id']:
+        assignments = {pid: sid for pid, sid in options.get('slot_assignments', {}).items() if pid in seen}
+        layout = {r['slot_id']: r for r in board.get('slot_layout', [])}
+        owners = {}
+        for pid, sid in assignments.items():
+            owners.setdefault(sid, []).append(pid)
+            occupant = next(p for p in parts if p['part_id'] == pid)
+            slot = layout.get(sid)
+            if slot is None:
+                add('slot_assignment', 'unknown', [board, occupant], 'Unknown slot ID: ' + sid)
+                continue
+            expected = 'PCIE' if occupant['category'] == 'gpu' else 'M2' if str(occupant.get('form_factor', '')).startswith('M.2') else 'SATA' if occupant.get('interface_family') == 'SATA' else None
+            add('slot_assignment', 'pass' if expected == slot['kind'] else 'fail' if expected else 'unknown', [board, occupant], 'Assigned slot kind: ' + sid)
+            if expected == 'M2':
+                match = match_m2([occupant], [dict(size='/'.join(slot['supported_sizes']) if slot['supported_sizes'] else slot['size_expression'],
+                                                   interface='/'.join(slot['interfaces'] or []))])
+                add('assigned_m2_interface_size', match['status'], [board, occupant], 'Check exact assigned M.2 slot: ' + sid)
+        for sid, occupants in owners.items():
+            if len(occupants) > 1:
+                add('slot_double_booking', 'fail', [board] + [p for p in parts if p['part_id'] in occupants], 'Multiple components assigned to slot ' + sid)
+        for rule in board.get('slot_resource_rules', []):
+            if all(sid in owners for sid in rule['occupied_slot_ids']) and rule['affected_slot_id'] in owners:
+                involved_ids = [pid for sid in rule['occupied_slot_ids'] + [rule['affected_slot_id']] for pid in owners[sid]]
+                add('slot_shared_resource', 'fail' if rule['effect'] == 'disabled' else 'unknown', [board] + [p for p in parts if p['part_id'] in involved_ids],
+                    'Verified resource rule ' + rule['rule_id'] + ': ' + rule['effect'] + '; remaining lanes=' + str(rule['available_lanes']))
     sata = [p for p in storage if p.get('interface_family') == 'SATA']
     m2 = [p for p in storage if str(p.get('form_factor', '')).startswith('M.2')]
     if board and sata:
@@ -200,9 +251,9 @@ def evaluate(parts, installed_bios=None):
             'Requires CPU integrated graphics and motherboard display output, or select a discrete GPU')
     checks.sort(key=lambda x: (x['code'], x['part_ids']))
     status = 'fail' if any(c['status'] == 'fail' for c in checks) else 'unknown' if any(c['status'] == 'unknown' for c in checks) else 'pass' if checks else 'unknown'
-    known = [p for p in parts if p['category'] != 'psu' and number(p.get('max_power_w'))]
-    power = dict(known_max_load_w=sum(p['max_power_w'] for p in known),
-                 missing_load_part_ids=sorted(p['part_id'] for p in parts if p['category'] != 'psu' and not number(p.get('max_power_w'))),
+    known = [p for p in parts if p['category'] != 'psu' and number(power_load(p))]
+    power = dict(known_max_load_w=sum(power_load(p) for p in known),
+                 missing_load_part_ids=sorted(p['part_id'] for p in parts if p['category'] != 'psu' and not number(power_load(p))),
                  headroom_fraction=.25, psu_wattage_w=psu.get('wattage_w') if psu else None,
                  assumptions=['Manufacturer/default power limits enforced; excludes overclock/unlimited settings',
                               'Only listed loads counted; include fans and accessories in supplied maximum loads'])
@@ -211,7 +262,7 @@ def evaluate(parts, installed_bios=None):
                 scope='checked constraints only; not a complete-build certification')
 
 
-def recommend(catalog, selected, category, scores=None, include_unknown=True, replace_part_id=None, installed_bios=None):
+def recommend(catalog, selected, category, scores=None, include_unknown=True, replace_part_id=None, installed_bios=None, build_options=None):
     """Replace a single category, append RAM/storage; filter against WHOLE build.
 
     scores is an explicit part_id -> score map from ONE comparable workload/cohort.
@@ -219,7 +270,7 @@ def recommend(catalog, selected, category, scores=None, include_unknown=True, re
     """
     if category not in CATEGORIES:
         raise ValueError('Unsupported category')
-    evaluate(selected, installed_bios)
+    evaluate(selected, installed_bios, build_options)
     if replace_part_id is not None and not any(p['part_id'] == replace_part_id and p['category'] == category for p in selected):
         raise ValueError('replace_part_id must be selected and belong to requested category')
     base = [p for p in selected if category in MULTIPLE or p['category'] != category]
@@ -229,7 +280,7 @@ def recommend(catalog, selected, category, scores=None, include_unknown=True, re
     for p in catalog:
         if p.get('category') != category or p['part_id'] in ids:
             continue
-        result = evaluate(base + [p], installed_bios)
+        result = evaluate(base + [p], installed_bios, build_options)
         if result['status'] == 'fail' or (not include_unknown and result['status'] != 'pass'):
             continue
         score = (scores or {}).get(p['part_id'])

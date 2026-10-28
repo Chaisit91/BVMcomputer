@@ -6,6 +6,7 @@ import json
 from engine import CATEGORIES, evaluate, recommend, number
 from evidence import apply_evidence
 from scoring import Scorer
+from relation_tables import assemble, apply_support
 
 
 class BuilderService:
@@ -15,8 +16,14 @@ class BuilderService:
         evidence_path = evidence_path or root / '05_manual_data/compatibility_evidence.json'
         if evidence_path.exists():
             self.catalog = apply_evidence(self.catalog, json.loads(evidence_path.read_text(encoding='utf-8')))
+        self.tables = assemble(root, self.catalog)
+        self.catalog = apply_support(self.catalog, self.tables['cpu_motherboard_support'])
         self.index = {p['part_id']: p for p in self.catalog}
-        self.scorer = Scorer(root, model_dir)
+        for row in self.tables['motherboard_slots']:
+            self.index[row['motherboard_id']].setdefault('slot_layout', []).append(row)
+        for row in self.tables['slot_resource_rules']:
+            self.index[row['motherboard_id']].setdefault('slot_resource_rules', []).append(row)
+        self.scorer = Scorer(root, model_dir, self.tables['benchmark_results'])
         self.score_cache = {}
         self.offers = {}
         offers_path = offers_path or root / '05_manual_data/prices_stock.csv'
@@ -41,7 +48,8 @@ class BuilderService:
     def health(self):
         return dict(status='ok', api_version='v1', catalog_count=len(self.catalog),
                     model_enabled=self.scorer.metadata is not None, offers_count=len(self.offers),
-                    evidence_fields=sum(len(p.get('compatibility_evidence', [])) for p in self.catalog))
+                    evidence_fields=sum(len(p.get('compatibility_evidence', [])) for p in self.catalog),
+                    relation_counts={k: len(v) for k, v in self.tables.items()})
 
     def parts(self, category, offset=0, limit=20):
         if not isinstance(category, str) or category not in CATEGORIES or type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:
@@ -53,7 +61,7 @@ class BuilderService:
     def request(self, action, payload):
         if action not in ('evaluate', 'recommend') or not isinstance(payload, dict):
             raise ValueError('Expected JSON object and evaluate/recommend action')
-        allowed = {'selected_ids', 'installed_bios', 'budget_thb'}
+        allowed = {'selected_ids', 'installed_bios', 'budget_thb', 'build_options'}
         if action == 'recommend':
             allowed |= {'category', 'workload_id', 'include_unknown', 'replace_part_id', 'limit', 'offset', 'in_stock_only'}
         if set(payload) - allowed:
@@ -65,10 +73,21 @@ class BuilderService:
         bios = payload.get('installed_bios', {})
         if not isinstance(bios, dict) or any(pid not in ids or self.index[pid]['category'] != 'motherboard' or not isinstance(v, str) or not v for pid, v in bios.items()):
             raise ValueError('installed_bios must map selected motherboard IDs to exact BIOS version strings')
+        options = payload.get('build_options', {})
+        if not isinstance(options, dict) or set(options) - {'case_id', 'radiator_mount_id', 'motherboard_id', 'slot_assignments'}:
+            raise ValueError('Invalid build_options')
+        for key, category in [('case_id', 'case'), ('motherboard_id', 'motherboard')]:
+            if key in options and (not isinstance(options[key], str) or options[key] not in ids or self.index[options[key]]['category'] != category):
+                raise ValueError(key + ' must reference selected ' + category)
+        if 'radiator_mount_id' in options and ('case_id' not in options or not isinstance(options['radiator_mount_id'], str)):
+            raise ValueError('radiator_mount_id requires case_id and string mount ID')
+        assignments = options.get('slot_assignments', {})
+        if not isinstance(assignments, dict) or ('slot_assignments' in options and 'motherboard_id' not in options) or any(pid not in self.index or self.index[pid]['category'] not in ('gpu', 'ssd', 'hdd') or not isinstance(sid, str) for pid, sid in assignments.items()):
+            raise ValueError('slot_assignments requires motherboard_id and component_id -> slot_id strings')
         budget = payload.get('budget_thb')
         if budget is not None and (not number(budget) or budget <= 0):
             raise ValueError('budget_thb must be a positive finite number')
-        response = dict(api_version='v1', selection=evaluate(selected, bios), budget=self.budget(selected, budget))
+        response = dict(api_version='v1', selection=evaluate(selected, bios, options), budget=self.budget(selected, budget))
         if action == 'evaluate':
             return response
         category = payload.get('category')
@@ -94,12 +113,15 @@ class BuilderService:
             if workload not in self.score_cache:
                 self.score_cache[workload] = self.scorer.score(category, workload)
             scores = self.score_cache[workload]
-        rows = recommend(self.catalog, selected, category, {pid: r['score'] for pid, r in scores.items()},
-                         payload.get('include_unknown', True), replacement, bios)
+        higher = self.scorer.context(workload).get('higher_is_better', True) if workload else True
+        ranking_scores = {pid: r['score'] if higher else 1 / (1 + r['score']) for pid, r in scores.items()}
+        rows = recommend(self.catalog, selected, category, ranking_scores,
+                         payload.get('include_unknown', True), replacement, bios, options)
         base = [p for p in selected if p['part_id'] != replacement and (category in ('ram', 'ssd', 'hdd') or p['category'] != category)]
         filtered = []
         for row in rows:
             row['score_detail'] = scores.get(row['part_id'], dict(score=None, source='unscored', reason='No comparable measurement or in-domain prediction'))
+            row['performance_score'] = row['score_detail']['score']
             row['offer'] = self.offers.get(row['part_id'])
             row['budget'] = self.budget(base + [self.index[row['part_id']]], budget)
             if budget is not None and row['budget']['status'] == 'over_budget':
@@ -109,7 +131,7 @@ class BuilderService:
             filtered.append(row)
         response.update(candidate_count=len(filtered), offset=offset, candidates=filtered[offset:offset + limit],
                         ranking_context=self.scorer.context(workload) if workload else None,
-                        ranking_basis='Blender throughput, measured first per model then guarded predictions' if workload else 'No workload; unscored stable ID order',
+                        ranking_basis='Comparable workload score; measured preferred per hardware, guarded ML only for supported Blender contexts' if workload else 'No workload; unscored stable ID order',
                         feasibility='No full-build budget guarantee; all candidates evaluated against current selection only')
         return response
 

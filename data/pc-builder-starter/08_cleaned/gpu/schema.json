@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "gpu cleaned v1.5.0",
+  "title": "gpu cleaned v1.6.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,6 +11,7 @@
     "chipset",
     "chipset_manufacturer",
     "color",
+    "compatibility_evidence",
     "cooling",
     "core_count",
     "display_outputs",
@@ -27,6 +28,7 @@
     "general_product_information__manufacturer_url",
     "general_product_information__newegg_sku",
     "general_product_information__walmart_sku",
+    "height_mm",
     "identifiers__identifiers",
     "identifiers__retailer_listings",
     "identifiers__version",
@@ -37,6 +39,7 @@
     "manufacturer",
     "manufacturer_url",
     "manufacturer_verified_fields",
+    "max_power_w",
     "memory_bus_bits",
     "memory_type",
     "metadata__last_manually_spec_verified_at",
@@ -50,10 +53,13 @@
     "name",
     "part_id",
     "pipeline_version",
+    "power_basis",
+    "power_connector_location",
     "power_connectors__pcie_12_v_2x6",
     "power_connectors__pcie_12_vhpwr",
     "power_connectors__pcie_6_pin",
     "power_connectors__pcie_8_pin",
+    "power_profile",
     "quality_issue_codes",
     "quality_status",
     "radiator_size",
@@ -63,6 +69,7 @@
     "source_record",
     "source_weight_g",
     "tdp_w",
+    "thickness_mm",
     "total_slot_width",
     "video_outputs__displayport_1_4a",
     "video_outputs__displayport_2_1",
@@ -123,6 +130,15 @@
         "array",
         "null"
       ]
+    },
+    "compatibility_evidence": {
+      "type": [
+        "array"
+      ],
+      "description": "Exact-ID field evidence with source URL/date and conditions.",
+      "items": {
+        "type": "object"
+      }
     },
     "cooling": {
       "type": [
@@ -212,6 +228,14 @@
         "null"
       ]
     },
+    "height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Card height perpendicular to the PCIe edge, in mm.",
+      "exclusiveMinimum": 0
+    },
     "identifiers__identifiers": {
       "type": [
         "array",
@@ -272,6 +296,14 @@
         "array",
         "null"
       ]
+    },
+    "max_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+      "minimum": 0
     },
     "memory_bus_bits": {
       "type": [
@@ -351,6 +383,28 @@
         "string"
       ]
     },
+    "power_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+      "minLength": 1
+    },
+    "power_connector_location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Power connector position.",
+      "enum": [
+        "top_edge",
+        "end_edge",
+        "none",
+        "other",
+        null
+      ]
+    },
     "power_connectors__pcie_12_v_2x6": {
       "type": [
         "integer",
@@ -373,6 +427,19 @@
       "type": [
         "integer",
         "null"
+      ]
+    },
+    "power_profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating profile for max_power_w.",
+      "enum": [
+        "manufacturer_defaults",
+        "configured_limit",
+        "measured_peak",
+        null
       ]
     },
     "quality_issue_codes": {
@@ -427,6 +494,14 @@
         "integer",
         "null"
       ]
+    },
+    "thickness_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Physical thickness across expansion slots, in mm.",
+      "exclusiveMinimum": 0
     },
     "total_slot_width": {
       "type": [

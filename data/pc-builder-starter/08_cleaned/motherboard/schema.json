@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "motherboard cleaned v1.5.0",
+  "title": "motherboard cleaned v1.6.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,6 +13,7 @@
     "category",
     "chipset",
     "color",
+    "compatibility_evidence",
     "display_outputs",
     "ecc_support",
     "enrichment_evidence",
@@ -34,6 +35,7 @@
     "general_product_information__manufacturer_url",
     "general_product_information__newegg_sku",
     "general_product_information__walmart_sku",
+    "has_display_output",
     "identifiers__identifiers",
     "identifiers__retailer_listings",
     "identifiers__version",
@@ -44,6 +46,7 @@
     "manufacturer_url",
     "manufacturer_verified_fields",
     "max_memory_gb",
+    "max_power_w",
     "memory_slot_count",
     "metadata__last_manually_spec_verified_at",
     "metadata__manufacturer",
@@ -61,12 +64,15 @@
     "part_id",
     "pcie_slots",
     "pipeline_version",
+    "power_basis",
     "power_connectors__cpu_power",
     "power_connectors__main_power",
+    "power_profile",
     "quality_issue_codes",
     "quality_status",
     "raid_support",
     "ram_type",
+    "required_cpu_power_connectors",
     "rgb_headers__argb_5v",
     "rgb_headers__rgb_12v",
     "socket",
@@ -77,6 +83,7 @@
     "storage_devices__sata_3_gb_s",
     "storage_devices__sata_6_gb_s",
     "storage_devices__u2",
+    "supported_module_formats",
     "usb_headers__usb_2_0",
     "usb_headers__usb_3_2_gen_1",
     "usb_headers__usb_3_2_gen_2",
@@ -139,6 +146,15 @@
         "array",
         "null"
       ]
+    },
+    "compatibility_evidence": {
+      "type": [
+        "array"
+      ],
+      "description": "Exact-ID field evidence with source URL/date and conditions.",
+      "items": {
+        "type": "object"
+      }
     },
     "display_outputs": {
       "type": [
@@ -258,6 +274,13 @@
         "null"
       ]
     },
+    "has_display_output": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Verified motherboard display output; requires suitable CPU."
+    },
     "identifiers__identifiers": {
       "type": [
         "array",
@@ -317,6 +340,14 @@
         "integer",
         "null"
       ]
+    },
+    "max_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Verified power envelope in W under power_profile/power_basis, not TDP or unrestricted electrical peak.",
+      "minimum": 0
     },
     "memory_slot_count": {
       "type": [
@@ -420,6 +451,14 @@
         "string"
       ]
     },
+    "power_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Definition/test conditions of the power envelope; preserve manufacturer terminology.",
+      "minLength": 1
+    },
     "power_connectors__cpu_power": {
       "type": [
         "array",
@@ -430,6 +469,19 @@
       "type": [
         "null",
         "string"
+      ]
+    },
+    "power_profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating profile for max_power_w.",
+      "enum": [
+        "manufacturer_defaults",
+        "configured_limit",
+        "measured_peak",
+        null
       ]
     },
     "quality_issue_codes": {
@@ -455,6 +507,14 @@
         "null",
         "string"
       ]
+    },
+    "required_cpu_power_connectors": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Verified minimum native 8-pin EPS count, not physical socket count.",
+      "minimum": 1
     },
     "rgb_headers__argb_5v": {
       "type": [
@@ -514,6 +574,20 @@
         "integer",
         "null"
       ]
+    },
+    "supported_module_formats": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Verified module formats. SO_DIMM is canonical.",
+      "items": {
+        "enum": [
+          "DIMM",
+          "SO_DIMM"
+        ]
+      },
+      "minItems": 1
     },
     "usb_headers__usb_2_0": {
       "type": [

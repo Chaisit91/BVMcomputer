@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "motherboard_id",
+    "cpu_id",
+    "supported",
+    "minimum_bios_version",
+    "compatible_bios_versions",
+    "source_url",
+    "checked_at",
+    "note"
+  ],
+  "properties": {
+    "motherboard_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cpu_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supported": {
+      "type": "boolean"
+    },
+    "minimum_bios_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compatible_bios_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checked_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

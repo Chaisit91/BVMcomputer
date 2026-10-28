@@ -1,15 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "psu cleaned v1.5.0",
+  "title": "psu cleaned v1.6.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "atx_version",
     "category",
     "color",
+    "compatibility_evidence",
     "connectors__atx_24_pin",
     "connectors__eps_8_pin",
     "connectors__floppy_4_pin",
     "connectors__molex_4_pin",
+    "connectors__pcie_12v_2x6",
     "connectors__pcie_12vhpwr",
     "connectors__pcie_6_plus_2_pin",
     "connectors__sata",
@@ -51,6 +54,7 @@
     "pipeline_version",
     "quality_issue_codes",
     "quality_status",
+    "rated_12v_power_w",
     "source_category",
     "source_commit",
     "source_record",
@@ -58,6 +62,13 @@
     "wattage_w"
   ],
   "properties": {
+    "atx_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Manufacturer ATX power specification version; not transient test certification."
+    },
     "category": {
       "type": [
         "null",
@@ -69,6 +80,15 @@
         "array",
         "null"
       ]
+    },
+    "compatibility_evidence": {
+      "type": [
+        "array"
+      ],
+      "description": "Exact-ID field evidence with source URL/date and conditions.",
+      "items": {
+        "type": "object"
+      }
     },
     "connectors__atx_24_pin": {
       "type": [
@@ -93,6 +113,14 @@
         "integer",
         "null"
       ]
+    },
+    "connectors__pcie_12v_2x6": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Native verified 12V-2x6 output/cable count; do not assume adapters.",
+      "minimum": 0
     },
     "connectors__pcie_12vhpwr": {
       "type": [
@@ -331,6 +359,14 @@
         "null",
         "string"
       ]
+    },
+    "rated_12v_power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Combined rated +12V output in W.",
+      "exclusiveMinimum": 0
     },
     "source_category": {
       "type": [
