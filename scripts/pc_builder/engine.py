@@ -124,6 +124,10 @@ def evaluate(parts, installed_bios=None, build_options=None):
         test('cooler_socket', [cooler, cpu], [sockets or None, cpu.get('socket')],
              lambda: cpu['socket'] in sockets, 'Mounting kit must support CPU socket')
         add('cooling_capacity', 'unknown', [cooler, cpu], 'Socket support alone does not establish thermal capacity')
+    if cooler and board:
+        sockets = cooler.get('cpu_sockets')
+        test('cooler_board_socket', [cooler, board], [sockets or None, board.get('socket')],
+             lambda: board['socket'] in sockets, 'Cooler mounting kit must support selected motherboard socket, even before CPU selection')
     if cooler and case:
         if cooler.get('water_cooled') is False:
             limit('cooler_height', [cooler, case], cooler.get('height_mm'), case.get('max_cpu_cooler_height_mm'))
@@ -142,9 +146,9 @@ def evaluate(parts, installed_bios=None, build_options=None):
                          lambda: cooler['radiator_size_mm'] in mount['supported_sizes_mm'], 'Nominal radiator size at selected mount')
                     thicknesses = [cooler.get('radiator_thickness_mm'), cooler.get('fan_thickness_mm')]
                     limit('radiator_stack_thickness', [cooler, case], sum(thicknesses) if all(number(v) for v in thicknesses) else None, mount.get('max_stack_thickness_mm'))
-        if by['ram']:
-            height = max(p['height_mm'] for p in by['ram']) if all(number(p.get('height_mm')) for p in by['ram']) else None
-            limit('cooler_ram_clearance', [cooler] + by['ram'], height, cooler.get('ram_clearance_mm'))
+    if cooler and by['ram']:
+        height = max(p['height_mm'] for p in by['ram']) if all(number(p.get('height_mm')) for p in by['ram']) else None
+        limit('cooler_ram_clearance', [cooler] + by['ram'], height, cooler.get('ram_clearance_mm'))
     if psu and case:
         forms = case.get('supported_power_supply_form_factors')
         test('psu_case_form', [psu, case], [forms or None, psu.get('form_factor')],

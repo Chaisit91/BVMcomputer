@@ -1,5 +1,32 @@
 # Test cases สำหรับ clean data, ML และระบบจัดสเปค
 
+## รันการตรวจทั้งหมดพร้อมรายงานผล
+
+```powershell
+.tmp/python/python.exe -B scripts/testing/run_validation.py
+```
+
+รัน unit/regression, เป้าหมายจัดสเปค, HTTP/CLI/stdin, schema/CSV/FK/ข้อมูลจริง/ML
+รวมตรวจ syntax และ `clean_catalog --check` ใน temp พร้อมตรวจว่าการรันทดสอบไม่แก้ข้อมูลจริง
+ไม่เรียกเครือข่าย ไม่แก้หน้าเว็บ และไม่ฝึกโมเดลใหม่
+
+ผลอยู่ใน [รายงานภาษาไทย](../docs/testing/validation_report_TH.md),
+[ผลทุกเคส JSON](../docs/testing/validation_results.json),
+[request/expected/actual](../docs/testing/scenario_results.json) และ [JUnit](../docs/testing/junit.xml)
+exit code 0 เฉพาะเมื่อผ่านและไม่มี skip; ข้อมูลไม่พอยืนยัน hardware เป็นช่องว่างแยกจากผลโค้ด
+
+- `test_builder_goals.py`: เริ่มจากทุกคู่หมวด 72 คู่, เพิ่มครบ 9 หมวด, เปลี่ยนสินค้า/งบ,
+  ตัวแรงที่ใส่ไม่ได้, strict/unknown, ลำดับการเลือก, ขอบเขตขนาด/ไฟ และ M.2 oracle 216 รูปแบบ
+- `test_transport_and_feeds.py`: HTTP contract/error/body boundary, price freshness/stock/conflict,
+  และเรียก CLI/bridge จริงผ่าน subprocess
+- `test_artifact_acceptance.py`: ตรวจ optional fields ทุกแถว, dictionary/coverage,
+  relations/CSV/FK/input hashes, สร้าง relations ซ้ำใน temp และแนะนำจากข้อมูลจริงทั้ง 9 หมวด
+- `test_prediction_guards.py`: fault injection NaN/Infinity, log transform, domain/missing features,
+  และการเลือก measured ก่อน predicted
+
+fixture ที่เป็นตัวเลขราคา/กำลังไฟ/คะแนนเป็นข้อมูลสังเคราะห์ ระบุแยกจาก catalog/โมเดลจริงในรายงาน
+เทสผ่านไม่ยืนยัน BIOS/ความร้อน/สายไฟ/การประกอบจริง และยังไม่ทดสอบเว็บที่อยู่นอกส่วนนี้
+
 ## Schema และตารางความสัมพันธ์ v1.6
 
 `test_catalog_extensions.py` ตรวจ nullable typed fields, หน่วย RAM, nested evidence,

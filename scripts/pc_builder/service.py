@@ -42,6 +42,10 @@ class BuilderService:
                     if (now - observed).total_seconds() > 7 * 86400:
                         continue
                     offer = dict(price_thb=price, stock_quantity=stock, observed_at=observed.isoformat(), source_url=row['source_url'])
+                    if pid in self.offers and observed == datetime.fromisoformat(self.offers[pid]['observed_at']):
+                        previous = self.offers[pid]
+                        if any(previous[key] != offer[key] for key in ('price_thb', 'stock_quantity')):
+                            raise ValueError('Conflicting offers for the same part_id and observed_at')
                     if pid not in self.offers or observed > datetime.fromisoformat(self.offers[pid]['observed_at']):
                         self.offers[pid] = offer
 

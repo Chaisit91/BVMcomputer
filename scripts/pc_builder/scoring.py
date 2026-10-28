@@ -94,7 +94,10 @@ class Scorer:
                 frame[f] = frame[f].fillna('__MISSING__').astype(str)
             predictions = self.model.predict(frame, thread_count=2)
             for (model, _), prediction in zip(candidates, predictions):
-                score = max(0, math.expm1(min(30, max(-20, float(prediction)))))
+                prediction = float(prediction)
+                if not math.isfinite(prediction):
+                    continue
+                score = max(0, math.expm1(min(30, max(-20, prediction))))
                 if not math.isfinite(score):
                     continue
                 for pid in model['part_ids']:

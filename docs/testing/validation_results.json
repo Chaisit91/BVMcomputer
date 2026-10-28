@@ -1,0 +1,4676 @@
+{
+  "generated_at": "2026-10-28T16:47:02.156318+00:00",
+  "software_status": "passed",
+  "seconds": 64.181,
+  "summary": {
+    "planned": 212,
+    "tests_run": 212,
+    "passed": 212,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "subtests": 28
+  },
+  "checks": [
+    {
+      "name": "Python syntax in scripts/tests",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "name": "clean_catalog --check (temporary rebuild)",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "Production data/artifacts unchanged by validation",
+      "status": "passed",
+      "changed_files": []
+    }
+  ],
+  "readiness": {
+    "status": "partial",
+    "retained_records": 20961,
+    "relation_counts": {
+      "cpu_motherboard_support": 0,
+      "motherboard_slots": 23629,
+      "slot_resource_rules": 0,
+      "benchmark_results": 864
+    },
+    "offer_rows": 0,
+    "field_coverage": {
+      "max_power_w": {
+        "applicable_records": 17802,
+        "known_records": 1
+      },
+      "speed_mts": {
+        "applicable_records": 4803,
+        "known_records": 0
+      },
+      "height_mm": {
+        "applicable_records": 10407,
+        "known_records": 2344
+      },
+      "thickness_mm": {
+        "applicable_records": 3361,
+        "known_records": 0
+      },
+      "radiator_mounts": {
+        "applicable_records": 47,
+        "known_records": 0
+      },
+      "ram_clearance_mm": {
+        "applicable_records": 2243,
+        "known_records": 0
+      }
+    },
+    "gaps": [
+      "CPU QVL/BIOS and shared-resource tables currently empty.",
+      "Power/geometry fields missing on many products; unknown is not compatibility certification.",
+      "No current price/stock feed, no full-build budget feasibility guarantee.",
+      "Measured benchmarks currently cover Blender CPU/GPU, not gaming FPS or every category.",
+      "Existing website integration, physical assembly and sustained/transient load tests not executed."
+    ]
+  },
+  "tests": [
+    {
+      "test_id": "test_artifact_acceptance.RealArtifactAcceptance.test_art01_all_optional_fields_and_nested_values_match_declared_schema",
+      "group": "test_artifact_acceptance",
+      "goal": "ตรวจ optional fields ทุกแถวทั้ง 20,961 รายการ รวม nested array และหน่วยที่ยังไม่ทราบ",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0793
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealArtifactAcceptance.test_art02_dictionary_and_coverage_have_every_column_exactly_once",
+      "group": "test_artifact_acceptance",
+      "goal": "ทุกคอลัมน์มี dictionary และ coverage ตรงกับค่าจริง ไม่ตกหล่นหรือซ้ำ",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.2477
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealArtifactAcceptance.test_art03_all_relation_schemas_keys_and_foreign_keys",
+      "group": "test_artifact_acceptance",
+      "goal": "ตรวจทุกแถวของตารางความสัมพันธ์ พร้อม foreign key และไม่เดา lanes จาก source catalog",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.3016
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealArtifactAcceptance.test_art04_every_relation_csv_cell_matches_json",
+      "group": "test_artifact_acceptance",
+      "goal": "CSV/JSON ของทุกตารางตรงกัน รวม list/object/null/boolean และ schema ของตารางว่าง",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.3571
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealArtifactAcceptance.test_art05_relation_input_hashes_and_counts_are_current",
+      "group": "test_artifact_acceptance",
+      "goal": "ผล relation ไม่เก่ากว่า input และจำนวนแถวตรง summary",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0991
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealArtifactAcceptance.test_art06_relations_regenerate_deterministically_in_temp",
+      "group": "test_artifact_acceptance",
+      "goal": "สร้าง relation ใหม่ใน temp แล้วได้ JSON/CSV/schema ตรงทุก byte โดยไม่ทับชุดจริง",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 2.8522
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealRecommendationAcceptance.test_real01_all_nine_categories_filter_against_real_case",
+      "group": "test_artifact_acceptance",
+      "goal": "คัดทุกหมวดจาก catalog จริง ตรวจทุก candidate ว่าไม่มี fail และ GPU ไม่เกินความยาวเคส",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.5523,
+      "observation": {
+        "data": "real retained catalog",
+        "expected": "All returned candidates satisfy evaluated constraints; unknown stays explicit",
+        "actual": {
+          "case": {
+            "returned": 47,
+            "unknown": 47,
+            "passed": 0
+          },
+          "cpu": {
+            "returned": 172,
+            "unknown": 172,
+            "passed": 0
+          },
+          "cpu_cooler": {
+            "returned": 2239,
+            "unknown": 1211,
+            "passed": 1028
+          },
+          "gpu": {
+            "returned": 2601,
+            "unknown": 2601,
+            "passed": 0
+          },
+          "hdd": {
+            "returned": 966,
+            "unknown": 53,
+            "passed": 913
+          },
+          "motherboard": {
+            "returned": 3499,
+            "unknown": 13,
+            "passed": 3486
+          },
+          "psu": {
+            "returned": 2522,
+            "unknown": 2522,
+            "passed": 0
+          },
+          "ram": {
+            "returned": 4803,
+            "unknown": 4803,
+            "passed": 0
+          },
+          "ssd": {
+            "returned": 2500,
+            "unknown": 1673,
+            "passed": 827
+          }
+        }
+      }
+    },
+    {
+      "test_id": "test_artifact_acceptance.RealRecommendationAcceptance.test_real02_measured_and_predicted_rankings_in_comparable_context",
+      "group": "test_artifact_acceptance",
+      "goal": "CPU/GPU จริง: คะแนนเรียงถูก มีที่มา ค่า finite และไม่เอาคนละ workload มาเรียงรวม",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.796,
+      "observation": {
+        "data": "real catalog + actual CatBoost artifact",
+        "expected": "Sorted within one context, finite scores, source labels",
+        "actual": {
+          "cpu": {
+            "workload": {
+              "workload_id": "556848e8d2a8643c",
+              "cohort": "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+              "kind": "cpu",
+              "version": "4.5.0",
+              "backend": "CPU",
+              "scene": "classroom",
+              "os": "Linux",
+              "unit": "samples_per_minute",
+              "higher_is_better": true
+            },
+            "candidate_count": 172,
+            "first": "cf33502b-5930-4faa-b387-835d0c65efc1"
+          },
+          "gpu": {
+            "workload": {
+              "workload_id": "afec28cffd755743",
+              "cohort": "gpu|4.5.0|CUDA|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+              "kind": "gpu",
+              "version": "4.5.0",
+              "backend": "CUDA",
+              "scene": "classroom",
+              "os": "Linux",
+              "unit": "samples_per_minute",
+              "higher_is_better": true
+            },
+            "candidate_count": 2601,
+            "first": "0f19eb6a-59be-46b5-9d32-5473acf029c5"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_board_memory_capacity_above",
+      "group": "test_builder_goals",
+      "goal": "board_memory_capacity: ค่า 129 เทียบขีดจำกัด 128 ต้อง fail",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_board_memory_capacity_below",
+      "group": "test_builder_goals",
+      "goal": "board_memory_capacity: ค่า 127 เทียบขีดจำกัด 128 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_board_memory_capacity_equal",
+      "group": "test_builder_goals",
+      "goal": "board_memory_capacity: ค่า 128 เทียบขีดจำกัด 128 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_cooler_height_above",
+      "group": "test_builder_goals",
+      "goal": "cooler_height: ค่า 161 เทียบขีดจำกัด 160 ต้อง fail",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_cooler_height_below",
+      "group": "test_builder_goals",
+      "goal": "cooler_height: ค่า 159 เทียบขีดจำกัด 160 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_cooler_height_equal",
+      "group": "test_builder_goals",
+      "goal": "cooler_height: ค่า 160 เทียบขีดจำกัด 160 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_gpu_length_above",
+      "group": "test_builder_goals",
+      "goal": "gpu_length: ค่า 301 เทียบขีดจำกัด 300 ต้อง fail",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_gpu_length_below",
+      "group": "test_builder_goals",
+      "goal": "gpu_length: ค่า 299 เทียบขีดจำกัด 300 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_gpu_length_equal",
+      "group": "test_builder_goals",
+      "goal": "gpu_length: ค่า 300 เทียบขีดจำกัด 300 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_gpu_slots_above",
+      "group": "test_builder_goals",
+      "goal": "gpu_slots: ค่า 5 เทียบขีดจำกัด 4 ต้อง fail",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_gpu_slots_below",
+      "group": "test_builder_goals",
+      "goal": "gpu_slots: ค่า 3 เทียบขีดจำกัด 4 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_gpu_slots_equal",
+      "group": "test_builder_goals",
+      "goal": "gpu_slots: ค่า 4 เทียบขีดจำกัด 4 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_psu_length_above",
+      "group": "test_builder_goals",
+      "goal": "psu_length: ค่า 161 เทียบขีดจำกัด 160 ต้อง fail",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_psu_length_below",
+      "group": "test_builder_goals",
+      "goal": "psu_length: ค่า 159 เทียบขีดจำกัด 160 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_psu_length_equal",
+      "group": "test_builder_goals",
+      "goal": "psu_length: ค่า 160 เทียบขีดจำกัด 160 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_ram_slot_count_above",
+      "group": "test_builder_goals",
+      "goal": "ram_slot_count: ค่า 5 เทียบขีดจำกัด 4 ต้อง fail",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_ram_slot_count_below",
+      "group": "test_builder_goals",
+      "goal": "ram_slot_count: ค่า 3 เทียบขีดจำกัด 4 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_boundary_ram_slot_count_equal",
+      "group": "test_builder_goals",
+      "goal": "ram_slot_count: ค่า 4 เทียบขีดจำกัด 4 ต้อง pass",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_cpu_memory_capacity_aggregate_and_module_format",
+      "group": "test_builder_goals",
+      "goal": "test_cpu_memory_capacity_aggregate_and_module_format",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_display_path_and_required_gpu_are_not_fabricated",
+      "group": "test_builder_goals",
+      "goal": "test_display_path_and_required_gpu_are_not_fabricated",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_m2_assignment_against_independent_bruteforce_oracle",
+      "group": "test_builder_goals",
+      "goal": "ตรวจ 216 แบบของ SSD 3 ลูก/ช่อง 3 ช่อง เทียบการไล่ permutation อย่างอิสระ",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0058
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_missing_power_connector_counts_not_treated_as_zero",
+      "group": "test_builder_goals",
+      "goal": "test_missing_power_connector_counts_not_treated_as_zero",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_power_exact_headroom_boundary_and_missing_load",
+      "group": "test_builder_goals",
+      "goal": "โหลด 389W เผื่อ 25% ต้องการ 487W; 486W fail และข้อมูลขาดต้อง unknown",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0005
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_power_profile_not_assumed_active",
+      "group": "test_builder_goals",
+      "goal": "configured_limit/measured_peak ไม่ถือเป็นกำลังไฟโรงงานที่ยืนยันแล้ว",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0003
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_regression01_ram_clearance_checked_before_case_selected",
+      "group": "test_builder_goals",
+      "goal": "เลือก RAM สูง 45 mm กับ cooler รองรับ 40 mm ต้องตัดออกได้แม้ยังไม่เลือกเคส",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.BoundaryAndRegressionTests.test_regression02_board_filters_cooler_without_cpu",
+      "group": "test_builder_goals",
+      "goal": "เลือกบอร์ด AM5 ก่อน: cooler ที่รองรับเฉพาะ LGA1700 ต้องไม่ปรากฏ",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_goal01_build_step_by_step_recomputes_all_components",
+      "group": "test_builder_goals",
+      "goal": "เพิ่มครบ 9 หมวด: ทุกชิ้นผ่านกฎที่รู้ และข้อที่ไม่มีหลักฐานยังเป็น unknown",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0028,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "selected_ids": [
+            "case",
+            "motherboard",
+            "cpu",
+            "ram",
+            "gpu",
+            "psu",
+            "cpu_cooler",
+            "ssd",
+            "hdd"
+          ],
+          "installed_bios": {
+            "motherboard": "1001"
+          },
+          "budget_thb": 30000
+        },
+        "expected": {
+          "known_power_w": 389,
+          "psu_power_status": "pass",
+          "budget_total_thb": 26000,
+          "overall_status": "unknown"
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "within_selected_budget",
+            "known_total_thb": 26000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": 30000,
+            "remaining_from_known_prices_thb": 4000.0,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "board_case_form": "pass",
+            "board_main_power": "pass",
+            "board_memory_capacity": "pass",
+            "cooler_board_socket": "pass",
+            "cooler_height": "pass",
+            "cooler_ram_clearance": "pass",
+            "cooler_socket": "pass",
+            "cooling_capacity": "unknown",
+            "cpu_memory_capacity": "pass",
+            "cpu_power_connectors": "pass",
+            "cpu_ram_generation": "pass",
+            "cpu_socket": "pass",
+            "cpu_support_bios": "pass",
+            "drive_bays_3.5": "pass",
+            "gpu_6_8_pin": "pass",
+            "gpu_clearance": "unknown",
+            "gpu_length": "pass",
+            "gpu_pcie_slot": "pass",
+            "gpu_slot_resources": "unknown",
+            "gpu_slots": "pass",
+            "m2_interface_size": "pass",
+            "m2_key_shared_resources": "unknown",
+            "m2_slot_count": "pass",
+            "psu_case_form": "pass",
+            "psu_length": "pass",
+            "psu_power_budget": "pass",
+            "ram_generation": "pass",
+            "ram_module_format": "pass",
+            "ram_slot_count": "pass",
+            "sata_ports": "pass",
+            "sata_power": "pass",
+            "sata_shared_resources": "unknown"
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_goal02_fastest_incompatible_gpu_is_never_recommended",
+      "group": "test_builder_goals",
+      "goal": "GPU คะแนน 999 แต่ยาวเกินเคสต้องหายจากผลลัพธ์; ตัวที่ใส่ได้เรียง 240 > 200",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.041,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "case",
+            "psu"
+          ],
+          "workload_id": "fixture-render"
+        },
+        "expected": {
+          "candidate_ids": [
+            "fast",
+            "gpu"
+          ],
+          "excluded": "too-long"
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 4000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_case_form": "pass",
+            "psu_length": "pass",
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "fast",
+              "status": "unknown",
+              "score": 240,
+              "source": "measured"
+            },
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": 200,
+              "source": "measured"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_goal03_replacement_does_not_double_charge_budget",
+      "group": "test_builder_goals",
+      "goal": "เปลี่ยน GPU ราคา 7,000 เป็น 9,000: รวม 28,000 และเหลือ 2,000 ไม่คิด GPU เก่าซ้ำ",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0393,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "cpu",
+            "motherboard",
+            "ram",
+            "gpu",
+            "case",
+            "psu",
+            "cpu_cooler",
+            "ssd",
+            "hdd"
+          ],
+          "budget_thb": 30000,
+          "workload_id": "fixture-render"
+        },
+        "expected": {
+          "fast_total_thb": 28000,
+          "remaining_thb": 2000
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "within_selected_budget",
+            "known_total_thb": 26000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": 30000,
+            "remaining_from_known_prices_thb": 4000.0,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "board_case_form": "pass",
+            "board_main_power": "pass",
+            "board_memory_capacity": "pass",
+            "cooler_board_socket": "pass",
+            "cooler_height": "pass",
+            "cooler_ram_clearance": "pass",
+            "cooler_socket": "pass",
+            "cooling_capacity": "unknown",
+            "cpu_memory_capacity": "pass",
+            "cpu_power_connectors": "pass",
+            "cpu_ram_generation": "pass",
+            "cpu_socket": "pass",
+            "cpu_support_bios": "unknown",
+            "drive_bays_3.5": "pass",
+            "gpu_6_8_pin": "pass",
+            "gpu_clearance": "unknown",
+            "gpu_length": "pass",
+            "gpu_pcie_slot": "pass",
+            "gpu_slot_resources": "unknown",
+            "gpu_slots": "pass",
+            "m2_interface_size": "pass",
+            "m2_key_shared_resources": "unknown",
+            "m2_slot_count": "pass",
+            "psu_case_form": "pass",
+            "psu_length": "pass",
+            "psu_power_budget": "pass",
+            "ram_generation": "pass",
+            "ram_module_format": "pass",
+            "ram_slot_count": "pass",
+            "sata_ports": "pass",
+            "sata_power": "pass",
+            "sata_shared_resources": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "fast",
+              "status": "unknown",
+              "score": 240,
+              "source": "measured"
+            },
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": 200,
+              "source": "measured"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_goal04_strict_filter_does_not_certify_unknown_full_build",
+      "group": "test_builder_goals",
+      "goal": "strict ซ่อนตัวที่ยังมี unknown; pass ของชุดย่อยยังรายงานหมวดที่ขาด",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0005,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "cpu",
+            "motherboard",
+            "ram",
+            "case",
+            "psu",
+            "cpu_cooler",
+            "ssd",
+            "hdd"
+          ],
+          "include_unknown": false
+        },
+        "expected": {
+          "candidate_ids": [],
+          "reason": "unverified clearances/thermal/shared resources"
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 19000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "board_case_form": "pass",
+            "board_main_power": "pass",
+            "board_memory_capacity": "pass",
+            "cooler_board_socket": "pass",
+            "cooler_height": "pass",
+            "cooler_ram_clearance": "pass",
+            "cooler_socket": "pass",
+            "cooling_capacity": "unknown",
+            "cpu_memory_capacity": "pass",
+            "cpu_power_connectors": "pass",
+            "cpu_ram_generation": "pass",
+            "cpu_socket": "pass",
+            "cpu_support_bios": "unknown",
+            "display_path": "pass",
+            "drive_bays_3.5": "pass",
+            "m2_interface_size": "pass",
+            "m2_key_shared_resources": "unknown",
+            "m2_slot_count": "pass",
+            "psu_case_form": "pass",
+            "psu_length": "pass",
+            "psu_power_budget": "pass",
+            "ram_generation": "pass",
+            "ram_module_format": "pass",
+            "ram_slot_count": "pass",
+            "sata_ports": "pass",
+            "sata_power": "pass",
+            "sata_shared_resources": "unknown"
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_goal05_order_and_input_immutability",
+      "group": "test_builder_goals",
+      "goal": "เปลี่ยนลำดับการเลือก 30 แบบได้ผลเดิมและไม่แก้สเปก/รายการเดิม",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0039
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก case แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "case"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu_cooler แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "cpu_cooler"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก cpu แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "cpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 5000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "display_path": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก gpu แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "gpu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 7000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก hdd แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "hdd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 1500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก motherboard แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "motherboard"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 3500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก psu แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "psu"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2500.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {
+            "psu_power_budget": "unknown"
+          },
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "pass",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_ssd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ram แล้วเลือก ssd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ssd",
+          "selected_ids": [
+            "ram"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ssd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ssd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_case",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก case: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "case",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "case"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "case",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_cpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก cpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_cpu_cooler",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก cpu_cooler: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "cpu_cooler",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "cpu_cooler"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "cpu_cooler",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_gpu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก gpu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "gpu",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "gpu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "gpu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_hdd",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก hdd: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "hdd",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "hdd"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "hdd",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_motherboard",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก motherboard: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "motherboard",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "motherboard"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "motherboard",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_psu",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก psu: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "psu",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "psu"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "psu",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_ram",
+      "group": "test_builder_goals",
+      "goal": "เริ่มจาก ssd แล้วเลือก ram: ต้องคืนชิ้นที่ผ่านกฎที่ตรวจได้",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001,
+      "observation": {
+        "data": "synthetic fixture",
+        "request": {
+          "category": "ram",
+          "selected_ids": [
+            "ssd"
+          ]
+        },
+        "expected": {
+          "candidate_ids": [
+            "ram"
+          ],
+          "no_conflict": true
+        },
+        "actual": {
+          "selection_status": "unknown",
+          "budget": {
+            "status": "not_requested",
+            "known_total_thb": 2000.0,
+            "missing_price_part_ids": [],
+            "budget_thb": null,
+            "remaining_from_known_prices_thb": null,
+            "scope": "Selected parts only; excludes missing categories and unpriced items"
+          },
+          "selected_checks": {},
+          "candidates": [
+            {
+              "part_id": "ram",
+              "status": "unknown",
+              "score": null,
+              "source": "unscored"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "test_builder_service.RealScorerTests.test_api08_artifact_split_integrity_and_real_predictions",
+      "group": "test_builder_service",
+      "goal": "test_api08_artifact_split_integrity_and_real_predictions",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0171
+    },
+    {
+      "test_id": "test_builder_service.RealScorerTests.test_api09_real_evidence_loaded_and_cpu_default_power",
+      "group": "test_builder_service",
+      "goal": "test_api09_real_evidence_loaded_and_cpu_default_power",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0092
+    },
+    {
+      "test_id": "test_builder_service.RealScorerTests.test_api10_no_unsupported_domain_prediction_or_measurement_overwrite",
+      "group": "test_builder_service",
+      "goal": "test_api10_no_unsupported_domain_prediction_or_measurement_overwrite",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0006
+    },
+    {
+      "test_id": "test_builder_service.RealScorerTests.test_api11_tampered_model_rejected_before_loading",
+      "group": "test_builder_service",
+      "goal": "test_api11_tampered_model_rejected_before_loading",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0387
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api01_whole_selection_measured_context_and_pagination",
+      "group": "test_builder_service",
+      "goal": "test_api01_whole_selection_measured_context_and_pagination",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0218
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api02_invalid_requests_and_no_spec_injection",
+      "group": "test_builder_service",
+      "goal": "test_api02_invalid_requests_and_no_spec_injection",
+      "status": "passed",
+      "subtests": 10,
+      "seconds": 0.0164
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api03_price_missing_remains_unknown_no_fake_budget",
+      "group": "test_builder_service",
+      "goal": "test_api03_price_missing_remains_unknown_no_fake_budget",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0155
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api04_sourced_evidence_does_not_mutate_catalog_and_identity_guard",
+      "group": "test_builder_service",
+      "goal": "test_api04_sourced_evidence_does_not_mutate_catalog_and_identity_guard",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.018
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api05_offer_freshness_budget_and_stock",
+      "group": "test_builder_service",
+      "goal": "test_api05_offer_freshness_budget_and_stock",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.034
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api06_m2_unknown_range_is_not_rejection",
+      "group": "test_builder_service",
+      "goal": "test_api06_m2_unknown_range_is_not_rejection",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0134
+    },
+    {
+      "test_id": "test_builder_service.ServiceTests.test_api07_http_roundtrip_and_bad_json",
+      "group": "test_builder_service",
+      "goal": "test_api07_http_roundtrip_and_bad_json",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.6282
+    },
+    {
+      "test_id": "test_catalog_extensions.ExtensionTests.test_ext01_nullable_fields_have_real_contract_and_reject_invalid_values",
+      "group": "test_catalog_extensions",
+      "goal": "test_ext01_nullable_fields_have_real_contract_and_reject_invalid_values",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_catalog_extensions.ExtensionTests.test_ext02_ram_rate_never_inferred_and_sodimm_canonical",
+      "group": "test_catalog_extensions",
+      "goal": "test_ext02_ram_rate_never_inferred_and_sodimm_canonical",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_catalog_extensions.ExtensionTests.test_ext03_nested_evidence_identity_and_idempotence",
+      "group": "test_catalog_extensions",
+      "goal": "test_ext03_nested_evidence_identity_and_idempotence",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_catalog_extensions.ExtensionTests.test_ext04_selected_radiator_layout_changes_fit",
+      "group": "test_catalog_extensions",
+      "goal": "test_ext04_selected_radiator_layout_changes_fit",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_catalog_extensions.ExtensionTests.test_ext05_ram_cooler_clearance_and_12v_connector",
+      "group": "test_catalog_extensions",
+      "goal": "test_ext05_ram_cooler_clearance_and_12v_connector",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_catalog_extensions.RelationTests.test_rel01_missing_tables_do_not_invent_cpu_support",
+      "group": "test_catalog_extensions",
+      "goal": "test_rel01_missing_tables_do_not_invent_cpu_support",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0016
+    },
+    {
+      "test_id": "test_catalog_extensions.RelationTests.test_rel02_qvl_minimum_is_not_lexicographically_compared",
+      "group": "test_catalog_extensions",
+      "goal": "test_rel02_qvl_minimum_is_not_lexicographically_compared",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0051
+    },
+    {
+      "test_id": "test_catalog_extensions.RelationTests.test_rel03_slot_disabled_and_double_booking",
+      "group": "test_catalog_extensions",
+      "goal": "test_rel03_slot_disabled_and_double_booking",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0013
+    },
+    {
+      "test_id": "test_catalog_extensions.RelationTests.test_rel04_empty_tables_export_schema_json_csv",
+      "group": "test_catalog_extensions",
+      "goal": "test_rel04_empty_tables_export_schema_json_csv",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0227
+    },
+    {
+      "test_id": "test_catalog_extensions.RelationTests.test_rel05_generic_benchmark_rejects_mixed_context",
+      "group": "test_catalog_extensions",
+      "goal": "test_rel05_generic_benchmark_rejects_mixed_context",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0172
+    },
+    {
+      "test_id": "test_catalog_extensions.RelationTests.test_rel06_api_can_rank_storage_with_verified_lower_is_better_score",
+      "group": "test_catalog_extensions",
+      "goal": "test_rel06_api_can_rank_storage_with_verified_lower_is_better_score",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0169
+    },
+    {
+      "test_id": "test_clean_catalog.CleaningTests.test_conditional_cooler_issues_use_source_field_paths",
+      "group": "test_clean_catalog",
+      "goal": "test_conditional_cooler_issues_use_source_field_paths",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0208
+    },
+    {
+      "test_id": "test_clean_catalog.CleaningTests.test_reclassification_removes_stale_generated_files_only",
+      "group": "test_clean_catalog",
+      "goal": "test_reclassification_removes_stale_generated_files_only",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0287
+    },
+    {
+      "test_id": "test_clean_catalog.CleaningTests.test_release_year_rejects_typo_zero_and_wrong_types",
+      "group": "test_clean_catalog",
+      "goal": "test_release_year_rejects_typo_zero_and_wrong_types",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_clean_catalog.CleaningTests.test_socket_does_not_merge_different_platforms",
+      "group": "test_clean_catalog",
+      "goal": "test_socket_does_not_merge_different_platforms",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_clean_catalog.CleaningTests.test_zero_measurement_and_connector_multiplicity",
+      "group": "test_clean_catalog",
+      "goal": "test_zero_measurement_and_connector_multiplicity",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0192
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc01_counts_match_summary",
+      "group": "test_cleaned_dataset",
+      "goal": "TC01: Retained category counts and totals match the report.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc02_partition_has_no_lost_or_repeated_ids",
+      "group": "test_cleaned_dataset",
+      "goal": "TC02: Every source ID occurs once in retained or excluded data.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0223
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc03_retained_records_have_no_quality_flags",
+      "group": "test_cleaned_dataset",
+      "goal": "TC03: No flagged record remains in the active catalog.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0385
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc04_exclusions_have_matching_audit_reasons",
+      "group": "test_cleaned_dataset",
+      "goal": "TC04: Every exclusion is explained by the issue audit, and vice versa.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0103
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc05_records_conform_to_published_schema",
+      "group": "test_cleaned_dataset",
+      "goal": "TC05: All rows have the declared columns and allowed JSON types.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.8127
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc06_csv_matches_json_without_losing_lists_or_zeroes",
+      "group": "test_cleaned_dataset",
+      "goal": "TC06: CSV cells preserve JSON values, ordering, lists and objects.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 1.8557
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc07_provenance_points_to_original_records",
+      "group": "test_cleaned_dataset",
+      "goal": "TC07: IDs, source category, commit and raw references stay traceable.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0861
+    },
+    {
+      "test_id": "test_cleaned_dataset.CleanedDatasetTests.test_tc08_no_stale_or_partial_category_outputs",
+      "group": "test_cleaned_dataset",
+      "goal": "TC08: Generated JSON/CSV/schema files exist for the same categories.",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0069
+    },
+    {
+      "test_id": "test_duplicate_review.DuplicateReviewTests.test_family_number_does_not_merge_capacities",
+      "group": "test_duplicate_review",
+      "goal": "test_family_number_does_not_merge_capacities",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_duplicate_review.DuplicateReviewTests.test_metadata_differences_do_not_change_spec_comparison",
+      "group": "test_duplicate_review",
+      "goal": "test_metadata_differences_do_not_change_spec_comparison",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_duplicate_review.DuplicateReviewTests.test_missing_value_and_equal_objects_are_not_a_conflict",
+      "group": "test_duplicate_review",
+      "goal": "test_missing_value_and_equal_objects_are_not_a_conflict",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_duplicate_review.DuplicateReviewTests.test_missing_value_is_not_confirmed_variant",
+      "group": "test_duplicate_review",
+      "goal": "test_missing_value_is_not_confirmed_variant",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_conflicting_donors_stay_unknown",
+      "group": "test_enrichment",
+      "goal": "test_conflicting_donors_stay_unknown",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_connector_map_preserves_zero_counts_and_variant_guard",
+      "group": "test_enrichment",
+      "goal": "test_connector_map_preserves_zero_counts_and_variant_guard",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_cpu_tdp_requires_complete_variant_signature",
+      "group": "test_enrichment",
+      "goal": "test_cpu_tdp_requires_complete_variant_signature",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_exact_identity_fill_keeps_input_unchanged",
+      "group": "test_enrichment",
+      "goal": "test_exact_identity_fill_keeps_input_unchanged",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_manufacturer_override_rejects_wrong_sku",
+      "group": "test_enrichment",
+      "goal": "test_manufacturer_override_rejects_wrong_sku",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_reference_catalog_requires_complete_unambiguous_configuration",
+      "group": "test_enrichment",
+      "goal": "test_reference_catalog_requires_complete_unambiguous_configuration",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0013
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_reference_rule_respects_memory_variant_and_existing_values",
+      "group": "test_enrichment",
+      "goal": "test_reference_rule_respects_memory_variant_and_existing_values",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_same_name_different_part_is_not_donor",
+      "group": "test_enrichment",
+      "goal": "test_same_name_different_part_is_not_donor",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_enrichment.EnrichmentTests.test_support_list_order_does_not_create_donor_conflict",
+      "group": "test_enrichment",
+      "goal": "test_support_list_order_does_not_create_donor_conflict",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml01_name_matching_preserves_meaningful_model_suffixes",
+      "group": "test_ml_protocol",
+      "goal": "test_ml01_name_matching_preserves_meaningful_model_suffixes",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0012
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml02_gpu_ambiguity_checked_against_all_source_variants",
+      "group": "test_ml_protocol",
+      "goal": "test_ml02_gpu_ambiguity_checked_against_all_source_variants",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0136
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml03_target_is_measured_throughput_not_a_spec_formula",
+      "group": "test_ml_protocol",
+      "goal": "test_ml03_target_is_measured_throughput_not_a_spec_formula",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml04_multi_gpu_results_are_not_single_card_labels",
+      "group": "test_ml_protocol",
+      "goal": "test_ml04_multi_gpu_results_are_not_single_card_labels",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml05_cpu_thread_and_socket_controls",
+      "group": "test_ml_protocol",
+      "goal": "test_ml05_cpu_thread_and_socket_controls",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml06_versions_and_incomplete_context_are_rejected",
+      "group": "test_ml_protocol",
+      "goal": "test_ml06_versions_and_incomplete_context_are_rejected",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml07_group_split_is_reproducible_and_disjoint",
+      "group": "test_ml_protocol",
+      "goal": "test_ml07_group_split_is_reproducible_and_disjoint",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml08_features_exclude_targets_and_identity",
+      "group": "test_ml_protocol",
+      "goal": "test_ml08_features_exclude_targets_and_identity",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml09_second_model_requires_predeclared_validation_gain",
+      "group": "test_ml_protocol",
+      "goal": "test_ml09_second_model_requires_predeclared_validation_gain",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml10_nonpositive_or_nonfinite_targets_are_rejected",
+      "group": "test_ml_protocol",
+      "goal": "test_ml10_nonpositive_or_nonfinite_targets_are_rejected",
+      "status": "passed",
+      "subtests": 5,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml11_experiment_contains_all_requested_models_and_metrics",
+      "group": "test_ml_protocol",
+      "goal": "test_ml11_experiment_contains_all_requested_models_and_metrics",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0018
+    },
+    {
+      "test_id": "test_ml_protocol.MLProtocolTests.test_ml12_saved_predictions_only_use_the_declared_holdout",
+      "group": "test_ml_protocol",
+      "goal": "test_ml12_saved_predictions_only_use_the_declared_holdout",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0367
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc01_socket_mismatch_and_bios_unknown",
+      "group": "test_pc_builder",
+      "goal": "test_pc01_socket_mismatch_and_bios_unknown",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc02_ram_generation_slots_and_capacity",
+      "group": "test_pc_builder",
+      "goal": "test_pc02_ram_generation_slots_and_capacity",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc03_case_rejects_large_board_gpu_and_psu",
+      "group": "test_pc_builder",
+      "goal": "test_pc03_case_rejects_large_board_gpu_and_psu",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc04_cooler_mount_height_and_liquid_unknown",
+      "group": "test_pc_builder",
+      "goal": "test_pc04_cooler_mount_height_and_liquid_unknown",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc05_psu_tdp_is_not_maximum_and_connectors_count",
+      "group": "test_pc_builder",
+      "goal": "test_pc05_psu_tdp_is_not_maximum_and_connectors_count",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc06_full_build_power_with_verified_loads_headroom",
+      "group": "test_pc_builder",
+      "goal": "test_pc06_full_build_power_with_verified_loads_headroom",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0003
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc07_sata_resources_aggregate",
+      "group": "test_pc_builder",
+      "goal": "test_pc07_sata_resources_aggregate",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc08_missing_measurement_never_passes",
+      "group": "test_pc_builder",
+      "goal": "test_pc08_missing_measurement_never_passes",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc09_selection_order_invariant",
+      "group": "test_pc_builder",
+      "goal": "test_pc09_selection_order_invariant",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0003
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc10_candidates_check_whole_build_and_replace",
+      "group": "test_pc_builder",
+      "goal": "test_pc10_candidates_check_whole_build_and_replace",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc11_sort_scores_unknown_separate_strict_and_null",
+      "group": "test_pc_builder",
+      "goal": "test_pc11_sort_scores_unknown_separate_strict_and_null",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc12_input_validation_and_empty_selection",
+      "group": "test_pc_builder",
+      "goal": "test_pc12_input_validation_and_empty_selection",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc13_mixed_kits_and_back_connector_unknown",
+      "group": "test_pc_builder",
+      "goal": "test_pc13_mixed_kits_and_back_connector_unknown",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc14_m2_count_and_interface_pending",
+      "group": "test_pc_builder",
+      "goal": "test_pc14_m2_count_and_interface_pending",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc15_cpu_qvl_evidence_and_bios_both_required",
+      "group": "test_pc_builder",
+      "goal": "test_pc15_cpu_qvl_evidence_and_bios_both_required",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc16_start_from_psu_and_electrical_lanes_not_physical_size",
+      "group": "test_pc_builder",
+      "goal": "test_pc16_start_from_psu_and_electrical_lanes_not_physical_size",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc17_m2_assignment_not_greedy_and_interface_mismatch",
+      "group": "test_pc_builder",
+      "goal": "test_pc17_m2_assignment_not_greedy_and_interface_mismatch",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc18_partial_known_power_and_bios_versions",
+      "group": "test_pc_builder",
+      "goal": "test_pc18_partial_known_power_and_bios_versions",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc19_replace_one_storage_and_display_path",
+      "group": "test_pc_builder",
+      "goal": "test_pc19_replace_one_storage_and_display_path",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_pc_builder.PCBuilderTests.test_pc20_additional_eps_is_not_automatically_required",
+      "group": "test_pc_builder",
+      "goal": "test_pc20_additional_eps_is_not_automatically_required",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0001
+    },
+    {
+      "test_id": "test_prediction_guards.PredictionGuards.test_pred01_log_prediction_returns_original_units",
+      "group": "test_prediction_guards",
+      "goal": "test_pred01_log_prediction_returns_original_units",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0024
+    },
+    {
+      "test_id": "test_prediction_guards.PredictionGuards.test_pred03_essential_missing_and_ood_values_skip_inference",
+      "group": "test_prediction_guards",
+      "goal": "test_pred03_essential_missing_and_ood_values_skip_inference",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0003
+    },
+    {
+      "test_id": "test_prediction_guards.PredictionGuards.test_pred04_measurement_wins_and_unknown_context_does_not_predict",
+      "group": "test_prediction_guards",
+      "goal": "test_pred04_measurement_wins_and_unknown_context_does_not_predict",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0002
+    },
+    {
+      "test_id": "test_prediction_guards.PredictionGuards.test_regression_pred02_nonfinite_prediction_must_not_become_a_fake_score",
+      "group": "test_prediction_guards",
+      "goal": "โมเดลคืน NaN/Infinity ต้องไม่สร้างคะแนนศูนย์หรือคะแนนสูงปลอมหลัง clamp",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0066
+    },
+    {
+      "test_id": "test_transport_and_feeds.FeedSemanticsTests.test_feed01_exact_seven_day_boundary",
+      "group": "test_transport_and_feeds",
+      "goal": "test_feed01_exact_seven_day_boundary",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0241
+    },
+    {
+      "test_id": "test_transport_and_feeds.FeedSemanticsTests.test_feed02_invalid_prices_stock_and_dates",
+      "group": "test_transport_and_feeds",
+      "goal": "test_feed02_invalid_prices_stock_and_dates",
+      "status": "passed",
+      "subtests": 9,
+      "seconds": 0.0444
+    },
+    {
+      "test_id": "test_transport_and_feeds.FeedSemanticsTests.test_feed03_latest_observation_wins_independent_of_order",
+      "group": "test_transport_and_feeds",
+      "goal": "test_feed03_latest_observation_wins_independent_of_order",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.023
+    },
+    {
+      "test_id": "test_transport_and_feeds.FeedSemanticsTests.test_feed05_out_of_stock_and_unknown_prices_do_not_pass_stock_filter",
+      "group": "test_transport_and_feeds",
+      "goal": "test_feed05_out_of_stock_and_unknown_prices_do_not_pass_stock_filter",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0208
+    },
+    {
+      "test_id": "test_transport_and_feeds.FeedSemanticsTests.test_regression_feed04_equal_timestamp_conflict_rejected",
+      "group": "test_transport_and_feeds",
+      "goal": "ราคาสองค่าของ ID/เวลาเดียวกันต้องแจ้งขัดแย้ง ไม่เลือกตามลำดับบรรทัด",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0192
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http01_all_get_endpoints",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http01_all_get_endpoints",
+      "status": "passed",
+      "subtests": 4,
+      "seconds": 0.0401
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http02_post_matches_application_results",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http02_post_matches_application_results",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0018
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http03_query_rejections",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http03_query_rejections",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0315
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http04_oversized_body_is_413",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http04_oversized_body_is_413",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0018
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http05_nonfinite_and_invalid_utf8_are_400",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http05_nonfinite_and_invalid_utf8_are_400",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0268
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http06_missing_or_negative_content_length",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http06_missing_or_negative_content_length",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0028
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http07_content_type_and_unknown_routes",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http07_content_type_and_unknown_routes",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.026
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http08_internal_errors_have_no_trace_or_paths",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http08_internal_errors_have_no_trace_or_paths",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.001
+    },
+    {
+      "test_id": "test_transport_and_feeds.HTTPContractTests.test_http09_invalid_build_options_and_workload_rejected",
+      "group": "test_transport_and_feeds",
+      "goal": "test_http09_invalid_build_options_and_workload_rejected",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 0.0443
+    },
+    {
+      "test_id": "test_transport_and_feeds.SubprocessAdapterTests.test_subprocess01_bridge_success_real_catalog_and_utf8",
+      "group": "test_transport_and_feeds",
+      "goal": "test_subprocess01_bridge_success_real_catalog_and_utf8",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 4.7062
+    },
+    {
+      "test_id": "test_transport_and_feeds.SubprocessAdapterTests.test_subprocess02_bridge_rejects_bad_requests_and_large_body",
+      "group": "test_transport_and_feeds",
+      "goal": "test_subprocess02_bridge_rejects_bad_requests_and_large_body",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 4.7428
+    },
+    {
+      "test_id": "test_transport_and_feeds.SubprocessAdapterTests.test_subprocess03_cli_real_ids_and_json_file",
+      "group": "test_transport_and_feeds",
+      "goal": "test_subprocess03_cli_real_ids_and_json_file",
+      "status": "passed",
+      "subtests": 0,
+      "seconds": 4.8351
+    }
+  ]
+}
