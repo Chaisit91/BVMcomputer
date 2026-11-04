@@ -34,10 +34,16 @@ def evaluate(parts, installed_bios=None, build_options=None):
     def test(code, involved, values, predicate, detail):
         known = all(v is not None and v != '' for v in values)
         add(code, 'unknown' if not known else ('pass' if predicate() else 'fail'), involved, detail)
+        # Only JSON-safe equality/membership inputs; never emit regex matches.
+        if code in ('cpu_socket', 'ram_generation', 'cpu_ram_generation', 'board_case_form',
+                    'cooler_socket', 'cooler_board_socket', 'psu_case_form', 'rear_connectors'):
+            checks[-1]['observed_values'] = values
 
     def limit(code, involved, actual, maximum):
         test(code, involved, [actual if number(actual) else None, maximum if number(maximum) else None],
              lambda: actual <= maximum, f'required={actual}; available={maximum}')
+        checks[-1]['comparison'] = dict(required=actual if number(actual) else None,
+                                       available=maximum if number(maximum) else None)
 
     seen = set()
     for p in parts:

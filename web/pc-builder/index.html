@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BVM · PC Builder Lab</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><a href="/" class="brand">BVM<span> / BUILDER LAB</span></a><span id="health">กำลังเชื่อมต่อ…</span></header>
+<main><section class="intro"><div><p class="eyebrow">BVM / เลือกชิ้นส่วนจัดสเปก</p><h1>เลือกคอมทีละชิ้น ง่ายเหมือนช้อปปิ้ง</h1><p>เลือกหมวด → เลือกแบรนด์ → เลือกรุ่น แล้วเพิ่มลงในชุดของคุณ</p></div></section>
+<div class="category-bar"><p>เปลี่ยนหมวดได้ทันที · เครื่องหมาย ✓ คือหมวดที่เลือกแล้ว</p><nav id="category-nav" aria-label="เปลี่ยนหมวดอุปกรณ์"></nav></div>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><div><button id="undo">เลิกทำ</button><button id="notice-result">ดูผลตรวจ</button><button id="dismiss-notice" aria-label="ปิดข้อความ">×</button></div></div>
+<details class="quick-start"><summary>อยากลองผลตรวจก่อน? เปิดชุดตัวอย่าง</summary><p>ตัวอย่างใช้อุปกรณ์จริงในฐานข้อมูล กดแล้วระบบตรวจให้ทันที</p><div id="examples"></div><p id="example-note" role="status"></p></details>
+<details class="panel validation-panel"><summary>ระบบตรวจถูกแค่ไหน? ดูผลเทียบเอกสารผู้ผลิต</summary><button id="validation" class="primary">ดูผลประเมินล่าสุด</button><div id="validation-results" aria-live="polite"></div></details>
+<div id="error" role="alert" hidden></div><p id="activity" role="status" aria-live="polite"></p>
+<div class="layout"><section class="panel" id="shop"><div class="section-title"><h2>เลือกอุปกรณ์</h2><span id="count"></span></div>
+<select id="category" hidden aria-label="หมวดปัจจุบัน"></select>
+<div id="breadcrumbs" class="breadcrumbs" aria-label="ขั้นตอนเลือกสินค้า"></div>
+<div id="browse-categories"><h3>1. อยากเลือกอุปกรณ์อะไร?</h3><div id="category-grid" class="browse-grid"></div></div>
+<div id="browse-brands" hidden><div class="section-title"><h3 id="brand-heading">2. เลือกแบรนด์</h3><button id="back-categories">← หมวดทั้งหมด</button></div><label for="brand-search">ค้นหาแบรนด์</label><input id="brand-search" type="search" placeholder="เช่น ASUS, Corsair, Kingston" maxlength="100"><p class="hint">แบรนด์ที่มีสินค้าให้เลือกมากแสดงก่อน หรือเลือกทุกแบรนด์เพื่อค้นหารุ่นได้ทันที</p><div id="brand-grid" class="browse-grid"></div></div>
+<div id="browse-models" hidden><div class="section-title"><h3 id="model-heading">3. เลือกรุ่น</h3><button id="back-brands">← เปลี่ยนแบรนด์</button></div>
+<div class="model-toolbar"><label for="brand-select">แบรนด์ <select id="brand-select"></select></label><form id="search-form"><label for="search">ค้นหาชื่อรุ่น</label><div class="search"><input id="search" placeholder="เช่น Ryzen, RTX, B650" maxlength="200"><button>ค้นหา</button></div></form><button id="reset-filters">ล้างตัวกรอง</button></div>
+<details class="advanced"><summary>ตัวเลือกเพิ่มเติม: คะแนนเรนเดอร์และตัวกรอง</summary><label for="workload">คะแนนสำหรับจัดอันดับ</label><select id="workload"></select>
+<label class="inline"><input type="checkbox" id="strict"> แสดงเฉพาะตัวเลือกที่ผ่านกฎที่ตรวจได้</label>
+<label class="inline"><input type="checkbox" id="stock"> เฉพาะสินค้าที่มีสต็อกจริง</label></details>
+<div class="catalog-modes"><button id="catalog">ดูสินค้าทั้งหมด</button><button id="recommend">คัดให้เข้ากับชุดนี้</button></div><p id="listing-description" class="hint"></p>
+<div id="parts" class="product-grid"></div><nav><button id="previous">← ก่อนหน้า</button><label class="page-picker">หน้า <select id="page-select" aria-label="เลือกหน้ารายการสินค้า"></select></label><button id="next">ถัดไป →</button></nav><p id="page" class="hint"></p></div></section>
+<section class="panel build-panel"><div class="section-title"><h2>ชุดของคุณ</h2><button id="clear" class="quiet">ล้างชุด</button></div><p id="build-progress" class="hint"></p><div id="build-status" aria-live="polite"></div><div id="selected"></div><div id="next-category"></div>
+<div class="settings"><details><summary>ระบุงบ / BIOS เพิ่มเติม (ไม่บังคับ)</summary><label for="budget">งบประมาณ (บาท)</label><input id="budget" type="number" min="1" placeholder="เช่น 30000"><label for="bios">BIOS ที่ติดตั้งจริงบนเมนบอร์ด</label><input id="bios" placeholder="เว้นว่างถ้ายังไม่ทราบ"></details><button id="evaluate" class="primary">ดูผลตรวจทั้งหมด</button></div>
+</section></div>
+<section id="result" class="panel result-panel" aria-live="polite"><div class="section-title"><h2>ผลตรวจชุดของคุณ</h2><span id="result-count"></span></div><div id="summary"></div><div id="checks"></div><details><summary>รายละเอียดสำหรับผู้พัฒนา / หลักฐาน</summary><pre id="raw"></pre></details></section>
+<footer>คะแนนวัดจริงมาก่อน prediction · unknown หมายถึงยังยืนยันไม่ได้ · ยังไม่มีตัวจัดชุดอัตโนมัติครบเครื่องตามงบ</footer></main></body></html>

@@ -1,5 +1,6 @@
 """Read-only JSON application boundary shared by CLI and local HTTP adapter."""
 import csv
+from collections import Counter
 from datetime import datetime, timezone
 import json
 
@@ -55,11 +56,33 @@ class BuilderService:
                     evidence_fields=sum(len(p.get('compatibility_evidence', [])) for p in self.catalog),
                     relation_counts={k: len(v) for k, v in self.tables.items()})
 
-    def parts(self, category, offset=0, limit=20):
+    @staticmethod
+    def brand_key(part):
+        value = part.get('manufacturer')
+        return ' '.join(value.split()).casefold() if isinstance(value, str) and value.strip() else '__unknown__'
+
+    def brands(self, category):
+        if not isinstance(category, str) or category not in CATEGORIES:
+            raise ValueError('Invalid category')
+        groups = {}
+        for part in self.catalog:
+            if part['category'] == category:
+                key = self.brand_key(part)
+                group = groups.setdefault(key, Counter())
+                group[' '.join(part['manufacturer'].split()) if key != '__unknown__' else 'ไม่ระบุแบรนด์'] += 1
+        return dict(category=category, brands=[dict(key=key, name=names.most_common(1)[0][0], count=sum(names.values()))
+                    for key, names in sorted(groups.items())])
+
+    def parts(self, category, offset=0, limit=20, q='', brand=None):
         if not isinstance(category, str) or category not in CATEGORIES or type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError('Invalid category, offset or limit (1..100)')
-        rows = [p for p in self.catalog if p['category'] == category]
-        return dict(total=len(rows), offset=offset, parts=[dict(part_id=p['part_id'], name=p['name'], category=category,
+        if not isinstance(q, str) or len(q) > 200:
+            raise ValueError('Search query must be a string up to 200 characters')
+        if brand is not None and (not isinstance(brand, str) or len(brand) > 200):
+            raise ValueError('Invalid brand')
+        rows = [p for p in self.catalog if p['category'] == category and q.casefold() in p['name'].casefold()
+                and (brand is None or self.brand_key(p) == brand.casefold())]
+        return dict(total=len(rows), offset=offset, parts=[dict(part_id=p['part_id'], name=p['name'], category=category, brand=p.get('manufacturer'),
                                                                offer=self.offers.get(p['part_id'])) for p in rows[offset:offset + limit]])
 
     def request(self, action, payload):
@@ -67,7 +90,7 @@ class BuilderService:
             raise ValueError('Expected JSON object and evaluate/recommend action')
         allowed = {'selected_ids', 'installed_bios', 'budget_thb', 'build_options'}
         if action == 'recommend':
-            allowed |= {'category', 'workload_id', 'include_unknown', 'replace_part_id', 'limit', 'offset', 'in_stock_only'}
+            allowed |= {'category', 'workload_id', 'include_unknown', 'replace_part_id', 'limit', 'offset', 'in_stock_only', 'brand', 'q'}
         if set(payload) - allowed:
             raise ValueError('Unknown request fields; component specs/evidence/scores are server-side only')
         ids = payload.get('selected_ids', [])
@@ -97,6 +120,9 @@ class BuilderService:
         category = payload.get('category')
         if not isinstance(category, str) or category not in CATEGORIES:
             raise ValueError('Invalid recommendation category')
+        brand, query = payload.get('brand'), payload.get('q', '')
+        if (brand is not None and (not isinstance(brand, str) or len(brand) > 200)) or not isinstance(query, str) or len(query) > 200:
+            raise ValueError('Invalid brand or search query')
         limit, offset = payload.get('limit', 10), payload.get('offset', 0)
         if type(limit) is not int or not 1 <= limit <= 100 or type(offset) is not int or offset < 0:
             raise ValueError('limit must be 1..100 and offset nonnegative integer')
@@ -124,6 +150,10 @@ class BuilderService:
         base = [p for p in selected if p['part_id'] != replacement and (category in ('ram', 'ssd', 'hdd') or p['category'] != category)]
         filtered = []
         for row in rows:
+            part = self.index[row['part_id']]
+            if (brand is not None and self.brand_key(part) != brand.casefold()) or query.casefold() not in row['name'].casefold():
+                continue
+            row['brand'] = part.get('manufacturer')
             row['score_detail'] = scores.get(row['part_id'], dict(score=None, source='unscored', reason='No comparable measurement or in-domain prediction'))
             row['performance_score'] = row['score_detail']['score']
             row['offer'] = self.offers.get(row['part_id'])

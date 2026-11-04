@@ -1,0 +1,82 @@
+// Navigation/state tests with a small DOM stub; does not replace browser visual QA.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+class Element {
+  constructor(tag='div') { this.tag=tag;this.children=[];this.value='';this.dataset={};this.hidden=false;this.checked=false; }
+  append(...items) {this.children.push(...items);}
+  replaceChildren(...items) {this.children=[...items];if(this.tag==='select')this.value='';}
+  add(option) {this.children.push(option);if(!this.value)this.value=option.value;}
+  scrollIntoView() {this.scrollCount=(this.scrollCount||0)+1;}
+  setAttribute(name,value) {this[name]=value;}
+}
+const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'web/pc-builder/index.html'),'utf8');
+const elements=new Map([...html.matchAll(/<(\w+)[^>]*\bid="([^"]+)"/g)].map(m=>[m[2],new Element(m[1])]));
+const listeners={};const calls=[];
+const products=Array.from({length:13},(_,i)=>({part_id:'cpu-'+i,name:'AMD Model '+i,category:'cpu',brand:'AMD',offer:null}));
+const context=vm.createContext({console,URL,URLSearchParams,Map,Date,Number,Promise,
+  localStorage:{values:new Map(),getItem(key){return this.values.get(key)||null;},setItem(key,value){this.values.set(key,value);}},
+  location:{hash:'',origin:'http://localhost'},
+  window:{addEventListener:(name,fn)=>listeners[name]=fn},
+  document:{getElementById:id=>{assert(elements.has(id),'missing element '+id);return elements.get(id);},createElement:tag=>new Element(tag),createTextNode:text=>text,querySelectorAll:()=>[]},
+  Option:class extends Element {constructor(text,value){super('option');this.textContent=text;this.value=value;}},
+  fetch:async (url,options)=>{
+    calls.push({url,options});const u=new URL(url,'http://localhost');let data;
+    if(u.pathname==='/health') data={catalog_count:13};
+    else if(u.pathname==='/v1/categories') data={categories:['cpu','gpu']};
+    else if(u.pathname==='/v1/workloads') data={workloads:[]};
+    else if(u.pathname==='/examples.json') data=[];
+    else if(u.pathname==='/v1/brands') data={brands:[{key:'amd',name:'AMD',count:13},{key:'intel',name:'Intel',count:1}]};
+    else if(u.pathname==='/v1/parts') {const start=Number(u.searchParams.get('offset'));data={total:13,parts:products.slice(start,start+12)};}
+    else if(u.pathname==='/v1/evaluate') data={selection:{status:'unknown',checks:[],missing_categories:['motherboard']},budget:{missing_price_part_ids:['cpu-0'],known_total_thb:0,status:'unknown'}};
+    else throw Error('Unexpected request '+url);
+    return {ok:true,json:async()=>data};
+  }
+});
+function state(code){return vm.runInContext(code,context);}
+async function idle(){for(let i=0;i<100;i++){await new Promise(resolve=>setImmediate(resolve));if(!state('busy'))return;}throw Error('App did not finish');}
+async function route(hash){context.location.hash=hash;listeners.hashchange();await idle();}
+(async()=>{
+  vm.runInContext(fs.readFileSync(path.join(root,'web/pc-builder/app.js'),'utf8'),context);
+  await idle();assert.equal(state('step'),'categories');assert.equal(elements.get('category-grid').children.length,2);
+  const coolerCheck={code:'cooler_socket',status:'fail',observed_values:[['LGA1150','LGA1200'],'AM5'],part_ids:['cooler','cpu']};
+  const boardCheck={...coolerCheck,code:'cooler_board_socket',part_ids:['cooler','board']};
+  const grouped=state('groupChecks('+JSON.stringify([coolerCheck,boardCheck])+')');
+  assert.equal(grouped.length,1,'same cooler/socket conflict must be explained once');
+  assert.equal(grouped[0].part_ids.length,3,'group retains all affected parts');
+  assert(state('checkReason('+JSON.stringify(grouped[0])+')').includes('AM5'));
+  assert(state('checkReason('+JSON.stringify(grouped[0])+')').includes('LGA1200'));
+  const psuCheck={code:'psu_length',status:'fail',comparison:{required:200,available:175},part_ids:['psu','case']};
+  assert(state('checkTitle('+JSON.stringify(psuCheck)+')').includes('ยาวเกิน'));
+  assert(!state('checkTitle('+JSON.stringify(psuCheck)+')').includes('ใส่เคสได้'));
+  assert(state('checkReason('+JSON.stringify(psuCheck)+')').includes('200 mm'));
+  assert(state('checkReason('+JSON.stringify(psuCheck)+')').includes('175 mm'));
+  assert(state('checkTitle({code:"psu_length",status:"unknown"})').includes('ยังตรวจยืนยันไม่ได้'));
+  assert.equal(state('groupChecks('+JSON.stringify([coolerCheck,{...boardCheck,status:'unknown'}])+').length'),2,'different verdicts must not be merged');
+  await route('#/brands/cpu');assert.equal(elements.get('browse-models').hidden,true);assert.equal(elements.get('brand-grid').children.length,3);
+  await route('#/models/cpu?brand=amd&page=1');assert.equal(elements.get('parts').children.length,12);assert.equal(state('brand'),'amd');
+  await route('#/models/cpu?brand=amd&page=2');assert.equal(elements.get('parts').children.length,1);assert.equal(state('offset'),12);
+  assert(calls.some(c=>c.url.includes('brand=amd')&&c.url.includes('offset=12')));
+  await state('task(()=>choose({part_id:"cpu-0",name:"AMD Model 0",category:"cpu"}))');await idle();
+  assert.equal(elements.get('result').scrollCount||0,0,'adding must not jump away from shopping');
+  assert.equal(elements.get('notice').hidden,false,'adding gives visible feedback');
+  assert.equal(elements.get('category-nav').children.length,2,'category switching stays available on model page');
+  state('openCategory("gpu")');assert.equal(context.location.hash,'#/brands/gpu');listeners.hashchange();await idle();
+  state('openCategory("cpu")');assert(context.location.hash.includes('page=2'),'returning to a category restores browsing page');listeners.hashchange();await idle();
+  assert.equal(state('selected.length'),1);
+  elements.get('brand-select').value='intel';elements.get('brand-select').onchange();listeners.hashchange();await idle();
+  assert.equal(state('brand'),'intel','brand can change directly on model page');
+  elements.get('reset-filters').onclick();listeners.hashchange();await idle();
+  assert.equal(state('brand'),null);
+  const lastParts=calls.filter(c=>c.url.startsWith('/v1/parts')).at(-1);
+  assert.equal(new URL(lastParts.url,'http://localhost').searchParams.has('brand'),false,'all-brands must omit filter, not send brand=null');
+  elements.get('clear').onclick();await idle();assert.equal(state('selected.length'),0);
+  elements.get('undo').onclick();await idle();assert.equal(state('selected.length'),1,'clear can be undone');
+  state('selected=[]');await state('task(restoreDraft)');await idle();assert.equal(state('selected.length'),1,'saved build survives refresh');
+  await route('#/brands/gpu');assert.equal(state('selected.length'),1,'changing category must retain build');
+  await route('#/models/cpu?brand=amd&page=2');assert.equal(state('selected.length'),1,'back navigation must retain build');
+  assert.equal(elements.get('error').hidden,true);
+  console.log('PASS: direct category switching, page memory, brand change, all-brand filters, no jump on add, undo, draft restore, pagination');
+})().catch(error=>{console.error(error);process.exitCode=1;});

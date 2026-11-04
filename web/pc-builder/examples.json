@@ -1,0 +1,55 @@
+[
+  {
+    "title": "1. CPU กับบอร์ด socket ตรงกัน",
+    "note": "socket ผ่าน แต่ยังต้องตรวจ BIOS เพิ่ม ตัวอย่างนี้มีเพียง CPU และเมนบอร์ด ยังไม่ใช่ชุดครบเครื่อง",
+    "parts": [
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "name": "Intel Core i9 13900T OEM/Tray",
+        "category": "cpu"
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "category": "motherboard"
+      }
+    ]
+  },
+  {
+    "title": "2. CPU กับบอร์ดที่ใส่กันไม่ได้",
+    "note": "CPU ใช้ LGA1700 แต่เมนบอร์ดเป็น AM4 ต้องเปลี่ยน CPU หรือเมนบอร์ด แล้วดูผลตรวจด้านล่าง",
+    "parts": [
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "name": "Intel Core i9 13900T OEM/Tray",
+        "category": "cpu"
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "category": "motherboard"
+      }
+    ]
+  },
+  {
+    "title": "3. RAM ผิดชนิด",
+    "note": "RAM DDR5 ใส่กับเมนบอร์ด DDR4 ไม่ได้ ลองเปลี่ยนเป็น RAM DDR4 แล้วดูว่าข้อขัดแย้งหายไปหรือไม่",
+    "parts": [
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "name": "Intel Core i9 13900T OEM/Tray",
+        "category": "cpu"
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "category": "motherboard"
+      },
+      {
+        "part_id": "000c0c27-8b0a-4760-92ec-89ef39e630d8",
+        "name": "TEAMGROUP T-Create Expert Black / Gold DDR5-6400 CL32 48GB (2x24GB)",
+        "category": "ram"
+      }
+    ]
+  }
+]

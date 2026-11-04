@@ -1,7 +1,7 @@
 """Loopback-only HTTP adapter for testing from an existing backend.
 
 Use a production application server/authenticated reverse proxy for deployment.
-This adapter does not serve or modify any frontend assets.
+Includes a local browser workbench for testing the same application service.
 """
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,6 +16,7 @@ from service import BuilderService
 from engine import CATEGORIES
 
 ROOT = Path(__file__).resolve().parents[2] / 'data/pc-builder-starter'
+WEB = Path(__file__).resolve().parents[2] / 'web/pc-builder'
 
 
 def handler_for(service):
@@ -40,17 +41,39 @@ def handler_for(service):
         def do_GET(self):
             parsed = urlsplit(self.path)
             try:
+                assets = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css'), '/examples.json': ('examples.json', 'application/json')}
+                if parsed.path in assets and not parsed.query:
+                    name, mime = assets[parsed.path]
+                    data = (WEB / name).read_bytes()
+                    self.send_response(200)
+                    self.send_header('Content-Type', mime + '; charset=utf-8')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.send_header('Cache-Control', 'no-store')
+                    self.send_header('X-Content-Type-Options', 'nosniff')
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
                 if parsed.path == '/health' and not parsed.query:
                     body = service.health()
                 elif parsed.path == '/v1/categories' and not parsed.query:
                     body = dict(categories=sorted(CATEGORIES))
                 elif parsed.path == '/v1/workloads' and not parsed.query:
                     body = dict(workloads=service.scorer.workloads())
+                elif parsed.path == '/v1/brands':
+                    args = parse_qs(parsed.query, keep_blank_values=True)
+                    if set(args) != {'category'} or len(args['category']) != 1:
+                        raise ValueError('Expected one category parameter')
+                    body = service.brands(args['category'][0])
+                elif parsed.path == '/v1/validation' and not parsed.query:
+                    report = ROOT.parents[1] / 'docs/testing/compatibility_reference_results.json'
+                    if not report.exists():
+                        self.send_json(404, dict(error='validation_not_run')); return
+                    body = json.loads(report.read_text(encoding='utf-8'))
                 elif parsed.path == '/v1/parts':
                     args = parse_qs(parsed.query, keep_blank_values=True)
-                    if set(args) - {'category', 'offset', 'limit'} or any(len(v) != 1 for v in args.values()):
+                    if set(args) - {'category', 'offset', 'limit', 'q', 'brand'} or any(len(v) != 1 for v in args.values()):
                         raise ValueError('Unknown or repeated query parameters')
-                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]))
+                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]), args.get('q', [''])[0], args.get('brand', [None])[0])
                 else:
                     self.send_json(404, dict(error='not_found')); return
                 self.send_json(200, body)

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-11-04",
+  "protocol": "Purposefully selected documentary pilot; expectations authored from manufacturer facts before running evaluator. No physical assembly verification, random sampling, blinded reviewer or population accuracy claim. Existing catalog devices and some enrichment sources overlap; this is not an independent external holdout.",
+  "sources": {
+    "intel": {"url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html", "facts": "i9-13900T: LGA1700; DDR4/DDR5 memory controller; 106W maximum turbo power at manufacturer limits. Does not establish motherboard BIOS support."},
+    "asus": {"url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/", "facts": "B760M-AYW WIFI D4: LGA1700, two DDR4 DIMM slots, maximum 64GB, mATX, two PCIe M.2 slots accepting 2280. CPU support list must be checked separately."},
+    "msi": {"url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification", "facts": "A320M PRO-VD PLUS: AM4, two DDR4 slots, mATX. Not an LGA1700 board."},
+    "case": {"url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/", "facts": "Meshify C FD-CA-MESH-C-BKO: supports ATX/mATX/ITX boards and ATX PSUs; cooler height 170mm, GPU length 315mm, PSU length 175mm in the stated configuration. Changed fan/radiator/cage layouts require separate checks."},
+    "cooler": {"url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications", "facts": "NH-D15 chromax.black current page lists AM4/LGA1700 and 168mm fan-installed height. Correct mounting kit and stock fan position assumed for nominal fit only. Catalog says 165mm; revision/fan position requires review."},
+    "psu": {"url": "https://www.corsair.com/us/en/p/psu/cp-9020200-na/rmx-series-rm850x-850-watt-80-plus-gold-fully-modular-atx-psu-cp-9020200-na", "facts": "RM850x CP-9020200-NA: ATX, body length 160mm, 850W. Wattage alone does not establish full-system sufficiency or cable clearance."},
+    "gpu": {"url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/", "facts": "TUF-RTX4090-O24G-OG-GAMING length 325.9mm; exceeds Meshify C 315mm stock-layout limit. 850W is a manufacturer recommendation under stated configuration, not a universal minimum."},
+    "ddr4": {"url": "https://www.corsair.com/eu/en/p/memory/cmk64gx4m2g4000c18/vengeancea-lpx-64gb-2-x-32gb-ddr4-dram-4000mhz-c18-memory-kit-black-cmk64gx4m2g4000c18", "review_basis": "Official product title and SKU in web search result; direct page fetch returned cache miss. Lower evidence depth than full-page sources; recheck before external validation.", "facts": "CMK64GX4M2G4000C18: DDR4, 64GB, two 32GB modules. Generation/count/capacity fit does not establish QVL or advertised overclock speed."},
+    "ddr5": {"url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32", "facts": "CMH64GX5M4B6600C32: DDR5, four 16GB modules. Does not fit a two-slot DDR4 board."},
+    "ssd": {"url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/", "facts": "970 EVO Plus 1TB: M.2 2280, PCIe Gen3 x4 NVMe. Nominal interface/length compatibility only; boot firmware and lane sharing separate."}
+  },
+  "parts": {
+    "cpu": {"id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58", "name": "Intel Core i9 13900T OEM/Tray"},
+    "board": {"id": "000deb7d-a2c6-4134-9d33-ffc0508cb277", "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX"},
+    "am4": {"id": "0122d16b-843c-4ab1-a189-d07d2d94dc33", "name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX"},
+    "case": {"id": "0000caee-142c-48f6-99be-9c6f4dd18845", "mpn": "FD-CA-MESH-C-BKO", "name": "Fractal Design Meshify C ATX Mid Tower Black"},
+    "cooler": {"id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee", "mpn": "NH-D15 chromax.black", "name": "Noctua NH-D15 chromax.black Air 165mm Black"},
+    "psu": {"id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce", "mpn": "CP-9020200-NA", "name": "Corsair RM850x Black 850W Fully Modular 80+ Gold"},
+    "gpu": {"id": "08690e09-bcad-4acd-99d9-72f0093db590", "mpn": "TUF-RTX4090-O24G-OG-GAMING", "name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black"},
+    "ddr4": {"id": "02470f94-e037-4af6-8af7-f2d4ef71895f", "mpn": "CMK64GX4M2G4000C18", "name": "Corsair Vengeance LPX Black DDR4-4000 CL18 64GB (2x32GB)"},
+    "ddr5": {"id": "0180965b-df72-41b5-a7db-0b0415f385ec", "mpn": "CMH64GX5M4B6600C32", "name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)"},
+    "ssd": {"id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad", "name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM"}
+  },
+  "catalog_audit": [{"part": "cooler", "field": "height_mm", "reference_value": 168, "source": "cooler", "note": "Current manufacturer page differs from 165mm catalog. Do not silently correct during evaluation; investigate revision/fan placement. Both are below 170mm case limit."}],
+  "cases": [
+    {"id":"socket-match","title":"CPU กับบอร์ด socket ตรงกัน","parts":["cpu","board"],"check":"cpu_socket","expected":"pass","sources":["intel","asus"],"reason":"LGA1700 matches; this label covers socket only."},
+    {"id":"socket-mismatch","title":"CPU กับบอร์ด socket ไม่ตรงกัน","parts":["cpu","am4"],"check":"cpu_socket","expected":"fail","sources":["intel","msi"],"reason":"LGA1700 and AM4 are incompatible sockets."},
+    {"id":"ddr4-match","title":"RAM DDR4 กับบอร์ด DDR4","parts":["board","ddr4"],"check":"ram_generation","expected":"pass","sources":["asus","ddr4"],"reason":"Generation only; does not assert QVL or 4000MT/s operation."},
+    {"id":"ddr5-mismatch","title":"RAM DDR5 กับบอร์ด DDR4","parts":["board","ddr5"],"check":"ram_generation","expected":"fail","sources":["asus","ddr5"],"reason":"DDR5 cannot be installed in DDR4 slots."},
+    {"id":"two-dimms","title":"RAM สองแผงกับบอร์ดสองช่อง","parts":["board","ddr4"],"check":"ram_slot_count","expected":"pass","sources":["asus","ddr4"],"reason":"Two modules, two slots; only count assessed."},
+    {"id":"four-dimms","title":"RAM สี่แผงเกินบอร์ดสองช่อง","parts":["board","ddr5"],"check":"ram_slot_count","expected":"fail","sources":["asus","ddr5"],"reason":"Four modules exceed two slots, independently of DDR mismatch."},
+    {"id":"memory-capacity","title":"RAM 64GB ไม่เกินความจุบอร์ด","parts":["board","ddr4"],"check":"board_memory_capacity","expected":"pass","sources":["asus","ddr4"],"reason":"64GB equals listed maximum; capacity constraint only."},
+    {"id":"cpu-ddr4","title":"ตัวควบคุมหน่วยความจำ CPU รองรับ DDR4","parts":["cpu","ddr4"],"check":"cpu_ram_generation","expected":"pass","sources":["intel","ddr4"],"reason":"DDR4 generation supported; advertised overclock speed not asserted."},
+    {"id":"board-case","title":"บอร์ด mATX กับเคส Meshify C","parts":["board","case"],"check":"board_case_form","expected":"pass","sources":["asus","case"],"reason":"Case lists mATX support; form-factor check only."},
+    {"id":"psu-form","title":"PSU ATX กับเคสที่รองรับ ATX","parts":["psu","case"],"check":"psu_case_form","expected":"pass","sources":["psu","case"],"reason":"ATX form factor accepted; cable bend clearance excluded."},
+    {"id":"psu-length","title":"PSU ยาว 160mm ในพื้นที่ 175mm","parts":["psu","case"],"check":"psu_length","expected":"pass","sources":["psu","case"],"reason":"160 <= 175mm for stock cage configuration; cable routing separate."},
+    {"id":"cooler-height","title":"ความสูง cooler ไม่เกินเคส","parts":["cooler","case"],"check":"cooler_height","expected":"pass","sources":["cooler","case"],"reason":"Current published 168 <= 170mm at standard fan position; lifting fan for RAM changes fit."},
+    {"id":"gpu-length","title":"การ์ดจอยาวเกินเคส","parts":["gpu","case"],"check":"gpu_length","expected":"fail","sources":["gpu","case"],"reason":"325.9 > 315mm under published stock-layout limit; modified fan layout not assessed."},
+    {"id":"m2-count","title":"SSD M.2 หนึ่งตัวกับบอร์ดสองช่อง","parts":["board","ssd"],"check":"m2_slot_count","expected":"pass","sources":["asus","ssd"],"reason":"One M.2 drive, two listed M.2 slots; count only."},
+    {"id":"m2-fit","title":"SSD M.2 2280 PCIe กับช่องที่รองรับ","parts":["board","ssd"],"check":"m2_interface_size","expected":"pass","sources":["asus","ssd"],"reason":"Nominal length/interface match only; boot and lane-sharing excluded."},
+    {"id":"bios-unspecified","title":"ไม่ได้ระบุ BIOS ที่ติดตั้ง","parts":["cpu","board"],"check":"cpu_support_bios","expected":"unknown","sources":["intel","asus"],"reason":"No installed BIOS observation supplied. Abstention-policy case, not a physical compatibility label."},
+    {"id":"power-incomplete","title":"ยังไม่ได้เลือกอุปกรณ์ครบสำหรับตรวจไฟ","parts":["cpu","psu"],"check":"psu_power_budget","expected":"unknown","sources":["intel","psu"],"reason":"Incomplete build and load evidence cannot establish whole-system PSU sufficiency. Abstention policy only."}
+  ]
+}

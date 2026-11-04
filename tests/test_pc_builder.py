@@ -14,6 +14,17 @@ def part(category, **fields):
 
 
 class PCBuilderTests(unittest.TestCase):
+    def test_structured_comparison_exposes_actual_limit_without_changing_verdict(self):
+        result = evaluate([dict(part_id='psu', category='psu', length_mm=200, form_factor='ATX'),
+                           dict(part_id='case', category='case', max_psu_length_mm=175, supported_power_supply_form_factors=['ATX'])])
+        check = next(c for c in result['checks'] if c['code'] == 'psu_length')
+        self.assertEqual(check['status'], 'fail')
+        self.assertEqual(check['comparison'], dict(required=200, available=175))
+        result = evaluate([dict(part_id='cooler', category='cpu_cooler', cpu_sockets=['LGA1200']),
+                           dict(part_id='cpu', category='cpu', socket='AM5')])
+        check = next(c for c in result['checks'] if c['code'] == 'cooler_socket')
+        self.assertEqual(check['observed_values'], [['LGA1200'], 'AM5'])
+        self.assertEqual(check['status'], 'fail')
     def setUp(self):
         self.cpu = part('cpu', socket='AM5', max_memory_gb=128, tdp_w=120,
                         specifications__memory__types=['DDR5'])

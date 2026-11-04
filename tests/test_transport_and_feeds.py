@@ -47,6 +47,38 @@ class HTTPContractTests(unittest.TestCase):
             with self.subTest(path=path):
                 status, body = self.call('GET', path); self.assertEqual(status, 200); self.assertIn(key, body)
 
+    def test_workbench_assets_and_search(self):
+        for path, mime in [('/', 'text/html'), ('/app.js', 'text/javascript'), ('/style.css', 'text/css')]:
+            connection = http.client.HTTPConnection(*self.server.server_address, timeout=10)
+            try:
+                connection.request('GET', path)
+                response = connection.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertIn(mime, response.getheader('Content-Type'))
+                self.assertTrue(response.read())
+            finally:
+                connection.close()
+        status, result = self.call('GET', '/v1/parts?category=cpu&q=no-such-hardware-xyz')
+        self.assertEqual(status, 200)
+        self.assertEqual(result['total'], 0)
+        cpu = self.service.parts('cpu')['parts'][0]
+        from urllib.parse import urlencode
+        status, result = self.call('GET', '/v1/parts?' + urlencode({'category': 'cpu', 'q': cpu['name'].swapcase()}))
+        self.assertEqual(status, 200)
+        self.assertIn(cpu['part_id'], [p['part_id'] for p in result['parts']])
+        self.assertEqual(self.call('GET', '/v1/parts?category=cpu&q=' + 'a' * 201)[0], 400)
+        self.assertEqual(self.call('GET', '/../README.md')[0], 404)
+
+    def test_brand_browsing_routes(self):
+        status, result = self.call('GET', '/v1/brands?category=cpu')
+        self.assertEqual(status, 200)
+        self.assertEqual(result['brands'][0]['key'], '__unknown__')
+        status, result = self.call('GET', '/v1/parts?category=cpu&brand=__unknown__&limit=1')
+        self.assertEqual(status, 200)
+        self.assertEqual(result['total'], 1)
+        self.assertEqual(self.call('GET', '/v1/brands?category=cpu&category=gpu')[0], 400)
+        self.assertEqual(self.call('GET', '/v1/parts?category=cpu&brand=a&brand=b')[0], 400)
+
     def test_http02_post_matches_application_results(self):
         for action, payload in [('evaluate', dict(selected_ids=['cpu', 'motherboard'], installed_bios={'motherboard': '1001'})),
                                 ('recommend', dict(category='gpu', selected_ids=['case'], workload_id='fixture-render'))]:

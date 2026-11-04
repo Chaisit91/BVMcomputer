@@ -1,0 +1,1356 @@
+{
+  "generated_at": "2026-11-04T04:00:06.943104+00:00",
+  "reviewed_on": "2026-11-04",
+  "protocol": "Purposefully selected documentary pilot; expectations authored from manufacturer facts before running evaluator. No physical assembly verification, random sampling, blinded reviewer or population accuracy claim. Existing catalog devices and some enrichment sources overlap; this is not an independent external holdout.",
+  "reference_sha256": "728b0d3bdf014803aeac7506b32e5060397f2f2a82fe320272c4bf35da7a9690",
+  "input_sha256": {
+    "scripts\\pc_builder\\engine.py": "a992a9cb4348e6de95b06035313b2812f7e3592de6847385436c360b8962b60f",
+    "scripts\\pc_builder\\service.py": "fe7c95bf27007477886ab609033f3332f9cf872017b781b7d61715427795fb8b",
+    "scripts\\pc_builder\\evidence.py": "f8ffe08d08fe0a60323bc3f609f1b6ee8bd374559e615909a5ec298542aadb88",
+    "scripts\\data\\relation_tables.py": "3ca01fc5416df6df59fafed4995ebc70c69b05d41343bd9723c0c9371c3c800c",
+    "data\\pc-builder-starter\\08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
+    "data\\pc-builder-starter\\08_cleaned\\case\\schema.json": "44c7c797abac34c2db4449ef0ac178e176516fb90f8ba2f3fa11089e9700e0e1",
+    "data\\pc-builder-starter\\08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "data\\pc-builder-starter\\08_cleaned\\cpu\\schema.json": "c730a6100bd40a3d26d217817e2b7035193ff071034b234721f00cac8cfa4506",
+    "data\\pc-builder-starter\\08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
+    "data\\pc-builder-starter\\08_cleaned\\cpu_cooler\\schema.json": "e3381f34feb65560258c4c37de4a184c6600ce5f0a61c3255b472cdf01aedf3e",
+    "data\\pc-builder-starter\\08_cleaned\\data_dictionary.json": "6b7c109e8261c577236435bf5350ec5c228f2a200708f636107ba0b9b16bd2a9",
+    "data\\pc-builder-starter\\08_cleaned\\gpu\\parts.json": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74",
+    "data\\pc-builder-starter\\08_cleaned\\gpu\\schema.json": "93bb745e8b311e41ae46e110f3a714b1886fc6c28a3ad875f70da9e693ec1135",
+    "data\\pc-builder-starter\\08_cleaned\\hdd\\parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3",
+    "data\\pc-builder-starter\\08_cleaned\\hdd\\schema.json": "5881f534d7651dc1f080f4ef61e6efca878ddc6ea7475678da9e39bdc7e56708",
+    "data\\pc-builder-starter\\08_cleaned\\motherboard\\parts.json": "8f382d528b92834bdd84568ecbb1cce955e6ae2cec579a8c42f65393720a77b4",
+    "data\\pc-builder-starter\\08_cleaned\\motherboard\\schema.json": "7abe2bfbe8b0864b980ab54c91e2649dd96b838eec5448a952ba1be1f83821e7",
+    "data\\pc-builder-starter\\08_cleaned\\psu\\parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
+    "data\\pc-builder-starter\\08_cleaned\\psu\\schema.json": "7af65fd153a1c0dd2af2a5312f2cb18e82f5cfb59b8a705c11e16f252eb81a81",
+    "data\\pc-builder-starter\\08_cleaned\\ram\\parts.json": "009873a7712d38700c4be5dfbf19f939612ab4a3283c89fc2b7a7b06f703f84b",
+    "data\\pc-builder-starter\\08_cleaned\\ram\\schema.json": "3c985cacf681c965a127bc4522a2f2dc695df8b8b733768bc7953fb84b3575b4",
+    "data\\pc-builder-starter\\08_cleaned\\ssd\\parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0",
+    "data\\pc-builder-starter\\08_cleaned\\ssd\\schema.json": "aa83984466368907e5b3963a342b7c825890bbcf077f112aa94aac94790e5306",
+    "data\\pc-builder-starter\\08_cleaned\\sshd\\parts.json": "1f7231e405045b6b640de29fd4600774f5a118b1f3ec2d9b7dd8d1b1f5c431c2",
+    "data\\pc-builder-starter\\08_cleaned\\sshd\\schema.json": "518aae541dda49df4e183751baa1eba34b79ee3cd8696a178daaf6050712477c",
+    "data\\pc-builder-starter\\05_manual_data\\compatibility_evidence.json": "ef544c8854353aa0ba575a2714659a90f4fa9ec5439a06aa0c59201014ab0f0e",
+    "data\\pc-builder-starter\\05_manual_data\\gpu_reference_rules.json": "0994d5d9dcf79c57e89225c6272a1f98ef6c7ac4a2e7d61d735182525aac8136",
+    "data\\pc-builder-starter\\05_manual_data\\relations\\benchmark_results.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "data\\pc-builder-starter\\05_manual_data\\relations\\cpu_motherboard_support.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "data\\pc-builder-starter\\05_manual_data\\relations\\motherboard_slots.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "data\\pc-builder-starter\\05_manual_data\\relations\\slot_resource_rules.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "data\\pc-builder-starter\\05_manual_data\\source_review_log.json": "95b7bd9e1c2cd41008a3b525d8aecb28da34e392abca8afe4ea59b80dd8d6793",
+    "data\\pc-builder-starter\\05_manual_data\\verified_corrections.json": "f9907784b5f124758ff415a0d878df5600c8d11a1a3796c3911e22a722df5fc8"
+  },
+  "summary": {
+    "total": 17,
+    "labelled_constraints": 15,
+    "correct": 15,
+    "false_accept": 0,
+    "false_reject": 0,
+    "unknown_on_labelled": 0,
+    "missing_or_error": 0,
+    "agreement_on_labelled": 1.0,
+    "decision_coverage": 1.0,
+    "accuracy_on_decided": 1.0,
+    "abstention_policy_cases": 2,
+    "abstention_policy_correct": 2,
+    "confusion_matrix": {
+      "pass": {
+        "pass": 11,
+        "fail": 0,
+        "unknown": 0,
+        "missing_check": 0,
+        "error": 0
+      },
+      "fail": {
+        "pass": 0,
+        "fail": 4,
+        "unknown": 0,
+        "missing_check": 0,
+        "error": 0
+      },
+      "unknown": {
+        "pass": 0,
+        "fail": 0,
+        "unknown": 2,
+        "missing_check": 0,
+        "error": 0
+      }
+    }
+  },
+  "by_check": {
+    "board_case_form": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "board_memory_capacity": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "cooler_height": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "cpu_ram_generation": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "cpu_socket": {
+      "total": 2,
+      "labelled_constraints": 2,
+      "correct": 2,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 1,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "cpu_support_bios": {
+      "total": 1,
+      "labelled_constraints": 0,
+      "correct": 0,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": null,
+      "decision_coverage": null,
+      "accuracy_on_decided": null,
+      "abstention_policy_cases": 1,
+      "abstention_policy_correct": 1,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 1,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "gpu_length": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 1,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "m2_interface_size": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "m2_slot_count": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "psu_case_form": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "psu_length": {
+      "total": 1,
+      "labelled_constraints": 1,
+      "correct": 1,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "psu_power_budget": {
+      "total": 1,
+      "labelled_constraints": 0,
+      "correct": 0,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": null,
+      "decision_coverage": null,
+      "accuracy_on_decided": null,
+      "abstention_policy_cases": 1,
+      "abstention_policy_correct": 1,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 1,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "ram_generation": {
+      "total": 2,
+      "labelled_constraints": 2,
+      "correct": 2,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 1,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    },
+    "ram_slot_count": {
+      "total": 2,
+      "labelled_constraints": 2,
+      "correct": 2,
+      "false_accept": 0,
+      "false_reject": 0,
+      "unknown_on_labelled": 0,
+      "missing_or_error": 0,
+      "agreement_on_labelled": 1.0,
+      "decision_coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "abstention_policy_cases": 0,
+      "abstention_policy_correct": 0,
+      "confusion_matrix": {
+        "pass": {
+          "pass": 1,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "fail": {
+          "pass": 0,
+          "fail": 1,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        },
+        "unknown": {
+          "pass": 0,
+          "fail": 0,
+          "unknown": 0,
+          "missing_check": 0,
+          "error": 0
+        }
+      }
+    }
+  },
+  "sources": {
+    "intel": {
+      "url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+      "facts": "i9-13900T: LGA1700; DDR4/DDR5 memory controller; 106W maximum turbo power at manufacturer limits. Does not establish motherboard BIOS support."
+    },
+    "asus": {
+      "url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+      "facts": "B760M-AYW WIFI D4: LGA1700, two DDR4 DIMM slots, maximum 64GB, mATX, two PCIe M.2 slots accepting 2280. CPU support list must be checked separately."
+    },
+    "msi": {
+      "url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+      "facts": "A320M PRO-VD PLUS: AM4, two DDR4 slots, mATX. Not an LGA1700 board."
+    },
+    "case": {
+      "url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+      "facts": "Meshify C FD-CA-MESH-C-BKO: supports ATX/mATX/ITX boards and ATX PSUs; cooler height 170mm, GPU length 315mm, PSU length 175mm in the stated configuration. Changed fan/radiator/cage layouts require separate checks."
+    },
+    "cooler": {
+      "url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+      "facts": "NH-D15 chromax.black current page lists AM4/LGA1700 and 168mm fan-installed height. Correct mounting kit and stock fan position assumed for nominal fit only. Catalog says 165mm; revision/fan position requires review."
+    },
+    "psu": {
+      "url": "https://www.corsair.com/us/en/p/psu/cp-9020200-na/rmx-series-rm850x-850-watt-80-plus-gold-fully-modular-atx-psu-cp-9020200-na",
+      "facts": "RM850x CP-9020200-NA: ATX, body length 160mm, 850W. Wattage alone does not establish full-system sufficiency or cable clearance."
+    },
+    "gpu": {
+      "url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+      "facts": "TUF-RTX4090-O24G-OG-GAMING length 325.9mm; exceeds Meshify C 315mm stock-layout limit. 850W is a manufacturer recommendation under stated configuration, not a universal minimum."
+    },
+    "ddr4": {
+      "url": "https://www.corsair.com/eu/en/p/memory/cmk64gx4m2g4000c18/vengeancea-lpx-64gb-2-x-32gb-ddr4-dram-4000mhz-c18-memory-kit-black-cmk64gx4m2g4000c18",
+      "review_basis": "Official product title and SKU in web search result; direct page fetch returned cache miss. Lower evidence depth than full-page sources; recheck before external validation.",
+      "facts": "CMK64GX4M2G4000C18: DDR4, 64GB, two 32GB modules. Generation/count/capacity fit does not establish QVL or advertised overclock speed."
+    },
+    "ddr5": {
+      "url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+      "facts": "CMH64GX5M4B6600C32: DDR5, four 16GB modules. Does not fit a two-slot DDR4 board."
+    },
+    "ssd": {
+      "url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+      "facts": "970 EVO Plus 1TB: M.2 2280, PCIe Gen3 x4 NVMe. Nominal interface/length compatibility only; boot firmware and lane sharing separate."
+    }
+  },
+  "cases": [
+    {
+      "id": "socket-match",
+      "title": "CPU กับบอร์ด socket ตรงกัน",
+      "parts": [
+        "cpu",
+        "board"
+      ],
+      "check": "cpu_socket",
+      "expected": "pass",
+      "sources": [
+        "intel",
+        "asus"
+      ],
+      "reason": "LGA1700 matches; this label covers socket only.",
+      "part_names": [
+        "Intel Core i9 13900T OEM/Tray",
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX"
+      ],
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "cpu_socket",
+          "status": "pass",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+          ],
+          "detail": "CPU and motherboard sockets must match",
+          "observed_values": [
+            "LGA1700",
+            "LGA1700"
+          ]
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "socket-mismatch",
+      "title": "CPU กับบอร์ด socket ไม่ตรงกัน",
+      "parts": [
+        "cpu",
+        "am4"
+      ],
+      "check": "cpu_socket",
+      "expected": "fail",
+      "sources": [
+        "intel",
+        "msi"
+      ],
+      "reason": "LGA1700 and AM4 are incompatible sockets.",
+      "part_names": [
+        "Intel Core i9 13900T OEM/Tray",
+        "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX"
+      ],
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "0122d16b-843c-4ab1-a189-d07d2d94dc33"
+      ],
+      "observed": "fail",
+      "engine_checks": [
+        {
+          "code": "cpu_socket",
+          "status": "fail",
+          "part_ids": [
+            "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+            "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+          ],
+          "detail": "CPU and motherboard sockets must match",
+          "observed_values": [
+            "LGA1700",
+            "AM4"
+          ]
+        }
+      ],
+      "whole_selection_status": "fail",
+      "agrees": true
+    },
+    {
+      "id": "ddr4-match",
+      "title": "RAM DDR4 กับบอร์ด DDR4",
+      "parts": [
+        "board",
+        "ddr4"
+      ],
+      "check": "ram_generation",
+      "expected": "pass",
+      "sources": [
+        "asus",
+        "ddr4"
+      ],
+      "reason": "Generation only; does not assert QVL or 4000MT/s operation.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "Corsair Vengeance LPX Black DDR4-4000 CL18 64GB (2x32GB)"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "02470f94-e037-4af6-8af7-f2d4ef71895f"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "ram_generation",
+          "status": "pass",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "02470f94-e037-4af6-8af7-f2d4ef71895f"
+          ],
+          "detail": "DDR generations must match",
+          "observed_values": [
+            "DDR4",
+            "DDR4"
+          ]
+        }
+      ],
+      "whole_selection_status": "pass",
+      "agrees": true
+    },
+    {
+      "id": "ddr5-mismatch",
+      "title": "RAM DDR5 กับบอร์ด DDR4",
+      "parts": [
+        "board",
+        "ddr5"
+      ],
+      "check": "ram_generation",
+      "expected": "fail",
+      "sources": [
+        "asus",
+        "ddr5"
+      ],
+      "reason": "DDR5 cannot be installed in DDR4 slots.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "0180965b-df72-41b5-a7db-0b0415f385ec"
+      ],
+      "observed": "fail",
+      "engine_checks": [
+        {
+          "code": "ram_generation",
+          "status": "fail",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "0180965b-df72-41b5-a7db-0b0415f385ec"
+          ],
+          "detail": "DDR generations must match",
+          "observed_values": [
+            "DDR5",
+            "DDR4"
+          ]
+        }
+      ],
+      "whole_selection_status": "fail",
+      "agrees": true
+    },
+    {
+      "id": "two-dimms",
+      "title": "RAM สองแผงกับบอร์ดสองช่อง",
+      "parts": [
+        "board",
+        "ddr4"
+      ],
+      "check": "ram_slot_count",
+      "expected": "pass",
+      "sources": [
+        "asus",
+        "ddr4"
+      ],
+      "reason": "Two modules, two slots; only count assessed.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "Corsair Vengeance LPX Black DDR4-4000 CL18 64GB (2x32GB)"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "02470f94-e037-4af6-8af7-f2d4ef71895f"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "ram_slot_count",
+          "status": "pass",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "02470f94-e037-4af6-8af7-f2d4ef71895f"
+          ],
+          "detail": "required=2; available=2",
+          "comparison": {
+            "required": 2,
+            "available": 2
+          }
+        }
+      ],
+      "whole_selection_status": "pass",
+      "agrees": true
+    },
+    {
+      "id": "four-dimms",
+      "title": "RAM สี่แผงเกินบอร์ดสองช่อง",
+      "parts": [
+        "board",
+        "ddr5"
+      ],
+      "check": "ram_slot_count",
+      "expected": "fail",
+      "sources": [
+        "asus",
+        "ddr5"
+      ],
+      "reason": "Four modules exceed two slots, independently of DDR mismatch.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "0180965b-df72-41b5-a7db-0b0415f385ec"
+      ],
+      "observed": "fail",
+      "engine_checks": [
+        {
+          "code": "ram_slot_count",
+          "status": "fail",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "0180965b-df72-41b5-a7db-0b0415f385ec"
+          ],
+          "detail": "required=4; available=2",
+          "comparison": {
+            "required": 4,
+            "available": 2
+          }
+        }
+      ],
+      "whole_selection_status": "fail",
+      "agrees": true
+    },
+    {
+      "id": "memory-capacity",
+      "title": "RAM 64GB ไม่เกินความจุบอร์ด",
+      "parts": [
+        "board",
+        "ddr4"
+      ],
+      "check": "board_memory_capacity",
+      "expected": "pass",
+      "sources": [
+        "asus",
+        "ddr4"
+      ],
+      "reason": "64GB equals listed maximum; capacity constraint only.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "Corsair Vengeance LPX Black DDR4-4000 CL18 64GB (2x32GB)"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "02470f94-e037-4af6-8af7-f2d4ef71895f"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "board_memory_capacity",
+          "status": "pass",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "02470f94-e037-4af6-8af7-f2d4ef71895f"
+          ],
+          "detail": "required=64; available=64",
+          "comparison": {
+            "required": 64,
+            "available": 64
+          }
+        }
+      ],
+      "whole_selection_status": "pass",
+      "agrees": true
+    },
+    {
+      "id": "cpu-ddr4",
+      "title": "ตัวควบคุมหน่วยความจำ CPU รองรับ DDR4",
+      "parts": [
+        "cpu",
+        "ddr4"
+      ],
+      "check": "cpu_ram_generation",
+      "expected": "pass",
+      "sources": [
+        "intel",
+        "ddr4"
+      ],
+      "reason": "DDR4 generation supported; advertised overclock speed not asserted.",
+      "part_names": [
+        "Intel Core i9 13900T OEM/Tray",
+        "Corsair Vengeance LPX Black DDR4-4000 CL18 64GB (2x32GB)"
+      ],
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "02470f94-e037-4af6-8af7-f2d4ef71895f"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "cpu_ram_generation",
+          "status": "pass",
+          "part_ids": [
+            "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "02470f94-e037-4af6-8af7-f2d4ef71895f"
+          ],
+          "detail": "CPU memory controller must support DDR generation",
+          "observed_values": [
+            [
+              "DDR4",
+              "DDR5"
+            ],
+            "DDR4"
+          ]
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "board-case",
+      "title": "บอร์ด mATX กับเคส Meshify C",
+      "parts": [
+        "board",
+        "case"
+      ],
+      "check": "board_case_form",
+      "expected": "pass",
+      "sources": [
+        "asus",
+        "case"
+      ],
+      "reason": "Case lists mATX support; form-factor check only.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "Fractal Design Meshify C ATX Mid Tower Black"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "0000caee-142c-48f6-99be-9c6f4dd18845"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "board_case_form",
+          "status": "pass",
+          "part_ids": [
+            "0000caee-142c-48f6-99be-9c6f4dd18845",
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277"
+          ],
+          "detail": "Case must explicitly support board form factor",
+          "observed_values": [
+            [
+              "ATX",
+              "MICRO_ATX",
+              "MINI_ITX"
+            ],
+            "MICRO_ATX"
+          ]
+        }
+      ],
+      "whole_selection_status": "pass",
+      "agrees": true
+    },
+    {
+      "id": "psu-form",
+      "title": "PSU ATX กับเคสที่รองรับ ATX",
+      "parts": [
+        "psu",
+        "case"
+      ],
+      "check": "psu_case_form",
+      "expected": "pass",
+      "sources": [
+        "psu",
+        "case"
+      ],
+      "reason": "ATX form factor accepted; cable bend clearance excluded.",
+      "part_names": [
+        "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "Fractal Design Meshify C ATX Mid Tower Black"
+      ],
+      "part_ids": [
+        "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "0000caee-142c-48f6-99be-9c6f4dd18845"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "psu_case_form",
+          "status": "pass",
+          "part_ids": [
+            "0000caee-142c-48f6-99be-9c6f4dd18845",
+            "c292ea59-42df-4e06-94bc-d0c04c4ad8ce"
+          ],
+          "detail": "PSU mounting form factor",
+          "observed_values": [
+            [
+              "ATX"
+            ],
+            "ATX"
+          ]
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "psu-length",
+      "title": "PSU ยาว 160mm ในพื้นที่ 175mm",
+      "parts": [
+        "psu",
+        "case"
+      ],
+      "check": "psu_length",
+      "expected": "pass",
+      "sources": [
+        "psu",
+        "case"
+      ],
+      "reason": "160 <= 175mm for stock cage configuration; cable routing separate.",
+      "part_names": [
+        "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "Fractal Design Meshify C ATX Mid Tower Black"
+      ],
+      "part_ids": [
+        "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "0000caee-142c-48f6-99be-9c6f4dd18845"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "psu_length",
+          "status": "pass",
+          "part_ids": [
+            "0000caee-142c-48f6-99be-9c6f4dd18845",
+            "c292ea59-42df-4e06-94bc-d0c04c4ad8ce"
+          ],
+          "detail": "required=160; available=175",
+          "comparison": {
+            "required": 160,
+            "available": 175
+          }
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "cooler-height",
+      "title": "ความสูง cooler ไม่เกินเคส",
+      "parts": [
+        "cooler",
+        "case"
+      ],
+      "check": "cooler_height",
+      "expected": "pass",
+      "sources": [
+        "cooler",
+        "case"
+      ],
+      "reason": "Current published 168 <= 170mm at standard fan position; lifting fan for RAM changes fit.",
+      "part_names": [
+        "Noctua NH-D15 chromax.black Air 165mm Black",
+        "Fractal Design Meshify C ATX Mid Tower Black"
+      ],
+      "part_ids": [
+        "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+        "0000caee-142c-48f6-99be-9c6f4dd18845"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "cooler_height",
+          "status": "pass",
+          "part_ids": [
+            "0000caee-142c-48f6-99be-9c6f4dd18845",
+            "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee"
+          ],
+          "detail": "required=165; available=170",
+          "comparison": {
+            "required": 165,
+            "available": 170
+          }
+        }
+      ],
+      "whole_selection_status": "pass",
+      "agrees": true
+    },
+    {
+      "id": "gpu-length",
+      "title": "การ์ดจอยาวเกินเคส",
+      "parts": [
+        "gpu",
+        "case"
+      ],
+      "check": "gpu_length",
+      "expected": "fail",
+      "sources": [
+        "gpu",
+        "case"
+      ],
+      "reason": "325.9 > 315mm under published stock-layout limit; modified fan layout not assessed.",
+      "part_names": [
+        "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+        "Fractal Design Meshify C ATX Mid Tower Black"
+      ],
+      "part_ids": [
+        "08690e09-bcad-4acd-99d9-72f0093db590",
+        "0000caee-142c-48f6-99be-9c6f4dd18845"
+      ],
+      "observed": "fail",
+      "engine_checks": [
+        {
+          "code": "gpu_length",
+          "status": "fail",
+          "part_ids": [
+            "0000caee-142c-48f6-99be-9c6f4dd18845",
+            "08690e09-bcad-4acd-99d9-72f0093db590"
+          ],
+          "detail": "required=326; available=315",
+          "comparison": {
+            "required": 326,
+            "available": 315
+          }
+        }
+      ],
+      "whole_selection_status": "fail",
+      "agrees": true
+    },
+    {
+      "id": "m2-count",
+      "title": "SSD M.2 หนึ่งตัวกับบอร์ดสองช่อง",
+      "parts": [
+        "board",
+        "ssd"
+      ],
+      "check": "m2_slot_count",
+      "expected": "pass",
+      "sources": [
+        "asus",
+        "ssd"
+      ],
+      "reason": "One M.2 drive, two listed M.2 slots; count only.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "m2_slot_count",
+          "status": "pass",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad"
+          ],
+          "detail": "required=1; available=2",
+          "comparison": {
+            "required": 1,
+            "available": 2
+          }
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "m2-fit",
+      "title": "SSD M.2 2280 PCIe กับช่องที่รองรับ",
+      "parts": [
+        "board",
+        "ssd"
+      ],
+      "check": "m2_interface_size",
+      "expected": "pass",
+      "sources": [
+        "asus",
+        "ssd"
+      ],
+      "reason": "Nominal length/interface match only; boot and lane-sharing excluded.",
+      "part_names": [
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM"
+      ],
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad"
+      ],
+      "observed": "pass",
+      "engine_checks": [
+        {
+          "code": "m2_interface_size",
+          "status": "pass",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad"
+          ],
+          "detail": "Interface/length assignment: [{'part_id': '0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad', 'slot_index': 0}]"
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "bios-unspecified",
+      "title": "ไม่ได้ระบุ BIOS ที่ติดตั้ง",
+      "parts": [
+        "cpu",
+        "board"
+      ],
+      "check": "cpu_support_bios",
+      "expected": "unknown",
+      "sources": [
+        "intel",
+        "asus"
+      ],
+      "reason": "No installed BIOS observation supplied. Abstention-policy case, not a physical compatibility label.",
+      "part_names": [
+        "Intel Core i9 13900T OEM/Tray",
+        "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX"
+      ],
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277"
+      ],
+      "observed": "unknown",
+      "engine_checks": [
+        {
+          "code": "cpu_support_bios",
+          "status": "unknown",
+          "part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+          ],
+          "detail": "Requires official CPU support and verified installed BIOS"
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "power-incomplete",
+      "title": "ยังไม่ได้เลือกอุปกรณ์ครบสำหรับตรวจไฟ",
+      "parts": [
+        "cpu",
+        "psu"
+      ],
+      "check": "psu_power_budget",
+      "expected": "unknown",
+      "sources": [
+        "intel",
+        "psu"
+      ],
+      "reason": "Incomplete build and load evidence cannot establish whole-system PSU sufficiency. Abstention policy only.",
+      "part_names": [
+        "Intel Core i9 13900T OEM/Tray",
+        "Corsair RM850x Black 850W Fully Modular 80+ Gold"
+      ],
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "c292ea59-42df-4e06-94bc-d0c04c4ad8ce"
+      ],
+      "observed": "unknown",
+      "engine_checks": [
+        {
+          "code": "psu_power_budget",
+          "status": "unknown",
+          "part_ids": [
+            "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "c292ea59-42df-4e06-94bc-d0c04c4ad8ce"
+          ],
+          "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+        }
+      ],
+      "whole_selection_status": "unknown",
+      "agrees": true
+    }
+  ],
+  "catalog_audit": [
+    {
+      "part": "cooler",
+      "field": "height_mm",
+      "reference_value": 168,
+      "source": "cooler",
+      "note": "Current manufacturer page differs from 165mm catalog. Do not silently correct during evaluation; investigate revision/fan placement. Both are below 170mm case limit.",
+      "catalog_value": 165,
+      "agrees": false
+    }
+  ],
+  "limitations": [
+    "Check-level labels only; pass does not label the whole build compatible.",
+    "Small purposive set, correlated cases and repeated parts; no population accuracy or confidence interval.",
+    "Some devices/sources already used in development; not a blinded external holdout.",
+    "Unknown-reference cases measure abstention policy, excluded from binary accuracy.",
+    "No physical assembly, thermal, electrical transient, BIOS boot or game/FPS validation.",
+    "No engine/catalog corrections made while evaluating. Source pages may change after review."
+  ]
+}
