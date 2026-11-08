@@ -4,6 +4,8 @@
 อ่าน cleaned catalog, หลักฐานผู้ผลิต, benchmark, โมเดล และ feed ราคา/สต็อกจากไฟล์ฝั่ง server
 ไม่รับสเปกหรือคะแนนที่ลูกค้ากำหนดเองมาทับข้อมูลหลัก
 
+ค่าเริ่มต้นใช้ [13_main_2020_2026](../data/pc-builder-starter/13_main_2020_2026/README_TH.md) จำนวน 2,852 รายการ ปี 2020–2026 เท่านั้น โดยเก็บ unknown แยกจาก pass/fail และระบุ review_status ข้อมูลอื่น 18,087 รายการเก็บใน `14_archive_others` ไม่รับ ID เหล่านั้นใน API ชุดหลัก
+
 ## เปิด HTTP สำหรับลองเชื่อมในเครื่อง
 
 ```powershell
@@ -25,6 +27,8 @@
 | GET | `/v1/categories` | หมวดที่เลือกได้ |
 | GET | `/v1/parts?category=cpu&limit=20&offset=0` | รายการ ID/ชื่อสินค้า/offer สำหรับหมวดนั้น |
 | GET | `/v1/workloads` | workload ID พร้อม version/backend/scene/OS และหน่วยคะแนน |
+| GET | `/v1/catalog-coverage?category=cpu&offset=0&limit=50` | ผลตรวจรายสินค้าด้วยคู่ตัวแทนจริง แบ่งหน้าได้สูงสุด 100 รายการ ไม่ใช่คะแนนความแม่นยำหรือการทดสอบทุกคู่ |
+| POST | `/v1/resolve` | รับ `selected_ids` คืน `parts` ที่ยังใช้งานได้และ `removed_ids` สำหรับกู้ชุดเดิม |
 | POST | `/v1/evaluate` | ตรวจชุดที่เลือก พร้อมกำลังไฟและงบที่ตรวจได้ |
 | POST | `/v1/recommend` | คัดตัวเลือกหมวดถัดไป ตรวจทุกชิ้นในชุดและเรียงคะแนน |
 
@@ -50,7 +54,7 @@ const response = await fetch(base + '/v1/recommend', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
-    selected_ids: ['0000caee-142c-48f6-99be-9c6f4dd18845'],
+    selected_ids: ['5619fdec-6575-4d2c-887e-70da440a40ac'],
     category: 'cpu',
     workload_id: workload.workload_id,
     include_unknown: true,

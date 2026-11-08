@@ -1,7 +1,7 @@
 {
-  "format_version": 1,
+  "format_version": 2,
   "checked_at": "2026-11-04",
-  "scope": "Manufacturer-reviewed core interface/mechanical specifications. Not certification of a complete build, thermal adequacy, electrical transients, QVL, BIOS installed, advertised overclock speed, or current retail availability. Unreviewed compatibility fields are removed from the active view.",
+  "scope": "Source catalog with exact reviewed field overrides. Partial checks and unknowns are allowed. No full-build certification.",
   "source_input_sha256": {
     "05_manual_data\\active_catalog_evidence.json": "29060933a212b34c01d09055ebe7a07c25236a7f6322dfa6281919a64f2a3770",
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
@@ -15,29 +15,22 @@
     "08_cleaned\\ssd\\parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0"
   },
   "archive_count": 20939,
-  "active_count": 32,
-  "excluded_count": 20907,
+  "active_count": 20817,
+  "excluded_count": 122,
   "active_by_category": {
-    "case": 1,
-    "cpu": 3,
-    "cpu_cooler": 2,
-    "gpu": 2,
-    "hdd": 11,
-    "motherboard": 3,
-    "psu": 7,
-    "ram": 2,
-    "ssd": 1
+    "case": 47,
+    "cpu": 172,
+    "cpu_cooler": 2243,
+    "gpu": 3361,
+    "hdd": 912,
+    "motherboard": 3688,
+    "psu": 3159,
+    "ram": 4803,
+    "ssd": 2432
   },
   "excluded_by_category": {
-    "case": 46,
-    "cpu": 169,
-    "cpu_cooler": 2241,
-    "gpu": 3359,
-    "hdd": 955,
-    "motherboard": 3685,
-    "psu": 3152,
-    "ram": 4801,
-    "ssd": 2499
+    "hdd": 54,
+    "ssd": 68
   },
   "reviewed_changes": [
     {
@@ -507,6 +500,30 @@
     "samsung970plus1tb": 1
   },
   "unmatched_rules": [],
-  "policy": "Default active dataset. Excluded means not verified to this policy, not physically incompatible or permanently unverifiable.",
-  "catalog_sha256": "07cea573761031992e46d2c838283c495ccf5a5da3683b92f8fc14477ee29aca"
+  "review_status_counts": {
+    "manufacturer_fields_reviewed": 32,
+    "source_catalog": 20785
+  },
+  "excluded_reasons": {
+    "storage_connection_not_supported_by_engine": 121,
+    "identity_conflicts_with_manufacturer_model": 1
+  },
+  "policy": "Restore usable source records; keep unknown constraints visible. Missing manual review or Blender scores alone never excludes a product.",
+  "assessment": {
+    "scope": "Per-product core probes against real catalog reference parts; partial results allowed. Not all pairs, accuracy or full-build certification.",
+    "active_count": 20817,
+    "evaluable_count": 20817,
+    "fully_evaluable_count": 15894,
+    "partial_count": 4923,
+    "checks_tested": 111764,
+    "unresolved_core_checks": 11433,
+    "limitations": [
+      "Installed BIOS and CPU support evidence",
+      "Whole-system maximum electrical load and GPU cables",
+      "Thermal capacity, RAM/cooler and cable clearance",
+      "CPU-dependent/shared lanes and exact slot placement",
+      "Prices, stock, overclock stability and real assembly"
+    ]
+  },
+  "catalog_sha256": "8c309d8554705dcaf4c96c3438bc13d0245358efb2dc2f7299170d2a5893395c"
 }

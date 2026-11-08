@@ -1,9 +1,9 @@
 {
   "format_version": 1,
   "counts": {
-    "cpu_motherboard_support": 0,
-    "motherboard_slots": 23629,
-    "slot_resource_rules": 0,
+    "cpu_motherboard_support": 2,
+    "motherboard_slots": 23633,
+    "slot_resource_rules": 3,
     "benchmark_results": 864
   },
   "input_sha256": {
@@ -29,9 +29,9 @@
     "08_cleaned\\sshd\\parts.json": "1f7231e405045b6b640de29fd4600774f5a118b1f3ec2d9b7dd8d1b1f5c431c2",
     "08_cleaned\\sshd\\schema.json": "518aae541dda49df4e183751baa1eba34b79ee3cd8696a178daaf6050712477c",
     "05_manual_data\\relations\\benchmark_results.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "05_manual_data\\relations\\cpu_motherboard_support.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "05_manual_data\\relations\\motherboard_slots.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-    "05_manual_data\\relations\\slot_resource_rules.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "05_manual_data\\relations\\cpu_motherboard_support.json": "600503c2b2d7d402ea2b6eea1e165171d5c3d361d02dd9c5a07b1796590c8277",
+    "05_manual_data\\relations\\motherboard_slots.json": "7a301d89d56d5f32d454a4a1c2f3bcd1bca549db117d6b72032f377ed204ad09",
+    "05_manual_data\\relations\\slot_resource_rules.json": "a312f9309b191c3fe42dc7d91006717b3fc02fdf05a7c135e002e18375069ef7",
     "10_ml/join_manifest.json": "c8428b5a4b84d11db97da20dbc2fd40774bb28edd8b7741392c375e15f0a51fd"
   }
 }

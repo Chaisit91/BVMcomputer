@@ -2,6 +2,8 @@
 
 หน้าเว็บทดสอบจัดสเปก: [วิธีเปิดและทดสอบ](docs/pc-builder-web_TH.md) — รัน `python scripts/pc_builder/server.py` แล้วเปิด http://127.0.0.1:8765
 
+ชุดใช้งานหลัก: [ปี 2020–2026 จำนวน 2,852 รายการ](data/pc-builder-starter/13_main_2020_2026/README_TH.md) · [ข้อมูลอื่น 18,087 รายการเก็บไว้แยก](data/pc-builder-starter/14_archive_others/README_TH.md)
+
 ความถูกต้องของ compatibility: [ผลเทียบเอกสารผู้ผลิตรายข้อ](docs/testing/compatibility_reference_results.md) · [ชุดอ้างอิงและที่มาของคำตอบ](data/compatibility-reference/cases.json) — ชุดนำร่อง ไม่ใช่ผลรับรองเครื่องทั้งชุด
 
 ตัวคัดอุปกรณ์จัดสเปค: [วิธีใช้และขอบเขต](docs/pc-builder_TH.md) · [เชื่อม Backend เดิม](docs/pc-builder-api_TH.md) · [ตัวอย่าง API จากข้อมูลจริง](docs/pc-builder-integration-demo.json)

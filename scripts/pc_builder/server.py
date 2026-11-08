@@ -42,6 +42,7 @@ def handler_for(service):
             parsed = urlsplit(self.path)
             try:
                 assets = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css'), '/examples.json': ('examples.json', 'application/json')}
+                assets.update({'/assets/'+c+'.svg':('assets/'+c+'.svg','image/svg+xml') for c in CATEGORIES})
                 if parsed.path in assets and not parsed.query:
                     name, mime = assets[parsed.path]
                     data = (WEB / name).read_bytes()
@@ -59,11 +60,19 @@ def handler_for(service):
                     body = dict(categories=sorted({p['category'] for p in service.catalog}))
                 elif parsed.path == '/v1/workloads' and not parsed.query:
                     body = dict(workloads=service.scorer.workloads())
+                elif parsed.path == '/v1/catalog-coverage':
+                    args=parse_qs(parsed.query,keep_blank_values=True)
+                    if set(args)-{'category','offset','limit'} or any(len(v)!=1 for v in args.values()):raise ValueError('Invalid coverage query')
+                    body=service.coverage(args.get('category',[None])[0],int(args.get('offset',['0'])[0]),int(args.get('limit',['50'])[0]))
                 elif parsed.path == '/v1/brands':
                     args = parse_qs(parsed.query, keep_blank_values=True)
                     if set(args) != {'category'} or len(args['category']) != 1:
                         raise ValueError('Expected one category parameter')
                     body = service.brands(args['category'][0])
+                elif parsed.path == '/v1/filters':
+                    args=parse_qs(parsed.query,keep_blank_values=True)
+                    if set(args)!={'category'} or len(args['category'])!=1:raise ValueError('Expected one category')
+                    body=service.filters(args['category'][0])
                 elif parsed.path == '/v1/validation' and not parsed.query:
                     report = ROOT.parents[1] / 'docs/testing/compatibility_reference_results.json'
                     if not report.exists():
@@ -71,9 +80,9 @@ def handler_for(service):
                     body = json.loads(report.read_text(encoding='utf-8'))
                 elif parsed.path == '/v1/parts':
                     args = parse_qs(parsed.query, keep_blank_values=True)
-                    if set(args) - {'category', 'offset', 'limit', 'q', 'brand'} or any(len(v) != 1 for v in args.values()):
+                    if set(args) - {'category', 'offset', 'limit', 'q', 'brand','filter_key','filter_value','sort'} or any(len(v) != 1 for v in args.values()):
                         raise ValueError('Unknown or repeated query parameters')
-                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]), args.get('q', [''])[0], args.get('brand', [None])[0])
+                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]), args.get('q', [''])[0], args.get('brand', [None])[0],args.get('filter_key',[None])[0],args.get('filter_value',[None])[0],args.get('sort',['default'])[0])
                 else:
                     self.send_json(404, dict(error='not_found')); return
                 self.send_json(200, body)

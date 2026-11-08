@@ -1,8 +1,7 @@
-"""Build the default, manufacturer-reviewed catalog; archive is never deleted.
+"""Build a usable source catalog with exact manufacturer-reviewed overrides.
 
-Only facts explicitly present in the reviewed registry reach the active engine.
-No fuzzy matches, name-derived specs, inheritance of unreviewed connector counts,
-or fabricated power limits. Missing field evidence stays missing.
+Missing optional facts stay unknown. Lack of manual review or benchmark scores
+alone must not hide usable hardware. Archive files remain unchanged.
 """
 import argparse
 from collections import Counter
@@ -17,15 +16,51 @@ ROOT = Path(__file__).resolve().parents[2] / 'data/pc-builder-starter'
 CATEGORIES = {'cpu','gpu','motherboard','ram','case','psu','cpu_cooler','ssd','hdd'}
 REQUIRED = {
  'cpu':['socket','specifications__memory__types','max_memory_gb'],
- 'motherboard':['socket','ram_type','memory_slot_count','max_memory_gb','form_factor'],
+ 'motherboard':['socket','ram_type','memory_slot_count','max_memory_gb','form_factor','supported_module_formats','m2_slots','storage_devices__sata_3_gb_s','storage_devices__sata_6_gb_s','power_connectors__main_power','power_connectors__cpu_power'],
  'ram':['ram_type','module_format','module_count','kit_capacity_gb'],
- 'case':['supported_motherboard_form_factors','supported_power_supply_form_factors','max_gpu_length_mm','max_cpu_cooler_height_mm','max_psu_length_mm'],
- 'cpu_cooler':['cpu_sockets','cooler_type','height_mm'],
- 'psu':['form_factor','length_mm','wattage_w','connectors__atx_24_pin','connectors__eps_8_pin'],
+ 'case':['supported_motherboard_form_factors','supported_power_supply_form_factors','max_gpu_length_mm','max_cpu_cooler_height_mm','max_psu_length_mm','expansion_slots','internal_3_5_bays'],
+ 'cpu_cooler':['cpu_sockets','cooler_type','height_mm','water_cooled'],
+ 'psu':['form_factor','length_mm','wattage_w','connectors__atx_24_pin','connectors__eps_8_pin','connectors__sata'],
  'gpu':['length_mm','total_slot_width','interface'],
  'ssd':['capacity_gb','form_factor','interface_family'],
  'hdd':['capacity_gb','form_factor','interface_family'],
 }
+# Admission needs useful category facts, not a verdict for every possible pair.
+MINIMUM = {
+ 'cpu':['socket','specifications__memory__types'],
+ 'motherboard':['socket','ram_type','memory_slot_count','form_factor'],
+ 'ram':['ram_type','module_format','module_count','kit_capacity_gb'],
+ 'case':['supported_motherboard_form_factors','supported_power_supply_form_factors','max_gpu_length_mm','max_cpu_cooler_height_mm'],
+ 'cpu_cooler':['cpu_sockets','water_cooled'],
+ 'psu':['form_factor','length_mm','wattage_w'],
+ 'gpu':['length_mm','total_slot_width'],
+ 'ssd':['capacity_gb','form_factor','interface_family'],
+ 'hdd':['capacity_gb','form_factor','interface_family'],
+}
+# Only runtime specs and provenance are copied; the full archive remains in 08_cleaned.
+RUNTIME_FIELDS=set('''part_id name category manufacturer identifiers__identifiers source_record source_commit manufacturer_url metadata__release_year
+compatibility_evidence socket specifications__memory__types max_memory_gb ram_type memory_slot_count form_factor
+supported_module_formats power_connectors__main_power power_connectors__cpu_power required_cpu_power_connectors
+cpu_power_8pin_sufficient pcie_slots m2_slots storage_devices__sata_3_gb_s storage_devices__sata_6_gb_s
+back_connect_connectors has_display_output module_format module_count kit_capacity_gb ecc registered height_mm
+supported_motherboard_form_factors supported_power_supply_form_factors max_gpu_length_mm max_cpu_cooler_height_mm
+max_psu_length_mm expansion_slots internal_2_5_bays internal_3_5_bays supports_rear_connecting_motherboard
+clearance_rules radiator_mounts cpu_sockets cooler_type water_cooled ram_clearance_unlimited ram_clearance_mm
+radiator_size_mm radiator_thickness_mm fan_thickness_mm length_mm thickness_mm total_slot_width interface
+interface_family capacity_gb power_connectors__pcie_6_pin power_connectors__pcie_8_pin power_connectors__pcie_12_vhpwr
+power_connectors__pcie_12_v_2x6 connectors__atx_24_pin connectors__eps_8_pin connectors__sata
+connectors__pcie_6_plus_2_pin connectors__pcie_12vhpwr connectors__pcie_12v_2x6 wattage_w rated_12v_power_w
+tdp_w max_power_w power_profile has_integrated_graphics'''.split())
+
+
+def missing_minimum(part):
+    return [f for f in MINIMUM[part['category']] if part.get(f) is None or part.get(f)=='' or part.get(f)==[]]
+
+
+def supported_storage(part):
+    form=str(part.get('form_factor',''))
+    if form.startswith('M.2'):return part.get('interface_family') in ('SATA','PCIE')
+    return part.get('interface_family')=='SATA' and form in ('2.5"','3.5"')
 
 
 def read(path): return json.loads(path.read_text(encoding='utf-8'))
@@ -80,34 +115,49 @@ def build(root):
                     fields[field]=copy.deepcopy(value)
                     evidence.append(dict(part_id=part['part_id'],expected_name=part['name'],field=field,value=value,
                         source_url=rule['source_url'],checked_at=document['checked_at'],note=rule['note']))
-            missing=[f for f in REQUIRED[category] if f not in fields or fields[f] is None or fields[f]==[]]
-            if conflict or missing or identity_conflict:
+            result={key:copy.deepcopy(value) for key,value in part.items() if key in RUNTIME_FIELDS and value is not None}
+            result.update(fields)
+            missing=missing_minimum(result)
+            unsupported=category in ('ssd','hdd') and not supported_storage(result)
+            if conflict or missing or identity_conflict or unsupported:
                 excluded.append(dict(part_id=part['part_id'],name=part['name'],category=category,
-                    reason='identity_conflicts_with_manufacturer_model' if identity_conflict else 'conflicting_reviewed_evidence' if conflict else 'essential_specs_not_manufacturer_reviewed',
-                    missing_reviewed_fields=missing,review_attempt=blocked.get(part['part_id'])))
+                    reason='identity_conflicts_with_manufacturer_model' if identity_conflict else 'conflicting_reviewed_evidence' if conflict else 'storage_connection_not_supported_by_engine' if unsupported else 'insufficient_category_specs',
+                    missing_fields=missing,review_attempt=blocked.get(part['part_id'])))
                 continue
-            # Identity is kept; all functional specs are rebuilt from reviewed facts.
-            result={key:copy.deepcopy(part[key]) for key in ('part_id','name','category','manufacturer','identifiers__identifiers','source_record','source_commit') if key in part}
-            result.update(fields);result['compatibility_evidence']=evidence
+            by_field={e['field']:e for e in part.get('compatibility_evidence',[])}
+            by_field.update({e['field']:e for e in evidence})
+            result['compatibility_evidence']=list(by_field.values())
             if category=='cpu_cooler' and any(r['key']=='noctua-d15-black' for r in observations):
                 result['archive_name']=result['name'];result['name']='Noctua NH-D15 chromax.black'
-            if category=='psu':
+            if category=='psu' and any(r['key'].startswith('rmx-') for r in observations):
                 result['archive_name']=result['name'];result['name']=f"Corsair RM{fields['wattage_w']}x (2021)"
-            result['review_scope']='manufacturer_reviewed_core_specs_only'
+            result['review_status']='manufacturer_fields_reviewed' if by_field else 'source_catalog'
+            result['review_scope']='Only fields listed in compatibility_evidence have additional manufacturer review; other values are from the cleaned source catalog'
             result['review_notes']=[r['note'] for r in observations]
-            result['quality_status']='reviewed_core_specs'
             for field,value in fields.items():
                 if part.get(field)!=value:changes.append(dict(part_id=part['part_id'],field=field,before=part.get(field),after=value))
             active.append(result)
             for rule in observations:matched_rules[rule['key']]+=1
     active.sort(key=lambda p:(p['category'],p['part_id']));excluded.sort(key=lambda p:(p['category'],p['part_id']))
-    summary=dict(format_version=1,checked_at=document['checked_at'],scope=document['scope'],source_input_sha256=inputs,
+    summary=dict(format_version=2,checked_at=document['checked_at'],scope='Source catalog with exact reviewed field overrides. Partial checks and unknowns are allowed. No full-build certification.',source_input_sha256=inputs,
         archive_count=len(active)+len(excluded),active_count=len(active),excluded_count=len(excluded),
         active_by_category=dict(sorted(Counter(p['category'] for p in active).items())),
         excluded_by_category=dict(sorted(Counter(p['category'] for p in excluded).items())),
         reviewed_changes=changes,matched_rules=dict(matched_rules),
         unmatched_rules=[r['key'] for r in rules if r['key'] not in matched_rules],
-        policy='Default active dataset. Excluded means not verified to this policy, not physically incompatible or permanently unverifiable.')
+        review_status_counts=dict(Counter(p['review_status'] for p in active)),
+        excluded_reasons=dict(Counter(p['reason'] for p in excluded)),
+        policy='Restore usable source records; keep unknown constraints visible. Missing manual review or Blender scores alone never excludes a product.')
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'pc_builder'))
+    from assessment import assess
+    if {p['category'] for p in active}!=CATEGORIES:
+        raise ValueError('Active catalog must have evaluable products in every supported category')
+    coverage=assess(active)
+    if coverage['evaluable_count']!=len(active):
+        bad=[p for p in coverage['parts'] if not p['evaluable']]
+        raise ValueError('Active catalog has no useful checks for products: '+json.dumps(bad))
+    summary['assessment']={k:v for k,v in coverage.items() if k!='parts'}
     return active,excluded,summary
 
 

@@ -36,7 +36,7 @@ class ServiceTests(unittest.TestCase):
         path.write_text(json.dumps([dict(cohort='cpu|4.5.0|CPU|scene|Windows|script', scene_label='monster',
                                         hardware_id='cpu:model', part_ids=['cpu'], target_median=123, n_measurements=10)]), encoding='utf-8')
         (self.root / '05_manual_data').mkdir()
-        self.service = BuilderService(self.root)
+        self.service = BuilderService(self.root, catalog_policy='archive')
 
     def test_api01_whole_selection_measured_context_and_pagination(self):
         workload = self.service.scorer.workloads()[0]['workload_id']
@@ -83,9 +83,9 @@ class ServiceTests(unittest.TestCase):
             path.write_text('part_id,shop_sku,price_thb,stock_quantity,observed_at,source_url\n'
                             f'cpu,sku,2000,1,{observed.isoformat()},https://supplier.example/item\n', encoding='utf-8')
         write(now - timedelta(days=8))
-        self.assertEqual(BuilderService(self.root).health()['offers_count'], 0)
+        self.assertEqual(BuilderService(self.root, catalog_policy='archive').health()['offers_count'], 0)
         write(now - timedelta(minutes=1))
-        service = BuilderService(self.root)
+        service = BuilderService(self.root, catalog_policy='archive')
         self.assertEqual(service.request('recommend', dict(category='cpu', budget_thb=1000))['candidate_count'], 0)
         self.assertEqual(service.request('recommend', dict(category='cpu', budget_thb=3000, in_stock_only=True))['candidate_count'], 1)
 
@@ -127,7 +127,7 @@ class RealScorerTests(unittest.TestCase):
             import catboost
         except ImportError:
             raise unittest.SkipTest('Install requirements-ml.txt for inference tests')
-        cls.service = BuilderService(ROOT, model_dir)
+        cls.service = BuilderService(ROOT, model_dir, catalog_policy='archive')
 
     def test_api08_artifact_split_integrity_and_real_predictions(self):
         meta = self.service.scorer.metadata

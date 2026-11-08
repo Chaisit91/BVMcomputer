@@ -2,15 +2,33 @@
   "health": {
     "status": "ok",
     "api_version": "v1",
-    "catalog_count": 20939,
+    "catalog_count": 2852,
     "model_enabled": true,
     "offers_count": 0,
-    "evidence_fields": 6,
+    "evidence_fields": 56,
+    "catalog_policy": "release_year_2020_2026",
+    "archive_count": 20939,
+    "excluded_count": 18087,
+    "evaluable_count": 2852,
+    "core_checks_tested": 15386,
+    "partial_count": 1063,
+    "review_status_counts": {
+      "source_catalog": 2845,
+      "manufacturer_fields_reviewed": 7
+    },
+    "year_range": [
+      2020,
+      2026
+    ],
+    "archived_by_reason": {
+      "unknown_release_year": 17710,
+      "outside_2020_2026": 377
+    },
     "relation_counts": {
       "cpu_motherboard_support": 0,
-      "motherboard_slots": 23629,
+      "motherboard_slots": 4091,
       "slot_resource_rules": 0,
-      "benchmark_results": 864
+      "benchmark_results": 750
     }
   },
   "coverage": [
@@ -26,9 +44,9 @@
         "unit": "samples_per_minute",
         "higher_is_better": true
       },
-      "scored_parts": 143,
-      "measured_parts": 62,
-      "predicted_parts": 81
+      "scored_parts": 126,
+      "measured_parts": 54,
+      "predicted_parts": 72
     },
     {
       "workload": {
@@ -42,9 +60,9 @@
         "unit": "samples_per_minute",
         "higher_is_better": true
       },
-      "scored_parts": 929,
-      "measured_parts": 103,
-      "predicted_parts": 826
+      "scored_parts": 173,
+      "measured_parts": 23,
+      "predicted_parts": 150
     }
   ],
   "examples": [
@@ -53,43 +71,52 @@
       "path": "/v1/recommend",
       "request": {
         "selected_ids": [
-          "0000caee-142c-48f6-99be-9c6f4dd18845",
-          "004a6e95-434c-4d19-aea4-9af4d726c217"
+          "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+          "0a55c5e5-9b5b-4193-ba37-1301473175a7"
         ],
         "category": "cpu",
         "workload_id": "556848e8d2a8643c",
-        "limit": 3,
-        "budget_thb": 40000
+        "limit": 3
       },
       "response": {
         "api_version": "v1",
         "selection": {
-          "status": "unknown",
+          "status": "fail",
           "checks": [
             {
               "code": "psu_case_form",
-              "status": "pass",
+              "status": "fail",
               "part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217"
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
               ],
-              "detail": "PSU mounting form factor"
+              "detail": "PSU mounting form factor",
+              "observed_values": [
+                [
+                  "ATX"
+                ],
+                "SFX"
+              ]
             },
             {
               "code": "psu_length",
-              "status": "pass",
+              "status": "unknown",
               "part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217"
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
               ],
-              "detail": "required=140; available=175"
+              "detail": "required=100; available=None",
+              "comparison": {
+                "required": 100,
+                "available": null
+              }
             },
             {
               "code": "psu_power_budget",
               "status": "unknown",
               "part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217"
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
               ],
               "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
             }
@@ -97,7 +124,7 @@
           "power": {
             "known_max_load_w": 0,
             "missing_load_part_ids": [
-              "0000caee-142c-48f6-99be-9c6f4dd18845"
+              "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d"
             ],
             "headroom_fraction": 0.25,
             "psu_wattage_w": 1000,
@@ -116,278 +143,19 @@
           "scope": "checked constraints only; not a complete-build certification"
         },
         "budget": {
-          "status": "unknown",
+          "status": "not_requested",
           "known_total_thb": 0,
           "missing_price_part_ids": [
-            "0000caee-142c-48f6-99be-9c6f4dd18845",
-            "004a6e95-434c-4d19-aea4-9af4d726c217"
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "0a55c5e5-9b5b-4193-ba37-1301473175a7"
           ],
-          "budget_thb": 40000,
-          "remaining_from_known_prices_thb": 40000,
+          "budget_thb": null,
+          "remaining_from_known_prices_thb": null,
           "scope": "Selected parts only; excludes missing categories and unpriced items"
         },
-        "candidate_count": 172,
+        "candidate_count": 0,
         "offset": 0,
-        "candidates": [
-          {
-            "part_id": "cf33502b-5930-4faa-b387-835d0c65efc1",
-            "name": "AMD Ryzen 9 9950X3D",
-            "category": "cpu",
-            "performance_score": 175.56178784811465,
-            "status": "unknown",
-            "checks": [
-              {
-                "code": "display_path",
-                "status": "unknown",
-                "part_ids": [
-                  "cf33502b-5930-4faa-b387-835d0c65efc1"
-                ],
-                "detail": "Requires CPU integrated graphics and motherboard display output, or select a discrete GPU"
-              },
-              {
-                "code": "psu_case_form",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "PSU mounting form factor"
-              },
-              {
-                "code": "psu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "required=140; available=175"
-              },
-              {
-                "code": "psu_power_budget",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "cf33502b-5930-4faa-b387-835d0c65efc1"
-                ],
-                "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
-              }
-            ],
-            "power": {
-              "known_max_load_w": 0,
-              "missing_load_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "cf33502b-5930-4faa-b387-835d0c65efc1"
-              ],
-              "headroom_fraction": 0.25,
-              "psu_wattage_w": 1000,
-              "assumptions": [
-                "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
-                "Only listed loads counted; include fans and accessories in supplied maximum loads"
-              ]
-            },
-            "evidence": [],
-            "missing_categories": [
-              "cpu_cooler",
-              "motherboard",
-              "ram"
-            ],
-            "scope": "checked constraints only; not a complete-build certification",
-            "score_detail": {
-              "score": 175.56178784811465,
-              "source": "measured",
-              "hardware_id": "cpu:amdryzen99950x3d",
-              "unit": "samples_per_minute",
-              "n_measurements": 456,
-              "source_url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
-            },
-            "offer": null,
-            "budget": {
-              "status": "unknown",
-              "known_total_thb": 0,
-              "missing_price_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217",
-                "cf33502b-5930-4faa-b387-835d0c65efc1"
-              ],
-              "budget_thb": 40000,
-              "remaining_from_known_prices_thb": 40000,
-              "scope": "Selected parts only; excludes missing categories and unpriced items"
-            }
-          },
-          {
-            "part_id": "ee2ac384-a2d9-4324-88af-d4765e604bcf",
-            "name": "AMD Ryzen 9 9950X",
-            "category": "cpu",
-            "performance_score": 164.97463138137934,
-            "status": "unknown",
-            "checks": [
-              {
-                "code": "display_path",
-                "status": "unknown",
-                "part_ids": [
-                  "ee2ac384-a2d9-4324-88af-d4765e604bcf"
-                ],
-                "detail": "Requires CPU integrated graphics and motherboard display output, or select a discrete GPU"
-              },
-              {
-                "code": "psu_case_form",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "PSU mounting form factor"
-              },
-              {
-                "code": "psu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "required=140; available=175"
-              },
-              {
-                "code": "psu_power_budget",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "ee2ac384-a2d9-4324-88af-d4765e604bcf"
-                ],
-                "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
-              }
-            ],
-            "power": {
-              "known_max_load_w": 0,
-              "missing_load_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "ee2ac384-a2d9-4324-88af-d4765e604bcf"
-              ],
-              "headroom_fraction": 0.25,
-              "psu_wattage_w": 1000,
-              "assumptions": [
-                "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
-                "Only listed loads counted; include fans and accessories in supplied maximum loads"
-              ]
-            },
-            "evidence": [],
-            "missing_categories": [
-              "cpu_cooler",
-              "motherboard",
-              "ram"
-            ],
-            "scope": "checked constraints only; not a complete-build certification",
-            "score_detail": {
-              "score": 164.97463138137934,
-              "source": "measured",
-              "hardware_id": "cpu:amdryzen99950x",
-              "unit": "samples_per_minute",
-              "n_measurements": 134,
-              "source_url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
-            },
-            "offer": null,
-            "budget": {
-              "status": "unknown",
-              "known_total_thb": 0,
-              "missing_price_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217",
-                "ee2ac384-a2d9-4324-88af-d4765e604bcf"
-              ],
-              "budget_thb": 40000,
-              "remaining_from_known_prices_thb": 40000,
-              "scope": "Selected parts only; excludes missing categories and unpriced items"
-            }
-          },
-          {
-            "part_id": "48e1de64-e4a3-484b-8de6-edc06c83df06",
-            "name": "AMD EPYC 4564P",
-            "category": "cpu",
-            "performance_score": 149.9638738427604,
-            "status": "unknown",
-            "checks": [
-              {
-                "code": "display_path",
-                "status": "unknown",
-                "part_ids": [
-                  "48e1de64-e4a3-484b-8de6-edc06c83df06"
-                ],
-                "detail": "Requires CPU integrated graphics and motherboard display output, or select a discrete GPU"
-              },
-              {
-                "code": "psu_case_form",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "PSU mounting form factor"
-              },
-              {
-                "code": "psu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "required=140; available=175"
-              },
-              {
-                "code": "psu_power_budget",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "48e1de64-e4a3-484b-8de6-edc06c83df06"
-                ],
-                "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
-              }
-            ],
-            "power": {
-              "known_max_load_w": 0,
-              "missing_load_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "48e1de64-e4a3-484b-8de6-edc06c83df06"
-              ],
-              "headroom_fraction": 0.25,
-              "psu_wattage_w": 1000,
-              "assumptions": [
-                "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
-                "Only listed loads counted; include fans and accessories in supplied maximum loads"
-              ]
-            },
-            "evidence": [],
-            "missing_categories": [
-              "cpu_cooler",
-              "motherboard",
-              "ram"
-            ],
-            "scope": "checked constraints only; not a complete-build certification",
-            "score_detail": {
-              "score": 149.9638738427604,
-              "source": "predicted",
-              "hardware_id": "cpu:amdepyc4564p",
-              "unit": "samples_per_minute",
-              "model": "CatBoost pooled seed42",
-              "limitation": "Exploratory estimate; no calibrated uncertainty interval"
-            },
-            "offer": null,
-            "budget": {
-              "status": "unknown",
-              "known_total_thb": 0,
-              "missing_price_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217",
-                "48e1de64-e4a3-484b-8de6-edc06c83df06"
-              ],
-              "budget_thb": 40000,
-              "remaining_from_known_prices_thb": 40000,
-              "scope": "Selected parts only; excludes missing categories and unpriced items"
-            }
-          }
-        ],
+        "candidates": [],
         "ranking_context": {
           "workload_id": "556848e8d2a8643c",
           "cohort": "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
@@ -408,43 +176,52 @@
       "path": "/v1/recommend",
       "request": {
         "selected_ids": [
-          "0000caee-142c-48f6-99be-9c6f4dd18845",
-          "004a6e95-434c-4d19-aea4-9af4d726c217"
+          "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+          "0a55c5e5-9b5b-4193-ba37-1301473175a7"
         ],
         "category": "gpu",
         "workload_id": "afec28cffd755743",
-        "limit": 3,
-        "budget_thb": 40000
+        "limit": 3
       },
       "response": {
         "api_version": "v1",
         "selection": {
-          "status": "unknown",
+          "status": "fail",
           "checks": [
             {
               "code": "psu_case_form",
-              "status": "pass",
+              "status": "fail",
               "part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217"
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
               ],
-              "detail": "PSU mounting form factor"
+              "detail": "PSU mounting form factor",
+              "observed_values": [
+                [
+                  "ATX"
+                ],
+                "SFX"
+              ]
             },
             {
               "code": "psu_length",
-              "status": "pass",
+              "status": "unknown",
               "part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217"
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
               ],
-              "detail": "required=140; available=175"
+              "detail": "required=100; available=None",
+              "comparison": {
+                "required": 100,
+                "available": null
+              }
             },
             {
               "code": "psu_power_budget",
               "status": "unknown",
               "part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217"
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
               ],
               "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
             }
@@ -452,7 +229,7 @@
           "power": {
             "known_max_load_w": 0,
             "missing_load_part_ids": [
-              "0000caee-142c-48f6-99be-9c6f4dd18845"
+              "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d"
             ],
             "headroom_fraction": 0.25,
             "psu_wattage_w": 1000,
@@ -471,392 +248,19 @@
           "scope": "checked constraints only; not a complete-build certification"
         },
         "budget": {
-          "status": "unknown",
+          "status": "not_requested",
           "known_total_thb": 0,
           "missing_price_part_ids": [
-            "0000caee-142c-48f6-99be-9c6f4dd18845",
-            "004a6e95-434c-4d19-aea4-9af4d726c217"
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "0a55c5e5-9b5b-4193-ba37-1301473175a7"
           ],
-          "budget_thb": 40000,
-          "remaining_from_known_prices_thb": 40000,
+          "budget_thb": null,
+          "remaining_from_known_prices_thb": null,
           "scope": "Selected parts only; excludes missing categories and unpriced items"
         },
-        "candidate_count": 2601,
+        "candidate_count": 0,
         "offset": 0,
-        "candidates": [
-          {
-            "part_id": "0f19eb6a-59be-46b5-9d32-5473acf029c5",
-            "name": "Asus ROG STRIX LC GAMING GeForce RTX 4090 24GB GDDR6X Black / Silver",
-            "category": "gpu",
-            "performance_score": 2288.8601794588494,
-            "status": "unknown",
-            "checks": [
-              {
-                "code": "gpu_12vhpwr",
-                "status": "pass",
-                "part_ids": [
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-                ],
-                "detail": "required=1; available=1"
-              },
-              {
-                "code": "gpu_6_8_pin",
-                "status": "pass",
-                "part_ids": [
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-                ],
-                "detail": "required=0; available=6"
-              },
-              {
-                "code": "gpu_clearance",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-                ],
-                "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
-              },
-              {
-                "code": "gpu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-                ],
-                "detail": "required=293; available=315"
-              },
-              {
-                "code": "gpu_slots",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-                ],
-                "detail": "required=3; available=7"
-              },
-              {
-                "code": "psu_case_form",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "PSU mounting form factor"
-              },
-              {
-                "code": "psu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "required=140; available=175"
-              },
-              {
-                "code": "psu_power_budget",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-                ],
-                "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
-              }
-            ],
-            "power": {
-              "known_max_load_w": 0,
-              "missing_load_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-              ],
-              "headroom_fraction": 0.25,
-              "psu_wattage_w": 1000,
-              "assumptions": [
-                "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
-                "Only listed loads counted; include fans and accessories in supplied maximum loads"
-              ]
-            },
-            "evidence": [],
-            "missing_categories": [
-              "cpu",
-              "cpu_cooler",
-              "motherboard",
-              "ram"
-            ],
-            "scope": "checked constraints only; not a complete-build certification",
-            "score_detail": {
-              "score": 2288.8601794588494,
-              "source": "predicted",
-              "hardware_id": "gpu:geforcertx4090",
-              "unit": "samples_per_minute",
-              "model": "CatBoost pooled seed42",
-              "limitation": "Exploratory estimate; no calibrated uncertainty interval"
-            },
-            "offer": null,
-            "budget": {
-              "status": "unknown",
-              "known_total_thb": 0,
-              "missing_price_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217",
-                "0f19eb6a-59be-46b5-9d32-5473acf029c5"
-              ],
-              "budget_thb": 40000,
-              "remaining_from_known_prices_thb": 40000,
-              "scope": "Selected parts only; excludes missing categories and unpriced items"
-            }
-          },
-          {
-            "part_id": "27dcf29e-ab2f-4721-bc16-708dc5bb360e",
-            "name": "Asus ROG Matrix Platinum GeForce RTX 4090 24GB GDDR6X",
-            "category": "gpu",
-            "performance_score": 2288.8601794588494,
-            "status": "unknown",
-            "checks": [
-              {
-                "code": "gpu_12vhpwr",
-                "status": "pass",
-                "part_ids": [
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-                ],
-                "detail": "required=1; available=1"
-              },
-              {
-                "code": "gpu_6_8_pin",
-                "status": "pass",
-                "part_ids": [
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-                ],
-                "detail": "required=0; available=6"
-              },
-              {
-                "code": "gpu_clearance",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-                ],
-                "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
-              },
-              {
-                "code": "gpu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-                ],
-                "detail": "required=286; available=315"
-              },
-              {
-                "code": "gpu_slots",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-                ],
-                "detail": "required=2.5; available=7"
-              },
-              {
-                "code": "psu_case_form",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "PSU mounting form factor"
-              },
-              {
-                "code": "psu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "required=140; available=175"
-              },
-              {
-                "code": "psu_power_budget",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-                ],
-                "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
-              }
-            ],
-            "power": {
-              "known_max_load_w": 0,
-              "missing_load_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-              ],
-              "headroom_fraction": 0.25,
-              "psu_wattage_w": 1000,
-              "assumptions": [
-                "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
-                "Only listed loads counted; include fans and accessories in supplied maximum loads"
-              ]
-            },
-            "evidence": [],
-            "missing_categories": [
-              "cpu",
-              "cpu_cooler",
-              "motherboard",
-              "ram"
-            ],
-            "scope": "checked constraints only; not a complete-build certification",
-            "score_detail": {
-              "score": 2288.8601794588494,
-              "source": "predicted",
-              "hardware_id": "gpu:geforcertx4090",
-              "unit": "samples_per_minute",
-              "model": "CatBoost pooled seed42",
-              "limitation": "Exploratory estimate; no calibrated uncertainty interval"
-            },
-            "offer": null,
-            "budget": {
-              "status": "unknown",
-              "known_total_thb": 0,
-              "missing_price_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217",
-                "27dcf29e-ab2f-4721-bc16-708dc5bb360e"
-              ],
-              "budget_thb": 40000,
-              "remaining_from_known_prices_thb": 40000,
-              "scope": "Selected parts only; excludes missing categories and unpriced items"
-            }
-          },
-          {
-            "part_id": "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99",
-            "name": "Colorful iGame Neptune OC-V GeForce RTX 4090 24GB GDDR6X Silver",
-            "category": "gpu",
-            "performance_score": 2288.8601794588494,
-            "status": "unknown",
-            "checks": [
-              {
-                "code": "gpu_12vhpwr",
-                "status": "pass",
-                "part_ids": [
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-                ],
-                "detail": "required=1; available=1"
-              },
-              {
-                "code": "gpu_6_8_pin",
-                "status": "pass",
-                "part_ids": [
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-                ],
-                "detail": "required=0; available=6"
-              },
-              {
-                "code": "gpu_clearance",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-                ],
-                "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
-              },
-              {
-                "code": "gpu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-                ],
-                "detail": "required=254; available=315"
-              },
-              {
-                "code": "gpu_slots",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-                ],
-                "detail": "required=2; available=7"
-              },
-              {
-                "code": "psu_case_form",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "PSU mounting form factor"
-              },
-              {
-                "code": "psu_length",
-                "status": "pass",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217"
-                ],
-                "detail": "required=140; available=175"
-              },
-              {
-                "code": "psu_power_budget",
-                "status": "unknown",
-                "part_ids": [
-                  "0000caee-142c-48f6-99be-9c6f4dd18845",
-                  "004a6e95-434c-4d19-aea4-9af4d726c217",
-                  "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-                ],
-                "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
-              }
-            ],
-            "power": {
-              "known_max_load_w": 0,
-              "missing_load_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-              ],
-              "headroom_fraction": 0.25,
-              "psu_wattage_w": 1000,
-              "assumptions": [
-                "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
-                "Only listed loads counted; include fans and accessories in supplied maximum loads"
-              ]
-            },
-            "evidence": [],
-            "missing_categories": [
-              "cpu",
-              "cpu_cooler",
-              "motherboard",
-              "ram"
-            ],
-            "scope": "checked constraints only; not a complete-build certification",
-            "score_detail": {
-              "score": 2288.8601794588494,
-              "source": "predicted",
-              "hardware_id": "gpu:geforcertx4090",
-              "unit": "samples_per_minute",
-              "model": "CatBoost pooled seed42",
-              "limitation": "Exploratory estimate; no calibrated uncertainty interval"
-            },
-            "offer": null,
-            "budget": {
-              "status": "unknown",
-              "known_total_thb": 0,
-              "missing_price_part_ids": [
-                "0000caee-142c-48f6-99be-9c6f4dd18845",
-                "004a6e95-434c-4d19-aea4-9af4d726c217",
-                "2e0ca1c8-7759-463e-b9ab-c64d30bbdc99"
-              ],
-              "budget_thb": 40000,
-              "remaining_from_known_prices_thb": 40000,
-              "scope": "Selected parts only; excludes missing categories and unpriced items"
-            }
-          }
-        ],
+        "candidates": [],
         "ranking_context": {
           "workload_id": "afec28cffd755743",
           "cohort": "gpu|4.5.0|CUDA|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",

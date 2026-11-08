@@ -23,7 +23,7 @@ class HTTPContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory(); cls.root = Path(cls.temp.name); write_root(cls.root)
-        cls.service = BuilderService(cls.root)
+        cls.service = BuilderService(cls.root, catalog_policy='archive')
         cls.server = ThreadingHTTPServer(('127.0.0.1', 0), handler_for(cls.service))
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True); cls.thread.start()
 
@@ -140,7 +140,7 @@ class FeedSemanticsTests(unittest.TestCase):
         class Clock(datetime):
             @classmethod
             def now(cls, tz=None):return fixed if tz else fixed.replace(tzinfo=None)
-        with patch('service.datetime', Clock):return BuilderService(self.root)
+        with patch('service.datetime', Clock):return BuilderService(self.root, catalog_policy='archive')
 
     def test_feed01_exact_seven_day_boundary(self):
         for age, expected in [(timedelta(days=7), 1), (timedelta(days=7, microseconds=1), 0)]:
@@ -192,7 +192,7 @@ class SubprocessAdapterTests(unittest.TestCase):
     def test_subprocess03_cli_real_ids_and_json_file(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / 'response.json'
-            result = self.run_script('cli.py', ['--category', 'motherboard', '--selected', '01c38047-7ff9-4c99-9e81-402b8aa3bb58',
+            result = self.run_script('cli.py', ['--category', 'motherboard', '--selected', '4dcfffec-423b-4052-8aca-db6c0f84bb43',
                 '--without-model', '--limit', '1', '--output', str(output)])
             self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
             self.assertGreater(json.loads(output.read_text(encoding='utf-8'))['candidate_count'], 0)

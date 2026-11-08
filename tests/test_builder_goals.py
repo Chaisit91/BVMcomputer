@@ -19,7 +19,7 @@ class GoalWorkflows(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory(); cls.root = Path(cls.temp.name)
-        cls.rows = write_root(cls.root); cls.service = BuilderService(cls.root)
+        cls.rows = write_root(cls.root); cls.service = BuilderService(cls.root, catalog_policy='archive')
 
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
@@ -57,7 +57,7 @@ class GoalWorkflows(unittest.TestCase):
             rows = catalog(); base = next(r for r in rows if r['category'] == 'gpu')
             rows += [dict(base, part_id='fast', name='Fast'), dict(base, part_id='too-long', name='Too long', length_mm=350)]
             root = Path(temp); write_root(root, rows, gpu_scores={'gpu': 200, 'fast': 240, 'too-long': 999})
-            service = BuilderService(root)
+            service = BuilderService(root, catalog_policy='archive')
             request = dict(category='gpu', selected_ids=['case', 'psu'], workload_id='fixture-render')
             response = service.request('recommend', request)
             self.observe(request, response, dict(candidate_ids=['fast', 'gpu'], excluded='too-long'))
@@ -70,7 +70,7 @@ class GoalWorkflows(unittest.TestCase):
             rows = catalog(); base = next(r for r in rows if r['category'] == 'gpu')
             rows.append(dict(base, part_id='fast', name='Fast'))
             root = Path(temp); write_root(root, rows, gpu_scores={'gpu': 200, 'fast': 240})
-            service = BuilderService(root)
+            service = BuilderService(root, catalog_policy='archive')
             request = dict(category='gpu', selected_ids=list(PRICES), budget_thb=30000, workload_id='fixture-render')
             response = service.request('recommend', request)
             self.observe(request, response, dict(fast_total_thb=28000, remaining_thb=2000))

@@ -8,7 +8,9 @@ from engine import CATEGORIES, evaluate, recommend, number
 from evidence import apply_evidence
 from scoring import Scorer
 from relation_tables import assemble, apply_support
-from active_catalog import load_active
+from catalog_years import load_main
+from assessment import assess
+from presentation import FIELDS, specs, validate as validate_presentation, matches as matches_spec, ordered
 
 
 class BuilderService:
@@ -16,10 +18,11 @@ class BuilderService:
         self.root = root
         self.catalog = [p for c in sorted(CATEGORIES) for p in json.loads((root / '08_cleaned' / c / 'parts.json').read_text(encoding='utf-8'))]
         self.archive_count=len(self.catalog);self.catalog_policy='archive';self.catalog_review=None
+        source_catalog=self.catalog
         if catalog_policy not in ('active','archive'):
             raise ValueError('Invalid catalog policy')
-        if catalog_policy=='active' and (root/'05_manual_data/active_catalog_evidence.json').exists():
-            self.catalog,self.catalog_review=load_active(root);self.catalog_policy='manufacturer_reviewed_core_specs'
+        if catalog_policy=='active':
+            self.catalog,self.catalog_review=load_main(root);self.catalog_policy='release_year_2020_2026'
         evidence_path = evidence_path or root / '05_manual_data/compatibility_evidence.json'
         if evidence_path.exists():
             evidence=json.loads(evidence_path.read_text(encoding='utf-8'))
@@ -27,13 +30,25 @@ class BuilderService:
                 active_ids={p['part_id'] for p in self.catalog}
                 evidence=dict(evidence,entries=[e for e in evidence['entries'] if e['part_id'] in active_ids])
             self.catalog = apply_evidence(self.catalog, evidence)
-        self.tables = assemble(root, self.catalog)
+        # Validate manual references against the preserved source catalog first;
+        # a valid relation can refer to a part intentionally outside the main years.
+        self.tables = assemble(root, source_catalog if self.catalog_review else self.catalog)
+        if self.catalog_review:
+            active_ids={p['part_id'] for p in self.catalog}
+            self.tables['cpu_motherboard_support']=[r for r in self.tables['cpu_motherboard_support'] if {r['cpu_id'],r['motherboard_id']}<=active_ids]
+            for name in ('motherboard_slots','slot_resource_rules'):
+                self.tables[name]=[r for r in self.tables[name] if r['motherboard_id'] in active_ids]
+            self.tables['benchmark_results']=[dict(r,part_ids=[pid for pid in r['part_ids'] if pid in active_ids]) for r in self.tables['benchmark_results'] if any(pid in active_ids for pid in r['part_ids'])]
         self.catalog = apply_support(self.catalog, self.tables['cpu_motherboard_support'])
         self.index = {p['part_id']: p for p in self.catalog}
         for row in self.tables['motherboard_slots']:
             self.index[row['motherboard_id']].setdefault('slot_layout', []).append(row)
         for row in self.tables['slot_resource_rules']:
             self.index[row['motherboard_id']].setdefault('slot_resource_rules', []).append(row)
+        self.catalog_assessment = assess(self.catalog) if self.catalog_review else None
+        self.assessment_index={p['part_id']:p for p in self.catalog_assessment['parts']} if self.catalog_assessment else {}
+        if self.catalog_assessment and self.catalog_assessment['evaluable_count'] != len(self.catalog):
+            raise ValueError('Active catalog contains products with no useful core evaluation')
         self.scorer = Scorer(root, model_dir, self.tables['benchmark_results'])
         self.score_cache = {}
         self.offers = {}
@@ -66,7 +81,21 @@ class BuilderService:
                     evidence_fields=sum(len(p.get('compatibility_evidence', [])) for p in self.catalog),
                     catalog_policy=self.catalog_policy,archive_count=self.archive_count,
                     excluded_count=self.archive_count-len(self.catalog),
+                    evaluable_count=self.catalog_assessment['evaluable_count'] if self.catalog_assessment else None,
+                    core_checks_tested=self.catalog_assessment['checks_tested'] if self.catalog_assessment else None,
+                    partial_count=self.catalog_assessment['partial_count'] if self.catalog_assessment else None,
+                    review_status_counts=self.catalog_review.get('review_status_counts') if self.catalog_review else None,
+                    year_range=[self.catalog_review['year_min'],self.catalog_review['year_max']] if self.catalog_review else None,
+                    archived_by_reason=self.catalog_review.get('archived_by_reason') if self.catalog_review else None,
                     relation_counts={k: len(v) for k, v in self.tables.items()})
+
+    def coverage(self,category=None,offset=0,limit=50):
+        if category is not None and (not isinstance(category,str) or category not in CATEGORIES):raise ValueError('Invalid category')
+        if type(offset) is not int or offset<0 or type(limit) is not int or not 1<=limit<=100:raise ValueError('Invalid coverage page')
+        if self.catalog_assessment is None:return dict(error='archive_not_reviewed')
+        rows=[p for p in self.catalog_assessment['parts'] if category is None or p['category']==category]
+        return dict({k:v for k,v in self.catalog_assessment.items() if k!='parts'},
+                    parts=rows[offset:offset+limit],offset=offset,limit=limit,total_parts=len(rows),category=category)
 
     def resolve(self,payload):
         if not isinstance(payload,dict) or set(payload)!={'selected_ids'}:
@@ -94,16 +123,33 @@ class BuilderService:
         return dict(category=category, brands=[dict(key=key, name=names.most_common(1)[0][0], count=sum(names.values()))
                     for key, names in sorted(groups.items())])
 
-    def parts(self, category, offset=0, limit=20, q='', brand=None):
+    def filters(self, category):
+        if not isinstance(category,str) or category not in CATEGORIES:raise ValueError('Invalid category')
+        rows=[p for p in self.catalog if p['category']==category]
+        filters=[]
+        for key,label in FIELDS[category]:
+            values={str(v) for p in rows for v in (p.get(key) if isinstance(p.get(key),list) else [p.get(key)]) if v is not None}
+            if len(values)>1:filters.append(dict(key=key,label=label,values=sorted(values)))
+        return dict(filters=filters)
+
+    def parts(self, category, offset=0, limit=20, q='', brand=None, filter_key=None, filter_value=None, sort='default'):
         if not isinstance(category, str) or category not in CATEGORIES or type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError('Invalid category, offset or limit (1..100)')
         if not isinstance(q, str) or len(q) > 200:
             raise ValueError('Search query must be a string up to 200 characters')
         if brand is not None and (not isinstance(brand, str) or len(brand) > 200):
             raise ValueError('Invalid brand')
+        validate_presentation(category,filter_key,filter_value,sort)
         rows = [p for p in self.catalog if p['category'] == category and q.casefold() in p['name'].casefold()
-                and (brand is None or self.brand_key(p) == brand.casefold())]
+                and (brand is None or self.brand_key(p) == brand.casefold()) and matches_spec(p,filter_key,filter_value)]
+        rows=ordered(rows,sort,self.offers)
+        assessments=self.assessment_index
         return dict(total=len(rows), offset=offset, parts=[dict(part_id=p['part_id'], name=p['name'], category=category, brand=p.get('manufacturer'),
+                                                               evaluable_rules=assessments.get(p['part_id'],{}).get('evaluated_rules',[]),
+                                                               specs=specs(p),
+                                                               review_status=p.get('review_status','source_catalog'),
+                                                               release_year=p.get('metadata__release_year'),
+                                                               pending_rules=sorted({r['code'] for r in assessments.get(p['part_id'],{}).get('issues',[])}),
                                                                offer=self.offers.get(p['part_id'])) for p in rows[offset:offset + limit]])
 
     def request(self, action, payload):
@@ -111,7 +157,7 @@ class BuilderService:
             raise ValueError('Expected JSON object and evaluate/recommend action')
         allowed = {'selected_ids', 'installed_bios', 'budget_thb', 'build_options'}
         if action == 'recommend':
-            allowed |= {'category', 'workload_id', 'include_unknown', 'replace_part_id', 'limit', 'offset', 'in_stock_only', 'brand', 'q'}
+            allowed |= {'category', 'workload_id', 'include_unknown', 'replace_part_id', 'limit', 'offset', 'in_stock_only', 'brand', 'q','filter_key','filter_value','sort'}
         if set(payload) - allowed:
             raise ValueError('Unknown request fields; component specs/evidence/scores are server-side only')
         ids = payload.get('selected_ids', [])
@@ -141,6 +187,8 @@ class BuilderService:
         category = payload.get('category')
         if not isinstance(category, str) or category not in CATEGORIES:
             raise ValueError('Invalid recommendation category')
+        filter_key,filter_value,sort=payload.get('filter_key'),payload.get('filter_value'),payload.get('sort','default')
+        validate_presentation(category,filter_key,filter_value,sort)
         brand, query = payload.get('brand'), payload.get('q', '')
         if (brand is not None and (not isinstance(brand, str) or len(brand) > 200)) or not isinstance(query, str) or len(query) > 200:
             raise ValueError('Invalid brand or search query')
@@ -172,9 +220,13 @@ class BuilderService:
         filtered = []
         for row in rows:
             part = self.index[row['part_id']]
+            if not matches_spec(part,filter_key,filter_value):continue
             if (brand is not None and self.brand_key(part) != brand.casefold()) or query.casefold() not in row['name'].casefold():
                 continue
             row['brand'] = part.get('manufacturer')
+            row['specs'] = specs(part)
+            row['review_status']=part.get('review_status','source_catalog')
+            row['release_year']=part.get('metadata__release_year')
             row['score_detail'] = scores.get(row['part_id'], dict(score=None, source='unscored', reason='No comparable measurement or in-domain prediction'))
             row['performance_score'] = row['score_detail']['score']
             row['offer'] = self.offers.get(row['part_id'])
@@ -184,6 +236,7 @@ class BuilderService:
             if payload.get('in_stock_only') and (not row['offer'] or row['offer']['stock_quantity'] <= 0):
                 continue
             filtered.append(row)
+        filtered=ordered(filtered,sort,self.offers)
         response.update(candidate_count=len(filtered), offset=offset, candidates=filtered[offset:offset + limit],
                         ranking_context=self.scorer.context(workload) if workload else None,
                         ranking_basis='Comparable workload score; measured preferred per hardware, guarded ML only for supported Blender contexts' if workload else 'No workload; unscored stable ID order',

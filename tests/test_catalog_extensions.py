@@ -157,7 +157,7 @@ class RelationTests(unittest.TestCase):
                      n_measurements=5, part_ids=[pid], source_url='https://manufacturer.example/benchmark', checked_at='2026-10-28', note='Fixture')
                 for pid, score in [('slow', 20), ('fast', 4)]]
         self.write('benchmark_results', rows)
-        service = BuilderService(self.root)
+        service = BuilderService(self.root, catalog_policy='archive')
         result = service.request('recommend', dict(category='ssd', workload_id='latency'))
         self.assertEqual([r['part_id'] for r in result['candidates']], ['fast', 'slow'])
         self.assertEqual([r['performance_score'] for r in result['candidates']], [4, 20])

@@ -29,8 +29,11 @@ const context=vm.createContext({console,URL,URLSearchParams,Map,Date,Number,Prom
     else if(u.pathname==='/v1/workloads') data={workloads:[]};
     else if(u.pathname==='/examples.json') data=[];
     else if(u.pathname==='/v1/brands') data={brands:[{key:'amd',name:'AMD',count:13},{key:'intel',name:'Intel',count:1}]};
+    else if(u.pathname==='/v1/filters') data={filters:[{key:'socket',label:'Socket',values:['AM5','LGA1700']}]};
     else if(u.pathname==='/v1/parts') {const start=Number(u.searchParams.get('offset'));data={total:13,parts:products.slice(start,start+12)};}
+    else if(u.pathname==='/v1/recommend') {const body=JSON.parse(options.body);data={candidate_count:13,candidates:products.slice(body.offset,body.offset+body.limit).map(p=>({...p,status:'unknown',checks:[]})),selection:{status:'unknown',checks:[],missing_categories:['motherboard']},budget:{missing_price_part_ids:['cpu-0'],known_total_thb:0,status:'unknown'}};}
     else if(u.pathname==='/v1/evaluate') data={selection:{status:'unknown',checks:[],missing_categories:['motherboard']},budget:{missing_price_part_ids:['cpu-0'],known_total_thb:0,status:'unknown'}};
+    else if(u.pathname==='/v1/resolve') {const ids=JSON.parse(options.body).selected_ids;data={parts:products.filter(p=>ids.includes(p.part_id)).map(({part_id,name,category})=>({part_id,name,category})),removed_ids:ids.filter(id=>!products.some(p=>p.part_id===id))};}
     else throw Error('Unexpected request '+url);
     return {ok:true,json:async()=>data};
   }
@@ -40,7 +43,7 @@ async function idle(){for(let i=0;i<100;i++){await new Promise(resolve=>setImmed
 async function route(hash){context.location.hash=hash;listeners.hashchange();await idle();}
 (async()=>{
   vm.runInContext(fs.readFileSync(path.join(root,'web/pc-builder/app.js'),'utf8'),context);
-  await idle();assert.equal(state('step'),'categories');assert.equal(elements.get('category-grid').children.length,2);
+  await idle();assert.equal(state('step'),'models','open with products immediately');assert.equal(elements.get('parts').children.length,12);
   const coolerCheck={code:'cooler_socket',status:'fail',observed_values:[['LGA1150','LGA1200'],'AM5'],part_ids:['cooler','cpu']};
   const boardCheck={...coolerCheck,code:'cooler_board_socket',part_ids:['cooler','board']};
   const grouped=state('groupChecks('+JSON.stringify([coolerCheck,boardCheck])+')');
@@ -60,23 +63,45 @@ async function route(hash){context.location.hash=hash;listeners.hashchange();awa
   await route('#/models/cpu?brand=amd&page=2');assert.equal(elements.get('parts').children.length,1);assert.equal(state('offset'),12);
   assert(calls.some(c=>c.url.includes('brand=amd')&&c.url.includes('offset=12')));
   await state('task(()=>choose({part_id:"cpu-0",name:"AMD Model 0",category:"cpu"}))');await idle();
+  assert.equal(state('mode'),'recommend','compatibility filter is automatic after first selection');
+  assert.equal(calls.at(-1).url,'/v1/recommend');
+  assert.deepEqual(JSON.parse(calls.at(-1).options.body).selected_ids,['cpu-0']);
+  assert.equal(JSON.parse(calls.at(-1).options.body).include_unknown,true,'unknown is retained without pretending it passed');
   assert.equal(elements.get('result').scrollCount||0,0,'adding must not jump away from shopping');
   assert.equal(elements.get('notice').hidden,false,'adding gives visible feedback');
   assert.equal(elements.get('category-nav').children.length,2,'category switching stays available on model page');
-  state('openCategory("gpu")');assert.equal(context.location.hash,'#/brands/gpu');listeners.hashchange();await idle();
+  state('openCategory("gpu")');assert.equal(context.location.hash,'#/models/gpu');listeners.hashchange();await idle();
   state('openCategory("cpu")');assert(context.location.hash.includes('page=2'),'returning to a category restores browsing page');listeners.hashchange();await idle();
   assert.equal(state('selected.length'),1);
   elements.get('brand-select').value='intel';elements.get('brand-select').onchange();listeners.hashchange();await idle();
   assert.equal(state('brand'),'intel','brand can change directly on model page');
   elements.get('reset-filters').onclick();listeners.hashchange();await idle();
   assert.equal(state('brand'),null);
-  const lastParts=calls.filter(c=>c.url.startsWith('/v1/parts')).at(-1);
-  assert.equal(new URL(lastParts.url,'http://localhost').searchParams.has('brand'),false,'all-brands must omit filter, not send brand=null');
+  const lastRecommendation=JSON.parse(calls.filter(c=>c.url==='/v1/recommend').at(-1).options.body);
+  assert.equal(Object.hasOwn(lastRecommendation,'brand'),false,'all-brands must omit filter, not send brand=null');
+  await route('#/models/cpu?filter_key=socket&filter_value=AM5&sort=name_desc');
+  assert.equal(state('specKey'),'socket');assert.equal(elements.get('sort').value,'name_desc');
+  const filteredBody=JSON.parse(calls.filter(c=>c.url==='/v1/recommend').at(-1).options.body);
+  assert.equal(filteredBody.filter_value,'AM5');assert.equal(filteredBody.sort,'name_desc');
+  elements.get('reset-filters').onclick();listeners.hashchange();await idle();assert.equal(state('specKey'),null);
   elements.get('clear').onclick();await idle();assert.equal(state('selected.length'),0);
   elements.get('undo').onclick();await idle();assert.equal(state('selected.length'),1,'clear can be undone');
   state('selected=[]');await state('task(restoreDraft)');await idle();assert.equal(state('selected.length'),1,'saved build survives refresh');
-  await route('#/brands/gpu');assert.equal(state('selected.length'),1,'changing category must retain build');
-  await route('#/models/cpu?brand=amd&page=2');assert.equal(state('selected.length'),1,'back navigation must retain build');
+  state('localStorage.setItem(draftKey,JSON.stringify({selected:[{part_id:"cpu-0",name:"old",category:"cpu"},{part_id:"removed",name:"old GPU",category:"gpu"}]}))');
+  await state('task(restoreDraft)');await idle();assert.equal(state('selected.length'),1,'excluded item must not erase remaining saved build');
+  assert.equal(state('selected[0].name'),'AMD Model 0','restored names come from server');
+  await route('#/models/gpu?mode=catalog');assert.equal(state('mode'),'recommend','old catalog URLs also enable filtering');
+  assert.equal(JSON.parse(calls.at(-1).options.body).category,'gpu','changing category filters against current build');
+  elements.get('catalog').onclick();listeners.hashchange();await idle();assert.equal(state('mode'),'catalog','unfiltered browsing is an explicit test override');
+  assert(context.location.hash.includes('show_all=1'));assert(calls.at(-1).url.startsWith('/v1/parts'));
+  elements.get('recommend').onclick();listeners.hashchange();await idle();assert.equal(calls.at(-1).url,'/v1/recommend');
+  await state('task(()=>choose({part_id:"gpu-selected",name:"GPU Selected",category:"gpu"}))');await idle();
+  assert.deepEqual(JSON.parse(calls.at(-1).options.body).selected_ids,['cpu-0','gpu-selected']);
+  elements.get('selected').children[0].children[1].children[1].onclick();await idle();
+  assert.deepEqual(JSON.parse(calls.at(-1).options.body).selected_ids,['gpu-selected'],'removing a selected part reruns filtering with the remaining build');
+  elements.get('clear').onclick();await idle();assert(calls.at(-1).url.startsWith('/v1/parts'),'clearing the build restores the full catalog');
+  await route('#/brands/gpu');assert.equal(state('selected.length'),0,'changing category keeps the cleared build');
+  await route('#/models/cpu?brand=amd&page=2');assert.equal(state('selected.length'),0,'back navigation does not resurrect removed parts');
   assert.equal(elements.get('error').hidden,true);
-  console.log('PASS: direct category switching, page memory, brand change, all-brand filters, no jump on add, undo, draft restore, pagination');
+  console.log('PASS: automatic compatibility filtering, unknown handling, removal/clear refresh, explicit test override, category switching, page memory, brand/spec filters, undo, draft restore, pagination');
 })().catch(error=>{console.error(error);process.exitCode=1;});

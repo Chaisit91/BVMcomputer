@@ -11,16 +11,16 @@ def main():
     repo = Path(__file__).resolve().parents[2]
     root = repo / 'data/pc-builder-starter'
     service = BuilderService(root, root / '10_ml/scorer')
-    case_id = '0000caee-142c-48f6-99be-9c6f4dd18845'
+    case_id = next(p['part_id'] for p in service.catalog if p['category']=='case')
     psu = next(p for p in service.catalog if p['category'] == 'psu' and p.get('wattage_w', 0) >= 750)
     examples = []
     coverage = []
     for category in ('cpu', 'gpu'):
         workload = next(w for w in service.scorer.workloads() if w['kind'] == category)
         request = dict(selected_ids=[case_id, psu['part_id']], category=category,
-                       workload_id=workload['workload_id'], limit=3, budget_thb=40000)
+                       workload_id=workload['workload_id'], limit=3)
         response = service.request('recommend', request)
-        scores = service.scorer.score(category, workload['workload_id'])
+        scores = {pid:row for pid,row in service.scorer.score(category, workload['workload_id']).items() if pid in service.index}
         coverage.append(dict(workload=workload, scored_parts=len(scores),
                              measured_parts=sum(r['source'] == 'measured' for r in scores.values()),
                              predicted_parts=sum(r['source'] == 'predicted' for r in scores.values())))

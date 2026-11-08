@@ -117,10 +117,11 @@ class RealRecommendationAcceptance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.service = BuilderService(ROOT, ROOT / '10_ml/scorer')
+        cls.case=next(p for p in cls.service.catalog if p['category']=='case')
 
     def test_real01_all_nine_categories_filter_against_real_case(self):
         """คัดทุกหมวดจาก catalog จริง ตรวจทุก candidate ว่าไม่มี fail และ GPU ไม่เกินความยาวเคส"""
-        case = self.service.index['0000caee-142c-48f6-99be-9c6f4dd18845']
+        case = self.case
         observations = {}
         from engine import CATEGORIES
         for category in sorted(CATEGORIES):
@@ -141,7 +142,7 @@ class RealRecommendationAcceptance(unittest.TestCase):
         observations = {}
         for category in ('cpu', 'gpu'):
             workload = next(w for w in self.service.scorer.workloads() if w['kind'] == category)
-            result = self.service.request('recommend', dict(category=category, selected_ids=['0000caee-142c-48f6-99be-9c6f4dd18845'], workload_id=workload['workload_id'], limit=100))
+            result = self.service.request('recommend', dict(category=category, selected_ids=[self.case['part_id']], workload_id=workload['workload_id'], limit=100))
             scores = [r['performance_score'] for r in result['candidates'] if r['performance_score'] is not None]
             self.assertEqual(scores, sorted(scores, reverse=True))
             self.assertTrue(all(math.isfinite(v) and v >= 0 for v in scores))

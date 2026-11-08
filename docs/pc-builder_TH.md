@@ -3,11 +3,11 @@
 มี Python/JSON และ local HTTP API สำหรับลองเชื่อม Backend เดิม โดยไม่แก้หน้าเว็บ
 ดู [วิธีเชื่อมและ request/response](pc-builder-api_TH.md) และ [ผลจากข้อมูลจริง](pc-builder-integration-demo.json)
 CLI และ HTTP ใช้ service ตัวเดียวกัน จึงโหลดหลักฐานผู้ผลิต/โมเดล/ราคาแบบเดียวกัน
-รับ `part_id` จาก `08_cleaned` โดยไม่แก้ข้อมูลต้นฉบับ
+รับ `part_id` จาก [ชุดหลักปี 2020–2026](../data/pc-builder-starter/13_main_2020_2026/README_TH.md) โดยไม่แก้ข้อมูลต้นฉบับ `08_cleaned` ส่วนปีอื่น/ไม่ทราบปีเก็บใน `14_archive_others`
 
 ```powershell
 .tmp/python/python.exe -B scripts/pc_builder/demo.py
-.tmp/python/python.exe -B scripts/pc_builder/cli.py --selected 01c38047-7ff9-4c99-9e81-402b8aa3bb58 0000caee-142c-48f6-99be-9c6f4dd18845 --category motherboard --limit 5
+.tmp/python/python.exe -B scripts/pc_builder/cli.py --selected 4dcfffec-423b-4052-8aca-db6c0f84bb43 5619fdec-6575-4d2c-887e-70da440a40ac --category motherboard --limit 5
 .tmp/python/python.exe -B -m unittest discover -s tests -p test_pc_builder.py -v
 ```
 

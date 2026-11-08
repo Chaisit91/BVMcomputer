@@ -24,7 +24,7 @@ class CatalogBrowsingTests(unittest.TestCase):
         rows.extend([second, third])
         root = Path(self.temp.name)
         write_root(root, rows=rows)
-        self.service = BuilderService(root)
+        self.service = BuilderService(root, catalog_policy='archive')
 
     def test_brands_group_case_and_whitespace_without_using_product_name(self):
         brands = self.service.brands('cpu')['brands']

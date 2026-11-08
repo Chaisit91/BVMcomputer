@@ -1,0 +1,323 @@
+{
+  "scope": "Only essential_specs_not_manufacturer_reviewed exclusions; presence is not validity, accuracy, eligibility or full compatibility",
+  "total": 20907,
+  "original_required_present": 16497,
+  "original_has_blank": 4410,
+  "blank_definition": "Absent key, null, empty string or empty list; 0 and false are present. Some empty values are legitimate or not applicable.",
+  "exclusion_reasons": {
+    "essential_specs_not_manufacturer_reviewed": 20907,
+    "no_measured_render_context": 1,
+    "identity_conflicts_with_manufacturer_model": 1
+  },
+  "categories": [
+    {
+      "category": "cpu",
+      "count": 169,
+      "original_required_present": 169,
+      "original_has_blank": 0,
+      "fields": [
+        {
+          "field": "socket",
+          "original_blank": 0,
+          "missing_review": 169
+        },
+        {
+          "field": "specifications__memory__types",
+          "original_blank": 0,
+          "missing_review": 169
+        },
+        {
+          "field": "max_memory_gb",
+          "original_blank": 0,
+          "missing_review": 169
+        }
+      ]
+    },
+    {
+      "category": "gpu",
+      "count": 3359,
+      "original_required_present": 3355,
+      "original_has_blank": 4,
+      "fields": [
+        {
+          "field": "length_mm",
+          "original_blank": 0,
+          "missing_review": 3359
+        },
+        {
+          "field": "total_slot_width",
+          "original_blank": 0,
+          "missing_review": 3359
+        },
+        {
+          "field": "interface",
+          "original_blank": 4,
+          "missing_review": 3359
+        }
+      ]
+    },
+    {
+      "category": "motherboard",
+      "count": 3686,
+      "original_required_present": 0,
+      "original_has_blank": 3686,
+      "fields": [
+        {
+          "field": "socket",
+          "original_blank": 0,
+          "missing_review": 3685
+        },
+        {
+          "field": "ram_type",
+          "original_blank": 0,
+          "missing_review": 3685
+        },
+        {
+          "field": "memory_slot_count",
+          "original_blank": 0,
+          "missing_review": 3685
+        },
+        {
+          "field": "max_memory_gb",
+          "original_blank": 0,
+          "missing_review": 3685
+        },
+        {
+          "field": "form_factor",
+          "original_blank": 0,
+          "missing_review": 3685
+        },
+        {
+          "field": "supported_module_formats",
+          "original_blank": 3686,
+          "missing_review": 3685
+        },
+        {
+          "field": "m2_slots",
+          "original_blank": 724,
+          "missing_review": 3686
+        },
+        {
+          "field": "storage_devices__sata_3_gb_s",
+          "original_blank": 128,
+          "missing_review": 3685
+        },
+        {
+          "field": "storage_devices__sata_6_gb_s",
+          "original_blank": 0,
+          "missing_review": 3685
+        },
+        {
+          "field": "power_connectors__main_power",
+          "original_blank": 3110,
+          "missing_review": 3685
+        },
+        {
+          "field": "power_connectors__cpu_power",
+          "original_blank": 3110,
+          "missing_review": 3685
+        }
+      ],
+      "empty_m2_list_count": 724
+    },
+    {
+      "category": "ram",
+      "count": 4801,
+      "original_required_present": 4801,
+      "original_has_blank": 0,
+      "fields": [
+        {
+          "field": "ram_type",
+          "original_blank": 0,
+          "missing_review": 4801
+        },
+        {
+          "field": "module_format",
+          "original_blank": 0,
+          "missing_review": 4801
+        },
+        {
+          "field": "module_count",
+          "original_blank": 0,
+          "missing_review": 4801
+        },
+        {
+          "field": "kit_capacity_gb",
+          "original_blank": 0,
+          "missing_review": 4801
+        }
+      ]
+    },
+    {
+      "category": "psu",
+      "count": 3152,
+      "original_required_present": 3151,
+      "original_has_blank": 1,
+      "fields": [
+        {
+          "field": "form_factor",
+          "original_blank": 0,
+          "missing_review": 3152
+        },
+        {
+          "field": "length_mm",
+          "original_blank": 0,
+          "missing_review": 3152
+        },
+        {
+          "field": "wattage_w",
+          "original_blank": 0,
+          "missing_review": 3152
+        },
+        {
+          "field": "connectors__atx_24_pin",
+          "original_blank": 1,
+          "missing_review": 3152
+        },
+        {
+          "field": "connectors__eps_8_pin",
+          "original_blank": 1,
+          "missing_review": 3152
+        },
+        {
+          "field": "connectors__sata",
+          "original_blank": 1,
+          "missing_review": 3152
+        }
+      ]
+    },
+    {
+      "category": "case",
+      "count": 46,
+      "original_required_present": 20,
+      "original_has_blank": 26,
+      "fields": [
+        {
+          "field": "supported_motherboard_form_factors",
+          "original_blank": 0,
+          "missing_review": 46
+        },
+        {
+          "field": "supported_power_supply_form_factors",
+          "original_blank": 0,
+          "missing_review": 46
+        },
+        {
+          "field": "max_gpu_length_mm",
+          "original_blank": 0,
+          "missing_review": 46
+        },
+        {
+          "field": "max_cpu_cooler_height_mm",
+          "original_blank": 0,
+          "missing_review": 46
+        },
+        {
+          "field": "max_psu_length_mm",
+          "original_blank": 26,
+          "missing_review": 46
+        },
+        {
+          "field": "expansion_slots",
+          "original_blank": 5,
+          "missing_review": 46
+        },
+        {
+          "field": "internal_3_5_bays",
+          "original_blank": 5,
+          "missing_review": 46
+        }
+      ]
+    },
+    {
+      "category": "cpu_cooler",
+      "count": 2241,
+      "original_required_present": 1560,
+      "original_has_blank": 681,
+      "fields": [
+        {
+          "field": "cpu_sockets",
+          "original_blank": 0,
+          "missing_review": 2241
+        },
+        {
+          "field": "cooler_type",
+          "original_blank": 0,
+          "missing_review": 2241
+        },
+        {
+          "field": "height_mm",
+          "original_blank": 681,
+          "missing_review": 2241
+        },
+        {
+          "field": "water_cooled",
+          "original_blank": 0,
+          "missing_review": 2241
+        }
+      ],
+      "blank_height_liquid_count": 681
+    },
+    {
+      "category": "ssd",
+      "count": 2499,
+      "original_required_present": 2491,
+      "original_has_blank": 8,
+      "fields": [
+        {
+          "field": "capacity_gb",
+          "original_blank": 0,
+          "missing_review": 2499
+        },
+        {
+          "field": "form_factor",
+          "original_blank": 0,
+          "missing_review": 2499
+        },
+        {
+          "field": "interface_family",
+          "original_blank": 8,
+          "missing_review": 2499
+        }
+      ],
+      "blank_family_but_original_interface_present": 8
+    },
+    {
+      "category": "hdd",
+      "count": 954,
+      "original_required_present": 950,
+      "original_has_blank": 4,
+      "fields": [
+        {
+          "field": "capacity_gb",
+          "original_blank": 0,
+          "missing_review": 954
+        },
+        {
+          "field": "form_factor",
+          "original_blank": 0,
+          "missing_review": 954
+        },
+        {
+          "field": "interface_family",
+          "original_blank": 4,
+          "missing_review": 954
+        }
+      ],
+      "blank_family_but_original_interface_present": 4
+    }
+  ],
+  "input_sha256": {
+    "data/pc-builder-starter/12_verified/excluded.json": "c600385ba5e212bb568024f44fdca7381f16516bc7a7b3cbc7149bc8bb356b6d",
+    "scripts/data/active_catalog.py": "fed6f953f453c3d6cc29051bbd23d8138026ed86802a6396a8c5eb1df202ac81",
+    "data/pc-builder-starter/08_cleaned/cpu/parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "data/pc-builder-starter/08_cleaned/gpu/parts.json": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74",
+    "data/pc-builder-starter/08_cleaned/motherboard/parts.json": "8f382d528b92834bdd84568ecbb1cce955e6ae2cec579a8c42f65393720a77b4",
+    "data/pc-builder-starter/08_cleaned/ram/parts.json": "009873a7712d38700c4be5dfbf19f939612ab4a3283c89fc2b7a7b06f703f84b",
+    "data/pc-builder-starter/08_cleaned/psu/parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
+    "data/pc-builder-starter/08_cleaned/case/parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
+    "data/pc-builder-starter/08_cleaned/cpu_cooler/parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
+    "data/pc-builder-starter/08_cleaned/ssd/parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0",
+    "data/pc-builder-starter/08_cleaned/hdd/parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3"
+  }
+}
