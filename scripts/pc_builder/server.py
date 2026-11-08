@@ -56,7 +56,7 @@ def handler_for(service):
                 if parsed.path == '/health' and not parsed.query:
                     body = service.health()
                 elif parsed.path == '/v1/categories' and not parsed.query:
-                    body = dict(categories=sorted(CATEGORIES))
+                    body = dict(categories=sorted({p['category'] for p in service.catalog}))
                 elif parsed.path == '/v1/workloads' and not parsed.query:
                     body = dict(workloads=service.scorer.workloads())
                 elif parsed.path == '/v1/brands':
@@ -81,7 +81,7 @@ def handler_for(service):
                 self.send_json(400, dict(error='invalid_request', detail=str(error)))
 
         def do_POST(self):
-            if self.path not in ('/v1/evaluate', '/v1/recommend'):
+            if self.path not in ('/v1/evaluate', '/v1/recommend', '/v1/resolve'):
                 self.send_json(404, dict(error='not_found')); return
             if self.headers.get_content_type() != 'application/json':
                 self.send_json(415, dict(error='content_type_must_be_application_json')); return
@@ -100,7 +100,7 @@ def handler_for(service):
                     raise ValueError('Nonfinite JSON number: ' + value)
                 payload = json.loads(raw, parse_constant=bad_constant)
                 with lock:
-                    body = service.request(self.path.rsplit('/', 1)[1], payload)
+                    body = service.resolve(payload) if self.path=='/v1/resolve' else service.request(self.path.rsplit('/', 1)[1], payload)
                 self.send_json(200, body)
             except (ValueError, UnicodeDecodeError) as error:
                 self.send_json(400, dict(error='invalid_request', detail=str(error)))

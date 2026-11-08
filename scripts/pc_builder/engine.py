@@ -73,6 +73,8 @@ def evaluate(parts, installed_bios=None, build_options=None):
             (entry.get('bios_verified') is True or (bios is not None and (bios in supported_bios or bios == entry.get('minimum_bios_version'))))
             else 'fail' if isinstance(entry, dict) and entry.get('supported') is False else 'unknown',
             [cpu, board], 'Requires official CPU support and verified installed BIOS')
+        if isinstance(entry,dict):
+            checks[-1]['support_requirement']=dict(supported=entry.get('supported'),minimum_bios_version=entry.get('minimum_bios_version'),installed_bios=bios)
     for ram in by['ram']:
         if board:
             test('ram_generation', [ram, board], [ram.get('ram_type'), board.get('ram_type')],
@@ -154,7 +156,10 @@ def evaluate(parts, installed_bios=None, build_options=None):
                     limit('radiator_stack_thickness', [cooler, case], sum(thicknesses) if all(number(v) for v in thicknesses) else None, mount.get('max_stack_thickness_mm'))
     if cooler and by['ram']:
         height = max(p['height_mm'] for p in by['ram']) if all(number(p.get('height_mm')) for p in by['ram']) else None
-        limit('cooler_ram_clearance', [cooler] + by['ram'], height, cooler.get('ram_clearance_mm'))
+        if cooler.get('ram_clearance_unlimited') is True:
+            add('cooler_ram_clearance','pass',[cooler]+by['ram'],'Manufacturer explicitly states unlimited RAM clearance for this arrangement')
+        else:
+            limit('cooler_ram_clearance', [cooler] + by['ram'], height, cooler.get('ram_clearance_mm'))
     if psu and case:
         forms = case.get('supported_power_supply_form_factors')
         test('psu_case_form', [psu, case], [forms or None, psu.get('form_factor')],
@@ -173,9 +178,10 @@ def evaluate(parts, installed_bios=None, build_options=None):
             required = board.get('required_cpu_power_connectors')
             # Catalog lists physical sockets; extra EPS sockets can be optional.
             # A manufacturer-verified minimum is needed before rejecting on count.
-            demand = required if number(required) else len(pins)
+            sufficient=board.get('cpu_power_8pin_sufficient') is True
+            demand = required if number(required) else 1 if sufficient else len(pins)
             limit('cpu_power_connectors', [psu, board], demand, psu.get('connectors__eps_8_pin'))
-            if checks[-1]['status'] == 'fail' and required is None and len(pins) > 1:
+            if checks[-1]['status'] == 'fail' and required is None and (len(pins) > 1 or sufficient):
                 checks[-1]['status'] = 'unknown'
                 checks[-1]['detail'] += '; additional EPS sockets may be optional; verify manual'
         else:

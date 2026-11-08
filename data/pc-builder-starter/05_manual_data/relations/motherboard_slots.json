@@ -1,1 +1,213 @@
-[]
+[
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "m2_0",
+    "slot_index": 0,
+    "kind": "M2",
+    "slot_name": "M2_1",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": "M",
+    "size_expression": "2280",
+    "supported_sizes": [
+      "2280"
+    ],
+    "interfaces": [
+      "PCIE"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "m2_1",
+    "slot_index": 1,
+    "kind": "M2",
+    "slot_name": "M2_2",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": "M",
+    "size_expression": "2280",
+    "supported_sizes": [
+      "2280"
+    ],
+    "interfaces": [
+      "PCIE"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "m2_2",
+    "slot_index": 2,
+    "kind": "M2",
+    "slot_name": "M2_3",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": "M",
+    "size_expression": "2230/2242/2260/2280",
+    "supported_sizes": [
+      "2230",
+      "2242",
+      "2260",
+      "2280"
+    ],
+    "interfaces": [
+      "PCIE"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "m2_3",
+    "slot_index": 3,
+    "kind": "M2",
+    "slot_name": "M2_4",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": "M",
+    "size_expression": "2280",
+    "supported_sizes": [
+      "2280"
+    ],
+    "interfaces": [
+      "PCIE"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "pcie_0",
+    "slot_index": 0,
+    "kind": "PCIE",
+    "slot_name": "PCIE1",
+    "physical_lanes": 16,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": null,
+    "size_expression": null,
+    "supported_sizes": null,
+    "interfaces": [
+      "PCIE"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "pcie_1",
+    "slot_index": 1,
+    "kind": "PCIE",
+    "slot_name": "PCIE2",
+    "physical_lanes": 16,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": null,
+    "size_expression": null,
+    "supported_sizes": null,
+    "interfaces": [
+      "PCIE"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "sata_0",
+    "slot_index": 0,
+    "kind": "SATA",
+    "slot_name": "SATA3_1",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": null,
+    "size_expression": null,
+    "supported_sizes": null,
+    "interfaces": [
+      "SATA"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "sata_1",
+    "slot_index": 1,
+    "kind": "SATA",
+    "slot_name": "SATA3_2",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": null,
+    "size_expression": null,
+    "supported_sizes": null,
+    "interfaces": [
+      "SATA"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "sata_2",
+    "slot_index": 2,
+    "kind": "SATA",
+    "slot_name": "SATA3_3",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": null,
+    "size_expression": null,
+    "supported_sizes": null,
+    "interfaces": [
+      "SATA"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "slot_id": "sata_3",
+    "slot_index": 3,
+    "kind": "SATA",
+    "slot_name": "SATA3_4",
+    "physical_lanes": null,
+    "electrical_lanes": null,
+    "pcie_generation": null,
+    "key": null,
+    "size_expression": null,
+    "supported_sizes": null,
+    "interfaces": [
+      "SATA"
+    ],
+    "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+    "checked_at": "2026-11-04",
+    "note": "Exact physical slot name from manufacturer; bandwidth can depend on CPU and sharing. Key-E WiFi socket excluded from storage slots.",
+    "verification_status": "manufacturer_verified"
+  }
+]

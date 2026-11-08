@@ -8,15 +8,25 @@ from engine import CATEGORIES, evaluate, recommend, number
 from evidence import apply_evidence
 from scoring import Scorer
 from relation_tables import assemble, apply_support
+from active_catalog import load_active
 
 
 class BuilderService:
-    def __init__(self, root, model_dir=None, evidence_path=None, offers_path=None):
+    def __init__(self, root, model_dir=None, evidence_path=None, offers_path=None, catalog_policy='active'):
         self.root = root
         self.catalog = [p for c in sorted(CATEGORIES) for p in json.loads((root / '08_cleaned' / c / 'parts.json').read_text(encoding='utf-8'))]
+        self.archive_count=len(self.catalog);self.catalog_policy='archive';self.catalog_review=None
+        if catalog_policy not in ('active','archive'):
+            raise ValueError('Invalid catalog policy')
+        if catalog_policy=='active' and (root/'05_manual_data/active_catalog_evidence.json').exists():
+            self.catalog,self.catalog_review=load_active(root);self.catalog_policy='manufacturer_reviewed_core_specs'
         evidence_path = evidence_path or root / '05_manual_data/compatibility_evidence.json'
         if evidence_path.exists():
-            self.catalog = apply_evidence(self.catalog, json.loads(evidence_path.read_text(encoding='utf-8')))
+            evidence=json.loads(evidence_path.read_text(encoding='utf-8'))
+            if self.catalog_review:
+                active_ids={p['part_id'] for p in self.catalog}
+                evidence=dict(evidence,entries=[e for e in evidence['entries'] if e['part_id'] in active_ids])
+            self.catalog = apply_evidence(self.catalog, evidence)
         self.tables = assemble(root, self.catalog)
         self.catalog = apply_support(self.catalog, self.tables['cpu_motherboard_support'])
         self.index = {p['part_id']: p for p in self.catalog}
@@ -54,7 +64,18 @@ class BuilderService:
         return dict(status='ok', api_version='v1', catalog_count=len(self.catalog),
                     model_enabled=self.scorer.metadata is not None, offers_count=len(self.offers),
                     evidence_fields=sum(len(p.get('compatibility_evidence', [])) for p in self.catalog),
+                    catalog_policy=self.catalog_policy,archive_count=self.archive_count,
+                    excluded_count=self.archive_count-len(self.catalog),
                     relation_counts={k: len(v) for k, v in self.tables.items()})
+
+    def resolve(self,payload):
+        if not isinstance(payload,dict) or set(payload)!={'selected_ids'}:
+            raise ValueError('Expected selected_ids only')
+        ids=payload['selected_ids']
+        if not isinstance(ids,list) or len(ids)>20 or any(not isinstance(pid,str) for pid in ids) or len(ids)!=len(set(ids)):
+            raise ValueError('Expected up to 20 distinct part IDs')
+        return dict(parts=[dict(part_id=pid,name=self.index[pid]['name'],category=self.index[pid]['category']) for pid in ids if pid in self.index],
+                    removed_ids=[pid for pid in ids if pid not in self.index],catalog_policy=self.catalog_policy)
 
     @staticmethod
     def brand_key(part):

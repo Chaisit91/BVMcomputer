@@ -47,7 +47,7 @@ def summarize(rows):
 
 def run(reference_path=REFERENCE):
     reference = json.loads(reference_path.read_text(encoding='utf-8'))
-    service = BuilderService(REPO / 'data/pc-builder-starter')
+    service = BuilderService(REPO / 'data/pc-builder-starter',catalog_policy='archive')
     parts = {}
     for key, identity in reference['parts'].items():
         part = service.index[identity['id']]
@@ -78,7 +78,7 @@ def run(reference_path=REFERENCE):
              REPO / 'scripts/pc_builder/evidence.py', REPO / 'scripts/data/relation_tables.py']
     for folder in ['08_cleaned', '05_manual_data']:
         files += sorted((REPO / 'data/pc-builder-starter' / folder).rglob('*.json'))
-    report = dict(generated_at=datetime.now(timezone.utc).isoformat(), reviewed_on=reference['reviewed_on'],
+    report = dict(generated_at=datetime.now(timezone.utc).isoformat(), reviewed_on=reference['reviewed_on'],catalog_scope='archived cleaned catalog; not accuracy of the smaller active reviewed catalog',
                   protocol=reference['protocol'], reference_sha256=digest(reference_path),
                   input_sha256={str(p.relative_to(REPO)): digest(p) for p in files},
                   summary=summarize(rows), by_check={key: summarize([r for r in rows if r['check'] == key]) for key in sorted({r['check'] for r in rows})},

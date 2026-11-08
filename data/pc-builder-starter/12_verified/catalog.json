@@ -1,0 +1,3437 @@
+[
+  {
+    "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+    "name": "Fractal Design Meshify C ATX Mid Tower Black",
+    "category": "case",
+    "manufacturer": "Fractal Design",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0084327610081",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "0843276100087",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "7340172700081",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "FD-CA-MESH-C-BKO",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "084327610081",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "843276100087",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PCCase/0000caee-142c-48f6-99be-9c6f4dd18845.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "supported_motherboard_form_factors": [
+      "ATX",
+      "MICRO_ATX",
+      "MINI_ITX"
+    ],
+    "supported_power_supply_form_factors": [
+      "ATX"
+    ],
+    "max_gpu_length_mm": 315,
+    "max_cpu_cooler_height_mm": 170,
+    "max_psu_length_mm": 175,
+    "expansion_slots": 7,
+    "internal_2_5_bays": 3,
+    "internal_3_5_bays": 2,
+    "radiator_mounts": [
+      {
+        "mount_id": "front",
+        "position": "front",
+        "supported_sizes_mm": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "max_stack_thickness_mm": null
+      },
+      {
+        "mount_id": "top",
+        "position": "top",
+        "supported_sizes_mm": [
+          120,
+          240
+        ],
+        "max_stack_thickness_mm": null
+      },
+      {
+        "mount_id": "rear",
+        "position": "rear",
+        "supported_sizes_mm": [
+          120
+        ],
+        "max_stack_thickness_mm": null
+      }
+    ],
+    "compatibility_evidence": [
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "supported_motherboard_form_factors",
+        "value": [
+          "ATX",
+          "MICRO_ATX",
+          "MINI_ITX"
+        ],
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "supported_power_supply_form_factors",
+        "value": [
+          "ATX"
+        ],
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "max_gpu_length_mm",
+        "value": 315,
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "max_cpu_cooler_height_mm",
+        "value": 170,
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "max_psu_length_mm",
+        "value": 175,
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "expansion_slots",
+        "value": 7,
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "internal_2_5_bays",
+        "value": 3,
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "internal_3_5_bays",
+        "value": 2,
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "expected_name": "Fractal Design Meshify C ATX Mid Tower Black",
+        "field": "radiator_mounts",
+        "value": [
+          {
+            "mount_id": "front",
+            "position": "front",
+            "supported_sizes_mm": [
+              120,
+              140,
+              240,
+              280,
+              360
+            ],
+            "max_stack_thickness_mm": null
+          },
+          {
+            "mount_id": "top",
+            "position": "top",
+            "supported_sizes_mm": [
+              120,
+              240
+            ],
+            "max_stack_thickness_mm": null
+          },
+          {
+            "mount_id": "rear",
+            "position": "rear",
+            "supported_sizes_mm": [
+              120
+            ],
+            "max_stack_thickness_mm": null
+          }
+        ],
+        "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+        "checked_at": "2026-11-04",
+        "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+    "name": "Intel Core i9 13900T OEM/Tray",
+    "category": "cpu",
+    "manufacturer": "Intel",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "CM8071504820403",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/CPU/01c38047-7ff9-4c99-9e81-402b8aa3bb58.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "socket": "LGA1700",
+    "specifications__memory__types": [
+      "DDR4",
+      "DDR5"
+    ],
+    "max_memory_gb": 192,
+    "tdp_w": 35,
+    "max_power_w": 106,
+    "power_profile": "manufacturer_defaults",
+    "power_basis": "maximum_turbo_power",
+    "has_integrated_graphics": true,
+    "compatibility_evidence": [
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "socket",
+        "value": "LGA1700",
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "specifications__memory__types",
+        "value": [
+          "DDR4",
+          "DDR5"
+        ],
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "max_memory_gb",
+        "value": 192,
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "tdp_w",
+        "value": 35,
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "max_power_w",
+        "value": 106,
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "power_profile",
+        "value": "manufacturer_defaults",
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "power_basis",
+        "value": "maximum_turbo_power",
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      },
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "expected_name": "Intel Core i9 13900T OEM/Tray",
+        "field": "has_integrated_graphics",
+        "value": true,
+        "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+        "checked_at": "2026-11-04",
+        "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+    "name": "AMD Ryzen 7 7800X3D",
+    "category": "cpu",
+    "manufacturer": "AMD",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0730143314930",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "3831109905296",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "7301433149308",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "100-100000910WOF",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "100100000910WOF",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "AMD Ryzen 7 7800X3D",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "730143314930",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/CPU/4dcfffec-423b-4052-8aca-db6c0f84bb43.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "socket": "AM5",
+    "specifications__memory__types": [
+      "DDR5"
+    ],
+    "max_memory_gb": 128,
+    "tdp_w": 120,
+    "has_integrated_graphics": true,
+    "compatibility_evidence": [
+      {
+        "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+        "expected_name": "AMD Ryzen 7 7800X3D",
+        "field": "socket",
+        "value": "AM5",
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+        "expected_name": "AMD Ryzen 7 7800X3D",
+        "field": "specifications__memory__types",
+        "value": [
+          "DDR5"
+        ],
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+        "expected_name": "AMD Ryzen 7 7800X3D",
+        "field": "max_memory_gb",
+        "value": 128,
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+        "expected_name": "AMD Ryzen 7 7800X3D",
+        "field": "tdp_w",
+        "value": 120,
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+        "expected_name": "AMD Ryzen 7 7800X3D",
+        "field": "has_integrated_graphics",
+        "value": true,
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+    "name": "AMD Ryzen 7 7800X3D OEM/Tray",
+    "category": "cpu",
+    "manufacturer": "AMD",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "8592978447830",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "100-000000910",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "731997031776",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/CPU/d17da031-a70f-4dce-91bf-1b29d8aca3a8.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "socket": "AM5",
+    "specifications__memory__types": [
+      "DDR5"
+    ],
+    "max_memory_gb": 128,
+    "tdp_w": 120,
+    "has_integrated_graphics": true,
+    "compatibility_evidence": [
+      {
+        "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+        "expected_name": "AMD Ryzen 7 7800X3D OEM/Tray",
+        "field": "socket",
+        "value": "AM5",
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+        "expected_name": "AMD Ryzen 7 7800X3D OEM/Tray",
+        "field": "specifications__memory__types",
+        "value": [
+          "DDR5"
+        ],
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+        "expected_name": "AMD Ryzen 7 7800X3D OEM/Tray",
+        "field": "max_memory_gb",
+        "value": 128,
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+        "expected_name": "AMD Ryzen 7 7800X3D OEM/Tray",
+        "field": "tdp_w",
+        "value": 120,
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      },
+      {
+        "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+        "expected_name": "AMD Ryzen 7 7800X3D OEM/Tray",
+        "field": "has_integrated_graphics",
+        "value": true,
+        "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+        "checked_at": "2026-11-04",
+        "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+    "name": "ARCTIC Alpine 12 CO Air 77mm Black / Gray",
+    "category": "cpu_cooler",
+    "manufacturer": "ARCTIC",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "4895213701419",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ACALP00027A",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ACALP00031A",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "872767009363",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/CPUCooler/04f093cb-5d23-49db-b40a-3baaeefd9327.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "cpu_sockets": [
+      "LGA1150",
+      "LGA1151",
+      "LGA1155",
+      "LGA1156",
+      "LGA1200"
+    ],
+    "cooler_type": "air",
+    "water_cooled": false,
+    "height_mm": 77,
+    "ram_clearance_unlimited": true,
+    "compatibility_evidence": [
+      {
+        "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+        "expected_name": "ARCTIC Alpine 12 CO Air 77mm Black / Gray",
+        "field": "cpu_sockets",
+        "value": [
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1156",
+          "LGA1200"
+        ],
+        "source_url": "https://www.arctic.de/en/Alpine-12-CO/ACALP00031A",
+        "checked_at": "2026-11-04",
+        "note": "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs."
+      },
+      {
+        "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+        "expected_name": "ARCTIC Alpine 12 CO Air 77mm Black / Gray",
+        "field": "cooler_type",
+        "value": "air",
+        "source_url": "https://www.arctic.de/en/Alpine-12-CO/ACALP00031A",
+        "checked_at": "2026-11-04",
+        "note": "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs."
+      },
+      {
+        "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+        "expected_name": "ARCTIC Alpine 12 CO Air 77mm Black / Gray",
+        "field": "water_cooled",
+        "value": false,
+        "source_url": "https://www.arctic.de/en/Alpine-12-CO/ACALP00031A",
+        "checked_at": "2026-11-04",
+        "note": "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs."
+      },
+      {
+        "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+        "expected_name": "ARCTIC Alpine 12 CO Air 77mm Black / Gray",
+        "field": "height_mm",
+        "value": 77,
+        "source_url": "https://www.arctic.de/en/Alpine-12-CO/ACALP00031A",
+        "checked_at": "2026-11-04",
+        "note": "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs."
+      },
+      {
+        "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+        "expected_name": "ARCTIC Alpine 12 CO Air 77mm Black / Gray",
+        "field": "ram_clearance_unlimited",
+        "value": true,
+        "source_url": "https://www.arctic.de/en/Alpine-12-CO/ACALP00031A",
+        "checked_at": "2026-11-04",
+        "note": "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+    "name": "Noctua NH-D15 chromax.black",
+    "category": "cpu_cooler",
+    "manufacturer": "Noctua",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0841501100185",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "3506659077815",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "9010018000184",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "NH-D15 CH.BK",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "NH-D15 chromax.black",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "NH-D15 CHROMAX.BLACK                                                    NH-D15 CH.BK                                                    NH-D15-CH-BK",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "NH-D15-CH-BK",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "NH-D15chromaxblack",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "841501100185",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/CPUCooler/47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "cpu_sockets": [
+      "AM4",
+      "AM5",
+      "LGA1700",
+      "LGA1851",
+      "LGA1150",
+      "LGA1151",
+      "LGA1155",
+      "LGA1156",
+      "LGA1200"
+    ],
+    "cooler_type": "air",
+    "water_cooled": false,
+    "height_mm": 168,
+    "compatibility_evidence": [
+      {
+        "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+        "expected_name": "Noctua NH-D15 chromax.black Air 165mm Black",
+        "field": "cpu_sockets",
+        "value": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1156",
+          "LGA1200"
+        ],
+        "source_url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+        "checked_at": "2026-11-04",
+        "note": "Current manufacturer specification 168mm replaces archived 165mm for current packaged configuration only. Actual mounting kit and fan position must be verified on older stock; RAM clearance unverified."
+      },
+      {
+        "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+        "expected_name": "Noctua NH-D15 chromax.black Air 165mm Black",
+        "field": "cooler_type",
+        "value": "air",
+        "source_url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+        "checked_at": "2026-11-04",
+        "note": "Current manufacturer specification 168mm replaces archived 165mm for current packaged configuration only. Actual mounting kit and fan position must be verified on older stock; RAM clearance unverified."
+      },
+      {
+        "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+        "expected_name": "Noctua NH-D15 chromax.black Air 165mm Black",
+        "field": "water_cooled",
+        "value": false,
+        "source_url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+        "checked_at": "2026-11-04",
+        "note": "Current manufacturer specification 168mm replaces archived 165mm for current packaged configuration only. Actual mounting kit and fan position must be verified on older stock; RAM clearance unverified."
+      },
+      {
+        "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+        "expected_name": "Noctua NH-D15 chromax.black Air 165mm Black",
+        "field": "height_mm",
+        "value": 168,
+        "source_url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+        "checked_at": "2026-11-04",
+        "note": "Current manufacturer specification 168mm replaces archived 165mm for current packaged configuration only. Actual mounting kit and fan position must be verified on older stock; RAM clearance unverified."
+      }
+    ],
+    "archive_name": "Noctua NH-D15 chromax.black Air 165mm Black",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Current manufacturer specification 168mm replaces archived 165mm for current packaged configuration only. Actual mounting kit and fan position must be verified on older stock; RAM clearance unverified."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+    "name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+    "category": "gpu",
+    "manufacturer": "ASUS",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0197105225022",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "4711387225011",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "90YV0IY3-M0NA00",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "TUF-RTX4090-O24G-OG-GAMING",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "197105225022",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/GPU/08690e09-bcad-4acd-99d9-72f0093db590.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "length_mm": 325.9,
+    "height_mm": 140.2,
+    "thickness_mm": 62.8,
+    "total_slot_width": 3.2,
+    "interface": "PCIe 4.0",
+    "compatibility_evidence": [
+      {
+        "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+        "expected_name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+        "field": "length_mm",
+        "value": 325.9,
+        "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability."
+      },
+      {
+        "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+        "expected_name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+        "field": "height_mm",
+        "value": 140.2,
+        "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability."
+      },
+      {
+        "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+        "expected_name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+        "field": "thickness_mm",
+        "value": 62.8,
+        "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability."
+      },
+      {
+        "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+        "expected_name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+        "field": "total_slot_width",
+        "value": 3.2,
+        "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability."
+      },
+      {
+        "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+        "expected_name": "Asus TUF Gaming OG OC GeForce RTX 4090 24GB GDDR6X Black",
+        "field": "interface",
+        "value": "PCIe 4.0",
+        "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+    "name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+    "category": "gpu",
+    "manufacturer": "NVIDIA",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0810152850060",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "NVGFT590",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "810152850060",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/GPU/3abe46e1-090c-4998-947f-6bd607f1cfe8.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "length_mm": 304,
+    "height_mm": 137,
+    "total_slot_width": 2,
+    "interface": "PCIe 5.0",
+    "tdp_w": 575,
+    "compatibility_evidence": [
+      {
+        "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "expected_name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+        "field": "length_mm",
+        "value": 304,
+        "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+        "checked_at": "2026-11-04",
+        "note": "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence."
+      },
+      {
+        "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "expected_name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+        "field": "height_mm",
+        "value": 137,
+        "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+        "checked_at": "2026-11-04",
+        "note": "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence."
+      },
+      {
+        "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "expected_name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+        "field": "total_slot_width",
+        "value": 2,
+        "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+        "checked_at": "2026-11-04",
+        "note": "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence."
+      },
+      {
+        "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "expected_name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+        "field": "interface",
+        "value": "PCIe 5.0",
+        "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+        "checked_at": "2026-11-04",
+        "note": "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence."
+      },
+      {
+        "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "expected_name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+        "field": "tdp_w",
+        "value": 575,
+        "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+        "checked_at": "2026-11-04",
+        "note": "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "0bbf94b7-d137-4b09-a07c-b486612ccb3e",
+    "name": "Seagate BarraCuda Pro 4TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "ST4000DM006",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/0bbf94b7-d137-4b09-a07c-b486612ccb3e.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 4000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "0bbf94b7-d137-4b09-a07c-b486612ccb3e",
+        "expected_name": "Seagate BarraCuda Pro 4TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "0bbf94b7-d137-4b09-a07c-b486612ccb3e",
+        "expected_name": "Seagate BarraCuda Pro 4TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "capacity_gb",
+        "value": 4000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "0bbf94b7-d137-4b09-a07c-b486612ccb3e",
+        "expected_name": "Seagate BarraCuda Pro 4TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "0bbf94b7-d137-4b09-a07c-b486612ccb3e",
+        "expected_name": "Seagate BarraCuda Pro 4TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "113634b2-5e21-4fa1-a2b7-de18ac8f19bc",
+    "name": "Seagate BarraCuda Pro 14TB HDD 3.5\" SATA",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0763649121702",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "8719706004305",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "8719706014434",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST14000DM001",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649121702",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/113634b2-5e21-4fa1-a2b7-de18ac8f19bc.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 14000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "113634b2-5e21-4fa1-a2b7-de18ac8f19bc",
+        "expected_name": "Seagate BarraCuda Pro 14TB HDD 3.5\" SATA",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "113634b2-5e21-4fa1-a2b7-de18ac8f19bc",
+        "expected_name": "Seagate BarraCuda Pro 14TB HDD 3.5\" SATA",
+        "field": "capacity_gb",
+        "value": 14000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "113634b2-5e21-4fa1-a2b7-de18ac8f19bc",
+        "expected_name": "Seagate BarraCuda Pro 14TB HDD 3.5\" SATA",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "113634b2-5e21-4fa1-a2b7-de18ac8f19bc",
+        "expected_name": "Seagate BarraCuda Pro 14TB HDD 3.5\" SATA",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "13701bd4-5aeb-4b59-a576-355cbf63060f",
+    "name": "Seagate BarraCuda Pro 6TB 3.5\" HDD 7200RPM SATA",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0763649129739",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST6000DM004",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST6000DMZ04/DM004",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649129739",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/13701bd4-5aeb-4b59-a576-355cbf63060f.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 6000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "13701bd4-5aeb-4b59-a576-355cbf63060f",
+        "expected_name": "Seagate BarraCuda Pro 6TB 3.5\" HDD 7200RPM SATA",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "13701bd4-5aeb-4b59-a576-355cbf63060f",
+        "expected_name": "Seagate BarraCuda Pro 6TB 3.5\" HDD 7200RPM SATA",
+        "field": "capacity_gb",
+        "value": 6000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "13701bd4-5aeb-4b59-a576-355cbf63060f",
+        "expected_name": "Seagate BarraCuda Pro 6TB 3.5\" HDD 7200RPM SATA",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "13701bd4-5aeb-4b59-a576-355cbf63060f",
+        "expected_name": "Seagate BarraCuda Pro 6TB 3.5\" HDD 7200RPM SATA",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "1de12b28-0495-49ff-92af-d362f6f1bf01",
+    "name": "Seagate Barracuda Pro 14TB Internal Hard Drive Performance HDD – 3.5 Inch SATA 6 Gb/s 7200 RPM 256MB Cache for Computer Desktop PC, Data Recovery (ST14000DM001)",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0763649131015",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "MBVB07H557CHQ",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST14000DM001",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST14000DMZ01",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST14000DMZ01/DM001",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649131015",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/1de12b28-0495-49ff-92af-d362f6f1bf01.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 14000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "1de12b28-0495-49ff-92af-d362f6f1bf01",
+        "expected_name": "Seagate Barracuda Pro 14TB Internal Hard Drive Performance HDD – 3.5 Inch SATA 6 Gb/s 7200 RPM 256MB Cache for Computer Desktop PC, Data Recovery (ST14000DM001)",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "1de12b28-0495-49ff-92af-d362f6f1bf01",
+        "expected_name": "Seagate Barracuda Pro 14TB Internal Hard Drive Performance HDD – 3.5 Inch SATA 6 Gb/s 7200 RPM 256MB Cache for Computer Desktop PC, Data Recovery (ST14000DM001)",
+        "field": "capacity_gb",
+        "value": 14000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "1de12b28-0495-49ff-92af-d362f6f1bf01",
+        "expected_name": "Seagate Barracuda Pro 14TB Internal Hard Drive Performance HDD – 3.5 Inch SATA 6 Gb/s 7200 RPM 256MB Cache for Computer Desktop PC, Data Recovery (ST14000DM001)",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "1de12b28-0495-49ff-92af-d362f6f1bf01",
+        "expected_name": "Seagate Barracuda Pro 14TB Internal Hard Drive Performance HDD – 3.5 Inch SATA 6 Gb/s 7200 RPM 256MB Cache for Computer Desktop PC, Data Recovery (ST14000DM001)",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "46b5a2f9-0d4b-486e-9431-4ed01d7564e2",
+    "name": "Seagate BarraCuda Pro 10TB 3.5\" HDD 7200RPM SATA Internal",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0763649117910",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "7636490076541",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST10000DM0004",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST10000DMB004",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649117910",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/46b5a2f9-0d4b-486e-9431-4ed01d7564e2.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 10000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "46b5a2f9-0d4b-486e-9431-4ed01d7564e2",
+        "expected_name": "Seagate BarraCuda Pro 10TB 3.5\" HDD 7200RPM SATA Internal",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "46b5a2f9-0d4b-486e-9431-4ed01d7564e2",
+        "expected_name": "Seagate BarraCuda Pro 10TB 3.5\" HDD 7200RPM SATA Internal",
+        "field": "capacity_gb",
+        "value": 10000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "46b5a2f9-0d4b-486e-9431-4ed01d7564e2",
+        "expected_name": "Seagate BarraCuda Pro 10TB 3.5\" HDD 7200RPM SATA Internal",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "46b5a2f9-0d4b-486e-9431-4ed01d7564e2",
+        "expected_name": "Seagate BarraCuda Pro 10TB 3.5\" HDD 7200RPM SATA Internal",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "6a928585-f595-41fc-9703-62a4cdabfea9",
+    "name": "Seagate BarraCuda Pro 8TB HDD 3.5\" 7200RPM SATA",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "ST8000DM0004",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/6a928585-f595-41fc-9703-62a4cdabfea9.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 8000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "6a928585-f595-41fc-9703-62a4cdabfea9",
+        "expected_name": "Seagate BarraCuda Pro 8TB HDD 3.5\" 7200RPM SATA",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "6a928585-f595-41fc-9703-62a4cdabfea9",
+        "expected_name": "Seagate BarraCuda Pro 8TB HDD 3.5\" 7200RPM SATA",
+        "field": "capacity_gb",
+        "value": 8000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "6a928585-f595-41fc-9703-62a4cdabfea9",
+        "expected_name": "Seagate BarraCuda Pro 8TB HDD 3.5\" 7200RPM SATA",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "6a928585-f595-41fc-9703-62a4cdabfea9",
+        "expected_name": "Seagate BarraCuda Pro 8TB HDD 3.5\" 7200RPM SATA",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+    "name": "Seagate BarraCuda Pro 12TB 256MB Cache",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0034722812139",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "0763649117330",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "5415247174981",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST12000DM0007",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST12000DMZ007",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "034722812139",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649117330",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649129586",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/6b6b9644-931c-46cd-af54-77f855c6097a.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 12000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+        "expected_name": "Seagate BarraCuda Pro 12TB 256MB Cache",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+        "expected_name": "Seagate BarraCuda Pro 12TB 256MB Cache",
+        "field": "capacity_gb",
+        "value": 12000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+        "expected_name": "Seagate BarraCuda Pro 12TB 256MB Cache",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+        "expected_name": "Seagate BarraCuda Pro 12TB 256MB Cache",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "b1776d03-4906-49c7-80dc-939a1b62c815",
+    "name": "Seagate BarraCuda Pro 12TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0034722812139",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "0763649117330",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "5415247174981",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST12000DM0007",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "034722812139",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649103197",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649117330",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/b1776d03-4906-49c7-80dc-939a1b62c815.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 12000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "b1776d03-4906-49c7-80dc-939a1b62c815",
+        "expected_name": "Seagate BarraCuda Pro 12TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "b1776d03-4906-49c7-80dc-939a1b62c815",
+        "expected_name": "Seagate BarraCuda Pro 12TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "capacity_gb",
+        "value": 12000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "b1776d03-4906-49c7-80dc-939a1b62c815",
+        "expected_name": "Seagate BarraCuda Pro 12TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "b1776d03-4906-49c7-80dc-939a1b62c815",
+        "expected_name": "Seagate BarraCuda Pro 12TB 3.5\" HDD 7200RPM SATA 6.0 Gb/s",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "bd7b1cd6-bf00-4800-9910-72afb4b0689b",
+    "name": "Seagate BarraCuda Pro 2TB HDD 3.5\" SATA",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "ST2000DM009",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/bd7b1cd6-bf00-4800-9910-72afb4b0689b.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 2000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "bd7b1cd6-bf00-4800-9910-72afb4b0689b",
+        "expected_name": "Seagate BarraCuda Pro 2TB HDD 3.5\" SATA",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "bd7b1cd6-bf00-4800-9910-72afb4b0689b",
+        "expected_name": "Seagate BarraCuda Pro 2TB HDD 3.5\" SATA",
+        "field": "capacity_gb",
+        "value": 2000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "bd7b1cd6-bf00-4800-9910-72afb4b0689b",
+        "expected_name": "Seagate BarraCuda Pro 2TB HDD 3.5\" SATA",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "bd7b1cd6-bf00-4800-9910-72afb4b0689b",
+        "expected_name": "Seagate BarraCuda Pro 2TB HDD 3.5\" SATA",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "c9e718a9-2282-43b8-bc43-aa7ccb060613",
+    "name": "Seagate BarraCuda Pro Compute 12TB HDD 3.5\" 7200RPM SATA",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "ST12000DM001",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/c9e718a9-2282-43b8-bc43-aa7ccb060613.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 12000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "c9e718a9-2282-43b8-bc43-aa7ccb060613",
+        "expected_name": "Seagate BarraCuda Pro Compute 12TB HDD 3.5\" 7200RPM SATA",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "c9e718a9-2282-43b8-bc43-aa7ccb060613",
+        "expected_name": "Seagate BarraCuda Pro Compute 12TB HDD 3.5\" 7200RPM SATA",
+        "field": "capacity_gb",
+        "value": 12000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "c9e718a9-2282-43b8-bc43-aa7ccb060613",
+        "expected_name": "Seagate BarraCuda Pro Compute 12TB HDD 3.5\" 7200RPM SATA",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "c9e718a9-2282-43b8-bc43-aa7ccb060613",
+        "expected_name": "Seagate BarraCuda Pro Compute 12TB HDD 3.5\" 7200RPM SATA",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "cf48ea47-c23f-41d8-a39d-e29a9046b070",
+    "name": "Seagate BarraCuda Pro 10TB HDD 3.5\" SATA",
+    "category": "hdd",
+    "manufacturer": "Seagate",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0763649121764",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "0763649146446",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "8719706004367",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST10000DM001",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST10000VNZ008",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "ST10000VNZ008/N0008",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649121764",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "763649146446",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/cf48ea47-c23f-41d8-a39d-e29a9046b070.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "3.5\"",
+    "capacity_gb": 10000,
+    "interface_family": "SATA",
+    "interface": "SATA 6 Gb/s",
+    "compatibility_evidence": [
+      {
+        "part_id": "cf48ea47-c23f-41d8-a39d-e29a9046b070",
+        "expected_name": "Seagate BarraCuda Pro 10TB HDD 3.5\" SATA",
+        "field": "form_factor",
+        "value": "3.5\"",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "cf48ea47-c23f-41d8-a39d-e29a9046b070",
+        "expected_name": "Seagate BarraCuda Pro 10TB HDD 3.5\" SATA",
+        "field": "capacity_gb",
+        "value": 10000,
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "cf48ea47-c23f-41d8-a39d-e29a9046b070",
+        "expected_name": "Seagate BarraCuda Pro 10TB HDD 3.5\" SATA",
+        "field": "interface_family",
+        "value": "SATA",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      },
+      {
+        "part_id": "cf48ea47-c23f-41d8-a39d-e29a9046b070",
+        "expected_name": "Seagate BarraCuda Pro 10TB HDD 3.5\" SATA",
+        "field": "interface",
+        "value": "SATA 6 Gb/s",
+        "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+    "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+    "category": "motherboard",
+    "manufacturer": "ASUS",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "4711081982661",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "90MB1CX0-M1EAY0",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "B760M-AYW WIFI D4",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "socket": "LGA1700",
+    "ram_type": "DDR4",
+    "memory_slot_count": 2,
+    "max_memory_gb": 64,
+    "form_factor": "MICRO_ATX",
+    "supported_module_formats": [
+      "DIMM"
+    ],
+    "has_display_output": true,
+    "power_connectors__main_power": "24-pin",
+    "power_connectors__cpu_power": [
+      "8-pin"
+    ],
+    "storage_devices__sata_3_gb_s": 0,
+    "storage_devices__sata_6_gb_s": 4,
+    "pcie_slots": [
+      {
+        "gen": "4.0",
+        "quantity": 1,
+        "lanes": 16
+      },
+      {
+        "gen": "4.0",
+        "quantity": 2,
+        "lanes": 1
+      }
+    ],
+    "m2_slots": [
+      {
+        "size": "2242/2260/2280",
+        "key": "M",
+        "interface": "PCIe 4.0 x4"
+      },
+      {
+        "size": "2242/2260/2280",
+        "key": "M",
+        "interface": "PCIe 4.0 x4"
+      }
+    ],
+    "compatibility_evidence": [
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "socket",
+        "value": "LGA1700",
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "ram_type",
+        "value": "DDR4",
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "memory_slot_count",
+        "value": 2,
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "max_memory_gb",
+        "value": 64,
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "form_factor",
+        "value": "MICRO_ATX",
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "supported_module_formats",
+        "value": [
+          "DIMM"
+        ],
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "has_display_output",
+        "value": true,
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "power_connectors__main_power",
+        "value": "24-pin",
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "power_connectors__cpu_power",
+        "value": [
+          "8-pin"
+        ],
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "storage_devices__sata_3_gb_s",
+        "value": 0,
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "storage_devices__sata_6_gb_s",
+        "value": 4,
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "pcie_slots",
+        "value": [
+          {
+            "gen": "4.0",
+            "quantity": 1,
+            "lanes": 16
+          },
+          {
+            "gen": "4.0",
+            "quantity": 2,
+            "lanes": 1
+          }
+        ],
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      },
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "field": "m2_slots",
+        "value": [
+          {
+            "size": "2242/2260/2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          },
+          {
+            "size": "2242/2260/2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          }
+        ],
+        "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+        "checked_at": "2026-11-04",
+        "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+    "name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+    "category": "motherboard",
+    "manufacturer": "MSI",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "7A36-001R",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "A320M PRO-VD PLUS",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Motherboard/0122d16b-843c-4ab1-a189-d07d2d94dc33.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "socket": "AM4",
+    "ram_type": "DDR4",
+    "memory_slot_count": 2,
+    "max_memory_gb": 64,
+    "form_factor": "MICRO_ATX",
+    "supported_module_formats": [
+      "DIMM"
+    ],
+    "has_display_output": true,
+    "power_connectors__main_power": "24-pin",
+    "power_connectors__cpu_power": [
+      "8-pin"
+    ],
+    "storage_devices__sata_3_gb_s": 0,
+    "storage_devices__sata_6_gb_s": 4,
+    "compatibility_evidence": [
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "socket",
+        "value": "AM4",
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "ram_type",
+        "value": "DDR4",
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "memory_slot_count",
+        "value": 2,
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "max_memory_gb",
+        "value": 64,
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "form_factor",
+        "value": "MICRO_ATX",
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "supported_module_formats",
+        "value": [
+          "DIMM"
+        ],
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "has_display_output",
+        "value": true,
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "power_connectors__main_power",
+        "value": "24-pin",
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "power_connectors__cpu_power",
+        "value": [
+          "8-pin"
+        ],
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "storage_devices__sata_3_gb_s",
+        "value": 0,
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      },
+      {
+        "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+        "expected_name": "MSI A320M PRO-VD PLUS AM4 DDR4 Micro ATX",
+        "field": "storage_devices__sata_6_gb_s",
+        "value": 4,
+        "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+        "checked_at": "2026-11-04",
+        "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+    "category": "motherboard",
+    "manufacturer": "ASRock",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "4711581490178",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "90-MXBQL-A0UAYZ",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "90-MXBQL0-A0UAYZ",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "B850 Pro RS WiFi",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "B850 PRO RS WIFI",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "4711581490178",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Motherboard/015dcb05-332e-4cad-8696-9b169b99652c.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "socket": "AM5",
+    "ram_type": "DDR5",
+    "memory_slot_count": 4,
+    "max_memory_gb": 256,
+    "form_factor": "ATX",
+    "supported_module_formats": [
+      "DIMM"
+    ],
+    "has_display_output": true,
+    "storage_devices__sata_3_gb_s": 0,
+    "storage_devices__sata_6_gb_s": 4,
+    "power_connectors__main_power": "24-pin",
+    "power_connectors__cpu_power": [
+      "8-pin",
+      "8-pin"
+    ],
+    "pcie_slots": [
+      {
+        "gen": "5.0",
+        "quantity": 1,
+        "lanes": 16
+      },
+      {
+        "gen": "4.0",
+        "quantity": 1,
+        "lanes": 4
+      }
+    ],
+    "m2_slots": [
+      {
+        "size": "2280",
+        "key": "M",
+        "interface": "PCIe 5.0 x4"
+      },
+      {
+        "size": "2280",
+        "key": "M",
+        "interface": "PCIe 4.0 x4"
+      },
+      {
+        "size": "2230/2242/2260/2280",
+        "key": "M",
+        "interface": "PCIe 4.0 x4"
+      },
+      {
+        "size": "2280",
+        "key": "M",
+        "interface": "PCIe 3.0 x4"
+      }
+    ],
+    "cpu_power_8pin_sufficient": true,
+    "compatibility_evidence": [
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "socket",
+        "value": "AM5",
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "ram_type",
+        "value": "DDR5",
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "memory_slot_count",
+        "value": 4,
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "max_memory_gb",
+        "value": 256,
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "supported_module_formats",
+        "value": [
+          "DIMM"
+        ],
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "has_display_output",
+        "value": true,
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "storage_devices__sata_3_gb_s",
+        "value": 0,
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "storage_devices__sata_6_gb_s",
+        "value": 4,
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "power_connectors__main_power",
+        "value": "24-pin",
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "power_connectors__cpu_power",
+        "value": [
+          "8-pin",
+          "8-pin"
+        ],
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "pcie_slots",
+        "value": [
+          {
+            "gen": "5.0",
+            "quantity": 1,
+            "lanes": 16
+          },
+          {
+            "gen": "4.0",
+            "quantity": 1,
+            "lanes": 4
+          }
+        ],
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "m2_slots",
+        "value": [
+          {
+            "size": "2280",
+            "key": "M",
+            "interface": "PCIe 5.0 x4"
+          },
+          {
+            "size": "2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          },
+          {
+            "size": "2230/2242/2260/2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          },
+          {
+            "size": "2280",
+            "key": "M",
+            "interface": "PCIe 3.0 x4"
+          }
+        ],
+        "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+        "checked_at": "2026-11-04",
+        "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional."
+      },
+      {
+        "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+        "expected_name": "ASRock B850 Pro RS WiFi AM5 DDR5 ATX",
+        "field": "cpu_power_8pin_sufficient",
+        "value": true,
+        "source_url": "https://download.asrock.com/Manual/B850%20Pro%20RS%20WiFi.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Printed page 46 (PDF page 50): ATX12V2 optional; primary ATX12V1 accepts documented 4-pin arrangement too. This engine checks native 8-pin EPS provision, one sufficient for that check only."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional.",
+      "Printed page 46 (PDF page 50): ATX12V2 optional; primary ATX12V1 accepts documented 4-pin arrangement too. This engine checks native 8-pin EPS provision, one sufficient for that check only."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+    "name": "Corsair RM650x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006605058",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020198-NA",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006605058",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 650,
+    "rated_12v_power_w": 648,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 2,
+    "connectors__sata": 7,
+    "compatibility_evidence": [
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "wattage_w",
+        "value": 650,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "rated_12v_power_w",
+        "value": 648,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "connectors__eps_8_pin",
+        "value": 2,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "connectors__sata",
+        "value": 7,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+    "name": "Corsair RM750x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006604716",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020199-AU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020199-EU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020199-NA",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020199-UK",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006604716",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/48870bce-be1c-476c-a5b2-fa66208bfbbc.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 750,
+    "rated_12v_power_w": 750,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 2,
+    "connectors__sata": 10,
+    "compatibility_evidence": [
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "wattage_w",
+        "value": 750,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "rated_12v_power_w",
+        "value": 750,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "connectors__eps_8_pin",
+        "value": 2,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+        "expected_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+        "field": "connectors__sata",
+        "value": 10,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "Corsair RM750x (2021) Black 750W 80+ Gold Certified Fully Modular ATX",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+    "name": "Corsair RM650x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "CP-9020198-AU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020198-EU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020198-NA",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020198-UK",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/6c445c07-bb8d-4d6b-b3f8-fee46d951405.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 650,
+    "rated_12v_power_w": 648,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 2,
+    "connectors__sata": 7,
+    "compatibility_evidence": [
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "wattage_w",
+        "value": 650,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "rated_12v_power_w",
+        "value": 648,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "connectors__eps_8_pin",
+        "value": 2,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+        "expected_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+        "field": "connectors__sata",
+        "value": 7,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "Corsair RM650x (2021) Black 650W Fully Modular ATX 80+ Gold Certified",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+    "name": "Corsair RM1000x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006603559",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020201-AU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020201-EU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020201-NA",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020201-UK",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006603559",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/a3301677-be7d-487a-948a-05edcccaefde.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 1000,
+    "rated_12v_power_w": 999.6,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 3,
+    "connectors__sata": 14,
+    "compatibility_evidence": [
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "wattage_w",
+        "value": 1000,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "rated_12v_power_w",
+        "value": 999.6,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "connectors__eps_8_pin",
+        "value": 3,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+        "expected_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+        "field": "connectors__sata",
+        "value": 14,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "Corsair RM1000x (2021) 1000W 80+ Gold Certified Fully Modular ATX",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+    "name": "Corsair RM550x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "mpn",
+        "value": "CP-9020197-AU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020197-EU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020197-NA",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020197-UK",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 550,
+    "rated_12v_power_w": 549.6,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 1,
+    "connectors__sata": 7,
+    "compatibility_evidence": [
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "wattage_w",
+        "value": 550,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "rated_12v_power_w",
+        "value": 549.6,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "connectors__eps_8_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+        "expected_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+        "field": "connectors__sata",
+        "value": 7,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "Corsair RM550x (2021) Black 550W Fully Modular 80+ Gold",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+    "name": "Corsair RM850x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006604839",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020200-AU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020200-EU",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020200-NA",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020200-UK",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006604839",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/c292ea59-42df-4e06-94bc-d0c04c4ad8ce.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 850,
+    "rated_12v_power_w": 849.6,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 3,
+    "connectors__sata": 14,
+    "compatibility_evidence": [
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "wattage_w",
+        "value": 850,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "rated_12v_power_w",
+        "value": 849.6,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "connectors__eps_8_pin",
+        "value": 3,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+        "expected_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+        "field": "connectors__sata",
+        "value": 14,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "Corsair RM850x Black 850W Fully Modular 80+ Gold",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+    "name": "Corsair RM550x (2021)",
+    "category": "psu",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006603818",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CP-9020197-NA",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006603818",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/PSU/cf7a5ae9-0944-48a5-b183-f9e24713ebd7.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "form_factor": "ATX",
+    "length_mm": 160,
+    "wattage_w": 550,
+    "rated_12v_power_w": 549.6,
+    "connectors__atx_24_pin": 1,
+    "connectors__eps_8_pin": 1,
+    "connectors__sata": 7,
+    "compatibility_evidence": [
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "length_mm",
+        "value": 160,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "wattage_w",
+        "value": 550,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "rated_12v_power_w",
+        "value": 549.6,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "connectors__atx_24_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "connectors__eps_8_pin",
+        "value": 1,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      },
+      {
+        "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "expected_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+        "field": "connectors__sata",
+        "value": 7,
+        "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+        "checked_at": "2026-11-04",
+        "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+      }
+    ],
+    "archive_name": "Corsair RM550x (2021) 550 W 80+ Gold Certified Fully Modular ATX PSU",
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+    "name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+    "category": "ram",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006665441",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CMH64GX5M4B6600C32",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006665441",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/RAM/0180965b-df72-41b5-a7db-0b0415f385ec.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "ram_type": "DDR5",
+    "module_format": "DIMM",
+    "module_count": 4,
+    "module_capacity_gb": 16,
+    "kit_capacity_gb": 64,
+    "speed_mts": 6600,
+    "compatibility_evidence": [
+      {
+        "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+        "expected_name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+        "field": "ram_type",
+        "value": "DDR5",
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+        "checked_at": "2026-11-04",
+        "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+      },
+      {
+        "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+        "expected_name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+        "field": "module_format",
+        "value": "DIMM",
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+        "checked_at": "2026-11-04",
+        "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+      },
+      {
+        "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+        "expected_name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+        "field": "module_count",
+        "value": 4,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+        "checked_at": "2026-11-04",
+        "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+      },
+      {
+        "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+        "expected_name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+        "field": "module_capacity_gb",
+        "value": 16,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+        "checked_at": "2026-11-04",
+        "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+      },
+      {
+        "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+        "expected_name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+        "field": "kit_capacity_gb",
+        "value": 64,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+        "checked_at": "2026-11-04",
+        "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+      },
+      {
+        "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+        "expected_name": "Corsair Vengeance RGB Black / Gray DDR5-6600 CL32 64GB (4x16GB)",
+        "field": "speed_mts",
+        "value": 6600,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+        "checked_at": "2026-11-04",
+        "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+    "name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+    "category": "ram",
+    "manufacturer": "Corsair",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0840006608530",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "CMK16GX4M2E3200C16",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "840006608530",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/RAM/62f34431-d140-4057-8efe-144ff04a04fc.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "ram_type": "DDR4",
+    "module_format": "DIMM",
+    "module_count": 2,
+    "module_capacity_gb": 8,
+    "kit_capacity_gb": 16,
+    "speed_mts": 3200,
+    "compatibility_evidence": [
+      {
+        "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+        "expected_name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+        "field": "ram_type",
+        "value": "DDR4",
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+        "checked_at": "2026-11-04",
+        "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+      },
+      {
+        "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+        "expected_name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+        "field": "module_format",
+        "value": "DIMM",
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+        "checked_at": "2026-11-04",
+        "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+      },
+      {
+        "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+        "expected_name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+        "field": "module_count",
+        "value": 2,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+        "checked_at": "2026-11-04",
+        "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+      },
+      {
+        "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+        "expected_name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+        "field": "module_capacity_gb",
+        "value": 8,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+        "checked_at": "2026-11-04",
+        "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+      },
+      {
+        "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+        "expected_name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+        "field": "kit_capacity_gb",
+        "value": 16,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+        "checked_at": "2026-11-04",
+        "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+      },
+      {
+        "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+        "expected_name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200 CL16 Black",
+        "field": "speed_mts",
+        "value": 3200,
+        "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+        "checked_at": "2026-11-04",
+        "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup."
+    ],
+    "quality_status": "reviewed_core_specs"
+  },
+  {
+    "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+    "name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM",
+    "category": "ssd",
+    "manufacturer": "Samsung",
+    "identifiers__identifiers": [
+      {
+        "type": "ean",
+        "value": "0887276303758",
+        "region": "all"
+      },
+      {
+        "type": "ean",
+        "value": "8801643628086",
+        "region": "all"
+      },
+      {
+        "type": "mpn",
+        "value": "MZ-V7S1T0B/AM",
+        "region": "all"
+      },
+      {
+        "type": "upc",
+        "value": "887276303758",
+        "region": "all"
+      }
+    ],
+    "source_record": "01_raw/buildcores/Storage/0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad.json",
+    "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+    "capacity_gb": 1000,
+    "form_factor": "M.2-2280",
+    "interface_family": "PCIE",
+    "interface": "PCIe 3.0 x4 NVMe",
+    "nvme": true,
+    "compatibility_evidence": [
+      {
+        "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+        "expected_name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM",
+        "field": "capacity_gb",
+        "value": 1000,
+        "source_url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+        "checked_at": "2026-11-04",
+        "note": "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification."
+      },
+      {
+        "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+        "expected_name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM",
+        "field": "form_factor",
+        "value": "M.2-2280",
+        "source_url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+        "checked_at": "2026-11-04",
+        "note": "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification."
+      },
+      {
+        "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+        "expected_name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM",
+        "field": "interface_family",
+        "value": "PCIE",
+        "source_url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+        "checked_at": "2026-11-04",
+        "note": "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification."
+      },
+      {
+        "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+        "expected_name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM",
+        "field": "interface",
+        "value": "PCIe 3.0 x4 NVMe",
+        "source_url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+        "checked_at": "2026-11-04",
+        "note": "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification."
+      },
+      {
+        "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+        "expected_name": "SAMSUNG 970 EVO PLUS M.2 2280 1TB PCIe Gen 3.0 x4, NVMe 1.3 V-NAND Internal Solid State Drive (SSD) MZ-V7S1T0B/AM",
+        "field": "nvme",
+        "value": true,
+        "source_url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+        "checked_at": "2026-11-04",
+        "note": "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification."
+      }
+    ],
+    "review_scope": "manufacturer_reviewed_core_specs_only",
+    "review_notes": [
+      "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification."
+    ],
+    "quality_status": "reviewed_core_specs"
+  }
+]

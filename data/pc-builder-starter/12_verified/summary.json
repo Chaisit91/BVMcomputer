@@ -1,0 +1,512 @@
+{
+  "format_version": 1,
+  "checked_at": "2026-11-04",
+  "scope": "Manufacturer-reviewed core interface/mechanical specifications. Not certification of a complete build, thermal adequacy, electrical transients, QVL, BIOS installed, advertised overclock speed, or current retail availability. Unreviewed compatibility fields are removed from the active view.",
+  "source_input_sha256": {
+    "05_manual_data\\active_catalog_evidence.json": "29060933a212b34c01d09055ebe7a07c25236a7f6322dfa6281919a64f2a3770",
+    "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
+    "08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
+    "08_cleaned\\gpu\\parts.json": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74",
+    "08_cleaned\\hdd\\parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3",
+    "08_cleaned\\motherboard\\parts.json": "8f382d528b92834bdd84568ecbb1cce955e6ae2cec579a8c42f65393720a77b4",
+    "08_cleaned\\psu\\parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
+    "08_cleaned\\ram\\parts.json": "009873a7712d38700c4be5dfbf19f939612ab4a3283c89fc2b7a7b06f703f84b",
+    "08_cleaned\\ssd\\parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0"
+  },
+  "archive_count": 20939,
+  "active_count": 32,
+  "excluded_count": 20907,
+  "active_by_category": {
+    "case": 1,
+    "cpu": 3,
+    "cpu_cooler": 2,
+    "gpu": 2,
+    "hdd": 11,
+    "motherboard": 3,
+    "psu": 7,
+    "ram": 2,
+    "ssd": 1
+  },
+  "excluded_by_category": {
+    "case": 46,
+    "cpu": 169,
+    "cpu_cooler": 2241,
+    "gpu": 3359,
+    "hdd": 955,
+    "motherboard": 3685,
+    "psu": 3152,
+    "ram": 4801,
+    "ssd": 2499
+  },
+  "reviewed_changes": [
+    {
+      "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+      "field": "radiator_mounts",
+      "before": null,
+      "after": [
+        {
+          "mount_id": "front",
+          "position": "front",
+          "supported_sizes_mm": [
+            120,
+            140,
+            240,
+            280,
+            360
+          ],
+          "max_stack_thickness_mm": null
+        },
+        {
+          "mount_id": "top",
+          "position": "top",
+          "supported_sizes_mm": [
+            120,
+            240
+          ],
+          "max_stack_thickness_mm": null
+        },
+        {
+          "mount_id": "rear",
+          "position": "rear",
+          "supported_sizes_mm": [
+            120
+          ],
+          "max_stack_thickness_mm": null
+        }
+      ]
+    },
+    {
+      "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+      "field": "has_integrated_graphics",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+      "field": "has_integrated_graphics",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "04f093cb-5d23-49db-b40a-3baaeefd9327",
+      "field": "ram_clearance_unlimited",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+      "field": "cpu_sockets",
+      "before": [
+        "AM4",
+        "AM5",
+        "LGA1150",
+        "LGA1151",
+        "LGA1155",
+        "LGA1156",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "LGA1954"
+      ],
+      "after": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851",
+        "LGA1150",
+        "LGA1151",
+        "LGA1155",
+        "LGA1156",
+        "LGA1200"
+      ]
+    },
+    {
+      "part_id": "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee",
+      "field": "height_mm",
+      "before": 165,
+      "after": 168
+    },
+    {
+      "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+      "field": "length_mm",
+      "before": 326,
+      "after": 325.9
+    },
+    {
+      "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+      "field": "height_mm",
+      "before": null,
+      "after": 140.2
+    },
+    {
+      "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+      "field": "thickness_mm",
+      "before": null,
+      "after": 62.8
+    },
+    {
+      "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+      "field": "total_slot_width",
+      "before": 4,
+      "after": 3.2
+    },
+    {
+      "part_id": "08690e09-bcad-4acd-99d9-72f0093db590",
+      "field": "interface",
+      "before": "PCIe x16",
+      "after": "PCIe 4.0"
+    },
+    {
+      "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+      "field": "height_mm",
+      "before": null,
+      "after": 137
+    },
+    {
+      "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+      "field": "interface",
+      "before": "PCIe 5.0 x16",
+      "after": "PCIe 5.0"
+    },
+    {
+      "part_id": "0bbf94b7-d137-4b09-a07c-b486612ccb3e",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "113634b2-5e21-4fa1-a2b7-de18ac8f19bc",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "13701bd4-5aeb-4b59-a576-355cbf63060f",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "1de12b28-0495-49ff-92af-d362f6f1bf01",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "46b5a2f9-0d4b-486e-9431-4ed01d7564e2",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "6a928585-f595-41fc-9703-62a4cdabfea9",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "b1776d03-4906-49c7-80dc-939a1b62c815",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "bd7b1cd6-bf00-4800-9910-72afb4b0689b",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "c9e718a9-2282-43b8-bc43-aa7ccb060613",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "cf48ea47-c23f-41d8-a39d-e29a9046b070",
+      "field": "interface",
+      "before": "SATA 6.0 Gb/s",
+      "after": "SATA 6 Gb/s"
+    },
+    {
+      "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+      "field": "max_memory_gb",
+      "before": 32,
+      "after": 64
+    },
+    {
+      "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+      "field": "supported_module_formats",
+      "before": null,
+      "after": [
+        "DIMM"
+      ]
+    },
+    {
+      "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+      "field": "has_display_output",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+      "field": "power_connectors__main_power",
+      "before": null,
+      "after": "24-pin"
+    },
+    {
+      "part_id": "0122d16b-843c-4ab1-a189-d07d2d94dc33",
+      "field": "power_connectors__cpu_power",
+      "before": [],
+      "after": [
+        "8-pin"
+      ]
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "supported_module_formats",
+      "before": null,
+      "after": [
+        "DIMM"
+      ]
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "has_display_output",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "storage_devices__sata_6_gb_s",
+      "before": 0,
+      "after": 4
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "power_connectors__main_power",
+      "before": null,
+      "after": "24-pin"
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "power_connectors__cpu_power",
+      "before": [],
+      "after": [
+        "8-pin",
+        "8-pin"
+      ]
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "pcie_slots",
+      "before": [
+        {
+          "gen": "4.0",
+          "quantity": 2,
+          "lanes": 16
+        }
+      ],
+      "after": [
+        {
+          "gen": "5.0",
+          "quantity": 1,
+          "lanes": 16
+        },
+        {
+          "gen": "4.0",
+          "quantity": 1,
+          "lanes": 4
+        }
+      ]
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "m2_slots",
+      "before": [
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2230-2242",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2280",
+          "key": "E",
+          "interface": "PCIe 4.0 x4"
+        }
+      ],
+      "after": [
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 5.0 x4"
+        },
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2230/2242/2260/2280",
+          "key": "M",
+          "interface": "PCIe 4.0 x4"
+        },
+        {
+          "size": "2280",
+          "key": "M",
+          "interface": "PCIe 3.0 x4"
+        }
+      ]
+    },
+    {
+      "part_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+      "field": "cpu_power_8pin_sufficient",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 648
+    },
+    {
+      "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 750
+    },
+    {
+      "part_id": "48870bce-be1c-476c-a5b2-fa66208bfbbc",
+      "field": "connectors__eps_8_pin",
+      "before": 0,
+      "after": 2
+    },
+    {
+      "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 648
+    },
+    {
+      "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
+      "field": "connectors__eps_8_pin",
+      "before": 0,
+      "after": 2
+    },
+    {
+      "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+      "field": "length_mm",
+      "before": 180,
+      "after": 160
+    },
+    {
+      "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 999.6
+    },
+    {
+      "part_id": "a3301677-be7d-487a-948a-05edcccaefde",
+      "field": "connectors__eps_8_pin",
+      "before": 0,
+      "after": 3
+    },
+    {
+      "part_id": "aa5bbf6f-c692-4cf8-b570-46cc5ef9eb09",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 549.6
+    },
+    {
+      "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 849.6
+    },
+    {
+      "part_id": "c292ea59-42df-4e06-94bc-d0c04c4ad8ce",
+      "field": "connectors__eps_8_pin",
+      "before": 0,
+      "after": 3
+    },
+    {
+      "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+      "field": "rated_12v_power_w",
+      "before": null,
+      "after": 549.6
+    },
+    {
+      "part_id": "0180965b-df72-41b5-a7db-0b0415f385ec",
+      "field": "speed_mts",
+      "before": null,
+      "after": 6600
+    },
+    {
+      "part_id": "62f34431-d140-4057-8efe-144ff04a04fc",
+      "field": "speed_mts",
+      "before": null,
+      "after": 3200
+    },
+    {
+      "part_id": "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad",
+      "field": "interface",
+      "before": "M.2 PCIe 3.0 x4",
+      "after": "PCIe 3.0 x4 NVMe"
+    }
+  ],
+  "matched_rules": {
+    "meshify-c": 1,
+    "intel-13900t": 1,
+    "amd-7800x3d": 2,
+    "arctic-alpine12co": 1,
+    "noctua-d15-black": 1,
+    "asus4090og": 1,
+    "nvidia5090fe": 1,
+    "seagate-ST4000DM006": 1,
+    "seagate-ST14000DM001": 2,
+    "seagate-ST6000DM004": 1,
+    "seagate-ST10000DM0004": 1,
+    "seagate-ST8000DM0004": 1,
+    "seagate-ST12000DM0007": 2,
+    "seagate-ST2000DM009": 1,
+    "seagate-ST12000DM001": 1,
+    "seagate-ST10000DM001": 1,
+    "asus-b760-d4": 1,
+    "msi-am4": 1,
+    "asrock-b850-pro-rs-wifi": 1,
+    "asrock-eps-minimum": 1,
+    "rmx-CP-9020198": 2,
+    "rmx-CP-9020199": 1,
+    "rmx-CP-9020201": 1,
+    "rmx-CP-9020197": 2,
+    "rmx-CP-9020200": 1,
+    "corsair-ddr5": 1,
+    "corsair-ddr4": 1,
+    "samsung970plus1tb": 1
+  },
+  "unmatched_rules": [],
+  "policy": "Default active dataset. Excluded means not verified to this policy, not physically incompatible or permanently unverifiable.",
+  "catalog_sha256": "07cea573761031992e46d2c838283c495ccf5a5da3683b92f8fc14477ee29aca"
+}
