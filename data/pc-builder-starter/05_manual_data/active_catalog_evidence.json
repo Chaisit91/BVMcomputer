@@ -4,6 +4,17 @@
   "scope": "Manufacturer-reviewed core interface/mechanical specifications. Not certification of a complete build, thermal adequacy, electrical transients, QVL, BIOS installed, advertised overclock speed, or current retail availability. Unreviewed compatibility fields are removed from the active view.",
   "rules": [
     {
+      "key": "audit-rm650x-2021-pcie-connectors",
+      "category": "psu",
+      "ids": ["099aa583-5c2c-4d87-a163-b257d9b7d8cf"],
+      "mpns": ["CP-9020198-NA"],
+      "manufacturer": "Corsair",
+      "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+      "checked_at": "2026-11-09",
+      "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks.",
+      "specs": {"connectors__pcie_6_plus_2_pin": 4}
+    },
+    {
       "key": "asrock-b850-pro-rs-wifi",
       "category": "motherboard",
       "ids": [

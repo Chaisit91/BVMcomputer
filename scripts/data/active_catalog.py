@@ -114,7 +114,7 @@ def build(root):
                     if field in fields and fields[field]!=value:conflict=True
                     fields[field]=copy.deepcopy(value)
                     evidence.append(dict(part_id=part['part_id'],expected_name=part['name'],field=field,value=value,
-                        source_url=rule['source_url'],checked_at=document['checked_at'],note=rule['note']))
+                        source_url=rule['source_url'],checked_at=rule.get('checked_at',document['checked_at']),note=rule['note']))
             result={key:copy.deepcopy(value) for key,value in part.items() if key in RUNTIME_FIELDS and value is not None}
             result.update(fields)
             missing=missing_minimum(result)

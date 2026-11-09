@@ -509490,6 +509490,15 @@
       {
         "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
         "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+        "field": "connectors__pcie_6_plus_2_pin",
+        "value": 4,
+        "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+        "checked_at": "2026-11-09",
+        "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks."
+      },
+      {
+        "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
         "field": "form_factor",
         "value": "ATX",
         "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
@@ -509554,7 +509563,7 @@
     "connectors__atx_24_pin": 1,
     "connectors__eps_8_pin": 2,
     "connectors__pcie_12vhpwr": 0,
-    "connectors__pcie_6_plus_2_pin": 0,
+    "connectors__pcie_6_plus_2_pin": 4,
     "connectors__sata": 7,
     "form_factor": "ATX",
     "identifiers__identifiers": [
@@ -509587,6 +509596,7 @@
     "review_status": "manufacturer_fields_reviewed",
     "review_scope": "Only fields listed in compatibility_evidence have additional manufacturer review; other values are from the cleaned source catalog",
     "review_notes": [
+      "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks.",
       "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
     ]
   },

@@ -30,6 +30,7 @@ const context=vm.createContext({console,URL,URLSearchParams,Map,Date,Number,Prom
     else if(u.pathname==='/examples.json') data=[];
     else if(u.pathname==='/v1/brands') data={brands:[{key:'amd',name:'AMD',count:13},{key:'intel',name:'Intel',count:1}]};
     else if(u.pathname==='/v1/filters') data={filters:[{key:'socket',label:'Socket',values:['AM5','LGA1700']}]};
+    else if(u.pathname==='/v1/main-audit') data={http_evaluated:2852,catalogue_count:2852,http_errors:0,filter_scenarios:135,filter_fail_leaks:0,catalog_constraint_count:2120418,catalog_disagreements:0,partial_core_probes:1063,stale:false,generated_at:'2026-11-09T07:00:00Z',manufacturer_diagnostic:{part_count:13,correct:25,labelled_constraints:25}};
     else if(u.pathname==='/v1/parts') {const start=Number(u.searchParams.get('offset'));data={total:13,parts:products.slice(start,start+12)};}
     else if(u.pathname==='/v1/recommend') {const body=JSON.parse(options.body);data={candidate_count:13,candidates:products.slice(body.offset,body.offset+body.limit).map(p=>({...p,status:'unknown',checks:[]})),selection:{status:'unknown',checks:[],missing_categories:['motherboard']},budget:{missing_price_part_ids:['cpu-0'],known_total_thb:0,status:'unknown'}};}
     else if(u.pathname==='/v1/evaluate') data={selection:{status:'unknown',checks:[],missing_categories:['motherboard']},budget:{missing_price_part_ids:['cpu-0'],known_total_thb:0,status:'unknown'}};
@@ -103,5 +104,8 @@ async function route(hash){context.location.hash=hash;listeners.hashchange();awa
   await route('#/brands/gpu');assert.equal(state('selected.length'),0,'changing category keeps the cleared build');
   await route('#/models/cpu?brand=amd&page=2');assert.equal(state('selected.length'),0,'back navigation does not resurrect removed parts');
   assert.equal(elements.get('error').hidden,true);
+  elements.get('main-audit').onclick();await idle();
+  assert.equal(elements.get('main-audit-results').children[0].textContent,'เรียกประเมินสำเร็จ 2,852 / 2,852 รายการ');
+  assert(elements.get('main-audit-results').children.some(p=>p.textContent?.includes('ยังยืนยันความแม่นยำของสินค้าทั้งหมดเป็นเปอร์เซ็นต์ไม่ได้')),'report must distinguish documentary sample from population accuracy');
   console.log('PASS: automatic compatibility filtering, unknown handling, removal/clear refresh, explicit test override, category switching, page memory, brand/spec filters, undo, draft restore, pagination');
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -4,6 +4,7 @@ Use a production application server/authenticated reverse proxy for deployment.
 Includes a local browser workbench for testing the same application service.
 """
 import argparse
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -78,6 +79,13 @@ def handler_for(service):
                     if not report.exists():
                         self.send_json(404, dict(error='validation_not_run')); return
                     body = json.loads(report.read_text(encoding='utf-8'))
+                elif parsed.path == '/v1/main-audit' and not parsed.query:
+                    report=ROOT.parents[1]/'docs/testing/main_audit_summary.json'
+                    if not report.exists():self.send_json(404,dict(error='main_audit_not_run'));return
+                    body=json.loads(report.read_text(encoding='utf-8'))
+                    body['stale']=(body['catalogue_count']!=len(service.catalog) or
+                        hashlib.sha256((ROOT/'13_main_2020_2026/catalog.json').read_bytes()).hexdigest()!=body['catalog_sha256'] or
+                        hashlib.sha256((Path(__file__).parent/'engine.py').read_bytes()).hexdigest()!=body['engine_sha256'])
                 elif parsed.path == '/v1/parts':
                     args = parse_qs(parsed.query, keep_blank_values=True)
                     if set(args) - {'category', 'offset', 'limit', 'q', 'brand','filter_key','filter_value','sort'} or any(len(v) != 1 for v in args.values()):

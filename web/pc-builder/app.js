@@ -351,6 +351,16 @@ async function showCoverage(category,offset=0){
   for(const [title,next] of [['ก่อนหน้า',offset-50],['ถัดไป',offset+50]]){const button=node('button',title);button.disabled=next<0||next>=report.total_parts;button.dataset.coverageDisabled=String(button.disabled);button.onclick=()=>task(()=>showCoverage(category,next));target.append(button);}
 }
 $('coverage').onclick=()=>task(()=>showCoverage($('category').value));
+$('main-audit').onclick=()=>task(async()=>{
+  const report=await api('/v1/main-audit'),target=$('main-audit-results'),d=report.manufacturer_diagnostic;
+  target.replaceChildren(node('h3',`เรียกประเมินสำเร็จ ${report.http_evaluated.toLocaleString()} / ${report.catalogue_count.toLocaleString()} รายการ`));
+  if(report.stale)target.append(node('p','รายงานไม่ตรงกับข้อมูลหรือกฎปัจจุบัน ต้องประเมินใหม่ก่อนใช้อ้างอิง','unfiltered-warning'));
+  target.append(node('p',`API error ${report.http_errors} · ตรวจตัวกรอง ${report.filter_scenarios} สถานการณ์ · ตัวที่พบข้อขัดแย้งหลุดมา ${report.filter_fail_leaks}`));
+  target.append(node('p',`ตรวจ ${report.catalog_constraint_count.toLocaleString()} เงื่อนไขจากข้อมูล catalog พบคำตอบไม่ตรงกับเฉลยคำนวณ ${report.catalog_disagreements} ข้อ — วัดความสอดคล้องของโปรแกรม ไม่ได้รับรองสเปกต้นทาง`));
+  target.append(node('p',`เทียบเอกสารผู้ผลิตเฉพาะ ${d.part_count} สินค้า: ตรง ${d.correct}/${d.labelled_constraints} เงื่อนไข · ยังยืนยันความแม่นยำของสินค้าทั้งหมดเป็นเปอร์เซ็นต์ไม่ได้`));
+  target.append(node('p',`${report.partial_core_probes.toLocaleString()} รายการยังมีบางกฎพื้นฐานที่ตอบไม่ได้ BIOS/QVL กำลังไฟ ความร้อน สายไฟ และตำแหน่งติดตั้งยังต้องตรวจตามชุดจริง`,'hint'));
+  target.append(node('small','ผลบันทึกเมื่อ '+new Date(report.generated_at).toLocaleString('th-TH')));
+});
 task(async()=>{
   const [health,categoryData,ws,examples]=await Promise.all([api('/health'),api('/v1/categories'),api('/v1/workloads'),api('/examples.json')]);
   $('health').textContent=(health.year_range?'ชุดหลักปี '+health.year_range.join('–'):'เชื่อมต่อฐานข้อมูลแล้ว')+' · '+health.catalog_count.toLocaleString()+' รายการ';

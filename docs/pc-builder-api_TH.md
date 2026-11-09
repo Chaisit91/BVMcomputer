@@ -28,6 +28,7 @@
 | GET | `/v1/parts?category=cpu&limit=20&offset=0` | รายการ ID/ชื่อสินค้า/offer สำหรับหมวดนั้น |
 | GET | `/v1/workloads` | workload ID พร้อม version/backend/scene/OS และหน่วยคะแนน |
 | GET | `/v1/catalog-coverage?category=cpu&offset=0&limit=50` | ผลตรวจรายสินค้าด้วยคู่ตัวแทนจริง แบ่งหน้าได้สูงสุด 100 รายการ ไม่ใช่คะแนนความแม่นยำหรือการทดสอบทุกคู่ |
+| GET | `/v1/main-audit` | สรุป audit ชุดหลัก แยก HTTP/catalog consistency/เอกสารผู้ผลิต พร้อม stale เมื่อ hash ข้อมูลหรือ engine เปลี่ยน |
 | POST | `/v1/resolve` | รับ `selected_ids` คืน `parts` ที่ยังใช้งานได้และ `removed_ids` สำหรับกู้ชุดเดิม |
 | POST | `/v1/evaluate` | ตรวจชุดที่เลือก พร้อมกำลังไฟและงบที่ตรวจได้ |
 | POST | `/v1/recommend` | คัดตัวเลือกหมวดถัดไป ตรวจทุกชิ้นในชุดและเรียงคะแนน |

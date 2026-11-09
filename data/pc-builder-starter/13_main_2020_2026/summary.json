@@ -5,8 +5,8 @@
   "year_max": 2026,
   "policy": "Explicit source-catalog release year only; unknown years are archived, never guessed. Main catalog also requires supported compatibility data.",
   "source_input_sha256": {
-    "12_verified/catalog.json": "8c309d8554705dcaf4c96c3438bc13d0245358efb2dc2f7299170d2a5893395c",
-    "12_verified/summary.json": "9345a11334c5fd94484ac497264ca5f1640adb4d81dbd12faa2768ca1cf0b6e7",
+    "12_verified/catalog.json": "ba845c34859518e22903e381aa4bd4f86e8001d1b5949f3cb8cf6495f9c2e7e2",
+    "12_verified/summary.json": "3781987da5dbb1bc51f31c9e76de8d499faf538dee4ec4c4beae41116697934d",
     "12_verified/excluded.json": "ab34d5d969c34742f612951a45b3cfcf0bef5fdea25320391529fb8fdae41ecd",
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
     "08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
@@ -60,6 +60,6 @@
     "source_catalog": 2845,
     "manufacturer_fields_reviewed": 7
   },
-  "catalog_sha256": "d10c704fd02ccc9353df3bd0866033b16842ebaffe492330c7f6b057502c17f6",
+  "catalog_sha256": "22da6e395be50966245d8a3c13e2c2c524490950e814b4245d9ad866b067aaee",
   "archive_sha256": "395dcfbf6e34b494bc49f8a3f47604926a3e4b3df15d362e1f6301d81bc2b139"
 }

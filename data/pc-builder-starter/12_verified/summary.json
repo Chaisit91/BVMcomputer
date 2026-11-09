@@ -3,7 +3,7 @@
   "checked_at": "2026-11-04",
   "scope": "Source catalog with exact reviewed field overrides. Partial checks and unknowns are allowed. No full-build certification.",
   "source_input_sha256": {
-    "05_manual_data\\active_catalog_evidence.json": "29060933a212b34c01d09055ebe7a07c25236a7f6322dfa6281919a64f2a3770",
+    "05_manual_data\\active_catalog_evidence.json": "d438d1a1e6df8797994e5654d33b295fe51ab3efc16de70d78111903e243263d",
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
     "08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
     "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
@@ -380,6 +380,12 @@
     },
     {
       "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+      "field": "connectors__pcie_6_plus_2_pin",
+      "before": 0,
+      "after": 4
+    },
+    {
+      "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
       "field": "rated_12v_power_w",
       "before": null,
       "after": 648
@@ -490,6 +496,7 @@
     "msi-am4": 1,
     "asrock-b850-pro-rs-wifi": 1,
     "asrock-eps-minimum": 1,
+    "audit-rm650x-2021-pcie-connectors": 1,
     "rmx-CP-9020198": 2,
     "rmx-CP-9020199": 1,
     "rmx-CP-9020201": 1,
@@ -525,5 +532,5 @@
       "Prices, stock, overclock stability and real assembly"
     ]
   },
-  "catalog_sha256": "8c309d8554705dcaf4c96c3438bc13d0245358efb2dc2f7299170d2a5893395c"
+  "catalog_sha256": "ba845c34859518e22903e381aa4bd4f86e8001d1b5949f3cb8cf6495f9c2e7e2"
 }

@@ -189,7 +189,9 @@ def evaluate(parts, installed_bios=None, build_options=None):
     if psu and gpu:
         fields = ['power_connectors__pcie_' + s for s in ('6_pin', '8_pin', '12_vhpwr', '12_v_2x6')]
         counts = [gpu.get(f) for f in fields]
-        if all(number(v) for v in counts):
+        # All-zero source rows also occur on cards with external power. Without
+        # explicit absence evidence this cannot certify cables.
+        if all(number(v) for v in counts) and sum(counts)>0:
             limit('gpu_6_8_pin', [gpu, psu], sum(counts[:2]), psu.get('connectors__pcie_6_plus_2_pin'))
             # Do not assume interchangeable cables or adapters.
             if counts[2]:
@@ -197,7 +199,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
             if counts[3]:
                 limit('gpu_12v_2x6', [gpu, psu], counts[3], psu.get('connectors__pcie_12v_2x6'))
         else:
-            add('gpu_power_connectors', 'unknown', [gpu, psu], 'Missing GPU connector counts')
+            add('gpu_power_connectors', 'unknown', [gpu, psu], 'Missing or all-zero GPU connector counts; external-power absence not verified')
     if psu:
         loads = [power_load(p) for p in parts if p['category'] != 'psu']
         complete = all(by[c] for c in ('cpu', 'motherboard', 'ram', 'case', 'cpu_cooler'))

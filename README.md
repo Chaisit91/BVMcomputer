@@ -6,6 +6,8 @@
 
 ความถูกต้องของ compatibility: [ผลเทียบเอกสารผู้ผลิตรายข้อ](docs/testing/compatibility_reference_results.md) · [ชุดอ้างอิงและที่มาของคำตอบ](data/compatibility-reference/cases.json) — ชุดนำร่อง ไม่ใช่ผลรับรองเครื่องทั้งชุด
 
+ตรวจชุดหลักครบ 2,852 รายการ: [ผล HTTP, คู่สินค้า และการเทียบผู้ผลิต พร้อมข้อผิดพลาดที่แก้](docs/testing/main_catalog_audit_TH.md) — แยกความสอดคล้องของโปรแกรมออกจากความแม่นยำกับฮาร์ดแวร์จริง
+
 ตัวคัดอุปกรณ์จัดสเปค: [วิธีใช้และขอบเขต](docs/pc-builder_TH.md) · [เชื่อม Backend เดิม](docs/pc-builder-api_TH.md) · [ตัวอย่าง API จากข้อมูลจริง](docs/pc-builder-integration-demo.json)
 ## ข้อมูลสำหรับจัดสเปกคอมพิวเตอร์
 
