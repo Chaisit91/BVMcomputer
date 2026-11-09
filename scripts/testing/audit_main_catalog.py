@@ -68,8 +68,13 @@ def expected_pair(a,b):
         result={'psu_power_budget':'unknown'}
         if all(valid(v) for v in counts) and sum(counts)>0:
             result['gpu_6_8_pin']=bound(counts[0]+counts[1],b.get('connectors__pcie_6_plus_2_pin'))
-            if counts[2]:result['gpu_12vhpwr']=bound(counts[2],b.get('connectors__pcie_12vhpwr'))
-            if counts[3]:result['gpu_12v_2x6']=bound(counts[3],b.get('connectors__pcie_12v_2x6'))
+            for needed,code,primary,secondary in (
+                (counts[2],'gpu_12vhpwr','connectors__pcie_12vhpwr','connectors__pcie_12v_2x6'),
+                (counts[3],'gpu_12v_2x6','connectors__pcie_12v_2x6','connectors__pcie_12vhpwr')):
+                if needed:
+                    verdict=bound(needed,b.get(primary))
+                    alternate_absent=valid(b.get(secondary)) and b[secondary]==0
+                    result[code]='unknown' if verdict=='fail' and not alternate_absent else verdict
         else:result['gpu_power_connectors']='unknown'
         if valid(a.get('tdp_w')) and valid(b.get('wattage_w')) and a['tdp_w']>b['wattage_w']:result['psu_power_lower_bound']='fail'
         return result

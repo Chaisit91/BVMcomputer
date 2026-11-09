@@ -73,7 +73,7 @@ class ExtensionTests(unittest.TestCase):
         self.assertEqual(check['status'], 'fail')
         gpu = dict(part_id='gpu', category='gpu', power_connectors__pcie_6_pin=0, power_connectors__pcie_8_pin=0,
                    power_connectors__pcie_12_vhpwr=0, power_connectors__pcie_12_v_2x6=1)
-        psu = dict(part_id='psu', category='psu', wattage_w=1000, connectors__pcie_6_plus_2_pin=0, connectors__pcie_12v_2x6=0)
+        psu = dict(part_id='psu', category='psu', wattage_w=1000, connectors__pcie_6_plus_2_pin=0, connectors__pcie_12v_2x6=0, connectors__pcie_12vhpwr=0)
         self.assertEqual(next(c['status'] for c in evaluate([gpu, psu])['checks'] if c['code'] == 'gpu_12v_2x6'), 'fail')
         gpu.update(max_power_w=100, power_profile='configured_limit')
         self.assertIn('gpu', evaluate([gpu, psu])['power']['missing_load_part_ids'])

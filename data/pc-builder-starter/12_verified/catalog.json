@@ -314023,7 +314023,17 @@
   {
     "back_connect_connectors": false,
     "category": "motherboard",
-    "compatibility_evidence": [],
+    "compatibility_evidence": [
+      {
+        "part_id": "3537f62e-e312-482c-abca-da4b227e91a6",
+        "expected_name": "ASUS PRIME H570-PLUS LGA1200 (Intel® 11th/10th Gen) ATX motherboard (PCIe 4.0, 8 power stages, HDMI, DVI, DisplayPort, dual M.2, Intel 1Gb LAN, USB 3.2 Gen 2 Type-C®, Thunderbolt™ 4)",
+        "field": "max_memory_gb",
+        "value": 128,
+        "source_url": "https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus",
+        "checked_at": "2026-11-09",
+        "note": "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate."
+      }
+    ],
     "form_factor": "ATX",
     "identifiers__identifiers": [
       {
@@ -314060,7 +314070,7 @@
       }
     ],
     "manufacturer": "ASUS",
-    "max_memory_gb": 1,
+    "max_memory_gb": 128,
     "memory_slot_count": 4,
     "metadata__release_year": 2021,
     "name": "ASUS PRIME H570-PLUS LGA1200 (Intel® 11th/10th Gen) ATX motherboard (PCIe 4.0, 8 power stages, HDMI, DVI, DisplayPort, dual M.2, Intel 1Gb LAN, USB 3.2 Gen 2 Type-C®, Thunderbolt™ 4)",
@@ -314089,9 +314099,11 @@
     "source_record": "01_raw/buildcores/Motherboard/3537f62e-e312-482c-abca-da4b227e91a6.json",
     "storage_devices__sata_3_gb_s": 0,
     "storage_devices__sata_6_gb_s": 6,
-    "review_status": "source_catalog",
+    "review_status": "manufacturer_fields_reviewed",
     "review_scope": "Only fields listed in compatibility_evidence have additional manufacturer review; other values are from the cleaned source catalog",
-    "review_notes": []
+    "review_notes": [
+      "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate."
+    ]
   },
   {
     "back_connect_connectors": false,
@@ -595260,13 +595272,23 @@
   },
   {
     "category": "psu",
-    "compatibility_evidence": [],
+    "compatibility_evidence": [
+      {
+        "part_id": "cd89fd83-3211-4c64-9d87-b5c4d673462a",
+        "expected_name": "Seasonic G12 GM-650 (2024)",
+        "field": "form_factor",
+        "value": "ATX",
+        "source_url": "https://seasonic.com/g12-gm/",
+        "checked_at": "2026-11-09",
+        "note": "Official G12 GM-650 section specifies ATX 12 V and 140 x 150 x 86 mm. Normalize the mounting form ATX/EPS to ATX for this exact product only. Catalog also contains an unrelated FOCUS GM-650 MPN: do not treat it as an alias for cable/connector evidence. Revision year and other fields remain source-catalog claims."
+      }
+    ],
     "connectors__atx_24_pin": 1,
     "connectors__eps_8_pin": 2,
     "connectors__pcie_12vhpwr": 0,
     "connectors__pcie_6_plus_2_pin": 2,
     "connectors__sata": 6,
-    "form_factor": "ATX/EPS",
+    "form_factor": "ATX",
     "identifiers__identifiers": [
       {
         "type": "ean",
@@ -595297,9 +595319,11 @@
     "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
     "source_record": "01_raw/buildcores/PSU/cd89fd83-3211-4c64-9d87-b5c4d673462a.json",
     "wattage_w": 650,
-    "review_status": "source_catalog",
+    "review_status": "manufacturer_fields_reviewed",
     "review_scope": "Only fields listed in compatibility_evidence have additional manufacturer review; other values are from the cleaned source catalog",
-    "review_notes": []
+    "review_notes": [
+      "Official G12 GM-650 section specifies ATX 12 V and 140 x 150 x 86 mm. Normalize the mounting form ATX/EPS to ATX for this exact product only. Catalog also contains an unrelated FOCUS GM-650 MPN: do not treat it as an alias for cable/connector evidence. Revision year and other fields remain source-catalog claims."
+    ]
   },
   {
     "category": "psu",

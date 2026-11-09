@@ -193,11 +193,20 @@ def evaluate(parts, installed_bios=None, build_options=None):
         # explicit absence evidence this cannot certify cables.
         if all(number(v) for v in counts) and sum(counts)>0:
             limit('gpu_6_8_pin', [gpu, psu], sum(counts[:2]), psu.get('connectors__pcie_6_plus_2_pin'))
-            # Do not assume interchangeable cables or adapters.
-            if counts[2]:
-                limit('gpu_12vhpwr', [gpu, psu], counts[2], psu.get('connectors__pcie_12vhpwr'))
-            if counts[3]:
-                limit('gpu_12v_2x6', [gpu, psu], counts[3], psu.get('connectors__pcie_12v_2x6'))
+            # GPU-side 16-pin generations are interoperable, but catalog counts
+            # do not establish this PSU's cable rating, pinout or supplied cable.
+            # See docs/compatibility_standards_TH.md; never invent an adapter.
+            for index, code, own, alternate in (
+                (2, 'gpu_12vhpwr', 'connectors__pcie_12vhpwr', 'connectors__pcie_12v_2x6'),
+                (3, 'gpu_12v_2x6', 'connectors__pcie_12v_2x6', 'connectors__pcie_12vhpwr'),
+            ):
+                if not counts[index]:
+                    continue
+                limit(code, [gpu, psu], counts[index], psu.get(own))
+                if checks[-1]['status'] == 'fail' and (not number(psu.get(alternate)) or psu[alternate] > 0):
+                    checks[-1]['status'] = 'unknown'
+                    checks[-1]['detail'] = ('GPU-side 12VHPWR/12V-2x6 interoperate; verify the exact PSU-approved cable, '
+                                           'available cable count and power rating. Alternate connector evidence is incomplete.')
         else:
             add('gpu_power_connectors', 'unknown', [gpu, psu], 'Missing or all-zero GPU connector counts; external-power absence not verified')
     if psu:

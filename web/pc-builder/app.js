@@ -24,6 +24,7 @@ const topicNames={cpu_socket:'socket ของ CPU และเมนบอร�
 const limitNames={psu_length:['PSU ยาว','เคสรับ PSU ยาวได้ไม่เกิน','mm','psu'],gpu_length:['การ์ดจอยาว','เคสรับการ์ดจอยาวได้ไม่เกิน','mm','gpu'],cooler_height:['cooler สูง','เคสรับ cooler สูงได้ไม่เกิน','mm','cpu_cooler'],ram_slot_count:['RAM ที่เลือกมี','เมนบอร์ดมีช่อง','แผง/ช่อง','ram'],board_memory_capacity:['RAM รวม','เมนบอร์ดรับได้ไม่เกิน','GB','ram'],cpu_memory_capacity:['RAM รวม','CPU รับได้ไม่เกิน','GB','ram'],cooler_ram_clearance:['RAM สูง','cooler เว้นระยะได้','mm','cpu_cooler'],gpu_slots:['การ์ดจอหนา','เคสมีช่อง','slot','gpu'],psu_power_budget:['โหลดรวมพร้อมส่วนเผื่อที่ระบบคำนวณ','PSU จ่ายได้','W','psu'],cpu_power_connectors:['ต้องใช้ขั้วไฟ CPU','PSU มี','ขั้ว','psu'],board_main_power:['เมนบอร์ดต้องใช้ขั้ว 24-pin','PSU มี','ขั้ว','psu'],gpu_6_8_pin:['การ์ดจอต้องใช้สาย 6/8-pin','PSU มีสาย 6+2-pin','ขั้ว','psu'],gpu_12vhpwr:['ต้องใช้สาย 12VHPWR','PSU มี','ขั้ว','psu'],gpu_12v_2x6:['ต้องใช้สาย 12V-2x6','PSU มี','ขั้ว','psu'],m2_slot_count:['SSD M.2 ที่เลือก','เมนบอร์ดมีช่อง M.2','ตัว/ช่อง','ssd'],sata_ports:['อุปกรณ์ SATA ที่เลือก','เมนบอร์ดมีช่อง SATA','ตัว/ช่อง','ssd']};
 function valueText(value){return value==null||value===''||Array.isArray(value)&&!value.length?'ไม่มีข้อมูล':Array.isArray(value)?value.join(', '):String(value);}
 function checkTitle(c) {
+  if(c.conflict_class==='catalog_conflict_needs_review')return 'ข้อมูลระบุข้อขัดแย้ง: '+(topicNames[c.code]||'เงื่อนไขฮาร์ดแวร์');
   if(c.status==='fail'){
     if(['cooler_socket','cooler_board_socket'].includes(c.code))return 'cooler ใช้กับ socket ที่เลือกไม่ได้';
     if(c.code==='psu_length')return 'PSU ยาวเกินพื้นที่ในเคส';
@@ -64,6 +65,18 @@ function groupChecks(checks){
 function fixCategory(c){return ['cooler_socket','cooler_board_socket','cooler_height','cooler_ram_clearance'].includes(c.code)?'cpu_cooler':limitNames[c.code]?.[3]||({cpu_socket:'motherboard',ram_generation:'ram',cpu_ram_generation:'ram',board_case_form:'case',psu_case_form:'psu'})[c.code];}
 function checkCard(c,names,actions=false){
   const row=node('article',undefined,'check check-'+c.status);row.append(badge(c.status),node('h3',checkTitle(c),'check-title'),node('p',checkReason(c),'check-reason'));
+  if(c.conflict_class)row.append(node('p',c.conflict_class==='reviewed_input_conflict'?'ขัดแย้งตามค่าที่มีหลักฐานตรวจไว้ — ยังต้องดูเงื่อนไขในแหล่งอ้างอิง':'ขัดแย้งตามข้อมูลแคตตาล็อก — ควรตรวจสเปกต้นทางก่อนยืนยันว่าใช้ไม่ได้','hint'));
+  if(c.rule_topic==='performance_or_stability')row.append(node('p','หัวข้อนี้เกี่ยวกับประสิทธิภาพหรือเสถียรภาพ ไม่ใช่แค่ขนาดและขั้วต่อ','hint'));
+  if(c.input_evidence?.length){
+    const proof=node('details');proof.append(node('summary','ค่าที่ใช้ตรวจและแหล่งข้อมูล'));
+    for(const input of c.input_evidence){
+      proof.append(node('p',`${names.get(input.part_id)||input.part_id} · ${input.field}: ${valueText(input.value)} · ${input.source_kind==='reviewed_field'?'มีหลักฐานตรวจค่ารายช่อง':input.source_kind==='missing'?'ยังไม่มีข้อมูล':'ข้อมูลจากแคตตาล็อก'}`));
+      for(const source of input.sources){
+        try {const url=new URL(source.source_url);if(url.protocol!=='https:')continue;const link=node('a','ดูแหล่งอ้างอิง · '+source.checked_at);link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';proof.append(link);if(source.note)proof.append(node('p',source.note,'hint'));}catch{}
+      }
+    }
+    row.append(proof);
+  }
   if(c.status!=='pass')row.append(node('p','ทำต่อ: '+checkAdvice(c),'check-action'));
   const involved=node('details');involved.append(node('summary',c.related_checks?'อุปกรณ์ที่เกี่ยวข้อง · รวมผล socket ของ CPU และบอร์ด':'อุปกรณ์ที่เกี่ยวข้อง'));
   for(const id of c.part_ids)involved.append(node('p',names.get(id)||id,'hint'));row.append(involved);
@@ -71,6 +84,7 @@ function checkCard(c,names,actions=false){
   return row;
 }
 function checkAdvice(c) {
+  if(['gpu_12vhpwr','gpu_12v_2x6'].includes(c.code)&&c.status==='unknown')return 'หัวฝั่งการ์ดจอ 12VHPWR และ 12V-2x6 ใช้ร่วมกันได้ แต่ต้องยืนยันสายที่ผู้ผลิต PSU รองรับ จำนวนสาย และกำลังจ่ายสำหรับการ์ดรุ่นนี้';
   if(c.status==='pass') return 'ผ่านเงื่อนไขนี้ตามข้อมูลที่มี';
   if(c.code==='cpu_socket') return c.status==='fail'?'เปลี่ยน CPU หรือเมนบอร์ดให้ใช้ socket เดียวกัน':'ตรวจ socket ของ CPU และเมนบอร์ดจากผู้ผลิต';
   if(['ram_generation','cpu_ram_generation'].includes(c.code)) return c.status==='fail'?'เลือก RAM ชนิด DDR ให้ตรงกับที่ CPU และเมนบอร์ดรองรับ':'ตรวจชนิด DDR ที่อุปกรณ์รองรับ';
@@ -228,16 +242,18 @@ function renderEvaluation(data) {
   $('result').hidden=selected.length===0;
   const s=data.selection, b=data.budget, box=node('div',undefined,'summary');
   $('build-total').textContent=!offersAvailable?'ยังไม่มีราคาจริง':b.missing_price_part_ids.length?'รอราคาครบทุกรายการ':'฿'+b.known_total_thb.toLocaleString('th-TH');
-  const displayChecks=groupChecks(s.checks),counts={pass:0,fail:0,unknown:0}; for(const c of displayChecks) counts[c.status]++;
+  const displayChecks=groupChecks(s.assessment?.applicable_checks||s.checks),counts={pass:0,fail:0,unknown:0}; for(const c of displayChecks) counts[c.status]++;
   $('build-status').replaceChildren();if(selected.length){$('build-status').append(badge(s.status),node('p',`${counts.fail} จุดที่ต้องแก้ · ${counts.unknown} เรื่องที่ต้องตรวจเพิ่ม`,'hint'));}
   $('result-count').textContent=selected.length+' ชิ้นที่เลือก';
-  const headline=!selected.length?'เริ่มด้วยปุ่มตัวอย่างด้านบน':s.status==='fail'?'ชุดนี้มีอุปกรณ์ที่ใช้ร่วมกันไม่ได้':s.status==='unknown'?'ยังยืนยันว่าใช้ร่วมกันได้ทั้งหมดไม่ได้':s.missing_categories.length?'ชิ้นที่เลือกผ่านกฎแล้ว แต่ยังเลือกไม่ครบ':'ผ่านกฎที่ตรวจได้แล้ว';
+  const headline=!selected.length?'เริ่มด้วยปุ่มตัวอย่างด้านบน':s.status==='fail'?'พบข้อขัดแย้งที่ต้องตรวจสอบก่อนจัดชุด':s.status==='unknown'?'ยังยืนยันว่าใช้ร่วมกันได้ทั้งหมดไม่ได้':s.missing_categories.length?'ชิ้นที่เลือกผ่านกฎแล้ว แต่ยังเลือกไม่ครบ':'ผ่านกฎที่ตรวจได้แล้ว';
   box.append(node('h3',headline,'result-headline '+(selected.length?s.status:'')));
   const stats=node('div',undefined,'result-stats'); for(const [key,title] of [['fail','จุดที่ต้องแก้'],['unknown','เรื่องที่ต้องตรวจเพิ่ม'],['pass','เงื่อนไขที่ผ่าน']]) stats.append(node('div',counts[key]+' '+title,key)); box.append(stats);
   box.append(node('small','สีแดง = พบข้อที่ใช้ร่วมกันไม่ได้ · สีเหลือง = ข้อมูลไม่พอ ยังไม่ตัดสินว่าใช้ไม่ได้ · สีเขียว = ผ่านเฉพาะเงื่อนไขนั้น'));
   box.append(node('p','ค่าที่เปรียบเทียบอ่านจากสเปกในฐานข้อมูล หากสเปกไม่ตรงคู่มือผู้ผลิตต้องทบทวนข้อมูลก่อนตัดสิน ไม่ใช่ผลทดสอบประกอบเครื่องจริง','hint'));
   box.append(node('p',!selected.length?'กดตัวอย่างเพื่อดูทั้งกรณี socket ตรงกัน และกรณีที่มีปัญหา':counts.fail?'ทำต่อ: เปลี่ยนอุปกรณ์ตามรายการสีแดงด้านล่าง แล้วระบบจะตรวจใหม่ให้ทันที':counts.unknown?'ทำต่อ: ตรวจข้อมูลในรายการสีเหลือง และเลือกอุปกรณ์ที่ยังขาด':'ทำต่อ: เลือกอุปกรณ์ที่ขาด หรืออ่านรายละเอียดการตรวจ'));
-  box.append(node('p',s.missing_categories.length?'หมวดหลักที่ยังขาด: '+s.missing_categories.map(c=>labels[c]).join(', '):'เลือกครบหมวดหลักแล้ว ตรวจข้อจำกัดที่ยังไม่ทราบด้านล่าง'));
+  const missing=s.assessment?.missing_categories||s.missing_categories;
+  box.append(node('p',missing.length?'หมวดหลักที่ยังขาด: '+missing.map(c=>c==='storage'?'SSD หรือ HDD':labels[c]).join(', '):'เลือกครบหมวดหลักแล้ว ตรวจข้อจำกัดที่ยังไม่ทราบด้านล่าง'));
+  if(s.assessment?.deferred_checks.length)box.append(node('p','รอเลือกชุดครบก่อนตรวจ: '+s.assessment.deferred_checks.map(c=>topicNames[c.code]||c.code).join(', ')+' — ยังไม่นับเป็นผ่านหรือข้อมูลสเปกขาด','hint'));
   if(offersAvailable){
     box.append(node('p',b.missing_price_part_ids.length?'งบประมาณ: ยังประเมินไม่ได้ เพราะไม่มีราคาครบทุกรายการ':'ราคารวมเฉพาะที่ทราบ: ฿'+b.known_total_thb.toLocaleString('th-TH')));
     box.append(node('small',b.status==='over_budget'?'เกินงบที่กำหนด':b.status==='within_selected_budget'?'รายการที่เลือกอยู่ในงบ ยังไม่รวมหมวดที่ขาด':b.missing_price_part_ids.length?'ขาดราคา '+b.missing_price_part_ids.length+' รายการ — ยังยืนยันงบไม่ได้':'กรอกงบเพื่อเปรียบเทียบราคา'));

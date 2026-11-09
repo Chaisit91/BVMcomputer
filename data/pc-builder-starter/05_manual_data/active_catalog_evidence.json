@@ -4,6 +4,28 @@
   "scope": "Manufacturer-reviewed core interface/mechanical specifications. Not certification of a complete build, thermal adequacy, electrical transients, QVL, BIOS installed, advertised overclock speed, or current retail availability. Unreviewed compatibility fields are removed from the active view.",
   "rules": [
     {
+      "key": "audit-h570-plus-memory-capacity",
+      "category": "motherboard",
+      "ids": ["3537f62e-e312-482c-abca-da4b227e91a6"],
+      "mpns": ["PRIME H570-PLUS"],
+      "manufacturer": "Asus",
+      "source_url": "https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus",
+      "checked_at": "2026-11-09",
+      "note": "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate.",
+      "specs": {"max_memory_gb": 128}
+    },
+    {
+      "key": "audit-g12-gm-650-atx-form",
+      "category": "psu",
+      "ids": ["cd89fd83-3211-4c64-9d87-b5c4d673462a"],
+      "mpns": ["G12 GM-650", "G12-GM-650"],
+      "manufacturer": "Seasonic",
+      "source_url": "https://seasonic.com/g12-gm/",
+      "checked_at": "2026-11-09",
+      "note": "Official G12 GM-650 section specifies ATX 12 V and 140 x 150 x 86 mm. Normalize the mounting form ATX/EPS to ATX for this exact product only. Catalog also contains an unrelated FOCUS GM-650 MPN: do not treat it as an alias for cable/connector evidence. Revision year and other fields remain source-catalog claims.",
+      "specs": {"form_factor": "ATX"}
+    },
+    {
       "key": "audit-rm650x-2021-pcie-connectors",
       "category": "psu",
       "ids": ["099aa583-5c2c-4d87-a163-b257d9b7d8cf"],

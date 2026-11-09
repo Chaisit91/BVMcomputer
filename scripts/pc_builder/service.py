@@ -10,6 +10,7 @@ from scoring import Scorer
 from relation_tables import assemble, apply_support
 from catalog_years import load_main
 from assessment import assess
+from evaluation_scope import assess_selection
 from presentation import FIELDS, specs, validate as validate_presentation, matches as matches_spec, ordered
 
 
@@ -181,7 +182,7 @@ class BuilderService:
         budget = payload.get('budget_thb')
         if budget is not None and (not number(budget) or budget <= 0):
             raise ValueError('budget_thb must be a positive finite number')
-        response = dict(api_version='v1', selection=evaluate(selected, bios, options), budget=self.budget(selected, budget))
+        response = dict(api_version='v1', selection=assess_selection(selected, bios, options), budget=self.budget(selected, budget))
         if action == 'evaluate':
             return response
         category = payload.get('category')

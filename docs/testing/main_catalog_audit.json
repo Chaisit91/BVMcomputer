@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-09T07:14:15.625990+00:00",
+  "generated_at": "2026-11-09T15:35:50.193115+00:00",
   "catalog_count": 2852,
   "methodology": "All active IDs via real loopback HTTP; all listed elementary pair constraints via independent catalog arithmetic/membership. No random or external population-accuracy inference.",
   "input_sha256": {
-    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "22da6e395be50966245d8a3c13e2c2c524490950e814b4245d9ad866b067aaee",
-    "scripts\\pc_builder\\engine.py": "9a22390815b63ee66c889b8da0461ad696e4d402ba89bffd0daea74ec8f99bc0",
-    "scripts\\pc_builder\\service.py": "fbb9040d5609ba781a8093a7f446c4318f683614e9552798b94e1e7b3ed40b1a",
-    "scripts\\testing\\audit_main_catalog.py": "f261402d3581236bcfa10af03797e2fa32c0362b6201c430c2d60357ed108e1b"
+    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "e5ac6f74d5bf14adc7fe83b93af82906a24501db6de8d45f6ef79bb83ad17767",
+    "scripts\\pc_builder\\engine.py": "5d22f5ad3c26dd133bee9b36aa7881309e8ce4fbb440700cf165a57c4a91313b",
+    "scripts\\pc_builder\\service.py": "a01c269d08e175b3d077f160f3db228e0c37df4db5b147988dc1617874d9c26c",
+    "scripts\\testing\\audit_main_catalog.py": "2a91cd442e4ed36401bace0b9a9dbda179de670c1b109c8a47611abcba84f218"
   },
   "partial_probe_summary": {
     "scope": "Per-product core probes against real catalog reference parts; partial results allowed. Not all pairs, accuracy or full-build certification.",
@@ -55,8 +55,8 @@
         "fail->fail": 3396
       },
       "board_memory_capacity": {
-        "pass->pass": 322148,
-        "fail->fail": 7492
+        "pass->pass": 322631,
+        "fail->fail": 7009
       },
       "ram_module_format": {
         "pass->pass": 492,
@@ -102,8 +102,8 @@
         "fail->fail": 6
       },
       "psu_case_form": {
-        "pass->pass": 747,
-        "fail->fail": 54
+        "pass->pass": 756,
+        "fail->fail": 45
       },
       "radiator_fit": {
         "unknown->unknown": 2664
@@ -126,7 +126,7 @@
         "unknown->unknown": 8633
       },
       "gpu_12vhpwr": {
-        "fail->fail": 2093,
+        "unknown->unknown": 2093,
         "pass->pass": 6006
       },
       "psu_power_lower_bound": {
@@ -571,7 +571,7 @@
       {
         "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
         "category": "psu",
-        "total_returned": 83,
+        "total_returned": 84,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -661,7 +661,7 @@
       {
         "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
         "category": "psu",
-        "total_returned": 83,
+        "total_returned": 84,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -751,7 +751,7 @@
       {
         "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
         "category": "psu",
-        "total_returned": 81,
+        "total_returned": 82,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -841,7 +841,7 @@
       {
         "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
         "category": "psu",
-        "total_returned": 83,
+        "total_returned": 84,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -931,7 +931,7 @@
       {
         "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
         "category": "psu",
-        "total_returned": 81,
+        "total_returned": 82,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -1021,7 +1021,7 @@
       {
         "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
         "category": "psu",
-        "total_returned": 83,
+        "total_returned": 84,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -1111,7 +1111,7 @@
       {
         "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
         "category": "psu",
-        "total_returned": 83,
+        "total_returned": 84,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -1201,7 +1201,7 @@
       {
         "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
         "category": "psu",
-        "total_returned": 83,
+        "total_returned": 84,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -1291,7 +1291,7 @@
       {
         "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
         "category": "psu",
-        "total_returned": 81,
+        "total_returned": 82,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,
@@ -1351,7 +1351,7 @@
       {
         "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
         "category": "gpu",
-        "total_returned": 901,
+        "total_returned": 992,
         "failed_leaks": 0,
         "unexpected_missing": 0,
         "unexpected_extra": 0,

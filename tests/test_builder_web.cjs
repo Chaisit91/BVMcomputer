@@ -107,5 +107,11 @@ async function route(hash){context.location.hash=hash;listeners.hashchange();awa
   elements.get('main-audit').onclick();await idle();
   assert.equal(elements.get('main-audit-results').children[0].textContent,'เรียกประเมินสำเร็จ 2,852 / 2,852 รายการ');
   assert(elements.get('main-audit-results').children.some(p=>p.textContent?.includes('ยังยืนยันความแม่นยำของสินค้าทั้งหมดเป็นเปอร์เซ็นต์ไม่ได้')),'report must distinguish documentary sample from population accuracy');
-  console.log('PASS: automatic compatibility filtering, unknown handling, removal/clear refresh, explicit test override, category switching, page memory, brand/spec filters, undo, draft restore, pagination');
+  state(`renderEvaluation({selection:{status:'unknown',checks:[],missing_categories:[],assessment:{applicable_checks:[],missing_categories:['storage'],deferred_checks:[{code:'psu_power_budget',status:'unknown'}]}},budget:{missing_price_part_ids:[],known_total_thb:0,status:'not_requested'}})`);
+  const summaryText=elements.get('summary').children[0].children.map(p=>p.textContent||'').join(' ');
+  assert(summaryText.includes('SSD หรือ HDD'),'storage is required for a complete witness');
+  assert(summaryText.includes('รอเลือกชุดครบก่อนตรวจ'),'pending selection is separate from missing evidence');
+  assert.equal(elements.get('checks').children.length,0,'deferred power is not rendered as a failed or unknown applicable rule');
+  assert(state('checkTitle({code:"cpu_socket",status:"fail",conflict_class:"catalog_conflict_needs_review"})').includes('ข้อมูลระบุข้อขัดแย้ง'),'catalog conflicts must not be presented as physical certification');
+  console.log('PASS: automatic compatibility filtering, unknown handling, removal/clear refresh, explicit test override, category switching, page memory, brand/spec filters, undo, draft restore, pagination, deferred evaluation');
 })().catch(error=>{console.error(error);process.exitCode=1;});
