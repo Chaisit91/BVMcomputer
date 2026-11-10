@@ -32,7 +32,7 @@ def run():
             outcome='corrected_and_witness_found' if current['witness_part_ids'] else 'suspect_memory_capacity_needs_review' if suspicious else 'no_counterpart_under_current_catalog_rules' if any(v['all_candidates_rejected'] for v in paired) else 'bounded_search_unresolved',
             memory_capacity_gb=p.get('max_memory_gb'),pair_review=paired,
             witness_part_ids=current['witness_part_ids'],
-            reviewed_corrections=[e for e in p.get('compatibility_evidence',[]) if e.get('checked_at')=='2026-11-09'],
+            reviewed_corrections=[e for e in p.get('compatibility_evidence',[]) if e.get('checked_at') in ('2026-11-09','2026-11-10')],
             limitation='Pair counts are catalog/engine evidence, not physical incompatibility. No adapter, extra product or socket alias is assumed.'))
     occurrences=Counter();involved=defaultdict(set)
     for p in after['products']:
@@ -48,7 +48,7 @@ def run():
     text += ['', '## ข้อมูลที่แก้พร้อมหลักฐาน', '',
              '- PRIME H570-PLUS: RAM สูงสุด 1 → 128 GB ตาม [Kingston รุ่นตรง](https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus) ไม่รับรอง BIOS หรือความเร็ว XMP',
              '- G12 GM-650: รูปแบบติดตั้ง ATX/EPS → ATX ตาม [Seasonic](https://seasonic.com/g12-gm/) เฉพาะ ID นี้ ชื่อ MPN FOCUS ที่ปะปนยังต้องตรวจตัวตนก่อนใช้ข้อมูลสายไฟร่วมกัน',
-             '- Threadripper 7970X และ TRX50-SAGE ยังมีค่า 1 GB ที่ต้องทบทวนร่วมกับข้อกำหนด RDIMM ไม่แก้เป็น 1 TB แล้วถือว่า DDR5 ทั่วไปใช้ได้ รุ่นบอร์ดยังต้องตรวจ SSI-CEB กับเคสด้วย',
+             '- Threadripper 7970X และ TRX50-SAGE แก้ RAM สูงสุดเป็น 1024 GB (1 TB) พร้อมกฎบังคับ Registered/RDIMM จาก AMD และ ASUS แล้ว ไม่ถือว่า DDR5 ทั่วไปใช้ได้ รุ่นบอร์ดยังต้องตรวจ SSI-CEB กับเคสด้วย',
              '- Cooler ที่ไม่มีคู่ socket, บอร์ด LGA1151 และ PSU SFX ยังเก็บไว้ ไม่เดาว่า socket ใกล้เคียงหรือเคส ATX จะรองรับโดยไม่มีชุดยึดที่ยืนยัน',
              '', '## ลำดับข้อค้างในชุดตัวอย่าง', '', '| กฎ | จำนวนชุดตัวอย่างที่ติด | จำนวนชิ้นส่วนไม่ซ้ำที่ถูกอ้างในข้อค้าง |','|---|---:|---:|']
     text += [f"| {p['rule']} | {p['witness_count']} | {p['unique_involved_parts']} |" for p in priorities]

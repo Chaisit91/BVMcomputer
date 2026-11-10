@@ -2,8 +2,19 @@
 import re
 
 
+def non_storage_slot(slot):
+    """Explicit wireless A/E keys cannot host the SATA/NVMe SSDs we model.
+
+    Missing keys remain eligible but unresolved by the separate key/layout rule.
+    Preserve original indices: assignments also refer to raw slot positions.
+    """
+    key=re.sub(r'[^A-Z]', '',str(slot.get('key') or '').upper().replace('KEY',''))
+    return key in ('A','E','AE','EA')
+
+
 def edge(drive, slot):
     """True/False/None for known supported/unsupported/insufficient evidence."""
+    if non_storage_slot(slot):return False
     size = re.search(r'M\.2[- ]?(\d{4,5})', str(drive.get('form_factor', '')), re.I)
     sizes = str(slot.get('size') or '')
     tokens = re.findall(r'\d{4,5}', sizes)

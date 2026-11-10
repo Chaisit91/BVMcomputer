@@ -5,7 +5,7 @@ manufacturer data, never predictions. No third-party Python dependencies.
 """
 import math
 import re
-from storage import match_m2
+from storage import match_m2, non_storage_slot
 
 CATEGORIES = {'cpu', 'gpu', 'motherboard', 'ram', 'case', 'psu', 'cpu_cooler', 'ssd', 'hdd'}
 MULTIPLE = {'ram', 'ssd', 'hdd'}
@@ -76,6 +76,12 @@ def evaluate(parts, installed_bios=None, build_options=None):
         if isinstance(entry,dict):
             checks[-1]['support_requirement']=dict(supported=entry.get('supported'),minimum_bios_version=entry.get('minimum_bios_version'),installed_bios=bios)
     for ram in by['ram']:
+        for owner in (cpu,board):
+            if owner and owner.get('supported_registration_types'):
+                test(owner['category']+'_ram_registration', [owner,ram],
+                     [ram.get('registered'),owner['supported_registration_types']],
+                     lambda: ram['registered'] in owner['supported_registration_types'],
+                     'Registered/unbuffered memory must match explicit platform support; DDR generation alone is insufficient')
         if board:
             test('ram_generation', [ram, board], [ram.get('ram_type'), board.get('ram_type')],
                  lambda: ram['ram_type'] == board['ram_type'], 'DDR generations must match')
@@ -239,7 +245,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
             add('slot_assignment', 'pass' if expected == slot['kind'] else 'fail' if expected else 'unknown', [board, occupant], 'Assigned slot kind: ' + sid)
             if expected == 'M2':
                 match = match_m2([occupant], [dict(size='/'.join(slot['supported_sizes']) if slot['supported_sizes'] else slot['size_expression'],
-                                                   interface='/'.join(slot['interfaces'] or []))])
+                                                   interface='/'.join(slot['interfaces'] or []),key=slot.get('key'))])
                 add('assigned_m2_interface_size', match['status'], [board, occupant], 'Check exact assigned M.2 slot: ' + sid)
         for sid, occupants in owners.items():
             if len(occupants) > 1:
@@ -257,7 +263,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
         add('sata_shared_resources', 'unknown', sata + [board], 'SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual')
     if board and m2:
         slots = board.get('m2_slots')
-        limit('m2_slot_count', m2 + [board], len(m2), len(slots) if isinstance(slots, list) else None)
+        limit('m2_slot_count', m2 + [board], len(m2), sum(not non_storage_slot(s) for s in slots) if isinstance(slots, list) else None)
         match = match_m2(m2, slots)
         add('m2_interface_size', match['status'], m2 + [board],
             'Interface/length assignment: ' + str(match['assignment']))

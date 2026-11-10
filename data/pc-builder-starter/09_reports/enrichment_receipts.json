@@ -37920,5 +37920,60 @@
     "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
     "checked_on": "2026-10-27",
     "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "3537f62e-e312-482c-abca-da4b227e91a6",
+    "field": "memory.max",
+    "before": 1,
+    "after": 128,
+    "method": "manufacturer_specification",
+    "manufacturer_verified": true,
+    "source_url": "https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus",
+    "checked_on": "2026-11-10",
+    "note": "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+  },
+  {
+    "part_id": "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+    "field": "specifications.memory.maxSupport",
+    "before": 1,
+    "after": 1024,
+    "method": "manufacturer_specification",
+    "manufacturer_verified": true,
+    "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+    "checked_on": "2026-11-10",
+    "note": "AMD lists 7970X in Threadripper 7000 and TRX50 support up to 1 TB DDR5 RDIMM. Memory module convention: 1 TB = 1024 GB. This is a capacity ceiling, not validation of any particular kit, timings or BIOS. Registered memory is mandatory; never promote ordinary DDR5 UDIMM by fixing capacity alone. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+  },
+  {
+    "part_id": "7dd5b755-3458-4f95-99a1-1e9a2f6d824d",
+    "field": "memory.max",
+    "before": 1,
+    "after": 1024,
+    "method": "manufacturer_specification",
+    "manufacturer_verified": true,
+    "source_url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/",
+    "checked_on": "2026-11-10",
+    "note": "Exact non-A Pro WS TRX50-SAGE WIFI: ASUS states up to 1 TB ECC R-DIMM DDR5, four slots, 1DPC. Convert memory capacity to 1024 GB. Registered-type check does not certify ECC operation, QVL, BIOS or memory overclock. SSI-CEB case requirement remains unchanged. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+  },
+  {
+    "part_id": "247c298b-6d94-4740-ac2f-ff7171d70499",
+    "field": "specifications.memory.maxSupport",
+    "before": 2,
+    "after": 2048,
+    "method": "manufacturer_specification",
+    "manufacturer_verified": true,
+    "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+    "checked_on": "2026-11-10",
+    "note": "AMD WRX90 platform supports up to 2 TB DDR5 RDIMM, normalized to 2048 GB. TRX50 has a lower platform ceiling. This correction alone does not admit this record or certify memory buffering, BIOS, motherboard limits or QVL; other data-quality exclusions remain in force."
+  },
+  {
+    "part_id": "b5cbaa67-8991-4ab6-9a7c-8fbcb1609861",
+    "field": "specifications.memory.maxSupport",
+    "before": 2,
+    "after": 2048,
+    "method": "manufacturer_specification",
+    "manufacturer_verified": true,
+    "source_url": "https://www.amd.com/en/blogs/2025/amd-introduces-new-zen-5-based-ryzen-threadripper-pro.html",
+    "checked_on": "2026-11-10",
+    "note": "AMD WRX90 platform supports up to 2 TB DDR5 RDIMM, normalized to 2048 GB. TRX50 has a lower platform ceiling. This correction alone does not admit this record or certify memory buffering, BIOS, motherboard limits or QVL; other data-quality exclusions remain in force."
   }
 ]

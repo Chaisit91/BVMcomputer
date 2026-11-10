@@ -164652,7 +164652,19 @@
     "compatibility_evidence": [],
     "display_outputs": null,
     "ecc_support": false,
-    "enrichment_evidence": [],
+    "enrichment_evidence": [
+      {
+        "part_id": "3537f62e-e312-482c-abca-da4b227e91a6",
+        "field": "memory.max",
+        "before": 1,
+        "after": 128,
+        "method": "manufacturer_specification",
+        "manufacturer_verified": true,
+        "source_url": "https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus",
+        "checked_on": "2026-11-10",
+        "note": "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+      }
+    ],
     "fan_headers__case_fan": null,
     "fan_headers__cpu_fan": null,
     "fan_headers__cpu_opt": null,
@@ -164839,8 +164851,10 @@
     ],
     "manufacturer": "ASUS",
     "manufacturer_url": null,
-    "manufacturer_verified_fields": [],
-    "max_memory_gb": 1,
+    "manufacturer_verified_fields": [
+      "memory.max"
+    ],
+    "max_memory_gb": 128,
     "max_power_w": null,
     "memory_slot_count": 4,
     "metadata__last_manually_spec_verified_at": null,
@@ -393149,7 +393163,19 @@
     "compatibility_evidence": [],
     "display_outputs": null,
     "ecc_support": true,
-    "enrichment_evidence": [],
+    "enrichment_evidence": [
+      {
+        "part_id": "7dd5b755-3458-4f95-99a1-1e9a2f6d824d",
+        "field": "memory.max",
+        "before": 1,
+        "after": 1024,
+        "method": "manufacturer_specification",
+        "manufacturer_verified": true,
+        "source_url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/",
+        "checked_on": "2026-11-10",
+        "note": "Exact non-A Pro WS TRX50-SAGE WIFI: ASUS states up to 1 TB ECC R-DIMM DDR5, four slots, 1DPC. Convert memory capacity to 1024 GB. Registered-type check does not certify ECC operation, QVL, BIOS or memory overclock. SSI-CEB case requirement remains unchanged. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+      }
+    ],
     "fan_headers__case_fan": null,
     "fan_headers__cpu_fan": null,
     "fan_headers__cpu_opt": null,
@@ -393193,8 +393219,10 @@
     ],
     "manufacturer": "ASUS",
     "manufacturer_url": null,
-    "manufacturer_verified_fields": [],
-    "max_memory_gb": 1,
+    "manufacturer_verified_fields": [
+      "memory.max"
+    ],
+    "max_memory_gb": 1024,
     "max_power_w": null,
     "memory_slot_count": 4,
     "metadata__last_manually_spec_verified_at": null,

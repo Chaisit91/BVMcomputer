@@ -4,6 +4,24 @@
   "scope": "Manufacturer-reviewed core interface/mechanical specifications. Not certification of a complete build, thermal adequacy, electrical transients, QVL, BIOS installed, advertised overclock speed, or current retail availability. Unreviewed compatibility fields are removed from the active view.",
   "rules": [
     {
+      "key": "audit-7970x-trx50-memory",
+      "category": "cpu",
+      "ids": ["cd030ee7-8539-4b8a-8fa8-1738ad51e50b"],
+      "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+      "checked_at": "2026-11-10",
+      "note": "AMD lists 7970X in Threadripper 7000 and TRX50 support up to 1 TB DDR5 RDIMM. Memory module convention: 1 TB = 1024 GB. This is a capacity ceiling, not validation of any particular kit, timings or BIOS. Registered memory is mandatory; never promote ordinary DDR5 UDIMM by fixing capacity alone.",
+      "specs": {"max_memory_gb": 1024, "supported_registration_types": ["Registered"]}
+    },
+    {
+      "key": "audit-trx50-sage-memory",
+      "category": "motherboard",
+      "ids": ["7dd5b755-3458-4f95-99a1-1e9a2f6d824d"],
+      "source_url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/",
+      "checked_at": "2026-11-10",
+      "note": "Exact non-A Pro WS TRX50-SAGE WIFI: ASUS states up to 1 TB ECC R-DIMM DDR5, four slots, 1DPC. Convert memory capacity to 1024 GB. Registered-type check does not certify ECC operation, QVL, BIOS or memory overclock. SSI-CEB case requirement remains unchanged.",
+      "specs": {"max_memory_gb": 1024, "supported_registration_types": ["Registered"]}
+    },
+    {
       "key": "audit-h570-plus-memory-capacity",
       "category": "motherboard",
       "ids": ["3537f62e-e312-482c-abca-da4b227e91a6"],

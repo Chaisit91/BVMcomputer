@@ -46456,6 +46456,17 @@
         "source_url": "https://www.amd.com/en/newsroom/press-releases/2023-10-19-amd-introduces-new-amd-ryzen-threadripper-7000-ser.html",
         "checked_on": "2026-10-27",
         "note": "Official announcement identifies 7970X and retail availability November 21 2023. Release year, not manufacture year."
+      },
+      {
+        "part_id": "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+        "field": "specifications.memory.maxSupport",
+        "before": 1,
+        "after": 1024,
+        "method": "manufacturer_specification",
+        "manufacturer_verified": true,
+        "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+        "checked_on": "2026-11-10",
+        "note": "AMD lists 7970X in Threadripper 7000 and TRX50 support up to 1 TB DDR5 RDIMM. Memory module convention: 1 TB = 1024 GB. This is a capacity ceiling, not validation of any particular kit, timings or BIOS. Registered memory is mandatory; never promote ordinary DDR5 UDIMM by fixing capacity alone. Applied at raw enrichment before cleaning as well as reviewed runtime view."
       }
     ],
     "general_product_information__adorama_sku": null,
@@ -46475,9 +46486,10 @@
     "manufacturer": null,
     "manufacturer_url": null,
     "manufacturer_verified_fields": [
-      "metadata.releaseYear"
+      "metadata.releaseYear",
+      "specifications.memory.maxSupport"
     ],
-    "max_memory_gb": 1,
+    "max_memory_gb": 1024,
     "max_power_w": null,
     "metadata__last_manually_spec_verified_at": null,
     "metadata__manufacturer": null,

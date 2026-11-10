@@ -40,7 +40,7 @@ MINIMUM = {
 # Only runtime specs and provenance are copied; the full archive remains in 08_cleaned.
 RUNTIME_FIELDS=set('''part_id name category manufacturer identifiers__identifiers source_record source_commit manufacturer_url metadata__release_year
 compatibility_evidence socket specifications__memory__types max_memory_gb ram_type memory_slot_count form_factor
-supported_module_formats power_connectors__main_power power_connectors__cpu_power required_cpu_power_connectors
+supported_module_formats supported_registration_types power_connectors__main_power power_connectors__cpu_power required_cpu_power_connectors
 cpu_power_8pin_sufficient pcie_slots m2_slots storage_devices__sata_3_gb_s storage_devices__sata_6_gb_s
 back_connect_connectors has_display_output module_format module_count kit_capacity_gb ecc registered height_mm
 supported_motherboard_form_factors supported_power_supply_form_factors max_gpu_length_mm max_cpu_cooler_height_mm
@@ -117,6 +117,12 @@ def build(root):
                         source_url=rule['source_url'],checked_at=rule.get('checked_at',document['checked_at']),note=rule['note']))
             result={key:copy.deepcopy(value) for key,value in part.items() if key in RUNTIME_FIELDS and value is not None}
             result.update(fields)
+            # Active-view-only reviewed requirement; the archived cleaned schema
+            # and source records remain unchanged.
+            if 'supported_registration_types' in result:
+                types=result['supported_registration_types']
+                if category not in ('cpu','motherboard') or not isinstance(types,list) or not types or any(t not in ('Registered','Unbuffered') for t in types):
+                    raise ValueError('Invalid reviewed supported_registration_types')
             missing=missing_minimum(result)
             unsupported=category in ('ssd','hdd') and not supported_storage(result)
             if conflict or missing or identity_conflict or unsupported:

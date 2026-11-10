@@ -9,7 +9,7 @@
   "input_sha256": {
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
     "08_cleaned\\case\\schema.json": "44c7c797abac34c2db4449ef0ac178e176516fb90f8ba2f3fa11089e9700e0e1",
-    "08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "08_cleaned\\cpu\\parts.json": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
     "08_cleaned\\cpu\\schema.json": "c730a6100bd40a3d26d217817e2b7035193ff071034b234721f00cac8cfa4506",
     "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
     "08_cleaned\\cpu_cooler\\schema.json": "e3381f34feb65560258c4c37de4a184c6600ce5f0a61c3255b472cdf01aedf3e",
@@ -18,7 +18,7 @@
     "08_cleaned\\gpu\\schema.json": "93bb745e8b311e41ae46e110f3a714b1886fc6c28a3ad875f70da9e693ec1135",
     "08_cleaned\\hdd\\parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3",
     "08_cleaned\\hdd\\schema.json": "5881f534d7651dc1f080f4ef61e6efca878ddc6ea7475678da9e39bdc7e56708",
-    "08_cleaned\\motherboard\\parts.json": "8f382d528b92834bdd84568ecbb1cce955e6ae2cec579a8c42f65393720a77b4",
+    "08_cleaned\\motherboard\\parts.json": "d18fc54643172c9aaff6dfbae72fe2893aa24c72d0e6d2be54e86f30f53ff949",
     "08_cleaned\\motherboard\\schema.json": "7abe2bfbe8b0864b980ab54c91e2649dd96b838eec5448a952ba1be1f83821e7",
     "08_cleaned\\psu\\parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
     "08_cleaned\\psu\\schema.json": "7af65fd153a1c0dd2af2a5312f2cb18e82f5cfb59b8a705c11e16f252eb81a81",

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-09T15:35:50.193115+00:00",
+  "generated_at": "2026-11-10T06:45:54.878500+00:00",
   "catalog_count": 2852,
   "methodology": "All active IDs via real loopback HTTP; all listed elementary pair constraints via independent catalog arithmetic/membership. No random or external population-accuracy inference.",
   "input_sha256": {
-    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "e5ac6f74d5bf14adc7fe83b93af82906a24501db6de8d45f6ef79bb83ad17767",
-    "scripts\\pc_builder\\engine.py": "5d22f5ad3c26dd133bee9b36aa7881309e8ce4fbb440700cf165a57c4a91313b",
+    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96",
+    "scripts\\pc_builder\\engine.py": "a365b18a98e78ed3520d4832ac206b97448662c78a7ab69774e698189795b485",
     "scripts\\pc_builder\\service.py": "a01c269d08e175b3d077f160f3db228e0c37df4db5b147988dc1617874d9c26c",
     "scripts\\testing\\audit_main_catalog.py": "2a91cd442e4ed36401bace0b9a9dbda179de670c1b109c8a47611abcba84f218"
   },
@@ -55,8 +55,8 @@
         "fail->fail": 3396
       },
       "board_memory_capacity": {
-        "pass->pass": 322631,
-        "fail->fail": 7009
+        "pass->pass": 323123,
+        "fail->fail": 6517
       },
       "ram_module_format": {
         "pass->pass": 492,
@@ -67,8 +67,8 @@
         "fail->fail": 15659
       },
       "cpu_memory_capacity": {
-        "pass->pass": 70342,
-        "fail->fail": 1490
+        "pass->pass": 70834,
+        "fail->fail": 998
       },
       "cooler_socket": {
         "pass->pass": 53810,

@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "generated_at": "2026-11-09T15:36:54.841657+00:00",
+  "generated_at": "2026-11-10T06:48:14.910207+00:00",
   "scope": "Complete-build witnesses; no price/stock/ML. Unknown evidence stays unknown. Search failure is not incompatibility.",
   "search": {
     "max_evaluations_per_product": 2000,
@@ -8,11 +8,11 @@
     "exhaustive": false
   },
   "input_sha256": {
-    "scripts\\pc_builder\\engine.py": "5d22f5ad3c26dd133bee9b36aa7881309e8ce4fbb440700cf165a57c4a91313b",
+    "scripts\\pc_builder\\engine.py": "a365b18a98e78ed3520d4832ac206b97448662c78a7ab69774e698189795b485",
     "scripts\\pc_builder\\evaluation_scope.py": "fb49b3b3a2348ba1ecfb9a1196b457509190d4e809f9b2353c4125094a80bb75",
-    "scripts\\pc_builder\\rule_evidence.py": "756fc1e916df7694c23ca4d046c6605abe6702e691155ad3a0ca6b663696004d",
+    "scripts\\pc_builder\\rule_evidence.py": "2fcbb831ec41599e4039c5fa265ef191c96cbbde258865b58b56c1d77b4879c8",
     "scripts\\testing\\count_compatible_products.py": "9592b2cad0ad117110f5d9a1ab4b164650b2d4d4547bdff4fa1db5a5175318f2",
-    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "e5ac6f74d5bf14adc7fe83b93af82906a24501db6de8d45f6ef79bb83ad17767"
+    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96"
   },
   "summary": {
     "case": {
@@ -24,8 +24,8 @@
     "cpu": {
       "total": 146,
       "verified_rules": 0,
-      "needs_confirmation": 145,
-      "not_found_within_search": 1
+      "needs_confirmation": 146,
+      "not_found_within_search": 0
     },
     "cpu_cooler": {
       "total": 398,
@@ -1316,7 +1316,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 48,
+      "evaluations": 49,
       "search_exhaustive": false
     },
     {
@@ -1555,7 +1555,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 23,
+      "evaluations": 24,
       "search_exhaustive": false
     },
     {
@@ -2254,7 +2254,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 57,
+      "evaluations": 58,
       "search_exhaustive": false
     },
     {
@@ -2504,7 +2504,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 32,
+      "evaluations": 33,
       "search_exhaustive": false
     },
     {
@@ -3274,7 +3274,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 47,
+      "evaluations": 48,
       "search_exhaustive": false
     },
     {
@@ -4531,7 +4531,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -5385,7 +5385,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -6277,7 +6277,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 277,
+      "evaluations": 779,
       "search_exhaustive": false
     },
     {
@@ -7184,7 +7184,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -8305,7 +8305,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -10610,7 +10610,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -10920,7 +10920,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -13928,23 +13928,152 @@
       "part_id": "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
       "name": "AMD Ryzen Threadripper 7970X",
       "category": "cpu",
-      "status": "not_found_within_search",
-      "witness_part_ids": [],
-      "pending_checks": [],
-      "evaluations": 2000,
-      "search_exhaustive": false,
-      "budget_exhausted": true,
-      "encountered_failures": {
-        "cooler_socket": 40,
-        "cpu_memory_capacity": 1516,
-        "cpu_ram_generation": 123,
-        "cpu_socket": 521,
-        "psu_power_lower_bound": 6,
-        "ram_generation": 93,
-        "ram_slot_count": 4,
-        "board_memory_capacity": 492
-      },
-      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+      "status": "needs_confirmation",
+      "witness_part_ids": [
+        "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+        "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+        "7558dd32-6770-44d7-bf48-565ecd73a987",
+        "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "4fd501b4-be04-4fb4-879f-63896ade832c",
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "003af514-dcb8-4480-982f-32066af96ef6",
+        "001f4618-d3f8-44d7-8c6f-697bfbdc1858"
+      ],
+      "pending_checks": [
+        {
+          "code": "board_main_power",
+          "status": "unknown",
+          "part_ids": [
+            "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0"
+          ],
+          "detail": "Missing or nonstandard main power socket; requires manufacturer cable layout"
+        },
+        {
+          "code": "cooler_ram_clearance",
+          "status": "unknown",
+          "part_ids": [
+            "4fd501b4-be04-4fb4-879f-63896ade832c",
+            "7558dd32-6770-44d7-bf48-565ecd73a987"
+          ],
+          "detail": "required=31; available=None",
+          "comparison": {
+            "required": 31,
+            "available": null
+          }
+        },
+        {
+          "code": "cooling_capacity",
+          "status": "unknown",
+          "part_ids": [
+            "4fd501b4-be04-4fb4-879f-63896ade832c",
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
+          ],
+          "detail": "Socket support alone does not establish thermal capacity"
+        },
+        {
+          "code": "cpu_power_connectors",
+          "status": "unknown",
+          "part_ids": [
+            "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0"
+          ],
+          "detail": "EPS 4-pin/optional sockets require verified connector layout"
+        },
+        {
+          "code": "cpu_support_bios",
+          "status": "unknown",
+          "part_ids": [
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
+          ],
+          "detail": "Requires official CPU support and verified installed BIOS"
+        },
+        {
+          "code": "gpu_clearance",
+          "status": "unknown",
+          "part_ids": [
+            "001f4618-d3f8-44d7-8c6f-697bfbdc1858",
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d"
+          ],
+          "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+        },
+        {
+          "code": "gpu_slot_resources",
+          "status": "unknown",
+          "part_ids": [
+            "001f4618-d3f8-44d7-8c6f-697bfbdc1858",
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0"
+          ],
+          "detail": "Physical slot length, occupied lanes and shared-slot restrictions not catalogued"
+        },
+        {
+          "code": "m2_key_shared_resources",
+          "status": "unknown",
+          "part_ids": [
+            "003af514-dcb8-4480-982f-32066af96ef6",
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0"
+          ],
+          "detail": "Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation"
+        },
+        {
+          "code": "psu_length",
+          "status": "unknown",
+          "part_ids": [
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+          ],
+          "detail": "required=160; available=None",
+          "comparison": {
+            "required": 160,
+            "available": null
+          }
+        },
+        {
+          "code": "psu_power_budget",
+          "status": "unknown",
+          "part_ids": [
+            "001f4618-d3f8-44d7-8c6f-697bfbdc1858",
+            "003af514-dcb8-4480-982f-32066af96ef6",
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+            "4fd501b4-be04-4fb4-879f-63896ade832c",
+            "7558dd32-6770-44d7-bf48-565ecd73a987",
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
+          ],
+          "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+        },
+        {
+          "code": "radiator_fit",
+          "status": "unknown",
+          "part_ids": [
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "4fd501b4-be04-4fb4-879f-63896ade832c"
+          ],
+          "detail": "Radiator location, thickness, fans and GPU clearance need verified layout"
+        },
+        {
+          "code": "ram_ecc_registered",
+          "status": "unknown",
+          "part_ids": [
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+            "7558dd32-6770-44d7-bf48-565ecd73a987"
+          ],
+          "detail": "ECC/registered operation requires explicit CPU and board validation"
+        },
+        {
+          "code": "ram_module_format",
+          "status": "unknown",
+          "part_ids": [
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+            "7558dd32-6770-44d7-bf48-565ecd73a987"
+          ],
+          "detail": "Requires verified DIMM/SODIMM support"
+        }
+      ],
+      "evaluations": 1004,
+      "search_exhaustive": false
     },
     {
       "part_id": "cf33502b-5930-4faa-b387-835d0c65efc1",
@@ -14211,7 +14340,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 119,
+      "evaluations": 120,
       "search_exhaustive": false
     },
     {
@@ -15465,7 +15594,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -17155,7 +17284,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 59,
+      "evaluations": 60,
       "search_exhaustive": false
     },
     {
@@ -29876,7 +30005,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 228,
+      "evaluations": 1377,
       "search_exhaustive": false
     },
     {
@@ -164963,7 +165092,7 @@
           "detail": "SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual"
         }
       ],
-      "evaluations": 81,
+      "evaluations": 82,
       "search_exhaustive": false
     },
     {
@@ -172250,8 +172379,8 @@
       "status": "needs_confirmation",
       "witness_part_ids": [
         "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
-        "609f5722-7ed9-4e97-b65e-34b6af535107",
-        "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
+        "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+        "7558dd32-6770-44d7-bf48-565ecd73a987",
         "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
         "4fd501b4-be04-4fb4-879f-63896ade832c",
         "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
@@ -172272,12 +172401,12 @@
           "code": "cooler_ram_clearance",
           "status": "unknown",
           "part_ids": [
-            "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
-            "4fd501b4-be04-4fb4-879f-63896ade832c"
+            "4fd501b4-be04-4fb4-879f-63896ade832c",
+            "7558dd32-6770-44d7-bf48-565ecd73a987"
           ],
-          "detail": "required=48.8; available=None",
+          "detail": "required=31; available=None",
           "comparison": {
-            "required": 48.8,
+            "required": 31,
             "available": null
           }
         },
@@ -172286,7 +172415,7 @@
           "status": "unknown",
           "part_ids": [
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Socket support alone does not establish thermal capacity"
         },
@@ -172304,7 +172433,7 @@
           "status": "unknown",
           "part_ids": [
             "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires official CPU support and verified installed BIOS"
         },
@@ -172352,14 +172481,14 @@
           "code": "psu_power_budget",
           "status": "unknown",
           "part_ids": [
-            "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
             "001f4618-d3f8-44d7-8c6f-697bfbdc1858",
             "003af514-dcb8-4480-982f-32066af96ef6",
             "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
             "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
             "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "7558dd32-6770-44d7-bf48-565ecd73a987",
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
         },
@@ -172373,16 +172502,25 @@
           "detail": "Radiator location, thickness, fans and GPU clearance need verified layout"
         },
         {
+          "code": "ram_ecc_registered",
+          "status": "unknown",
+          "part_ids": [
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+            "7558dd32-6770-44d7-bf48-565ecd73a987"
+          ],
+          "detail": "ECC/registered operation requires explicit CPU and board validation"
+        },
+        {
           "code": "ram_module_format",
           "status": "unknown",
           "part_ids": [
-            "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
-            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0"
+            "24ab4038-f4a0-4749-b6e6-2c4a11e0fbe0",
+            "7558dd32-6770-44d7-bf48-565ecd73a987"
           ],
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 235,
+      "evaluations": 415,
       "search_exhaustive": false
     },
     {
@@ -185385,8 +185523,8 @@
       "status": "needs_confirmation",
       "witness_part_ids": [
         "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
-        "609f5722-7ed9-4e97-b65e-34b6af535107",
-        "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
+        "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+        "087b988a-34c2-4496-b705-1c7e0b67eb9b",
         "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
         "4fd501b4-be04-4fb4-879f-63896ade832c",
         "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
@@ -185398,12 +185536,12 @@
           "code": "cooler_ram_clearance",
           "status": "unknown",
           "part_ids": [
-            "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
+            "087b988a-34c2-4496-b705-1c7e0b67eb9b",
             "4fd501b4-be04-4fb4-879f-63896ade832c"
           ],
-          "detail": "required=48.8; available=None",
+          "detail": "required=31; available=None",
           "comparison": {
-            "required": 48.8,
+            "required": 31,
             "available": null
           }
         },
@@ -185412,7 +185550,7 @@
           "status": "unknown",
           "part_ids": [
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Socket support alone does not establish thermal capacity"
         },
@@ -185421,7 +185559,7 @@
           "status": "unknown",
           "part_ids": [
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires official CPU support and verified installed BIOS"
         },
@@ -185469,14 +185607,14 @@
           "code": "psu_power_budget",
           "status": "unknown",
           "part_ids": [
-            "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
             "001f4618-d3f8-44d7-8c6f-697bfbdc1858",
             "003af514-dcb8-4480-982f-32066af96ef6",
+            "087b988a-34c2-4496-b705-1c7e0b67eb9b",
             "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
             "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
         },
@@ -185490,16 +185628,25 @@
           "detail": "Radiator location, thickness, fans and GPU clearance need verified layout"
         },
         {
+          "code": "ram_ecc_registered",
+          "status": "unknown",
+          "part_ids": [
+            "087b988a-34c2-4496-b705-1c7e0b67eb9b",
+            "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8"
+          ],
+          "detail": "ECC/registered operation requires explicit CPU and board validation"
+        },
+        {
           "code": "ram_module_format",
           "status": "unknown",
           "part_ids": [
-            "001a1e21-a4f0-4c44-aadd-8e7af7203a2e",
+            "087b988a-34c2-4496-b705-1c7e0b67eb9b",
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8"
           ],
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 235,
+      "evaluations": 214,
       "search_exhaustive": false
     },
     {
@@ -190921,7 +191068,7 @@
           "detail": "SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual"
         }
       ],
-      "evaluations": 81,
+      "evaluations": 82,
       "search_exhaustive": false
     },
     {
@@ -202713,18 +202860,18 @@
       "status": "not_found_within_search",
       "witness_part_ids": [],
       "pending_checks": [],
-      "evaluations": 1170,
+      "evaluations": 1188,
       "search_exhaustive": false,
       "budget_exhausted": false,
       "encountered_failures": {
-        "board_case_form": 40,
-        "board_memory_capacity": 1024,
+        "board_case_form": 58,
         "cooler_board_socket": 40,
         "cpu_socket": 184,
+        "motherboard_ram_registration": 1018,
         "ram_generation": 92,
+        "cpu_ram_registration": 489,
         "cpu_ram_generation": 62,
-        "ram_slot_count": 4,
-        "cpu_memory_capacity": 492
+        "ram_slot_count": 4
       },
       "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
     },
@@ -208131,7 +208278,7 @@
           "detail": "SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual"
         }
       ],
-      "evaluations": 81,
+      "evaluations": 82,
       "search_exhaustive": false
     },
     {
@@ -218691,7 +218838,7 @@
           "detail": "SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual"
         }
       ],
-      "evaluations": 101,
+      "evaluations": 102,
       "search_exhaustive": false
     },
     {
@@ -231072,7 +231219,7 @@
           "detail": "SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual"
         }
       ],
-      "evaluations": 101,
+      "evaluations": 102,
       "search_exhaustive": false
     },
     {
@@ -251340,7 +251487,7 @@
         "board_memory_capacity": 128,
         "cpu_memory_capacity": 18,
         "ram_slot_count": 46,
-        "cpu_socket": 2
+        "cpu_socket": 3
       },
       "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
     },
@@ -252536,7 +252683,7 @@
         "board_memory_capacity": 128,
         "cpu_memory_capacity": 18,
         "ram_slot_count": 46,
-        "cpu_socket": 2
+        "cpu_socket": 3
       },
       "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
     },
@@ -255935,7 +256082,7 @@
         "board_memory_capacity": 128,
         "cpu_memory_capacity": 18,
         "ram_slot_count": 46,
-        "cpu_socket": 2
+        "cpu_socket": 3
       },
       "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
     },
@@ -257661,7 +257808,7 @@
         "board_memory_capacity": 128,
         "cpu_memory_capacity": 18,
         "ram_slot_count": 46,
-        "cpu_socket": 2
+        "cpu_socket": 3
       },
       "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
     },
@@ -258101,7 +258248,7 @@
         "board_memory_capacity": 128,
         "cpu_memory_capacity": 18,
         "ram_slot_count": 46,
-        "cpu_socket": 2
+        "cpu_socket": 3
       },
       "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
     },
@@ -261431,7 +261578,7 @@
       "witness_part_ids": [
         "087b988a-34c2-4496-b705-1c7e0b67eb9b",
         "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
-        "609f5722-7ed9-4e97-b65e-34b6af535107",
+        "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
         "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
         "4fd501b4-be04-4fb4-879f-63896ade832c",
         "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
@@ -261457,7 +261604,7 @@
           "status": "unknown",
           "part_ids": [
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Socket support alone does not establish thermal capacity"
         },
@@ -261466,7 +261613,7 @@
           "status": "unknown",
           "part_ids": [
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires official CPU support and verified installed BIOS"
         },
@@ -261521,7 +261668,7 @@
             "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
         },
@@ -261553,7 +261700,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 420,
+      "evaluations": 376,
       "search_exhaustive": false
     },
     {
@@ -273786,7 +273933,7 @@
       "witness_part_ids": [
         "3d5eb2d6-4821-4f02-a821-96895ddbfee7",
         "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
-        "609f5722-7ed9-4e97-b65e-34b6af535107",
+        "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
         "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
         "4fd501b4-be04-4fb4-879f-63896ade832c",
         "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
@@ -273812,7 +273959,7 @@
           "status": "unknown",
           "part_ids": [
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Socket support alone does not establish thermal capacity"
         },
@@ -273821,7 +273968,7 @@
           "status": "unknown",
           "part_ids": [
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires official CPU support and verified installed BIOS"
         },
@@ -273876,7 +274023,7 @@
             "3d5eb2d6-4821-4f02-a821-96895ddbfee7",
             "49f764d2-e7eb-46f4-8ebf-d11898dbd5c8",
             "4fd501b4-be04-4fb4-879f-63896ade832c",
-            "609f5722-7ed9-4e97-b65e-34b6af535107"
+            "cd030ee7-8539-4b8a-8fa8-1738ad51e50b"
           ],
           "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
         },
@@ -273908,7 +274055,7 @@
           "detail": "Requires verified DIMM/SODIMM support"
         }
       ],
-      "evaluations": 420,
+      "evaluations": 376,
       "search_exhaustive": false
     },
     {

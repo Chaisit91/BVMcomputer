@@ -9781,7 +9781,6 @@
       "back_panel_ports",
       "color",
       "m2_slots",
-      "max_memory_gb",
       "pcie_slots",
       "raid_support",
       "usb_headers__usb_4"
@@ -9790,7 +9789,6 @@
       "audio__chipset",
       "back_panel_ports",
       "m2_slots",
-      "max_memory_gb",
       "pcie_slots",
       "raid_support",
       "usb_headers__usb_4"

@@ -5,15 +5,15 @@
   "year_max": 2026,
   "policy": "Explicit source-catalog release year only; unknown years are archived, never guessed. Main catalog also requires supported compatibility data.",
   "source_input_sha256": {
-    "12_verified/catalog.json": "3df10fa5aae6340312d9bbf1775c46f45a35705a6e4ccc44b286d9ea82e2a1ba",
-    "12_verified/summary.json": "cb18e91d348cce1b6966bf5b9611f7cedda147b4ac48eaef6cd0ccd3cb0ab955",
+    "12_verified/catalog.json": "2c8e5a0e113bcb4ba28a435995ee152bce5c2f79ecff6569d984e5e0d651af1a",
+    "12_verified/summary.json": "3d3fed7d7e6f997a46bd48cc0ce32a1e499939edf1835372191984269675b5a3",
     "12_verified/excluded.json": "ab34d5d969c34742f612951a45b3cfcf0bef5fdea25320391529fb8fdae41ecd",
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
-    "08_cleaned\\cpu\\parts.json": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "08_cleaned\\cpu\\parts.json": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
     "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
     "08_cleaned\\gpu\\parts.json": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74",
     "08_cleaned\\hdd\\parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3",
-    "08_cleaned\\motherboard\\parts.json": "8f382d528b92834bdd84568ecbb1cce955e6ae2cec579a8c42f65393720a77b4",
+    "08_cleaned\\motherboard\\parts.json": "d18fc54643172c9aaff6dfbae72fe2893aa24c72d0e6d2be54e86f30f53ff949",
     "08_cleaned\\psu\\parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
     "08_cleaned\\ram\\parts.json": "009873a7712d38700c4be5dfbf19f939612ab4a3283c89fc2b7a7b06f703f84b",
     "08_cleaned\\ssd\\parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0"
@@ -57,9 +57,9 @@
     "ssd": 2457
   },
   "review_status_counts": {
-    "source_catalog": 2843,
-    "manufacturer_fields_reviewed": 9
+    "source_catalog": 2841,
+    "manufacturer_fields_reviewed": 11
   },
-  "catalog_sha256": "e5ac6f74d5bf14adc7fe83b93af82906a24501db6de8d45f6ef79bb83ad17767",
+  "catalog_sha256": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96",
   "archive_sha256": "395dcfbf6e34b494bc49f8a3f47604926a3e4b3df15d362e1f6301d81bc2b139"
 }

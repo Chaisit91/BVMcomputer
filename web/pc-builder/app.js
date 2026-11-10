@@ -24,6 +24,7 @@ const topicNames={cpu_socket:'socket ของ CPU และเมนบอร�
 const limitNames={psu_length:['PSU ยาว','เคสรับ PSU ยาวได้ไม่เกิน','mm','psu'],gpu_length:['การ์ดจอยาว','เคสรับการ์ดจอยาวได้ไม่เกิน','mm','gpu'],cooler_height:['cooler สูง','เคสรับ cooler สูงได้ไม่เกิน','mm','cpu_cooler'],ram_slot_count:['RAM ที่เลือกมี','เมนบอร์ดมีช่อง','แผง/ช่อง','ram'],board_memory_capacity:['RAM รวม','เมนบอร์ดรับได้ไม่เกิน','GB','ram'],cpu_memory_capacity:['RAM รวม','CPU รับได้ไม่เกิน','GB','ram'],cooler_ram_clearance:['RAM สูง','cooler เว้นระยะได้','mm','cpu_cooler'],gpu_slots:['การ์ดจอหนา','เคสมีช่อง','slot','gpu'],psu_power_budget:['โหลดรวมพร้อมส่วนเผื่อที่ระบบคำนวณ','PSU จ่ายได้','W','psu'],cpu_power_connectors:['ต้องใช้ขั้วไฟ CPU','PSU มี','ขั้ว','psu'],board_main_power:['เมนบอร์ดต้องใช้ขั้ว 24-pin','PSU มี','ขั้ว','psu'],gpu_6_8_pin:['การ์ดจอต้องใช้สาย 6/8-pin','PSU มีสาย 6+2-pin','ขั้ว','psu'],gpu_12vhpwr:['ต้องใช้สาย 12VHPWR','PSU มี','ขั้ว','psu'],gpu_12v_2x6:['ต้องใช้สาย 12V-2x6','PSU มี','ขั้ว','psu'],m2_slot_count:['SSD M.2 ที่เลือก','เมนบอร์ดมีช่อง M.2','ตัว/ช่อง','ssd'],sata_ports:['อุปกรณ์ SATA ที่เลือก','เมนบอร์ดมีช่อง SATA','ตัว/ช่อง','ssd']};
 function valueText(value){return value==null||value===''||Array.isArray(value)&&!value.length?'ไม่มีข้อมูล':Array.isArray(value)?value.join(', '):String(value);}
 function checkTitle(c) {
+  if(['cpu_ram_registration','motherboard_ram_registration'].includes(c.code))return c.status==='fail'?'ชนิด RAM Registered/Unbuffered ไม่ตรงกับแพลตฟอร์ม':c.status==='pass'?'ชนิด RAM Registered/Unbuffered ตรงกับแพลตฟอร์ม':'ยังไม่มีข้อมูลยืนยันชนิด RAM Registered/Unbuffered';
   if(c.conflict_class==='catalog_conflict_needs_review')return 'ข้อมูลระบุข้อขัดแย้ง: '+(topicNames[c.code]||'เงื่อนไขฮาร์ดแวร์');
   if(c.status==='fail'){
     if(['cooler_socket','cooler_board_socket'].includes(c.code))return 'cooler ใช้กับ socket ที่เลือกไม่ได้';
@@ -84,6 +85,7 @@ function checkCard(c,names,actions=false){
   return row;
 }
 function checkAdvice(c) {
+  if(['cpu_ram_registration','motherboard_ram_registration'].includes(c.code))return 'ตรวจชนิด Registered (RDIMM) หรือ Unbuffered (UDIMM) ตามคู่มือ CPU และเมนบอร์ด ชนิด DDR ตรงกันอย่างเดียวยังไม่เพียงพอ';
   if(['gpu_12vhpwr','gpu_12v_2x6'].includes(c.code)&&c.status==='unknown')return 'หัวฝั่งการ์ดจอ 12VHPWR และ 12V-2x6 ใช้ร่วมกันได้ แต่ต้องยืนยันสายที่ผู้ผลิต PSU รองรับ จำนวนสาย และกำลังจ่ายสำหรับการ์ดรุ่นนี้';
   if(c.status==='pass') return 'ผ่านเงื่อนไขนี้ตามข้อมูลที่มี';
   if(c.code==='cpu_socket') return c.status==='fail'?'เปลี่ยน CPU หรือเมนบอร์ดให้ใช้ socket เดียวกัน':'ตรวจ socket ของ CPU และเมนบอร์ดจากผู้ผลิต';

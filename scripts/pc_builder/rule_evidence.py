@@ -1,5 +1,7 @@
 """Field-level provenance, never an inference from brand or a product-level badge."""
 FIELDS={
+ 'cpu_ram_registration':{'cpu':['supported_registration_types'],'ram':['registered']},
+ 'motherboard_ram_registration':{'motherboard':['supported_registration_types'],'ram':['registered']},
  'cpu_socket':{'cpu':['socket'],'motherboard':['socket']},
  'ram_generation':{'ram':['ram_type'],'motherboard':['ram_type']},
  'cpu_ram_generation':{'cpu':['specifications__memory__types'],'ram':['ram_type']},

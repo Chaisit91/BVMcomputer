@@ -1,7 +1,7 @@
 {
   "pipeline_version": "1.6.0",
   "input_sha256": {
-    "05_manual_data/verified_corrections.json": "f9907784b5f124758ff415a0d878df5600c8d11a1a3796c3911e22a722df5fc8",
+    "05_manual_data/verified_corrections.json": "8898d34c77255d3c4a5db33ebfa72fa8fbeabc5746eab69d1ea90a1dec18aee6",
     "05_manual_data/gpu_reference_rules.json": "0994d5d9dcf79c57e89225c6272a1f98ef6c7ac4a2e7d61d735182525aac8136",
     "02_catalog\\case\\parts.json": "80c4df030732a9e25f6ee2d2f4822600751824011338029b56bf931f4398ba5f",
     "02_catalog\\cpu\\parts.json": "dbe41c8ce0f67c7a7bd261cba3e06cd9a291b508a4cafa78a959f0f669cbcc26",
@@ -44,11 +44,11 @@
   "removed_records": 5303,
   "selection_policy": "exclude_all_records_with_quality_issues",
   "enrichment": {
-    "field_updates": 2405,
-    "manufacturer_verified_updates": 1961,
+    "field_updates": 2410,
+    "manufacturer_verified_updates": 1966,
     "inherited_updates": 444,
     "donor_conflicts": 16,
-    "records_updated": 2330,
+    "records_updated": 2334,
     "unresolved_field_tasks": 8633
   },
   "duplicate_review": {

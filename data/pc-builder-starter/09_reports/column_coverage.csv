@@ -332,7 +332,7 @@ motherboard,color,3688,3399,92.16
 motherboard,compatibility_evidence,3688,1,0.03
 motherboard,display_outputs,3688,3,0.08
 motherboard,ecc_support,3688,3682,99.84
-motherboard,enrichment_evidence,3688,2,0.05
+motherboard,enrichment_evidence,3688,4,0.11
 motherboard,fan_headers__case_fan,3688,578,15.67
 motherboard,fan_headers__cpu_fan,3688,577,15.65
 motherboard,fan_headers__cpu_opt,3688,418,11.33
@@ -360,7 +360,7 @@ motherboard,lighting,3688,490,13.29
 motherboard,m2_slots,3688,2964,80.37
 motherboard,manufacturer,3688,3688,100.0
 motherboard,manufacturer_url,3688,563,15.27
-motherboard,manufacturer_verified_fields,3688,0,0.0
+motherboard,manufacturer_verified_fields,3688,2,0.05
 motherboard,max_memory_gb,3688,3688,100.0
 motherboard,max_power_w,3688,0,0.0
 motherboard,memory_slot_count,3688,3688,100.0
