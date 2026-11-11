@@ -1,0 +1,7948 @@
+{
+ "format_version": 1,
+ "attribution": {
+  "name": "BottleneckPC",
+  "url": "https://bottleneckpc.com",
+  "license": "CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/",
+  "note": "Comparative gaming estimates aggregated from published reviews; not lab measurements. Predicted values are CatBoost estimates from specs."
+ },
+ "source_updated": "2026-07-17T00:00:00.000Z",
+ "source_sha256": "442e2ab00ce724f0de5b8ddd7e0dd5524fe50312e0045c8bf69ff6e236eed56c",
+ "report": {
+  "cpu": {
+   "training_rows": 122,
+   "cv_mae": 2.58,
+   "cv_p90_abs_error": 5.7,
+   "active": 146,
+   "matched": 118
+  },
+  "gpu": {
+   "training_rows": 109,
+   "cv_mae": 4.07,
+   "cv_p90_abs_error": 8.83,
+   "active": 995,
+   "matched": 955
+  }
+ },
+ "scores": {
+  "01c38047-7ff9-4c99-9e81-402b8aa3bb58": {
+   "score": 88.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "0240f7db-68e5-4aac-9438-41d2f12ec15a": {
+   "score": 79.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-14400F"
+   ]
+  },
+  "045802be-240a-4bce-9e67-2722f885e671": {
+   "score": 94.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-13900K"
+   ]
+  },
+  "04984638-674b-4384-8866-a7b20d55f8b4": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 5600"
+   ]
+  },
+  "0800f2cd-ce39-4a64-b400-5d1e5d26e7cd": {
+   "score": 79.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-12600K"
+   ]
+  },
+  "09086e21-4979-41ba-a451-3f8bb1c9cc55": {
+   "score": 92.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 9700X"
+   ]
+  },
+  "0a10243d-8440-4921-8e3f-cf459674effb": {
+   "score": 85.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "0ce6ea21-ea60-41c8-807f-d284a2e98b08": {
+   "score": 78.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "115d2821-5d45-41b8-b4c9-aa3f95215fab": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 7500F"
+   ]
+  },
+  "11c8a8b2-048a-4492-ba06-f2b5c8c1de60": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i3-12100F"
+   ]
+  },
+  "1292d93d-417f-4ec6-b84f-21be2d85b2b2": {
+   "score": 91.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-14900F"
+   ]
+  },
+  "129aed7c-71fc-4e26-8a7d-527d88eae596": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 3900XT"
+   ]
+  },
+  "1380a6eb-8357-4ce2-be1c-190fa045a108": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 4600G"
+   ]
+  },
+  "15164378-8aa4-48d3-970d-c832589ac734": {
+   "score": 94.9,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "163d1e0a-ea5a-45d7-8c43-eaff7e78107b": {
+   "score": 91.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-14900"
+   ]
+  },
+  "19fbd8f2-a226-4b83-9e5d-683db638d337": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-12400F"
+   ]
+  },
+  "2027bf67-9231-46ab-921d-b81868f28f9f": {
+   "score": 88.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "22546c6c-9af1-4646-a9af-0ede3444c6b7": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-13400F"
+   ]
+  },
+  "24b3997b-1de2-42f5-a680-07818370a0da": {
+   "score": 88.1,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "28155df9-8c91-4150-8786-96b8c54c309c": {
+   "score": 91.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-13700K"
+   ]
+  },
+  "2a6bfb8f-72ee-4a6b-9f03-a6b92c6893b5": {
+   "score": 71.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 225F"
+   ]
+  },
+  "2ab00ac9-d91e-4250-9297-2bdd6f617d41": {
+   "score": 89.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 7900"
+   ]
+  },
+  "2cab4b82-d7ff-46f1-9148-421caabdd24d": {
+   "score": 80.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "2e3b7f24-a606-4652-9ffa-74a7f1c41bfe": {
+   "score": 56.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-10700"
+   ]
+  },
+  "310fc3af-a1f1-4923-8f2f-5f835020fac1": {
+   "score": 94.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-13900KF"
+   ]
+  },
+  "34711b7b-a952-4b0d-a251-3774b3406e3d": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-12500"
+   ]
+  },
+  "3796bb7f-b124-4628-9592-cb2b3bf47e08": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 5600X"
+   ]
+  },
+  "38cf0049-8c6a-417d-afd5-292d384ca632": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Ryzen 7 8700F"
+   ]
+  },
+  "3af33662-8d17-4e72-bdd9-200604b9db7b": {
+   "score": 92.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Ryzen 5 7500X3D"
+   ]
+  },
+  "402c2508-a75c-4f4d-9d09-778349ae72bb": {
+   "score": 94.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-14700KF"
+   ]
+  },
+  "41a8238b-049f-46db-a304-0c8ece1a8d73": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-12700K"
+   ]
+  },
+  "42bf3737-1201-40d1-bfd8-7bf606507deb": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 250K Plus"
+   ]
+  },
+  "45d4e389-6f53-4650-b175-f9a0a2abafda": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 5700"
+   ]
+  },
+  "46b131f6-a122-4028-bf08-56543b14ab7d": {
+   "score": 57.8,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "48ac4925-1fce-4bf9-8002-a3bb6c0afe4f": {
+   "score": 55.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-10500"
+   ]
+  },
+  "48e1de64-e4a3-484b-8de6-edc06c83df06": {
+   "score": 92.7,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "4b70d972-96c3-4813-b291-cce2c30eb149": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 4500"
+   ]
+  },
+  "4c755ff5-c35b-433b-a2fb-66e65d2ac68e": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-14700"
+   ]
+  },
+  "4d8d9d6b-723c-40ee-b1e9-e6665c58ae75": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 7 265K"
+   ]
+  },
+  "4dcfffec-423b-4052-8aca-db6c0f84bb43": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 7800X3D"
+   ]
+  },
+  "4fb54223-132b-42ac-b668-4be50bb6df71": {
+   "score": 96.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 7950X3D"
+   ]
+  },
+  "536e31d4-f1a4-4936-897a-8866bcfb01e6": {
+   "score": 96.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-14900KF"
+   ]
+  },
+  "54157058-0ff5-4208-9466-5ce1e985ca7a": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-14600KF"
+   ]
+  },
+  "5a49ac5d-8247-4822-b065-5cfa926fbcb0": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-12900F"
+   ]
+  },
+  "5b3f1331-be66-43b0-b094-ac032d946b0c": {
+   "score": 68.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Ryzen 5 8500G"
+   ]
+  },
+  "6030a0b4-dc81-4bd6-bc2c-819e643f3a7d": {
+   "score": 60.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i3-14100"
+   ]
+  },
+  "609f5722-7ed9-4e97-b65e-34b6af535107": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Ryzen Threadripper 9960X"
+   ]
+  },
+  "60a8ba0d-d6a5-4e84-89df-a5ca2a8915c9": {
+   "score": 89.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 7700X"
+   ]
+  },
+  "61524df0-3c26-49c3-b7db-b056ad3d3028": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-14600K"
+   ]
+  },
+  "622e7110-ebf4-4040-93f6-5b37e82ff02e": {
+   "score": 94.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-14700K"
+   ]
+  },
+  "62ae475a-b7db-4604-85cb-b0103c24345c": {
+   "score": 85.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "63e78ef0-3723-44e2-b64d-ae7ef297cc46": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i3-12100"
+   ]
+  },
+  "63f23f26-d52c-4e3c-be6e-0d25163cff59": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 7950X"
+   ]
+  },
+  "6a1ab0c4-2b0f-442c-b058-64ee490c8fc6": {
+   "score": 83.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "6ac6af9c-ce11-4466-bdc2-781547645907": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 245KF"
+   ]
+  },
+  "6b03b443-7b22-491c-b301-7e2a285359df": {
+   "score": 83.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 7600"
+   ]
+  },
+  "6c6e1256-9fe2-4499-9e75-f0e4b09b169c": {
+   "score": 95.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-13900KS"
+   ]
+  },
+  "6d3271f1-8116-48cc-906b-f0faa1f6313d": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 235"
+   ]
+  },
+  "6e0c030f-3100-4cce-a94c-b0120527114e": {
+   "score": 73.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "7564da71-725e-4a56-9d79-d80377b7a92f": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 5600G"
+   ]
+  },
+  "78196eaf-6ffa-4232-976b-c50e0680157e": {
+   "score": 94.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 7900X3D"
+   ]
+  },
+  "7a9c7440-6aca-4f8e-a6a1-9ae438789cd9": {
+   "score": 40.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 3 3100"
+   ]
+  },
+  "7ab840c3-8c52-4ced-a65c-7b0922ca479e": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 9800X3D"
+   ]
+  },
+  "7cbf59b4-fe0b-4941-8d69-51bb87d8fe51": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 245K"
+   ]
+  },
+  "7e2631f6-7672-4930-9c02-728bab88198f": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 7500F"
+   ]
+  },
+  "7f001c73-b6ad-4adc-a2cf-e4f3d300bb5a": {
+   "score": 89.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-13900"
+   ]
+  },
+  "7f0f36c1-c2c5-4bb9-bc9d-e3be2999a3fc": {
+   "score": 86.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-13700"
+   ]
+  },
+  "80eb4799-e845-4499-b4d2-6fdc253d9a48": {
+   "score": 96.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-14900KS"
+   ]
+  },
+  "82e101d8-9816-4a6e-9d5a-7090e6933eea": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-12700F"
+   ]
+  },
+  "850de815-7c76-48e5-8097-a009109be14b": {
+   "score": 84.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "868feebe-9c5d-47c2-b0e9-4aa78708b574": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-12700"
+   ]
+  },
+  "88335ff6-ffb7-4410-87d0-2b28cf7b1008": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 5900X"
+   ]
+  },
+  "894887e4-ef92-4a69-a9c0-757340b8f6e6": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 7 265"
+   ]
+  },
+  "8a042a3a-8c29-4599-8be6-b93f55830e54": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-13700KF"
+   ]
+  },
+  "8a185318-6ca2-4a53-93b1-f01d9d5dbad1": {
+   "score": 88.9,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "8a75e218-1c37-4639-9945-59d320271ffc": {
+   "score": 85.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-12900KF"
+   ]
+  },
+  "8d8fc082-483c-4e5a-980f-d6191a73f946": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-10400"
+   ]
+  },
+  "8f4be642-fc35-4ec2-aa3d-e06c5eb21b10": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 5800X"
+   ]
+  },
+  "8fc4b00d-bab9-40e6-b277-bc8d77bea153": {
+   "score": 68.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 5700G"
+   ]
+  },
+  "8fcefb4e-6fa9-4b70-8fa7-5679a9e15e9c": {
+   "score": 97.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 9900X3D"
+   ]
+  },
+  "93785a7d-3236-4698-8780-0a7451871913": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-13900F"
+   ]
+  },
+  "954f813a-ea12-440d-9159-854a65bcbde3": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 7 265"
+   ]
+  },
+  "99464443-aee0-4b34-bb27-dc7e2594943c": {
+   "score": 76.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "9b2f142a-6a8f-46bd-a0aa-4b842a20fa18": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 7 270K Plus"
+   ]
+  },
+  "9ea982fe-1d3e-4600-b608-279496b2fedb": {
+   "score": 56.0,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "9f7d0407-954b-492f-86cf-20f0c0150aed": {
+   "score": 60.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i3-14100F"
+   ]
+  },
+  "a0415d5e-2c30-4133-873e-92a5f37ae9da": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 250KF Plus"
+   ]
+  },
+  "a0535313-5457-4b3a-8ff3-a7550e458406": {
+   "score": 85.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-12900K"
+   ]
+  },
+  "a58188f8-e9da-4ead-8d52-74117306545c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-13600KF"
+   ]
+  },
+  "a6fe3c8d-4bf6-49ef-887b-9d53b8c635e8": {
+   "score": 81.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-12900"
+   ]
+  },
+  "a8cd0239-10f5-4e57-be79-c3540e17cafc": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 5600X3D"
+   ]
+  },
+  "ab2ec942-57d3-436a-b041-30103c882842": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 7700"
+   ]
+  },
+  "ab4fadad-e3a1-41ff-82fd-e16e5af8a324": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 7700"
+   ]
+  },
+  "ab6f4801-06f7-4d96-a9f4-0a84de527f54": {
+   "score": 61.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 3800XT"
+   ]
+  },
+  "ab9e5786-c671-4a4f-a240-e911e0bfbed6": {
+   "score": 57.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "ac833b07-53eb-4d59-8be5-bcd20ad26e79": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 8600G"
+   ]
+  },
+  "af402682-92b0-4c17-9228-19b9b5c6dcdd": {
+   "score": 79.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Core i5-14400"
+   ]
+  },
+  "af8ed8d9-6678-4f1b-a6f1-1e0a75821f57": {
+   "score": 76.1,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "b20e3cca-2a76-407d-9a2b-a8d191215899": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-13400"
+   ]
+  },
+  "b6daa5b6-8e64-438a-8893-274c85715758": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-13600"
+   ]
+  },
+  "b6f5b046-0856-4ef3-9689-5d75ddc92608": {
+   "score": 95.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 9900X"
+   ]
+  },
+  "b7d6999e-97a3-4ca1-b9d4-f266e4d60135": {
+   "score": 68.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Ryzen 5 8400F"
+   ]
+  },
+  "b9d94d66-3b82-42bc-ab7a-e2e14c2e94a7": {
+   "score": 66.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "ba099e65-8148-4937-aa16-80927792778e": {
+   "score": 84.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "bf21533b-baba-409f-aa43-c5f3eab64c5f": {
+   "score": 61.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 3800XT"
+   ]
+  },
+  "c0406a8f-3026-4468-a2d9-322c8206ed69": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-13900F"
+   ]
+  },
+  "c0c9ae6f-6eac-4740-8b6c-06db912c1ff8": {
+   "score": 93.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "c14d84a3-7c13-4611-a367-7e034693266f": {
+   "score": 79.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-12600K"
+   ]
+  },
+  "c2900762-11b6-49bc-a728-566b56db3638": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-14700F"
+   ]
+  },
+  "c2d5377e-bf6e-42e7-a19e-87a8df32dac5": {
+   "score": 81.8,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "c315b361-a062-410e-9108-de12a2e800d0": {
+   "score": 87.0,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "cbbbe76c-fdcf-49bf-8aa9-f04962e659f3": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 5 225"
+   ]
+  },
+  "cc0a0e08-bc25-4539-af92-952cced58623": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 9600X"
+   ]
+  },
+  "cd030ee7-8539-4b8a-8fa8-1738ad51e50b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen Threadripper 7970X"
+   ]
+  },
+  "cf33502b-5930-4faa-b387-835d0c65efc1": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 9950X3D"
+   ]
+  },
+  "cf60f167-fee9-48fc-a3c3-91a1c3af275e": {
+   "score": 65.3,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "d0a9a88a-e191-44de-8678-ad32c2d2e4bb": {
+   "score": 65.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "d17da031-a70f-4dce-91bf-1b29d8aca3a8": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 7800X3D"
+   ]
+  },
+  "d47b30db-de48-4806-95bb-f3ee27d254bf": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 5950X"
+   ]
+  },
+  "d71a770f-6ff6-4174-97c8-d7995a70e339": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 9 285"
+   ]
+  },
+  "dd073712-0a1f-4e7f-a7e0-40f40aea600c": {
+   "score": 48.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 3 3300X"
+   ]
+  },
+  "ded20bd3-aaf0-42d7-83ce-501679fb8363": {
+   "score": 55.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i3-13100"
+   ]
+  },
+  "e11970e8-4f2c-426d-872c-92c0f4160ec4": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 5700X3D"
+   ]
+  },
+  "e16a10af-3e6e-4d60-8f7b-96f054281fa6": {
+   "score": 55.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i3-13100F"
+   ]
+  },
+  "e2b2709c-9788-4eb9-a25f-9092cb59f3d9": {
+   "score": 55.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-10500"
+   ]
+  },
+  "e2cf2532-8c57-4ec2-96fb-4aaa846c8ca6": {
+   "score": 92.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 9 285K"
+   ]
+  },
+  "e4a66aac-5c74-4833-958d-32719b9ad077": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Ryzen 7 9850X3D"
+   ]
+  },
+  "e53fd77d-8083-4243-8739-a8ec2311b25a": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-14500"
+   ]
+  },
+  "e80823a0-6dd5-47d0-b69b-852e92acf964": {
+   "score": 96.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i9-14900K"
+   ]
+  },
+  "e88d12fe-6384-4d97-befc-3a0ec16a9e5b": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 5700X"
+   ]
+  },
+  "e88eb56d-8a6b-44d4-87c4-7846f12dbe0b": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 9950X3D2"
+   ]
+  },
+  "e94bcdb0-a842-447e-9c20-6d7db68e8e85": {
+   "score": 85.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "ea28e46f-dc70-4547-9701-eca335890462": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 7500F"
+   ]
+  },
+  "ebb0e539-2265-4e3f-bb05-960429116b4b": {
+   "score": 86.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-13700F"
+   ]
+  },
+  "ecebadb2-f535-4dbf-a847-9d92971e2b00": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Core i5-12600"
+   ]
+  },
+  "ed3c1bda-9520-40b5-bb05-e7e44ae7bfc1": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-13600K"
+   ]
+  },
+  "eda463d1-d4b6-4f1a-96dd-0416efe84381": {
+   "score": 91.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 7900X"
+   ]
+  },
+  "ee2ac384-a2d9-4324-88af-d4765e604bcf": {
+   "score": 97.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 9 9950X"
+   ]
+  },
+  "ef051311-c91d-425d-a91c-585ea31b63fd": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i7-12700K"
+   ]
+  },
+  "ef5ac632-1bbc-4b85-8291-ab61b16e0cae": {
+   "score": 73.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "f5b522d1-aeea-4809-ab0b-b57aec6ba58e": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core Ultra 7 265KF"
+   ]
+  },
+  "f5cb6fa2-042a-48ce-a09d-eaf41290a607": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-13500"
+   ]
+  },
+  "f9a8771a-0467-4f53-ac5c-0f5a95b9fa0b": {
+   "score": 76.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 2.58
+  },
+  "fe2cf1aa-c66e-43ec-a55b-997584228dd1": {
+   "score": 85.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 5 7600X"
+   ]
+  },
+  "fe3d12e9-87eb-4701-8579-5c29d61437c6": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD Ryzen 7 8700G"
+   ]
+  },
+  "ff4b4766-4f58-4c17-915e-9881c50ed032": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Core i5-12400"
+   ]
+  },
+  "001f4618-d3f8-44d7-8c6f-697bfbdc1858": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "00890b77-f531-4d1e-8f5e-0de1dfd7755e": {
+   "score": 72.1,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "00a6ff1a-2153-48a0-8107-dd20fc6cfd95": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "00aa8a90-e101-4068-889c-98e6957fb178": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "00abd169-5b63-46e9-b72c-7900318a82fe": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "0102008c-4463-469f-bc58-6ae9533cdd6f": {
+   "score": 75.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "017e0e6d-797c-45cb-950d-61e5e07a5d92": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "019df6e0-a596-4ffb-9d18-750774d40e41": {
+   "score": 68.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "019e2da1-636f-428f-9c08-9727d43c3ac2": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800"
+   ]
+  },
+  "01d3f811-ac26-4908-b121-ef43991f7066": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "02458aa1-4fa3-40fd-bc82-902a55c88eec": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "02dbb572-59d5-477f-9cfd-0d3689423bac": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "031178d5-535a-414c-aef1-4bb64c480473": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "039be6f9-76b0-427c-8dd0-776ca4fa59c5": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "04a8d331-fe39-4eb6-a299-4251ff1864f8": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "04df2446-f777-42a5-8976-c998109acf87": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "04f8e33e-8c39-49e2-a449-8548a9f84747": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "05091474-fad1-4e95-9e14-2765ad4462ba": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "056fb2bf-6fa0-47e4-bf29-da4f96d570ed": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "05e29f21-d8f6-4982-b4ae-16f00640e2d5": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "05f34cfb-91e2-4036-a79e-52bdbfdff8e1": {
+   "score": 25.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6500 XT"
+   ]
+  },
+  "062036eb-0c69-4385-acba-ccb7ae32e317": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "0653d195-f151-4cb7-a4a8-d78004183fb7": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "065f309c-bf41-406d-bfcd-5123917539cd": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "06aadbb9-bb14-4047-9f35-0777a9a1d8f8": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "06cb3a7e-23af-4b09-ac1d-36614c4a1a89": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "0713f341-daa1-4d30-88fb-045a972913b2": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "0727e86b-28e0-4e2f-ac18-ab3c5cd0382b": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "0756d056-d137-41ce-b6b7-b460fa53028f": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "07a548eb-a1f1-4b78-8eb9-5498326da3a1": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "085e6799-6a82-4968-9fbe-2f0f995b41a4": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "086b8706-da34-4f34-a624-d095da12e6c6": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "08993ad1-7867-4065-bf8b-337ab40b9940": {
+   "score": 53.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 2080 Super"
+   ]
+  },
+  "089f0fbb-85b2-437b-a0ed-dcd9d9209432": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "08d4ecf9-fc4f-48e4-a3c3-170e94e7d486": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "0a9137f5-c119-4b57-810d-160f9901bab1": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "0acdcd5f-d3d2-45e8-9d5d-981c37dd8cef": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "0ad09cb9-9801-4e8a-aee3-860dc52b232a": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "0b531ddd-a819-44d8-8873-e99d16095bea": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "0b7b0c56-daee-4d38-80d4-b3b744c3464a": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "0ba45889-bb01-44a5-b3d8-1afbccfbe1d9": {
+   "score": 62.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "0c02a0a6-099d-420b-b1f9-e05e40f5e02d": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "0c6574e4-ab40-4515-bd82-a66b4d9c7391": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "0c712c63-b45b-44b9-b6ff-f53a6c282e3b": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "0c912e10-ed30-4295-be10-4fa9762aef8a": {
+   "score": 68.7,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "0d1e0d7d-9aea-448d-8705-4f493a44192b": {
+   "score": 71.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "0d6ab857-bfdc-45cf-9b3e-22dd0efdd7b1": {
+   "score": 57.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6750 XT"
+   ]
+  },
+  "0d797f0a-ea81-452a-a0f4-82e2a2d34bff": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "0d8afe46-5bd1-49ce-b335-5a70921c9cd2": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "0dc8dc65-87c4-4f38-b405-08b66cb27ebe": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "0e756588-13cd-48fa-b17e-446e267d030f": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "0edfcfb4-c89a-4826-a5c2-eb04caf12c67": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "0efbf28f-e0fe-4355-97f0-2f9fd0171f06": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "0f7e217c-5c55-42a1-b934-b841084b4f85": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "0fe5b7d9-8a5b-4834-994f-a9cb440a80c5": {
+   "score": 18.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A380"
+   ]
+  },
+  "10106b2c-78eb-4150-9cf3-7527c46e8a07": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "1054f467-dfa9-4bef-bb3e-4e21cf854105": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "1086129e-b9ae-4008-b8e1-25097cda84ac": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "10938d3c-28dd-47c2-a97c-2810195ba0cd": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "10a0a665-b862-4ea9-8719-0d20efd29288": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "1150ad2b-d206-4211-acad-e9a7c082f445": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "117c10a0-95b0-4241-a8ab-5bb903855da5": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "11b14ef1-ff17-455c-a45d-09501c1f6a1c": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "120ed92d-1221-48e9-89a2-4372a5e2dd55": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "121dfc3d-4412-40b5-bcec-4e6c9fd7ab10": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "124d272b-02bc-4e79-89da-72c35e456992": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "12542441-66d4-47c3-aead-41550e0c1a41": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "1292d73a-75d1-4b35-868c-e793f6d22399": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "12a0a7b7-292b-42ab-a0d8-51e27c06ba25": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "1309b5ed-47b5-4664-8061-9757526eb825": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "130a18c3-4476-451c-9bd1-3fb856cba2bd": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "13e87a07-7357-4b90-881e-da0e2367202e": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "145604ae-37e1-4fe8-8683-c62a8811d959": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "1487a153-0138-4cf8-9017-cb7f1c8fa66a": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "1523b27a-1de8-4876-8558-5801002c5317": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "1552c687-d486-4215-aeb0-c5491eba3efa": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "156b2295-5351-4953-af58-fd5f258699f4": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "15ff9abb-5bcf-44dd-8261-798ef337e8d8": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "16555c9e-9af0-472b-a66d-8de70682abf3": {
+   "score": 75.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "1670c930-e541-4069-9a4d-0da71e6123b8": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 2060"
+   ]
+  },
+  "16aa480e-2270-4699-b45e-796f362eacd6": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "16cbeca8-be16-4112-ae10-b8eed8cde827": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "16ded018-683c-46c4-80ce-54a6711aebbf": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "173fae42-7b78-4ad5-961f-dc75da855650": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "178c4176-e8aa-460c-b31e-5b0523c39045": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "179bdc11-d88b-4c4b-8343-1dea1b216448": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "17b311e3-50a7-4478-9a2f-ad98d3a0b223": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "17c17f13-221c-47e5-b403-1a5600ac43ef": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "17eb5cfd-8d9b-43f2-8aef-a6d872ed0205": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "17f8a5e0-6c8b-4e29-9d95-1317aa1b59e8": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "17fd2bbd-043a-4f01-8bf5-3a2dcfa7fd08": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "180370e9-c802-43ea-8fc3-26feebc9b366": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "1896275c-cf74-43ca-9450-71dcbcacbcb0": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "18c09f4f-3a06-4723-bc69-dfad03f0b567": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "18d5b377-d4fd-4d64-b899-47162171958b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "19e23608-7d79-4eaa-9dfa-42011c339fec": {
+   "score": 72.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "19eba551-d2d3-4fbb-9b59-175cbe33ca77": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "1a47a338-1dbd-4525-b7bf-f610d7556658": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "1abe184a-b526-4504-afc5-0b55cb801e3d": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "1b207203-2293-4e28-b55f-2141139b04c3": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "1b3b7f2b-165b-4041-938f-5af8fafb6b63": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "1b42aac3-ee28-46d3-bd7c-2ceb1ff8e5da": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "1b48c3ec-6fc0-416e-83e4-cc6f671084f5": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "1b4bf3fe-5da5-4437-8621-a2235567aeb5": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "1bb8064e-90a1-4c39-a6a0-e111b8bf0423": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "1c4e2e82-63d0-4c01-88c3-82d95c898197": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "1c6b3253-b54f-4c1a-acbc-a85a66afe0c7": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "1cbcc6fc-404e-4e51-bc29-8ef3cf013652": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "1cf31f3f-c2ca-45b5-a35b-88c64daf7ea3": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "1d900e75-1ba3-45e4-9957-5c6975b5abd6": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "1d98afc3-0383-4516-9215-559c2639624f": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "1da439f5-af74-45df-88a4-6ca6e7311edc": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "1ddfa564-00d0-49a3-9937-a0cc7b5ec6dd": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "1e8d84aa-e7df-4ba2-9e20-282839cb1c53": {
+   "score": 37.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A580"
+   ]
+  },
+  "1ee2d221-187f-4927-8207-4509bb905551": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "1f2855af-e330-497e-a88e-5172c23754b9": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "1f377fb3-9ff1-49f7-9ac0-91c07f067828": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "1f60be29-6e90-4c97-a7d3-a936925120d5": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "1f6af8b7-4885-4925-8ae0-5877ce50d859": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "1f7ede38-f110-4ca8-a9b7-44da3a953f5b": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "1f858c49-1b4b-40f2-8aba-1a96fade0ee4": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "1fa72c48-d662-42ee-a270-bdee6d34b72c": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "203943ff-c8f3-4d3b-825f-208258fc8b46": {
+   "score": 57.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6750 XT"
+   ]
+  },
+  "2053be75-a79a-4de6-97cd-b3252e8c4007": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "20543e00-7719-4ac7-9f43-db5e012be9b6": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "206f3d59-e5c1-4ec4-ab28-a43198b6b6ef": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "20702eb2-461b-469a-bcfe-7adc417a12c1": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "20963dba-dcd6-45f4-8034-cfcf88a05016": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "20c1c636-5759-4c49-9d2a-f0d2add60e26": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "20d9e947-cf07-4adf-89db-0ad914683726": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "210bf4ea-2872-4a7a-bbd5-c2dcb15ce3fd": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "2186d1b3-37e2-4ee1-8e7f-14afd72085be": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "22952477-206f-4899-a00b-06bacc24f40d": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "229d7671-b24a-4317-a23a-fb2e5b6b3343": {
+   "score": 43.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B570"
+   ]
+  },
+  "229f18d6-9c93-4077-a3b9-70b5dece4275": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "230f51af-92ad-4636-ba75-25460a10c170": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "23350b50-eac3-4360-b5fc-f74a4784b851": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "237a930d-bf87-453b-bac9-03ef2fd1b61a": {
+   "score": 18.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A380"
+   ]
+  },
+  "23c7cf5a-33c6-4cef-a39e-d9ff46b4399b": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "242704da-8922-48bf-b443-f4c7e7acbbc2": {
+   "score": 48.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6650 XT"
+   ]
+  },
+  "24274df6-7437-4561-9af5-9ef1353feb94": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "24609ece-48da-4425-882a-0583952de630": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "24ae7fbc-18fd-4706-96e6-0df67ef74d03": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "24bfd4ed-f066-4ab5-ba7a-c891eeb575d4": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "24f63be3-aad0-4b5d-bcdc-0fe73e9c78d7": {
+   "score": 48.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A770"
+   ]
+  },
+  "25624b04-37bf-4eaf-8258-9ba81a257e37": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "25b09108-888e-425f-8838-a64534c5582d": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "25bc20ea-1b54-4ef4-8e44-502c6cdbf7a9": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "276f17ec-f8a5-4ca5-9b4a-1f31a661ba32": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "27b47f69-c20b-4f4d-b9cd-c53da1d5860e": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090"
+   ]
+  },
+  "27dcf29e-ab2f-4721-bc16-708dc5bb360e": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "27eafa71-2d51-42bf-b28c-788e3b18ef6e": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "28113683-ae39-4d1e-9cb6-0552996d72f5": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "2821447e-3375-45fd-afcd-1dea9a9ac364": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "2854560e-e0ad-4575-bf69-e580aefd76a8": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 GRE"
+   ]
+  },
+  "292e5ab4-b933-4b86-a56a-96ca245805a3": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "297dea69-8725-41ef-aa89-6836b8dc61ee": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "298df8c1-b0b7-4f34-9548-978b6dae1dfa": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "2a0a5173-0e24-49d4-ad2f-8274b36a7ae5": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "2a195f7b-37a6-4b8c-8622-9b05a28982e1": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 2060 Super"
+   ]
+  },
+  "2ae30c51-367e-4f0c-8f8c-9e30f176ae0d": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "2b0d8d4f-88fa-4a35-a3dc-6907bd719037": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6950 XT"
+   ]
+  },
+  "2b2908e7-f8a0-41f1-9915-4eb6009bad61": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "2bd1bf3c-a60d-4767-90b4-86cd5d6c01be": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "2be4f5eb-d74f-44d1-9807-cab35298be73": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "2c05fc4c-f536-4ceb-b105-ec68d3455f91": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "2ccdabbf-0808-49c4-9e12-2618def88f11": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "2ce15628-a703-4be8-b809-f0998a292983": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "2dddf5ce-4489-465f-bcad-4bc259137b71": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090 Ti"
+   ]
+  },
+  "2dde33c6-4c73-4b03-b566-bf65b850feca": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "2e075024-89aa-41c5-997f-0e3f50be893c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "2e251feb-b38f-46f3-9cff-1c7adb286e7c": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "2e5b29a3-8fd4-4439-98a6-27136ac4235b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "2e7327ff-63e7-496c-a15e-55cb0e591740": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "2eaa7b0b-5737-4073-a245-8224c479d348": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090"
+   ]
+  },
+  "2efc2501-8e76-4609-b04e-c42f1d4f99b3": {
+   "score": 29.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "2f02ad06-269b-4512-94e7-f6129ba64c3d": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "2f37e444-ce9c-4793-88b2-27269b007e9a": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "2fec44db-3626-4001-88a3-acc8231ab8eb": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "30575529-3e24-44fc-81d3-4056475b2e6a": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "3093e821-dab8-41e3-94a4-2504e4399268": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "30f4f233-2114-408a-a4a7-a1e1150d6a99": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "3113d465-ab67-4c76-8c1e-b6a062918289": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "3153face-c6ad-4722-8318-9e716cdc0bd6": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "31636465-761c-4cf3-a611-7867c7f899c3": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "31ce3bb0-1bbe-47ae-bbca-04ba4b609f2e": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "322598be-5709-474c-b650-b31786613cff": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "322c0212-2f35-4e01-b336-afe00cdcb312": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "3247647b-4812-406f-a7e9-ec0a8984ad57": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "32d28ae2-2aaf-4696-8df9-7856eab9dd0f": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "32d5789a-9353-47c5-acea-df90887b81dd": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "3316a4f1-2f27-4861-9e4b-67616af2a8a1": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "331e5b8a-a7af-4005-a8f3-a4738c819400": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "336978ac-c5d7-45de-83a6-e68b5dd2000a": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "3381043e-4d89-4424-b404-8e3babf0710b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "33c14e4c-900c-4533-84d4-acb7b502e770": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "33cf6bcd-64b0-401a-aeca-8e7fe98de0d7": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "33ee481e-b414-4b2b-87e6-b15f17caf3e4": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "342e9433-dd96-4531-9cbb-7847d8c2001d": {
+   "score": 69.7,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "34304fd1-1968-4e68-9f69-4d252626f53c": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "343ec5df-fb34-440a-a500-b207250e9672": {
+   "score": 72.1,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "348a21fe-e370-4235-b232-0ce4ec566dab": {
+   "score": 80.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "34f237e4-a163-4be7-bfbc-fa464390f225": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "3570e718-7040-478b-b45f-dc7a3f30a349": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "35a11a80-2a07-4551-bac5-0ff8f1e65ae5": {
+   "score": 62.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "36483a70-0a20-49e6-ba09-a958f3ab6b81": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "366111af-327b-4001-a932-51df25e98e7e": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "36d09871-2ad0-4982-8414-825ce798dfc3": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "371eb733-1570-427c-95c1-43f1b9dcfcd9": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "371ebe9d-0cac-4941-9a0e-deb3759cb80d": {
+   "score": 64.0,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "372d6954-a76a-43a6-abff-6cb205e0aa99": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "375208cd-5585-427a-97b9-9cc3eaf5eb6a": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "37ada0e8-c64a-462d-bb93-9e5f35e90fa3": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "37c6874c-c7b9-4786-b196-9bd4e14bbf1e": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "37e7b9a1-b9a8-4346-9d72-2bbeb0506750": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "3861ac28-b18a-4384-a5f5-9d0666e74011": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "38a5e8f1-2ec8-45e6-a10c-7d5b3f396864": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "38c1824d-e0ff-4f55-9fc5-b255ea293f7b": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "3915a0f8-954b-49da-b17f-5964659f9881": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "399d1218-1aa4-4dd6-a5ae-74349a7f3c62": {
+   "score": 41.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5700 XT"
+   ]
+  },
+  "39a8515e-854a-475c-802c-47bae9c29a21": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "39b7af6d-16ab-4f6f-881b-7d5fe5676ebd": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "3a501f66-bf8f-4aff-bf12-87928d4ee9da": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800"
+   ]
+  },
+  "3a55f856-c351-4b8d-83fe-b13fc7aed4c7": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "3a743c1c-99c9-45a2-84d4-de2acf143cd1": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "3a93e28b-8c87-4b8b-ad77-de5c81cf1f99": {
+   "score": 23.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5500 XT"
+   ]
+  },
+  "3abe46e1-090c-4998-947f-6bd607f1cfe8": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "3acb41b5-d283-4ff1-bc32-7df5039fa47a": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "3b734e33-534f-4045-9520-980974de8fdf": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "3b884570-e5b1-46ac-a0e6-02b59079e26d": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "3bb3b507-a0c1-4fdb-9f6a-75df1a84f44e": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "3c2b3ac0-53e9-46e8-815d-5034e5a72387": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "3c496020-26d3-4a80-8257-ef58200612e0": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "3c8a80df-f4a9-4417-97ce-3fc016bddb01": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "3caff505-5264-4aa6-afd5-688917dc1647": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "3cb8e0b1-ca54-48c6-b0a9-d0d04bd6ff54": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "3d07846e-5c9d-4c32-9221-c81b8f529e0a": {
+   "score": 75.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "3d770455-198b-472c-b8d4-f42d50fe7331": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "3eb480d0-df00-4233-89a5-3ab805f07247": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "3eca18a9-0d51-403a-ae83-1c087087e5f3": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "3ed49cbc-023e-41f4-bdde-854df4d674c2": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "3ef453b4-652b-4753-a130-2f390ac0bc22": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "3efea331-0069-4a12-8c2b-f8daa8ea1387": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "3f0666e4-b6b0-4b51-88fd-9a7089c05b84": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "3f1fe087-a0ed-4723-b730-6201a0d8373c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "3fa57931-0032-4c67-84ab-06d879128379": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "3fb92a3f-f5b6-4b57-813f-135de7ebbfd9": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "3fe2a866-c43a-4be1-881c-b1ecc30888cf": {
+   "score": 43.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B570"
+   ]
+  },
+  "4051ee98-6673-4f27-b7d7-5923e7c1906f": {
+   "score": 25.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6500 XT"
+   ]
+  },
+  "40ba05f3-b2f5-405c-bb8f-20f08cf023cd": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "40c2c862-92d1-4f90-9c95-06f9c307d1d0": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "40e2201f-1a83-409a-95d8-fd134b1fffaa": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "41299477-cd47-4125-bc34-05a8f8f07530": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "4168f8e8-9310-4477-816c-a9062b3f9811": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "419f416e-10d7-41d4-8f1c-fb8f85418d2a": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "425c1150-ee88-4d06-9508-e856e838df7a": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "42b3a491-ce6b-409e-99ed-da383bb1ea79": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "42d0ffc6-b33e-44b1-9c1c-444808e98108": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "42fdf41f-af45-45f1-a11e-a464432ef16a": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "433ad256-d251-48e6-b4e4-0ce248e9df39": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "434737f7-03e9-414e-bd8c-8d57c794275b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "435657bc-e693-4ed6-a353-cad3a7487769": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "435b08cd-8d46-4997-af5a-7dc965660e57": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "438e54af-dadb-46b3-8ce4-fbf2dbd3ce01": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800"
+   ]
+  },
+  "438ee0c9-83ff-41f5-9748-0f94d367e1ee": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "4448b05c-49b5-48c5-83eb-80be72818874": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "44865898-1794-490b-8a16-fd52d36d70d1": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "450d1d39-afeb-4b05-82c0-178e48a7ea53": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "45425c92-7c15-4d56-8d3f-3dfabd298756": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "457a2e42-1398-4076-9b90-970ca9a098e2": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "45b91392-0097-43ec-af02-2c3229d03bb7": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "45c6aaa5-2cf8-41a8-858c-59d4999e5c90": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "45d5ddb3-8d70-42cd-a256-de7cb88eb186": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "45f90f39-842c-49cc-be78-0ab87557e2fc": {
+   "score": 71.9,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "4632739e-129b-42d9-ade0-5909a6a7c80e": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "46c2866b-97e5-4da2-ae07-5a7555a850f5": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "46de9858-3f8a-4506-b0bc-65f5fc782554": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "46e65dfe-6714-4c36-bc99-7a3815b1ae6f": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "4739ca36-04ea-4a62-8190-a54645a73661": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "4759a00a-258b-4c86-8b02-edb59a0908de": {
+   "score": 44.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A750"
+   ]
+  },
+  "47743268-c595-4d1d-bce5-19f18f74be94": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "47f7fe4d-da8e-4c4b-8229-b329065904f9": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "482f1315-f678-4347-8777-bc8a3dcf6f28": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "48395ef4-2465-46c6-a1b5-fd1522370031": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "4922e5cd-4a66-4db9-aa2e-4627bc19deb1": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "495f002e-3107-4877-95e3-ce6644d46430": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "497e04f0-a428-48fd-ad3d-79dfeaf358b2": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "49e58224-fcae-481c-9f98-042dd2969e5a": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "4a1160ee-cb86-45d2-8c34-0838ac940c11": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "4a180a98-d9cb-41d7-b0e8-08bd18d1af05": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "4a18576b-2317-4178-ad15-5a4852f96a44": {
+   "score": 41.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5700 XT"
+   ]
+  },
+  "4a543abd-e760-4c3e-aae5-7643c88b6155": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "4a7c4013-3107-4db3-aca8-9cbeec3d01fd": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "4a888dd0-7159-45c2-836a-fa46ccf2d67f": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "4b2adbf8-a0c6-4a4f-8c01-d74ce60070d9": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "4b749ad0-955e-4133-8812-3ca9da726870": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "4ba12d82-0e24-47c7-9788-a242801fd3de": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "4bb4a9fd-8446-4086-99a3-bfa29f4b9f46": {
+   "score": 68.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "4bdc437a-3d5d-48d6-ad25-a7d152147057": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "4c203eb9-3fa5-4b9c-8f76-56998d7fa684": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "4c279579-fe3b-489f-9dae-ba4b1a12eb63": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "4c3fe397-085b-4a0c-aee3-be9d4b4323b7": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "4c439066-4d30-4350-b0ec-0cb49ea12b3c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "4cee7649-b6e0-4b7c-8511-196db30f0517": {
+   "score": 20.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6400"
+   ]
+  },
+  "4d1f6289-0c3f-405e-a536-d2bba1a2692c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "4d4b9c98-f7c7-48ac-8496-456593ffb3de": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "4d7d39d3-02d1-46e0-a7ce-02365d4bfb19": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6950 XT"
+   ]
+  },
+  "4d84dcd0-5b7e-4a03-b2ff-6ee7c8e0700b": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "4d92d74c-41e1-41aa-af6c-0a98f1609683": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "4da6c444-076c-4868-a0e9-e2369761fbc5": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "4dc60710-86a0-4de0-9e2e-a3231772289e": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "4df442c5-0e6c-4226-a65c-0dc521fa9f72": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "4ee68211-c249-478b-8258-893874b4ebaa": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "4f68d856-8fd8-427a-8fbf-9a50cef1bd66": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "4fb4340c-0c66-49bc-a918-44447fd52160": {
+   "score": 47.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "4fbf2ab1-c722-445f-a8fc-d9c0f434ae40": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "5059a4c6-8a99-4b15-883c-020cc6a8c540": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "507cca9e-0a92-48f3-b902-9671b7b9838b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "509d9282-9543-4197-bd6c-60fac0e7242b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "50a8ae46-c228-498b-a713-809438ce116d": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "50c590b3-dd1c-4037-963e-46fa7ced776c": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "517604c8-b165-4481-8cfd-af08d8cd6fc2": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "51ebb74b-aacf-4504-b334-697a0baa9f94": {
+   "score": 72.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "51ed9122-30c4-44c7-94c5-7e412444f05c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "5209c677-d9ff-4acf-a4d3-e4dac36a42e6": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "523ca966-d6ab-43ea-820d-74973d93e438": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "524c83c4-d4fa-4a74-9666-b5fb9ce7f94b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "5268b219-d96d-40e3-93a8-343ebcc7aaee": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "52e5eeac-bbd0-4638-9619-fa49e22cf2f2": {
+   "score": 43.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B570"
+   ]
+  },
+  "530e8f6a-ab7c-4b90-b858-9df01b35d9b4": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "534d0bf8-37d2-4bb8-9f04-0db491f2e55c": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "537ab009-fdcd-47ae-80db-8f73173e6e0d": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "53a97ae0-13da-4e10-85d7-a89868451b93": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "540e4e1f-5c57-4f8e-9288-e85c3fbf0fd7": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "5437a084-e498-4596-a46c-43992295aaba": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "5519748e-a549-4944-b5e4-50c0d2f01f6b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "5598d9a4-06d5-47c7-b54c-03930c2e83b0": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "55be5edb-dad5-4724-8519-7fc0dec87435": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "55f54898-2fdd-4877-b802-c01079f6b217": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "561d4e0a-af36-4b90-9f4c-f28d029b179e": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "57c2d0d0-2137-41aa-9fbc-30ca812b3892": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "57ff58de-df38-49df-8c1f-57f100cb8dba": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "58fb1577-24b7-4039-821d-68cf3187e467": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "596b7807-e8d2-49e4-b15a-633afac560bb": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "59a24f69-0e76-4ccb-a9fb-aaa168bebe8e": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "59fec0a3-662a-4fa5-88ad-b544b81fbbe0": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "59ffba55-948d-407a-baeb-d1f48b5a0320": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "5a0739a6-c733-446e-97e2-b6d1739526ea": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "5a149f8f-56ce-4bc9-9a12-8a62a2f3a411": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "5a1bc777-b7cd-404a-ad6b-8f3f5cda096d": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "5a7bb041-eb0e-49f8-beea-7a3df4dffee2": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "5b292073-e997-48f8-83c7-95f0cf71bb0c": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "5b68d37b-992a-401b-8580-1106fb4ac890": {
+   "score": 68.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "5c101eea-f68f-4949-94e0-0924199dc966": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "5c39c5c3-2ba9-4eaa-bc9e-2a4e515d6daf": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "5c710cbe-4834-4f1a-b033-355f576d21e0": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "5cd402a8-532a-4ba8-b724-dd76733a68aa": {
+   "score": 66.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "5d22933d-6fa8-4874-9e21-e127e99329c4": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "5dc81d44-0222-436b-86f4-d5ff9e5a2ada": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "5dcbd560-860b-4f64-91b4-b3f7903067d7": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "5e151a9e-1049-4bd1-aee7-7b9f47b555f6": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6950 XT"
+   ]
+  },
+  "5e874e53-89d5-4aa2-b7af-d858841df990": {
+   "score": 25.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6500 XT"
+   ]
+  },
+  "5e8af3e1-2a13-4100-b76c-3f2f3a7c0200": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "5e9a744d-59ea-40d5-9228-5abecb4bc004": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "5f516b78-27c2-454b-9b8e-b3539121c642": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "5f6d9f89-01f5-4441-9485-98dbcd4d5e00": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "5f80f0ac-5be2-4d10-9ddd-1455e75ab2a8": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "5f99572f-641c-4ac5-b7f9-5af18436740e": {
+   "score": 72.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "5f9a1162-16f8-4692-8b93-099d41013e69": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "5fc9f366-b8e5-4646-98c5-fa17f2e891b7": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "5fe3e012-82f1-4e25-9d14-ec2d6b9f3f72": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "601644e1-abcb-4330-847a-151cfa272516": {
+   "score": 40.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 2060 12GB"
+   ]
+  },
+  "60256841-670a-47b6-a970-2694efb29bee": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "602c10f1-2697-4f18-abdd-87534f8546ac": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "6035c4a6-39a0-4da1-a447-3acd2c6fac9b": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "61066c8f-5375-4c80-a747-d6a06e1da091": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "61493fca-2c29-43ef-b5c0-9e14f03ed7cc": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "61da1d0d-b16b-4d8f-b4d0-9945d9cabca6": {
+   "score": 41.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5700 XT"
+   ]
+  },
+  "6247bae5-7a7f-4ffe-963f-f6901ff4a07a": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "62c50920-1547-4dbf-836e-f9bf142b2e5b": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "62cb581b-4432-4422-81f1-fa56b3935ffb": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "62efe703-6275-4654-9fb7-00e52baa602d": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 2060"
+   ]
+  },
+  "62f248ea-1fa8-4e12-9f06-985388960db8": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "632335d0-5448-4161-8c9f-bfdc1e6a9f14": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "6323f0bc-0bcd-466f-b5ab-29979edb7afa": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "637a1771-1e1c-4c3b-ac2a-cdf90f5a0b93": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "63a2b1d1-8767-40a9-a0c0-0f82e3390763": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "63a5ad1a-5a1b-4727-970e-7f8cf82638a3": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "63c9558b-4da4-4c6c-aa91-7157c88b5e67": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "63f1c493-dfe2-4378-9564-5274e6594477": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "643ca9a8-43c2-48df-952c-3d49081bd79d": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "6477eb47-65b4-45a1-bd25-e7e3621ff6f4": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "64976ebb-ff09-487d-a64f-d8925d9be638": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "64bd0cd3-93a9-4fbf-9c88-cece3f21ffd8": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "64e7d723-3539-49f0-9ed9-4204dddd6d8e": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "650d9d9e-376c-4872-9667-d3e5dfdd513c": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "655abecb-dac8-4b6f-ae6f-f0432608e0ca": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "657a24e8-bd35-4939-8dfe-bc6bd7c5d4f4": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "65c0e509-945e-4296-925b-ef9eff488ce8": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "6656520d-37e0-4b03-9bd2-a9be8f0d041e": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "66bdd8ac-62df-4f3e-b382-ce7f68d7ec8d": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "66d2020c-3900-4b8b-a40d-f8c638741b8f": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "67246b6e-2caf-4222-8c50-51d187b9ab05": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "67bc5e44-8c27-41b4-9059-9a9a094bf6bc": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "68117da3-4b01-4b61-bf53-455df95cf496": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "68459274-3b94-4d14-8131-d6e71e2f73d1": {
+   "score": 71.9,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "686630ee-d25b-410a-bb83-2048412dbdd6": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "689f5aea-b1fc-4d0c-9162-568f6e9aeb73": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "69121e00-a3eb-47d4-a72e-970d8b43f3d0": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "69259abc-62e3-404d-abf6-1445d067abc8": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6700 XT"
+   ]
+  },
+  "69373384-dd1c-446e-9a46-c27abf6d2178": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "695ec153-5b7e-4d68-954e-ef86b01ebffd": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "6961d0af-99eb-43c6-b1c5-0521f392090c": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6700 XT"
+   ]
+  },
+  "69992ea1-8a83-4cdd-87bd-5fe710e4cbcd": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "69d826d4-ac5d-4495-a6f2-c7662196f095": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "6a7d5227-b2a3-4060-8d0c-f725297b3de5": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "6aed143f-faca-4396-ba05-b81af77f9d0b": {
+   "score": 48.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6650 XT"
+   ]
+  },
+  "6b6892c3-21aa-45b9-8ca5-cb2ac0ed62bc": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "6beede17-5ceb-4d32-b4b6-c67c1ed62f6e": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "6c007471-7678-4eae-accd-965260949b21": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "6c5c81a6-8315-44c4-9d83-9910d792537d": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "6c794b72-ce80-403a-86b5-a292403e81e8": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "6c89556f-3d13-4b7a-b3f5-db65bd489f21": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "6c8ba5f2-2229-4e76-a4e6-79c8f8fca6ac": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "6c9f1588-ddd4-4471-89ed-e2856cdb053d": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "6cf03a92-a27f-4f54-a8a1-8e61b7ab349f": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "6d2f43e1-5b78-484d-b220-efda15f2cdc5": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "6d36fc4a-22a1-487b-a318-e4d850793a3b": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "6d784079-019f-4b10-bdd0-5214457bb621": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "6de687b8-566e-428c-9afd-e416b34836c9": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "6e7c142f-56dc-44e4-8d15-3ada73fc06e9": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "6ebffe5e-ccbc-4d22-8d0c-c9c1adbb29d2": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "6ef62a0f-c8b1-4179-8fb4-a574f5adbbd9": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6950 XT"
+   ]
+  },
+  "6fb91a7a-6ac1-4c61-952f-b91030a666a6": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "6fc441a8-cf3d-4697-acfa-afae61191459": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "706a50d5-0718-4d39-a8fe-70f067050619": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "70bc7c89-3e71-4104-b703-a4c88a412a5a": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "70da8636-d8ce-48ad-9501-f521595e3db7": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "70ebf8d6-0ce0-4b5c-97b6-ec21bd6b43aa": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "70ee8d04-ccbb-4e2e-8241-df8008b6f7c5": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "718b1be5-c7c3-4ef2-a64c-69ba49b39b6c": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "7198bfa2-9488-4ac0-ae35-85b6fdb70a67": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060"
+   ]
+  },
+  "71f5e6de-05c0-4673-a76a-e56a92f28d65": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "7204d66b-7b7c-400c-a003-ebf645ba7af7": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "7246045d-6de1-4d24-b82f-fba508a00287": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "72a60451-31a8-4ec9-9777-0483d0e3d8f2": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "732a595c-1b2a-403d-ab3a-bc2e14527842": {
+   "score": 44.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A750"
+   ]
+  },
+  "736891c5-6639-4b2f-baad-206dd57cc7a9": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "73859ad3-23bf-479b-b78b-8a993c7ca7ce": {
+   "score": 56.0,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "74a267de-faef-4011-9c01-646714f4b84c": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "754908c4-5015-4563-bb48-e542bafd4ba0": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "758694a4-ea92-4e27-a7d9-ca471939f116": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "75e35a04-c992-43eb-b130-131a0116593c": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "76327be4-2bd2-4914-ac6b-f6fbdc6ea954": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "763c1a63-0844-4a32-9153-ee522bf5c01a": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "763e1e78-2fd3-47ab-a32d-4d30fb1bd715": {
+   "score": 20.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6400"
+   ]
+  },
+  "76fa799e-fad8-40bf-9468-591a30968fdc": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "7799c1a8-edc9-4fe2-9a61-84dc58381819": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "77a4a9bf-b25e-42cb-b133-b7ea53b06311": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "77e78649-f1c0-4e30-b42d-988e1f01ea25": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "7952d14b-77bf-4609-964f-2cbaa0ce2e67": {
+   "score": 68.7,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "7983b7cf-4228-4557-bd6d-527482950407": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "79bd1f08-39be-472f-be7c-03b0313b042b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "79e6bc0e-8669-44f8-af50-19a7c773b0d9": {
+   "score": 71.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6900 XT"
+   ]
+  },
+  "7a662768-121d-4367-8299-e7cacf92189d": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "7ae3ce7d-09f8-4f0d-8ae2-51e7936cd4f5": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "7af2ad3e-af7c-4e2e-92a4-1f0826ff66bc": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "7b22a20f-74d2-4855-85d2-b4674da07de1": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "7b3dc846-33cf-4d6c-8171-7d2a29632366": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "7b58912b-1e83-42ae-ab08-3706c051740a": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "7bb541f8-cb24-48d1-a040-2f86ab67798f": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "7bb7bbe8-4b33-4fa9-8948-46f42c9cbb57": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "7bd51d70-c459-4530-82bd-258ec2f38560": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "7bf9d6a5-81e9-483c-98ce-1b7d464d10c9": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "7c0bdde4-68e1-4d0a-9dd0-f47f05c07cf5": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "7c1ca320-a798-4038-822c-85cb5a44dbbd": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "7c3b3fac-4d1f-4b8c-8bad-f22210bdf287": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "7c6e8181-1cdb-4827-bc55-3c661b8a5ff5": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "7d216188-8d7c-45a0-a60b-e8e7f1619a8e": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "7d80cd7e-4559-4c80-8526-145fde1194b9": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "7eb0b973-1ea2-4f0d-b3ce-dc3ff60639a3": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "7eb43555-e1a4-49cb-b56a-4750dc4cf928": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "7eb98ed1-3668-46a4-b0ff-f90583d82015": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "7efebc98-f6f0-4ed5-9f4d-597c2402a8e3": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "7f142b36-df48-4c9a-a26e-be5c4a691473": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "7f768077-47f5-4e88-b045-c49b87a8d2b8": {
+   "score": 25.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6500 XT"
+   ]
+  },
+  "7fd64158-5da8-41b1-9195-9a984cc005fd": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "7fd69f91-ad15-4b63-af55-2a9bdb7a5ef8": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "7fdacb9d-0292-4ac3-a588-3638f8eb97fe": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "80490f6c-49d4-430e-80ee-62f406c32bcd": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "8093bff2-3d49-4bd6-8158-bf5082b87fea": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "8115784d-4027-45e5-b95f-cd1364714d9c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "812c42dd-3c9b-45b3-bb58-90c126d4ed91": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "812c81a3-907f-4bb9-9522-fab3751f46c1": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "815e7428-b2a5-4983-85d0-340a5a25d5c0": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "81f65db5-030d-499b-8aaa-f27ff6bb99ec": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "827411e4-a066-4848-a938-05028443ac1c": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "8299bb28-56fd-43a5-8322-f8f67facffea": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "82ae4744-e386-4b66-84ac-aacedf683427": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "82b299af-cbdd-46c9-89d7-209fd870cf1d": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "831e09c3-93ff-4432-9ffb-16a89cac57f8": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "8323ec96-b946-4e73-ac49-25892175acf5": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "8387324f-9e6a-4fdb-94fe-b671df9ea459": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "8395db60-7601-4fc2-8d76-2ebb69fe4a56": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "83d21b54-c52e-4453-811f-b8088c9e77fb": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "845abc1f-6f46-49e5-9cdc-ac2889b9adbc": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "847f4b86-395e-41c2-8db1-604b4342bbc3": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "84c443ba-edc4-4900-b8f9-6d8d7b3a59cf": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "8539a438-ee83-4586-b4ac-ece347659701": {
+   "score": 56.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600 XT"
+   ]
+  },
+  "853a5e8f-a284-4ac8-be3e-23d791c8cdee": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "8541039e-787d-4bda-9dbb-158a7a25b1a6": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090 Ti"
+   ]
+  },
+  "85e69d6a-b24e-4090-80dc-d8aa0a2de322": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "8637e0ab-f684-451a-ae1a-ba0f32f77bd8": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "865e7c7b-0fff-4057-affe-b0c62124597e": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "86e48f08-83fe-4315-9fa3-e4aaf87a29cf": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "87c5dd1f-74c2-4d14-a603-196babeec0f1": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "87d5bea4-f636-41db-a563-d07e77753a42": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "882df2ce-04ba-452c-82d9-26c1c7264aa9": {
+   "score": 49.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6700"
+   ]
+  },
+  "8845f40e-ae1b-4541-8298-9a93db3b8054": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "8861588e-c300-404c-8faf-087b36b5c8f4": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "889677e5-48a8-4f69-93b3-b9fe3a11bfdd": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "88c2811e-6fd8-4893-ac2c-a9f5ff1f9f82": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "88ef1cf0-6e5f-4938-8777-ac20c8e91250": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "899afb31-5a58-4afd-89f6-acbe29204347": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "89ac4be6-e1c5-4f53-8d6f-2b4b66c5d339": {
+   "score": 56.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600 XT"
+   ]
+  },
+  "89b7b167-eeaa-4c8d-abe9-ee0eb573b80b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "89ea8534-d57b-400d-af5c-b70b1021b91b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "8a255a41-6ae2-4631-8fc8-b0a0648d605a": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "8a45e826-0264-45f0-874f-c36e26cff7b1": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "8a8baccd-2ded-4d54-b75f-ec1d4aaf6e38": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "8ad635c9-2eb5-4266-88a7-064b1f14d8d5": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "8b6b7839-da1f-4af9-8513-76e29520d2bf": {
+   "score": 40.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 2060 12GB"
+   ]
+  },
+  "8ba7cdbd-84bc-48f6-8d0c-25118d30d9d4": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "8c2a26ca-0ece-4064-baec-86f8ef532c83": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090 Ti"
+   ]
+  },
+  "8c6489d1-69b1-489a-861f-8e9e681c472f": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "8d381036-f095-4801-9488-4bf892de7502": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "8d9c9d62-38ce-46aa-92ed-d48eeafaa37e": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "8de35be6-9bea-47cf-bfed-29e6939ecff6": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "8dfe4c87-aed4-403e-8fb7-cb8bae9f5a67": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "8ee0b3e6-1c60-4e28-ba62-15ad7db89470": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "8f43def3-212a-4b88-bba0-0edf4014b1b9": {
+   "score": 41.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5700 XT"
+   ]
+  },
+  "8f5377ab-c934-4d36-90b7-02630184e60a": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "8f637bed-75a0-4527-b38f-a4315d10c2cc": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "8f64dc32-aaa1-427b-9090-92665a204141": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "8f7e9ca5-d594-4004-b9bf-5f3d41ece4ec": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "8fbc2c30-09cc-4535-9846-d388165bb877": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "8fcb4c06-4772-425e-8b5c-a9f66fc873a1": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "9017aca1-dc66-4a92-85c4-3d43c0cadebe": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "90fe5d95-f561-4582-a447-90417f6227d9": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "910c883e-6242-4ccc-895f-a8d6c32051a1": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "91375020-a039-4049-af87-d42de88432af": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "916583e5-835f-4fb2-b889-7a9843151681": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "916f8a9b-3faf-4d55-bbf9-7e74eb7d2809": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "91765e9c-7041-4bc0-87b5-6a3e5721855e": {
+   "score": 44.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A750"
+   ]
+  },
+  "918c2184-0e24-4512-b93d-1c959539d590": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "91d45da4-a9d5-4420-a6c1-14ab042ff117": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "91ed58a8-893f-4b18-bec4-79bc7e3ac834": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "92f8d2b0-ccba-462f-8484-ed9b65d3fc13": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "930cc7fd-1afa-4fec-8046-e6b1e8558ff2": {
+   "score": 72.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "9352015b-85ec-4e09-a1ef-25a2640fda18": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "937423e1-f0a5-4c54-b867-e37a02f30250": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "93b62a4f-acf2-4c21-98a7-b5019c891e86": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "940f967a-6fbb-4e4d-af0f-e89a81c10d0b": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "9425dfc6-5614-4d98-9a0d-874cf08bc6e6": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "945dba16-051e-448c-b549-b1fa8cc7316e": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "947dd804-e941-43d3-abdb-8b0258b284f0": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "947f5357-3a30-4010-9f5d-e0f91008289f": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "94fdbcac-0d84-4bfa-bc70-b80e6d013028": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "953b7bfe-8e59-47f2-afca-a495976032d5": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "95b4eda8-93a2-4988-b7e0-0926d6f79b5e": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "95ec71d1-8bbb-4785-9a27-4d42f607b7d1": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "966d7f22-0d01-41ac-b685-d50d1d9072de": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "968c82fd-9081-49d7-91ab-48592a647bce": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "96a8186a-beb4-4374-a9c5-cadf345f123d": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "970fbda3-b081-450c-be03-bd1052ec1752": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "9726f67b-c89a-44e4-98a8-71ad10e56636": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "9729a667-004a-4023-8d0c-de878f983725": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "9751febd-62e9-4dbb-ae4e-016f169e3953": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "975bdbf3-95c3-4402-a24b-f66e451c8d85": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "978ce9be-5b6b-41b1-9b0d-f82360e2ab21": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "97a7db2a-cd1e-4f3f-b3e5-bb51474a10ac": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "9815cb78-c1e7-49a8-b006-0635269d73cd": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "98406e53-44a9-4baa-8db1-3d1db73f5bc4": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "98775222-f75c-491b-9bce-294f2fb0f2c0": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "98d007ea-7228-4151-9c21-14f3067a4743": {
+   "score": 25.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6500 XT"
+   ]
+  },
+  "98f6d638-140c-4728-b154-d9d9053ca360": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "990f3ec0-a641-4e77-8184-6abd5a246249": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "9abf593b-9c3f-444c-8530-11729705b63e": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6950 XT"
+   ]
+  },
+  "9b049175-fe79-455a-9944-07b253f97efa": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "9b301b70-9cec-40ff-8ed7-e6a1594b30f7": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "9bb0d63d-141b-48f9-9ee2-2407e57ffb6d": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "9bd7ca25-4f62-430c-a4c2-c9b7e7f725ee": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "9c5b2b2a-dd2f-4e0a-b6e9-de39843facd4": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "9cb2d498-70c8-4922-984e-bcfa8c87afe4": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "9d062d01-0953-40e3-8457-7fde2448e045": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "9d105509-2f9f-4b6b-b973-224f00c0f752": {
+   "score": 77.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "9d10c00e-7924-4664-9831-f8fbc636efe9": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "9e359fe1-7f00-4616-9685-6d8c609705db": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "9e4f7930-c0cd-4e33-92a8-4227b44cde8d": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "9ec831f7-0365-4b70-8e0d-f2783cce61b1": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "9ef5cc51-a6c5-411b-a2f3-5c988b573c61": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "9f5236e6-46bb-48d8-a9f1-f88118a2a0ac": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "9f72f74b-d4f9-4213-a4ed-a11053543ff4": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090 Ti"
+   ]
+  },
+  "9f95bf73-aeeb-407d-8f87-62ff72f9c027": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "9f9eee96-abe7-443a-b534-45e069c2d9b0": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "9fa1578e-f4c2-4d7a-9a80-4aa62fd0cd07": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "9faffddf-0703-4f28-9d0c-8d022934c5b8": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "9fc3289b-614e-4d67-ab63-615e90a0e4a3": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "9fca201d-be78-461f-b2da-5725f359fafa": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "9fcc72bd-132c-4e0d-bff6-23b364290d1b": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "9fdabb5f-5e72-4573-b0b3-54c5cc647251": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "a016593a-b33a-4862-b91a-d1be6d4025a8": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "a01cd62d-86e3-42d0-bd28-5b1f6abb486c": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "a05aac59-addd-41e6-9fa3-2bb67e8a395f": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "a250eda8-5b25-4bde-b3d5-09ea36c356f5": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "a25f25b5-8676-4d71-bbd4-4ee0b241ffcd": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "a2af4107-1240-46ba-89df-1916a1e9dd0d": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "a3015752-fc76-4ce6-98c4-cf5f88a44970": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "a330d792-9f5a-4732-a1a4-5f040296735c": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "a47fd095-33b0-4b0a-b3a1-7d35ea186244": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "a4a6ecf4-1a28-408e-97cf-ddbe44c86147": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "a4bc050b-351a-43ed-a9d4-51c3aef769c0": {
+   "score": 40.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "a550a7ab-d430-4e1b-b0d8-8ea6d08dc3ba": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "a5526ab7-80b4-401f-9454-c24b52f06c0a": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "a5a2cd28-5b47-448f-85ad-97a4ba4bd55c": {
+   "score": 11.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A310"
+   ]
+  },
+  "a6731520-c138-49b8-b264-0f309b350eba": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "a6babb4e-e6eb-4fc2-848e-1f2f4889132d": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "a73e07de-7cd9-466b-af54-66fcbd441d60": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "a741c26e-e492-40d1-b0d7-36f6fff2b2cb": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "a7eee061-ccea-4bd7-8236-348616f952cc": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "a7f544d0-a140-47d8-a941-bc880156f1cf": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "a837f3b1-54b1-41ee-af0d-61318f7a5a47": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "a8aa0563-b4bf-43b1-abf1-aeee4efea173": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "a97a58ca-8845-4098-9a8d-c58fd73af4fc": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "a9a454b0-1c6a-4290-8a96-70ce397e9b1a": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "a9c27aeb-a65e-48e1-9ef6-51f5d149126e": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "aa73d1c9-72f4-4396-901f-9077de890546": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "aa8b78a5-88f7-47f6-a3c2-5160bfe31d09": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "aaa09d83-016c-4789-8444-4d1b2a1318d4": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "ab312b0f-0d88-4c9b-8483-0dc09a065101": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "ab724c00-49b0-4402-9347-aca363742555": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "abb440c5-8144-4e6f-bdeb-fb2d878b71e5": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "ac041f96-ba28-4bd3-8ca0-f57aa0c9c4d4": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "aca7c99f-97a1-4a55-a93c-6e8391eca56b": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "acc5e4fb-504e-4b76-bfc5-4a26b495348f": {
+   "score": 57.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6750 XT"
+   ]
+  },
+  "ad2dd5e9-8853-49cb-857e-f1d80e3a5d13": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "ad440a03-2f1c-4e9e-8623-2e23af2f9993": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "adc2a334-9f9b-40a8-a2ab-b0366859a2ad": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "adf3e83a-1e96-4d56-a4b1-c326e9a3db3b": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 GRE"
+   ]
+  },
+  "adf6de0c-3589-4b3a-9140-43fb3aa908c1": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "af36fe07-1fcf-4c36-9c38-e49d5b4595a5": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "af52846a-3e56-4d87-aebd-717cca7bf670": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "af52a0c6-e9da-4ede-aed7-30a5c69056a7": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090"
+   ]
+  },
+  "afbfb9e2-5b53-4c57-92c1-72a882c22586": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "afd3e431-7cb8-4f66-b3c0-53756d624f8d": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "b0477e7d-bfd5-46d9-99ee-702cba464bd3": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "b07dc675-7482-49f4-9c38-e217086c77b9": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "b0ba8656-45e0-497f-beab-21e7619fa5a9": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "b0cbdb7f-09ff-4339-97de-4eb734fa4189": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "b17d82b3-4947-462c-8071-81f5d5c30c91": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "b1af7674-96fd-4778-bd3f-b0968e7bced4": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "b1f53843-8a6e-4023-a300-33be26eccd08": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "b238fe2f-6b2c-4dba-b0ef-358eba561f79": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "b26af5e7-3584-4ec1-a2d6-d00f31b191a6": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "b27962f3-3d2f-410d-a66d-39cd3bb998a2": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "b27fd492-7e2f-4eac-8ddf-a4055bcd86f9": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "b2b2daf9-011c-4b7c-802e-ac6931acdb1e": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "b2c24aa3-866d-41b9-b3af-b64861ada54a": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "b2d7892c-fefb-485a-b665-f31fa664bcec": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "b30b690f-28c2-4619-a634-b5bee3627a08": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "b31fa9dd-f394-45d2-b382-279aa3895762": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "b3591540-7284-451b-985a-01abfa956af8": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "b3a4feca-ac2f-4517-b116-82d7b3c13a2c": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "b3b6c1b8-c5fa-46fb-9048-258d5882d912": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "b40df593-5ca6-4848-be9e-54643628279d": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "b47e31c2-9d14-4e4e-9304-8561c7631cd0": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "b48e2e97-98a1-4c88-8fc2-d9661c0430e4": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "b4a5bf78-a92a-4920-95aa-0b9948616eec": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800"
+   ]
+  },
+  "b4c2363b-c797-4db1-935f-b212decee3c2": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "b4c3878c-7060-4121-8447-02a454b6cb74": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "b4d64d01-367f-4468-a66c-88c89ebd5371": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "b52a06eb-8d17-42ce-976f-e725a343a35a": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "b57f0ff6-a4ba-4526-b90b-3f8786054d62": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "b5abd14a-c5bb-4f35-9c82-081a16a2a7b1": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "b5f85ef8-c177-4adc-9e87-3ad2be5dbdc9": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "b640d723-3e3d-4b63-a602-e3672d654228": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "b6867756-e810-4557-9d25-341f82735fbc": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "b68c3977-6617-4d3a-8cb3-749ad303124b": {
+   "score": 57.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6750 XT"
+   ]
+  },
+  "b744e4bc-bb15-4934-8df7-417b14f58105": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "b7e3ee43-a0a3-45a3-b6b1-62128657bd47": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "b81b5813-7344-4945-b08f-ab043b683feb": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "b8202006-35f9-4702-91bf-f7c501bf92e3": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "b8213f37-d337-4ca7-a00a-58bc69a683a2": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "b82ba049-00cb-46d4-b0cd-05bab26d83ed": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "b90a440d-da1c-48e0-8758-7701148eb0a5": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "b935d4ab-8b72-4e0f-b9b2-f7aae3ad1c29": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "b94d4ef4-94e3-4e1f-aa94-18ee9d51fafe": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "ba4a60ad-79ea-432f-bec7-7d92b5179aad": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "ba99898f-c6c8-4637-bab1-35508eefcfef": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "baaebae6-1498-49d5-9b27-29fe921c8ebc": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "baaf26a9-20bb-45ef-be1b-02b4c6ca5a98": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "bac99f12-f908-49e3-b073-865523ade790": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "bae0e6c1-bedc-4bae-ae25-0951e43cfe0b": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "bb037e39-befe-4219-a986-7afea1fc62a2": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "bb0cc615-e9f2-49e0-b555-192f5c573cc9": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "bbab6423-2cff-4269-ab40-a05b44e03fdc": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "bbbdc00b-d036-4369-a295-3f274dbca4d9": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "bbe64669-a58b-4efe-aedd-6d37dbcfdf7a": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "bbf088f3-a5d7-49af-ab8e-56aad107c7a0": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "bc46d8ef-12bd-41c4-9398-580678a1b73e": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "bc965032-5bc0-4c9b-93d9-78134375de51": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "bcdac64a-0b9d-43c8-8569-fe08d634b057": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "bcec2dda-3d05-4de9-9ae8-62635fd51485": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "bd097f76-4ffe-4c54-be6c-17ac387ecc85": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "bd3e1d44-97d6-4679-8e43-829730a90f18": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "bd8a5bdd-0808-4b9c-ae1e-118fe2a7f660": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "bdd2dec8-588f-4fd0-840d-aabde86cea6c": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "be19511c-f839-43d4-baba-cbc4ac84f9b4": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "be292bdc-c3da-47e0-978b-60252ad24ce6": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "be5a2119-3146-46d2-899e-f9a7876c083e": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "be5f1f51-b099-4ab5-97a2-226d6ebb8e05": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "be7927b5-a282-464f-86e9-8a78e18e8e3d": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "be86fcfb-9869-4e0e-a817-c3e584ab4592": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "be8d76ee-f296-4dff-801c-e7c864af4052": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "be955a98-d380-451d-a35b-118a358fbb0c": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "bf21a74b-f51b-4bab-aa2d-03be4884dfc7": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "bf73dc3f-adde-4919-b7df-7ff55adc4fff": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "c042f1ef-92e2-4d6c-99d9-2ea4ae8ede4c": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "c06019fb-48ce-4e42-94c1-87b84aaa7228": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "c0e9455a-dbc3-4068-96f9-28354a4f4de8": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "c0f6895b-03c6-41e3-943d-33adc9633479": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "c146b1ae-581a-4143-9fff-69bfa85d2afa": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "c186f878-5e9f-4b88-a2fc-ae965f555c6c": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "c18bd52d-c22b-4f8a-ad1f-24238a142264": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "c1a41427-1c4d-4350-86ec-20b35634ba12": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "c1acb0d6-e252-4485-b3c3-317a722b69f9": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 GRE"
+   ]
+  },
+  "c1d9203c-6a65-4d45-8ed5-18f9ca8b1418": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "c23467d7-20eb-45bf-9b3c-e0929ca3d5a3": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "c25115e7-a2e7-4eed-a8ef-3fbd73ea6728": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "c2669ec3-655f-42d5-8e18-d27db03d2a37": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "c2848273-84de-4c24-ae5d-09f49c16de8a": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "c3e3fe8e-8842-4b7f-971e-162ba6902b2f": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "c3e6152c-1d46-4637-9a89-fe817788e757": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "c3efec88-7f1c-4363-a32a-039dcc2233b2": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "c41d9fa8-9799-4678-81a7-16a1bbbc6d39": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "c4268907-eaf7-44b7-96c2-93b5045c7e43": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "c455db13-cfcf-4131-bd37-77394f20084e": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "c48889db-d154-485e-ac2e-0d88eb2db04f": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "c4a1b63c-cdfe-4be0-8148-b0a476bea583": {
+   "score": 69.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800 XT"
+   ]
+  },
+  "c4be19f3-f5a5-4fc7-be68-d8db5b996360": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "c4c44fc0-9231-4578-b947-0ccd887d97e1": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "c4cd0a7a-395f-43bb-8934-9dc0804f6574": {
+   "score": 22.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA GTX 1650"
+   ]
+  },
+  "c5003918-e3df-45b7-b065-1b15fb9f4e98": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "c50f99c3-0fe3-4733-8ffc-a5ae5376a0dd": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "c541bba1-0b0e-434f-9a20-2d80a5f8ac91": {
+   "score": 71.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6900 XT"
+   ]
+  },
+  "c54ff3fc-6ae0-460b-b733-298cef10a721": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "c618042b-cc90-433d-8b79-ee7c529bf17d": {
+   "score": 71.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6900 XT"
+   ]
+  },
+  "c61eb857-8fd6-4088-9e29-44fef4511bac": {
+   "score": 76.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "c639f10f-c219-4bcc-a4da-9385fb73a39c": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "c67069d0-2b4d-4f2e-9c4f-68acada1ca30": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "c67c78f8-6880-419a-b246-af2320d6ea60": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "c6bc2b37-a29b-4856-8b64-bcffb4e00174": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "c6c42c32-f21c-49ec-afc9-de6f26cd54b0": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "c77bab65-1e05-4d15-b37c-442fcfae8ee3": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "c7d4a30f-013d-4f6c-ad0f-bf20e33257b6": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "c7e52859-c5d7-4379-9089-cf14eb04c7b5": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "c7e9e27d-6eb7-4f12-bab5-68baaa95c090": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "c805eb9f-660f-4c1f-99c9-47d94cf88af2": {
+   "score": 50.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B580"
+   ]
+  },
+  "c82e6b20-1e91-4bc7-a082-7c0646fcffb0": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "c875b8eb-64c1-4e30-ac9d-1b56947c7fb6": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "c8865091-c1cf-44ea-89d6-76a4ac5b3d82": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "c8beb2d1-0917-4057-8aa0-26024e48df6d": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "c9163b8c-0864-45d2-b9fa-6bc8d4c78316": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "c9368088-ee09-48c8-aea3-21d1b2cede1f": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "c95ebe07-f1ed-47d4-a434-a52ef64f8f60": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "c9709534-52a8-4c15-b73a-91fed001fc42": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "c99318a4-5182-462d-beeb-566b6f311855": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "c9b308ee-7078-4057-b724-831454c547cb": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "c9c426d5-f4ae-4c3e-b7ec-1305fcb2ea4e": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "c9cfdf10-2e94-4c04-a02e-54b0cfa6a5ce": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "c9f65e9c-ed58-4362-9cfc-d45bb78e8d15": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "ca5717e2-308d-47a3-986c-afd9d496a480": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "cab18e6d-7c25-4b84-a63c-151a7c846e66": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "cac739de-6d5e-47f0-aa63-74196ab70914": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "cb1d6b9e-c59b-42d0-88e0-4d8a8535df84": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "cb2a4f8e-58cb-4d77-9df9-51a8efdbf5bd": {
+   "score": 69.7,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "cb3378c7-22dd-4e05-82f2-9ad16dba3aca": {
+   "score": 72.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "cb44280f-3338-4253-86ca-613a5a0648e6": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "cb730397-00d3-4885-9aeb-e855b3287b56": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "cbdc18c4-8c74-4fed-a421-c9856dca0558": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "cbe3aa60-233e-4ddd-9470-04bf7218971b": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "cbffa8b3-d43c-411f-aafd-e4854ccd88ba": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "cc0b4cda-23ac-4bb7-879a-feed559a91ba": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "cc67f09b-8902-4d85-a4a9-6a7fd4f9ec9b": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "cc790723-6008-4214-893f-c1158d723517": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "cc9155c3-3906-487d-b358-cdb6d9d9475f": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "cd0ccb3c-fc11-47d2-bdd1-0029bdb33656": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "cd973deb-0d12-4cf1-9cc6-23c4c012d6c6": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "cdacaa1c-6d90-4e51-b552-58cc4e7aa6ec": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "cdeafe30-1790-4fcb-90fe-dc1a67cfaf0e": {
+   "score": 47.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "ce0c1a6d-9686-4e70-ad16-583471e47758": {
+   "score": 70.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070 Ti"
+   ]
+  },
+  "ce35bc2b-2365-45c1-953b-dc125fe0f6a5": {
+   "score": 56.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600 XT"
+   ]
+  },
+  "ce35e26c-bf1d-4613-bc8a-9e681221dd45": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6700 XT"
+   ]
+  },
+  "ce5789cc-9035-4cff-b4ae-dddc5957036f": {
+   "score": 68.7,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "ce744e64-b810-4a03-ba31-ead0c6d08d58": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "cea6bd89-e4be-4ae4-9da0-7448a9cf4b35": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "ced38883-121d-4555-bc4a-66c9c41b705e": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XTX"
+   ]
+  },
+  "cedbeb4b-668e-4e68-8888-a5829bde18b1": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "cf1d6e8d-5dcb-4def-8619-0c896519700a": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "cf8b6311-a306-4b97-9404-dbf2a1e6981a": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "d0353240-c4df-441f-90d0-2fdd51be3227": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "d0357904-4665-4e89-b706-452d0eea1c00": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "d0cf0379-b8c5-4061-8bf8-b2c09ebcc8c2": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "d0d3d629-ef10-4a84-9348-c329ebead7b6": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "d0f6e0e6-3ade-418b-b23c-a925654cdae7": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "d119dccf-733c-427a-b478-386419476cf4": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "d16335dc-3a6e-4de7-8671-3e8f84b893e6": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7800 XT"
+   ]
+  },
+  "d18ae972-5454-4d73-8660-889185f76eff": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "d1c186da-3555-4510-b28f-d37bdd039831": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "d26db0cf-ec58-453a-ae6d-b997cfa8df5a": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "d2a19c90-812a-41da-a587-cb6a306437c0": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti"
+   ]
+  },
+  "d2fa0e60-8fa4-4703-a741-ced72bac4e74": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "d36efd5f-94e3-490a-bd63-d6222a8c1b47": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "d376adb0-99d5-46fc-8353-b359ce20ba78": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "d3796344-d564-44a3-a6cb-7593f64cfceb": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 GRE"
+   ]
+  },
+  "d3a99fad-9d7a-4d29-b8c3-24de7b7f1019": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "d3ef9b12-ec62-4068-b018-bddd65ea48a8": {
+   "score": 66.5,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "d3fe632b-c51c-432b-923f-79a08296cb66": {
+   "score": 71.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "d3ff622a-f7a7-421d-8187-a090a1d73d90": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "d40598f2-821c-4585-ac43-852f49b94653": {
+   "score": 67.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3070"
+   ]
+  },
+  "d443738f-b201-41ff-be3a-5defa56a1494": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "d52242eb-ea7e-48ad-8624-bce15b89f577": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "d546ca5c-ffc9-4c30-aca2-ad82211c8047": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "d5e7c595-975b-48c0-9155-1bad635b30be": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "d5e9cafd-0f97-47aa-a44e-f894886deeae": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "d603ae9e-4955-42d9-b425-48bb21e48711": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "d61764d4-1b79-4f69-aa75-fd3c86b63a7f": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "d63e110c-c952-4ff6-b391-a3152f5cf101": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "d68b3e0c-f09b-49c7-a572-4ab50d319828": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "d68dd095-7691-452e-865b-800f31e83ef5": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "d6bb46fa-c335-4b0d-84d4-b1d28f585c15": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6700 XT"
+   ]
+  },
+  "d6bd1940-a227-484e-b90e-b8c404c36fd6": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "d6ee95ae-3baa-40a7-b298-dd30f8d9c2bd": {
+   "score": 98.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4090"
+   ]
+  },
+  "d7f29fae-7afc-405c-a991-b06c2b882534": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "d8048693-437a-421c-a1cb-3e0576e1f750": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "d8de482f-6675-4351-a63e-1e6deff19aad": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "d90a90d3-dd9b-428d-a102-ddb99d995116": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "d92a9ca9-b7af-4a08-a16a-dcef25c048f0": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "d92acb58-6947-4835-a497-bd240c618d27": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "d9ac0d35-7f83-41ad-acbe-d5aa7ca7e08b": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "da0d3ac7-e2fa-4a10-a8f1-5622a1f8abca": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "da536f0d-d100-431f-984b-ce0291047a87": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "daf3c80e-9368-440e-a309-a7cde364a84b": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "db1d47df-d06e-417d-aa98-8634e1600272": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "db766abc-c6de-4e86-8994-bb8c7db63ce8": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "dc19cade-df35-414b-ae42-562135c47123": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "dc1ea4ae-51ed-42a4-8784-9a59f49746fb": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "dc210426-fb66-495e-b754-eab7b3723a2d": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "dc3953ff-bcea-48dc-83ca-c2b45abfad8f": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "dc530227-4287-4818-bdf7-b8b260abbae8": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "dc7ef459-fe0c-4d9a-946b-f08282448b77": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "dc89a3da-e06e-4efc-b508-8c4c98308fd6": {
+   "score": 43.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc B570"
+   ]
+  },
+  "dc96725d-ab9d-438e-9fdd-2581d5b02b63": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "dd353cb8-371e-434c-9974-8cba6ef0671b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "dd69812e-30ba-45a2-8753-c3df78bddb4b": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "dd993bff-acf8-4d73-bb9b-441ea4ce2a9a": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "ddc0cba6-7d27-4a70-b5fb-11a8e84b0b97": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "debf7a49-ff44-4bea-ae62-40b828dd3c3f": {
+   "score": 54.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6700 XT"
+   ]
+  },
+  "df2baf31-1fbe-4aa3-9947-d3b088d84af5": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "df654305-bdeb-4074-bbb5-60cd7a1cfba4": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "df6dac12-0f94-4433-9932-5dd02fc0c3eb": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "df90de33-c9db-48ec-bac1-46a33adce8ca": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "e039cd8d-2b9a-49b2-aaa0-6eb9a349ccdf": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "e0b9e2a9-a195-46c6-8364-a2cd98990e85": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "e111b725-7015-435a-8443-4faf761e9600": {
+   "score": 74.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6950 XT"
+   ]
+  },
+  "e13a2675-8e27-4c89-94a2-2762319a5217": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "e182a470-627c-4c12-8763-a2bcee4a712a": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "e200804c-8120-4cb7-8a93-716b94f64a15": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "e21f5e7a-3091-46b0-876f-9af69932e177": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "e2284a6f-8bfa-4cb1-a67d-c13bc1325c70": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "e25485c2-b582-4a85-9f13-88839c7b77b7": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "e272a423-13e8-4988-a9ec-8e2b4d19f123": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "e296090e-6d2f-4676-a476-d44cf091ec63": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "e29b526a-b25f-4b20-82f1-72eed3536aaf": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "e2aff110-9bd6-4079-9adc-c7ccc03a3722": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "e301d941-df08-4360-a4ae-b95dcd9582a1": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "e3174067-cc92-472e-aee7-1c4d85a574df": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "e3a4aae6-4724-445a-a69a-830b552e06ea": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "e3c0673d-f79c-4c7d-9b8b-7a024b1ec0fe": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "e4aaac83-60f7-4b58-8c4f-c95d9023f0a5": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "e4fe7840-aa2d-4cd8-940e-f2833edb6392": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "e5092f71-1180-4a1a-97c8-27ff1bc90807": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "e5e4c46e-3057-4142-9475-72dd2055fe4c": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090"
+   ]
+  },
+  "e5ea8b77-8d0c-443c-ba25-ded3601fa47a": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "e6673af4-b1ef-411f-9d34-fd49833365fe": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "e6a1b376-2a10-4544-a92a-f5cc5865971c": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "e6bee1c7-3e26-4c95-949e-59cb0fe20cfb": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "e6c253c1-9b78-4ac0-996c-eb19d094588e": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "e7172cc1-eb62-49f6-9403-996053f04f83": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "e7b4c3bc-b1ff-47c6-87eb-98171d47ce88": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "e7d72253-606a-418a-8762-9a34703c3a59": {
+   "score": 75.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "e84f7746-ffcc-4147-b3b3-86e61887152e": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "e8976852-12e0-4b60-a7d7-1bf34e06b601": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "e8cf76ec-16df-4a89-9722-4888e7baa432": {
+   "score": 18.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A380"
+   ]
+  },
+  "e8e9b61d-bcb1-4fe5-b7a0-8b8728cf8600": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "e8eee38a-d587-4ac5-a1f6-483907b5c501": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "e92b889c-6c80-41a8-9006-bdc6dce764b3": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "e945a975-7ab7-4e6f-8229-d6785af4b60d": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "e96c41ab-01cd-472f-ab12-6d6d2f1c484f": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "e98db6ff-ea1c-4447-8040-a676cfaf3b31": {
+   "score": 66.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7700 XT"
+   ]
+  },
+  "e9ed2b33-b1ef-4ec0-974f-ad97d1198021": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "ea06111c-4b5c-4494-8475-52f6e2e5ba08": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 5600 XT"
+   ]
+  },
+  "ea20c629-076d-4938-9254-3989f97b8295": {
+   "score": 80.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090"
+   ]
+  },
+  "ea2951ca-92a8-4b71-97e5-56449da524e7": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "ea45835a-3583-4041-a0ab-4a284a317cce": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "ea73b464-ac14-41d5-aca4-2b1e576e1bbc": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "eaae163c-2016-4771-b9fa-6c7e3a38a8a8": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "eaecd9bb-601e-49a5-a275-aaf49c7d6f3f": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "ebac3890-6f55-436b-a88c-5585e030ecd4": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "ebb22f9d-dd1a-42db-85aa-4e4c784132d5": {
+   "score": 33.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050 6GB"
+   ]
+  },
+  "ebe52727-138f-42a0-8825-9cb93d8aba80": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "ec0c56c4-942b-4a43-bcd6-fc5df3508344": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "ec90afea-36f7-42c1-8720-f441f7d2843e": {
+   "score": 65.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060 Ti"
+   ]
+  },
+  "ecc5bef0-e140-450a-a9b1-413d8cc0494c": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "ece2db6c-8eea-4de0-98f6-6178d7141bcf": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "ed0c9446-c07e-477e-ba89-4ab38abc25e5": {
+   "score": 88.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080"
+   ]
+  },
+  "ed3fe347-215a-495a-986d-b75099885aea": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7600"
+   ]
+  },
+  "edbc3ac9-a0de-4bf6-a90c-7b5b7cf25c44": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "ee1d985f-87ae-421d-b0d6-6a54e9f996d3": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "ee792259-eed1-4a77-9482-b243d7f88ae3": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "eeebdb18-bb82-4080-aad7-af56c56957df": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "ef53d8ae-622f-4bd3-8ff8-d1fa685cb484": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "ef92c07b-8368-4697-bd9e-8ecc0b41aa7c": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "ef9328a2-0309-40aa-b1b4-7bf19e582191": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "efe9ac62-8484-432f-ae95-40aaa11c32f3": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "efedc7ba-b536-46eb-a48c-ab058434fde9": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "eff35e01-18cb-42d3-97bb-067a2df29c00": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "f0194dd0-60f6-418e-ad91-7431fedc98db": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3090 Ti"
+   ]
+  },
+  "f06c4ffa-50e9-450e-86df-61d9e541f079": {
+   "score": 58.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4060"
+   ]
+  },
+  "f0743f12-3bcf-4cb7-8ae4-3abfb7dd3f7a": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "f0a70829-7a4c-4bf8-9579-ebcae708bd25": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "f1082bec-8aa0-476f-9011-9ba198048ccf": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "f11e61c7-566f-456e-858d-05ac225a9617": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "f14c0857-967d-49c7-aff6-074de7590a2b": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6800"
+   ]
+  },
+  "f18dcf99-dcc3-4f2d-8f11-0fe3de673493": {
+   "score": 52.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 12GB"
+   ]
+  },
+  "f1c98e2a-a6d6-49c7-a754-c4d4e5041fe3": {
+   "score": 42.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600"
+   ]
+  },
+  "f1f1e7be-8401-4e80-a60a-99bc7b5064f1": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "f202a243-81e5-492a-bf22-2b2880d5e458": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9060 XT"
+   ]
+  },
+  "f22de64e-7a75-4364-9d2a-947f420a28fb": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "f27d17bb-e477-4d34-8f81-53d37909a355": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "f2b5380c-f157-41cc-b30d-cebc76a91b95": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "f2c69fbe-93b9-47bc-8190-0e56fdcc8fe4": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Ti Super"
+   ]
+  },
+  "f2f2e98f-eff2-42d9-a0c9-a4c5dd71d74f": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "f313b1fd-2f87-4227-8635-c5e77fb5b6af": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "f31c7e00-bad0-4131-bb69-3518e8fdc6d7": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080 Ti"
+   ]
+  },
+  "f3bb4d5c-b8bc-4e74-a556-3fbc9fc1d035": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "f3c05ec0-0600-4533-a601-57a7d247db7c": {
+   "score": 47.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "f404d840-6a12-4807-8d35-dfcf3112d48e": {
+   "score": 71.6,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "f50c50cf-8039-4b9d-b4d3-03aba9f0fe9e": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "f5afaf9e-587b-4238-a678-33d2c3fb1b0f": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "f5ed787c-beea-4201-a367-ce6d9deb1ef1": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "f674c5ae-06a2-4283-b471-43da7030d44a": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "f678cad6-4e2d-4742-8d26-5345af3af78a": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "f69171e0-ee1b-4a2f-b100-475599a4c82a": {
+   "score": 76.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070"
+   ]
+  },
+  "f6d20486-4875-475a-92ca-d77f45633e57": {
+   "score": 46.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 6600 XT"
+   ]
+  },
+  "f6d9cb54-111a-4768-8e90-47a3ed03f7c1": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070"
+   ]
+  },
+  "f71f9162-7692-4f63-954c-b87921880d10": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "f7a5a4a1-b0cd-4715-a43a-775899d17039": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "f7a6277c-60cc-4cb0-836b-b5665bef1361": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "f815fdf7-334e-4a87-b9f6-1a42f278698c": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "f83764ef-08dd-49f2-a2a9-a2bb4156b196": {
+   "score": 64.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060"
+   ]
+  },
+  "f88abf00-e2ae-41bf-bb6b-e9db4396c702": {
+   "score": 90.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4080 Super"
+   ]
+  },
+  "f8b20616-6e2f-49bd-81bc-574a37fe3c66": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  },
+  "f911d6c9-ea18-4f35-bc64-33ce0e72e6e4": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "f9166535-11dd-4b3b-91ad-7eff4e4ad5e0": {
+   "score": 73.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070"
+   ]
+  },
+  "f9302fd9-9698-4485-912c-f820b4d3146c": {
+   "score": 67.2,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "f97d7ad4-3802-44ab-a0e8-130d6138b548": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "f98ac33b-401d-43fe-b4f8-5397f16ed4eb": {
+   "score": 11.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "Intel Arc A310"
+   ]
+  },
+  "f9fc8a38-26d2-4e04-b9f8-b8da0e6f6f98": {
+   "score": 75.4,
+   "source": "predicted",
+   "model": "CatBoost MAE seed42",
+   "cv_mae": 4.07
+  },
+  "fa6c8561-77a8-4228-832f-612165c4e0f9": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "fbfda7e2-baf2-4524-b49d-87abf5171c25": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3080"
+   ]
+  },
+  "fc179732-178a-47fe-bf2f-f592b34af8aa": {
+   "score": 99.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5090"
+   ]
+  },
+  "fc379730-54b8-4771-872c-31e6cdec720c": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "fc6eeb41-80fe-4c1b-8a5e-c535337bb9fb": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "fcc3436d-3dfa-4281-879a-1822e52b80e2": {
+   "score": 45.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "RTX 5050"
+   ]
+  },
+  "fceefb27-bcab-4483-9a1a-186397fa5f25": {
+   "score": 75.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 GRE"
+   ]
+  },
+  "fd4b2932-f579-44d2-93f6-5f10d85eb4ad": {
+   "score": 38.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3050"
+   ]
+  },
+  "fdbebd55-18de-4ad6-bf1b-af384c835004": {
+   "score": 87.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5070 Ti"
+   ]
+  },
+  "fdeb4811-a91b-4261-a8c3-4ddad09631e0": {
+   "score": 78.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 4070 Super"
+   ]
+  },
+  "fe404fb5-b87a-41a0-ba8e-eeae076e3dbd": {
+   "score": 84.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 9070 XT"
+   ]
+  },
+  "ff319243-38ee-4031-ac17-88dd1e91d5cc": {
+   "score": 93.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5080"
+   ]
+  },
+  "ff8966dc-718f-4493-b7f6-621ffa399ede": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "ffad6066-c92e-4702-9e4c-9ea76a6e123b": {
+   "score": 72.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 5060 Ti"
+   ]
+  },
+  "ffb64343-f209-4b76-9831-9004f65b48ca": {
+   "score": 82.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "AMD RX 7900 XT"
+   ]
+  },
+  "ffbdec4b-626e-4cbc-a097-8612ef9aa48f": {
+   "score": 62.0,
+   "source": "bottleneckpc",
+   "reference": [
+    "NVIDIA RTX 3060 Ti"
+   ]
+  }
+ }
+}

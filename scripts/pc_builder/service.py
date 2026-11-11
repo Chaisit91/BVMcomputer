@@ -53,7 +53,10 @@ class BuilderService:
             raise ValueError('Active catalog contains products with no useful core evaluation')
         self.scorer = Scorer(root, model_dir, self.tables['benchmark_results'])
         # Performance specs are dropped from the runtime catalog; read them from the cleaned source.
-        self.tiers = Tiers(self.scorer, self.catalog, {p['part_id']: p for p in source_catalog})
+        gaming_path = root / '10_ml/gaming_scores.json'
+        self.gaming_scores = json.loads(gaming_path.read_text(encoding='utf-8')) if gaming_path.exists() else None
+        self.tiers = Tiers(self.scorer, self.catalog, {p['part_id']: p for p in source_catalog},
+                           (self.gaming_scores or {}).get('scores'))
         self.score_cache = {}
         self.offers = {}
         offers_path = offers_path or root / '05_manual_data/prices_stock.csv'
@@ -192,7 +195,8 @@ class BuilderService:
         if purpose not in PURPOSES:
             raise ValueError('purpose must be one of ' + ', '.join(PURPOSES))
         response = dict(api_version='v1', selection=assess_selection(selected, bios, options), budget=self.budget(selected, budget),
-                        performance=self.tiers.build(selected, purpose))
+                        performance=dict(self.tiers.build(selected, purpose),
+                                         attribution=(self.gaming_scores or {}).get('attribution') if purpose == 'gaming' else None))
         if action == 'evaluate':
             return response
         category = payload.get('category')

@@ -249,24 +249,28 @@ function renderSelected() {
 // Performance colour: green/yellow/red rank within a comparable Blender group; red also marks a bottleneck.
 const perfNames={high:'ประสิทธิภาพสูง',mid:'ประสิทธิภาพพอใช้',low:'ประสิทธิภาพต่ำ'};
 const purposeNames={gaming:'เล่นเกม',editing:'ตัดต่อวิดีโอ',render:'เรนเดอร์ 3D',general:'ใช้งานทั่วไป'};
-const purposeBasis={gaming:'ประมาณจากสเปก: การ์ดจอ (shader × clock) และ CPU (clock + cache) ไม่ใช่ FPS ที่วัดจริง',editing:'CPU หลายคอร์ (คะแนน Blender หรือสเปก) และการ์ดจอจากสเปก ไม่ใช่ผลทดสอบโปรแกรมตัดต่อ',render:'คะแนนเรนเดอร์ Blender (วัดจริงหรือ ML ประมาณ)',general:'ดูจำนวนเธรดของ CPU งานทั่วไปไม่ต้องใช้การ์ดจอแรง'};
+const purposeBasis={gaming:'คะแนนเกม 0–100 (≥ 80 เขียว, 60–79 เหลือง, < 60 แดง) จากผลรีวิวที่ BottleneckPC รวบรวม รุ่นที่ไม่มีข้อมูลใช้ ML ประมาณจากสเปก ไม่ใช่ FPS ที่วัดจริง',editing:'CPU หลายคอร์ (คะแนน Blender หรือสเปก) และการ์ดจอจากสเปก ไม่ใช่ผลทดสอบโปรแกรมตัดต่อ',render:'คะแนนเรนเดอร์ Blender (วัดจริงหรือ ML ประมาณ)',general:'ดูจำนวนเธรดของ CPU งานทั่วไปไม่ต้องใช้การ์ดจอแรง'};
 function perfChip(tier,bottleneck,partId){
   if(bottleneck){const other=bottleneck.category==='cpu'?'การ์ดจอ':'CPU';
     // partId given = product card: say whether this part is the weak side or would be held back.
-    return node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+' ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า '+other+' มาก','perf perf-low');}
+    const warn=node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+' ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า '+other+' มาก','perf perf-low');
+    warn.title=(tier?perfNames[tier.level]+(tier.score!=null?` (คะแนน ${Math.round(tier.score)}/100)`:'')+' · ':'')+'CPU กับการ์ดจออยู่คนละระดับ (ฝั่งหนึ่งสูง อีกฝั่งต่ำ)';
+    return warn;}
   if(!tier)return null;
   const chip=node('span',perfNames[tier.level],'perf perf-'+tier.level);
   const rank=tier.relative_to_best!=null?`${Math.round(tier.relative_to_best*100)}% ของตัวที่แรงที่สุด · `:tier.percentile==null?'':`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่น · `;
-  const src=tier.source==='spec'?'ประมาณจากสเปก':tier.source==='measured'?'วัดจริง':'ML ประมาณ';
+  const src={spec:'ประมาณจากสเปก',measured:'วัดจริง',bottleneckpc:'คะแนนจาก BottleneckPC',predicted:'ML ประมาณจากสเปก'}[tier.source]||'ML ประมาณ';
+  if(tier.score!=null){chip.title=`${purposeNames[tier.purpose]||''}: คะแนนเกม ${Math.round(tier.score)}/100 · ${src}${tier.typical_error?` (คลาดเคลื่อนเฉลี่ย ±${tier.typical_error})`:''}`;return chip;}
   chip.title=`${purposeNames[tier.purpose]||''}: ${rank}${src}${tier.adjustment?' · ลดระดับ: '+tier.adjustment:''}`;
   return chip;
 }
 function renderPerformance(perf){
   if(!perf||!Object.keys(perf.tiers||{}).length)return null;
   const box=node('div',undefined,'perf-summary');box.append(node('h4','ประสิทธิภาพสำหรับ'+(purposeNames[perf.purpose]||'')));
-  for(const [cat,t] of Object.entries(perf.tiers)){const line=node('p');line.append(node('span',labels[cat]+': '));const chip=perfChip(t,perf.bottleneck?.category===cat?perf.bottleneck:null)||node('span','ยังไม่มีคะแนน','hint');line.append(chip);box.append(line);}
+  for(const [cat,t] of Object.entries(perf.tiers)){const line=node('p');line.append(node('span',labels[cat]+': '));const chip=perfChip(t,perf.bottleneck?.category===cat?perf.bottleneck:null)||node('span','ยังไม่มีคะแนน','hint');line.append(chip);if(t?.score!=null)line.append(node('span',` ${Math.round(t.score)}/100`+(t.source==='predicted'?' (ML ประมาณ)':''),'hint'));box.append(line);}
   if(perf.bottleneck)box.append(node('p',`${labels[perf.bottleneck.category]} อยู่ระดับต่ำ ขณะที่อีกฝั่งอยู่ระดับสูง อาจเป็นคอขวด ควรเลือกให้ระดับใกล้เคียงกัน`,'hint'));
-  box.append(node('small','สีเทียบกับทุกรุ่นในหมวดเดียวกัน · การ์ด NVIDIA และ AMD เทียบแยกกัน · '+(purposeBasis[perf.purpose]||'')));
+  box.append(node('small',(perf.purpose==='gaming'?'':'สีเทียบกับทุกรุ่นในหมวดเดียวกัน · การ์ด NVIDIA และ AMD เทียบแยกกัน · ')+(purposeBasis[perf.purpose]||'')));
+  if(perf.attribution){const a=node('a','Data from '+perf.attribution.name);a.href=perf.attribution.url;a.target='_blank';a.rel='noopener';const line=node('small');line.append(node('span',' · '),a,node('span',' ('+perf.attribution.license.split(' - ')[0]+')'));box.append(line);}
   return box;
 }
 function renderEvaluation(data) {

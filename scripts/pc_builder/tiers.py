@@ -5,9 +5,12 @@ the colour does not change with filters. Purposes:
   render  - Blender render score (measured first, guarded ML prediction).
   editing - CPU: Blender CPU score (multi-thread), else threads x boost clock;
             GPU: shader count x boost clock; VRAM < 8 GB drops one level.
-  gaming  - CPU: boost clock x L3^0.2 x min(cores, 8)^0.25 (cache-heavy CPUs
-            gain), coloured by share of the best CPU (>= 75% high, >= 50% mid);
-            GPU: shader count x boost clock; VRAM < 8 GB drops one level.
+  gaming  - 0-100 gaming score (scripts/ml/gaming_scores.py): BottleneckPC
+            (CC BY 4.0) where the model matches, CatBoost prediction from specs
+            otherwise; >= 80 high, >= 60 mid, else low, same scale for CPU and
+            GPU and across NVIDIA/AMD/Intel. Without a score it falls back to the
+            spec proxy: CPU boost x min(L3, 96)^0.2 x min(cores, 8)^0.25 as a
+            share of the best (>= 75% high, >= 50% mid); GPU shader x clock.
   general - CPU: >= 8 threads high, >= 4 mid; GPU not coloured (iGPU is enough).
 GPUs are ranked within their vendor (NVIDIA / AMD): shader counts and render
 backends are not comparable across architectures. Intel Arc is not coloured.
@@ -21,6 +24,7 @@ LOW_CUT, HIGH_CUT = 1 / 3, 2 / 3
 # CPU gaming: spread between CPUs is small, so colour by share of the best CPU
 # instead of catalog rank (rank made a decent i5-14400F red).
 RELATIVE_HIGH, RELATIVE_MID = 0.75, 0.50
+GAMING_HIGH, GAMING_MID = 80, 60
 L3_CAP_MB = 96
 MIN_GROUP = 3
 MIN_VRAM_GB = 8
@@ -29,7 +33,7 @@ LEVELS = ('low', 'mid', 'high')
 BASIS = dict(
     render='Blender render score ranked within a comparable group',
     editing='CPU multi-thread (Blender CPU score, else threads x boost clock) and GPU shader x clock within vendor; spec proxy, not an editing benchmark',
-    gaming='CPU boost clock x L3 cache x cores (up to 8) and GPU shader x clock within vendor; spec proxy, not measured FPS',
+    gaming='0-100 gaming score: BottleneckPC (CC BY 4.0, aggregated review data) or CatBoost prediction from specs; not measured FPS',
     general='CPU thread count threshold; GPU not required for general use',
 )
 
@@ -109,9 +113,10 @@ def level_of(percentile):
 
 
 class Tiers:
-    def __init__(self, scorer, catalog, specs=None):
-        """specs: part_id -> full cleaned record (runtime catalog drops performance specs)."""
-        self.scorer, self.catalog, self.specs = scorer, catalog, specs or {}
+    def __init__(self, scorer, catalog, specs=None, gaming=None):
+        """specs: part_id -> full cleaned record (runtime catalog drops performance specs).
+        gaming: part_id -> {score, source, ...} from 10_ml/gaming_scores.json."""
+        self.scorer, self.catalog, self.specs, self.gaming = scorer, catalog, specs or {}, gaming or {}
         self._render, self._spec = None, None
 
     def spec(self, part):
@@ -195,6 +200,17 @@ class Tiers:
                 return None
             level = 'high' if threads >= 8 else 'mid' if threads >= 4 else 'low'
             return dict(level=level, percentile=None, purpose=purpose, group='cpu', source='spec', basis=BASIS[purpose])
+        entry = self.gaming.get(part['part_id']) if purpose == 'gaming' else None
+        if entry and part['category'] in ('cpu', 'gpu'):
+            score = entry['score']
+            level = 'high' if score >= GAMING_HIGH else 'mid' if score >= GAMING_MID else 'low'
+            result = dict(level=level, score=score, percentile=round(score / 100, 3), purpose=purpose,
+                          group='gaming', source=entry['source'], basis=BASIS[purpose])
+            if entry.get('reference'):
+                result['reference'] = entry['reference']
+            if entry.get('cv_mae') is not None:
+                result['typical_error'] = entry['cv_mae']
+            return result
         ranked = self._ranked(part, purpose)
         if ranked is None:
             return None
