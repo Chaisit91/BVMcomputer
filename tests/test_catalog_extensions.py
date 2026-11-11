@@ -103,7 +103,7 @@ class RelationTests(unittest.TestCase):
         self.write('cpu_motherboard_support', [row])
         tables = assemble(self.root, self.catalog)
         parts = apply_support(self.catalog, tables['cpu_motherboard_support'])
-        for bios, expected in [('1000', 'pass'), ('1001', 'pass'), ('9999', 'unknown')]:
+        for bios, expected in [('1000', 'pass'), ('1001', 'pass'), ('9999', 'advisory')]:
             check = next(c for c in evaluate(parts, {'board': bios})['checks'] if c['code'] == 'cpu_support_bios')
             self.assertEqual(check['status'], expected)
         row['cpu_id'] = 'missing'; self.write('cpu_motherboard_support', [row])

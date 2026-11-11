@@ -23,7 +23,9 @@ def run(output):
         picked=[parts[key] for key in case['parts']];ids={p['part_id'] for p in picked}
         checks=evaluate(picked)['checks'];matches=[c for c in checks if c['code']==case['check'] and set(c['part_ids'])==ids]
         observed=matches[0]['status'] if len(matches)==1 else 'missing_check'
-        rows.append(dict(case,part_ids=sorted(ids),observed=observed,agrees=observed==case['expected']))
+        # Advisory reminders never decide pass/fail, so they satisfy an abstention label.
+        agrees=observed==case['expected'] or (case['expected']=='unknown' and observed=='advisory')
+        rows.append(dict(case,part_ids=sorted(ids),observed=observed,agrees=agrees))
     binary=[r for r in rows if r['expected']!='unknown'];unknown=[r for r in rows if r['expected']=='unknown']
     summary=dict(part_count=len(parts),field_checks=len(field_rows),field_disagreements=sum(not r['agrees'] for r in field_rows),
                  labelled_constraints=len(binary),correct=sum(r['agrees'] for r in binary),

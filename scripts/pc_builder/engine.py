@@ -9,6 +9,11 @@ from storage import match_m2, non_storage_slot
 
 CATEGORIES = {'cpu', 'gpu', 'motherboard', 'ram', 'case', 'psu', 'cpu_cooler', 'ssd', 'hdd'}
 MULTIPLE = {'ram', 'ssd', 'hdd'}
+# Reminders that no catalog field can resolve. They are reported with status
+# 'advisory' and never decide the overall status, so a build whose resolvable
+# rules all pass can reach 'pass' instead of being permanently 'unknown'.
+ADVISORY = {'ram_ecc_registered', 'mixed_memory_kits', 'gpu_slot_resources', 'gpu_clearance',
+            'cooling_capacity', 'radiator_fit', 'sata_shared_resources', 'm2_key_shared_resources'}
 
 
 def number(value):
@@ -16,6 +21,61 @@ def number(value):
         return isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
     except OverflowError:
         return False
+
+
+# Manufacturer package-power limits under default settings.
+# AMD AM4/AM5: PPT = 1.35 x TDP by AMD definition; Threadripper: PPT = TDP.
+# Intel: highest "Maximum Turbo Power" (PL2, Intel ARK) within socket+TDP group.
+INTEL_PL2 = {('LGA1200', 65): 224, ('LGA1700', 35): 106, ('LGA1700', 58): 110, ('LGA1700', 60): 110,
+             ('LGA1700', 65): 219, ('LGA1700', 125): 253, ('LGA1700', 150): 253,
+             ('LGA1851', 65): 182, ('LGA1851', 125): 250}
+# Fixed policy allowance for parts whose maximum load manufacturers do not publish.
+ALLOWANCE = dict(platform_w=75, per_ram_kit_w=10, per_drive_w=10, liquid_cooler_w=15)
+HEADROOM = 1.25
+
+
+def cpu_power_limit(cpu):
+    """(watts, source) from manufacturer power-limit definitions, else (None, None)."""
+    if number(cpu.get('max_power_w')) and cpu.get('power_profile') in (None, 'manufacturer_defaults'):
+        return cpu['max_power_w'], 'catalog_max_power'
+    tdp, socket = cpu.get('tdp_w'), str(cpu.get('socket') or '').upper()
+    if not number(tdp) or not tdp:
+        return None, None
+    vendor = str(cpu.get('metadata__manufacturer') or cpu.get('name') or '').split()[0].upper()
+    if vendor == 'AMD' and socket in ('AM4', 'AM5'):
+        return math.ceil(tdp * 1.35), 'amd_ppt_1.35x_tdp'
+    if vendor == 'AMD' and socket in ('STR5', 'STRX4', 'SWRX8', 'STR4'):
+        return tdp, 'amd_threadripper_ppt_equals_tdp'
+    if vendor == 'INTEL' and (socket, tdp) in INTEL_PL2:
+        return INTEL_PL2[(socket, tdp)], 'intel_max_turbo_power_group_max'
+    return None, None
+
+
+def power_estimate(cpu, gpu, by):
+    """Policy budget: published CPU/GPU limits + fixed allowance, x1.25 headroom."""
+    cpu_w, cpu_source = cpu_power_limit(cpu)
+    gpu_w = gpu.get('tdp_w') if gpu else 0
+    if cpu_w is None or not number(gpu_w) or (gpu and not gpu_w):
+        return None
+    cooler = next(iter(by['cpu_cooler']), None)
+    allowance = (ALLOWANCE['platform_w'] + ALLOWANCE['per_ram_kit_w'] * len(by['ram'])
+                 + ALLOWANCE['per_drive_w'] * len(by['ssd'] + by['hdd'])
+                 + (ALLOWANCE['liquid_cooler_w'] if cooler and cooler.get('water_cooled') is True else 0))
+    total = cpu_w + gpu_w + allowance
+    required = math.ceil(total * HEADROOM)
+    return dict(cpu_w=cpu_w, cpu_source=cpu_source, gpu_w=gpu_w, allowance_w=allowance, total_w=total,
+                headroom_fraction=HEADROOM - 1, required_w=required,
+                summary=f'CPU {cpu_w}W ({cpu_source}) + GPU {gpu_w}W + allowance {allowance}W = {total}W; x{HEADROOM} = {required}W')
+
+
+def overall_status(checks):
+    """fail > unknown > pass; advisory reminders never decide the result."""
+    decided = [c for c in checks if c['status'] != 'advisory']
+    if any(c['status'] == 'fail' for c in decided):
+        return 'fail'
+    if any(c['status'] == 'unknown' for c in decided):
+        return 'unknown'
+    return 'pass' if decided else 'unknown'
 
 
 def evaluate(parts, installed_bios=None, build_options=None):
@@ -30,6 +90,10 @@ def evaluate(parts, installed_bios=None, build_options=None):
 
     def add(code, status, involved, detail):
         checks.append(dict(code=code, status=status, part_ids=sorted(p['part_id'] for p in involved), detail=detail))
+
+    def advise(code, involved, detail):
+        assert code in ADVISORY, code
+        add(code, 'advisory', involved, detail)
 
     def test(code, involved, values, predicate, detail):
         known = all(v is not None and v != '' for v in values)
@@ -71,8 +135,9 @@ def evaluate(parts, installed_bios=None, build_options=None):
         supported_bios = entry.get('compatible_bios_versions', []) if isinstance(entry, dict) else []
         add('cpu_support_bios', 'pass' if isinstance(entry, dict) and entry.get('supported') is True and
             (entry.get('bios_verified') is True or (bios is not None and (bios in supported_bios or bios == entry.get('minimum_bios_version'))))
-            else 'fail' if isinstance(entry, dict) and entry.get('supported') is False else 'unknown',
-            [cpu, board], 'Requires official CPU support and verified installed BIOS')
+            else 'fail' if isinstance(entry, dict) and entry.get('supported') is False else 'advisory',
+            [cpu, board], 'Requires official CPU support and verified installed BIOS; without a QVL row or installed BIOS, '
+            'check the support list and update BIOS during assembly (socket and memory type are checked separately)')
         if isinstance(entry,dict):
             checks[-1]['support_requirement']=dict(supported=entry.get('supported'),minimum_bios_version=entry.get('minimum_bios_version'),installed_bios=bios)
     for ram in by['ram']:
@@ -90,7 +155,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
             add('ram_module_format', 'pass' if formats and ram.get('module_format') in formats else
                 'fail' if formats and ram.get('module_format') else 'unknown', [ram, board], 'Requires verified DIMM/SODIMM support')
             if ram.get('ecc') not in (None, 'Non-ECC', False) or ram.get('registered') not in (None, 'Unbuffered', False):
-                add('ram_ecc_registered', 'unknown', [ram, board], 'ECC/registered operation requires explicit CPU and board validation')
+                advise('ram_ecc_registered', [ram, board], 'ECC/registered operation requires explicit CPU and board validation')
         if cpu:
             types = cpu.get('specifications__memory__types')
             test('cpu_ram_generation', [cpu, ram], [types or None, ram.get('ram_type')],
@@ -103,7 +168,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
                 total = sum(p[rf] for p in ram) if all(number(p.get(rf)) for p in ram) else None
                 limit(code, ram + [owner], total, owner.get(field))
         if len(ram) > 1:
-            add('mixed_memory_kits', 'unknown', ram, 'Different kits require validation even when DDR generation matches')
+            advise('mixed_memory_kits', ram, 'Different kits require validation even when DDR generation matches')
     if board and gpu:
         slots = board.get('pcie_slots')
         interface = gpu.get('interface')
@@ -114,7 +179,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
         if checks[-1]['status'] == 'fail':
             # A physical x16 slot may be wired x4; lane count alone cannot reject it.
             checks[-1]['status'] = 'unknown'
-        add('gpu_slot_resources', 'unknown', [board, gpu], 'Physical slot length, occupied lanes and shared-slot restrictions not catalogued')
+        advise('gpu_slot_resources', [board, gpu], 'Physical slot length, occupied lanes and shared-slot restrictions not catalogued')
     if board and case:
         forms = case.get('supported_motherboard_form_factors')
         test('board_case_form', [board, case], [forms or None, board.get('form_factor')],
@@ -125,7 +190,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
     if gpu and case:
         limit('gpu_length', [gpu, case], gpu.get('length_mm'), case.get('max_gpu_length_mm'))
         limit('gpu_slots', [gpu, case], gpu.get('total_slot_width'), case.get('expansion_slots'))
-        add('gpu_clearance', 'unknown', [gpu, case], 'Height, power-cable bend and radiator-dependent clearance require verification')
+        advise('gpu_clearance', [gpu, case], 'Height, power-cable bend and radiator-dependent clearance require verification')
         if cooler and cooler.get('water_cooled') is True and options.get('case_id') == case['part_id']:
             for rule in case.get('clearance_rules') or []:
                 if rule['radiator_mount_id'] == options.get('radiator_mount_id'):
@@ -137,16 +202,19 @@ def evaluate(parts, installed_bios=None, build_options=None):
         sockets = cooler.get('cpu_sockets')
         test('cooler_socket', [cooler, cpu], [sockets or None, cpu.get('socket')],
              lambda: cpu['socket'] in sockets, 'Mounting kit must support CPU socket')
-        add('cooling_capacity', 'unknown', [cooler, cpu], 'Socket support alone does not establish thermal capacity')
-    if cooler and board:
+        advise('cooling_capacity', [cooler, cpu], 'Socket support alone does not establish thermal capacity')
+    # With a CPU on the same known socket, cooler_socket already decides this.
+    if cooler and board and not (cpu and cpu.get('socket') and cpu.get('socket') == board.get('socket')):
         sockets = cooler.get('cpu_sockets')
         test('cooler_board_socket', [cooler, board], [sockets or None, board.get('socket')],
              lambda: board['socket'] in sockets, 'Cooler mounting kit must support selected motherboard socket, even before CPU selection')
     if cooler and case:
-        if cooler.get('water_cooled') is False:
+        # Only an explicit liquid flag skips the tower-height limit; a missing
+        # flag must not silently drop the height check (matches assessment.py).
+        if cooler.get('water_cooled') is not True:
             limit('cooler_height', [cooler, case], cooler.get('height_mm'), case.get('max_cpu_cooler_height_mm'))
         else:
-            add('radiator_fit', 'unknown', [cooler, case], 'Radiator location, thickness, fans and GPU clearance need verified layout')
+            advise('radiator_fit', [cooler, case], 'Radiator location, thickness, fans and GPU clearance need verified layout')
             mount_id = options.get('radiator_mount_id') if options.get('case_id') == case['part_id'] else None
             if mount_id is not None:
                 mounts = case.get('radiator_mounts')
@@ -164,8 +232,12 @@ def evaluate(parts, installed_bios=None, build_options=None):
         height = max(p['height_mm'] for p in by['ram']) if all(number(p.get('height_mm')) for p in by['ram']) else None
         if cooler.get('ram_clearance_unlimited') is True:
             add('cooler_ram_clearance','pass',[cooler]+by['ram'],'Manufacturer explicitly states unlimited RAM clearance for this arrangement')
-        else:
+        elif number(height) and number(cooler.get('ram_clearance_mm')):
             limit('cooler_ram_clearance', [cooler] + by['ram'], height, cooler.get('ram_clearance_mm'))
+        else:
+            # No published clearance: a fit check at assembly, not a reason to withhold compatibility.
+            add('cooler_ram_clearance', 'advisory', [cooler] + by['ram'],
+                'No manufacturer RAM clearance on record; check RAM heat-spreader height against the cooler during assembly')
     if psu and case:
         forms = case.get('supported_power_supply_form_factors')
         test('psu_case_form', [psu, case], [forms or None, psu.get('form_factor')],
@@ -180,14 +252,17 @@ def evaluate(parts, installed_bios=None, build_options=None):
             add('board_main_power', 'unknown', [psu, board], 'Missing or nonstandard main power socket; requires manufacturer cable layout')
         eps = board.get('power_connectors__cpu_power')
         pins = [re.sub(r'[^a-z0-9]', '', str(x).lower()) for x in eps] if isinstance(eps, list) else []
-        if pins and all(x == '8pin' for x in pins):
+        if pins and all(x in ('8pin', '4pin') for x in pins):
             required = board.get('required_cpu_power_connectors')
             # Catalog lists physical sockets; extra EPS sockets can be optional.
             # A manufacturer-verified minimum is needed before rejecting on count.
+            # A PSU EPS 4+4 lead also fits a 4-pin socket, so 8+4 boards count
+            # each socket as one lead. Zero leads cannot power any desktop board.
             sufficient=board.get('cpu_power_8pin_sufficient') is True
             demand = required if number(required) else 1 if sufficient else len(pins)
             limit('cpu_power_connectors', [psu, board], demand, psu.get('connectors__eps_8_pin'))
-            if checks[-1]['status'] == 'fail' and required is None and (len(pins) > 1 or sufficient):
+            if (checks[-1]['status'] == 'fail' and required is None and (len(pins) > 1 or sufficient)
+                    and psu['connectors__eps_8_pin'] >= 1):
                 checks[-1]['status'] = 'unknown'
                 checks[-1]['detail'] += '; additional EPS sockets may be optional; verify manual'
         else:
@@ -198,7 +273,8 @@ def evaluate(parts, installed_bios=None, build_options=None):
         # All-zero source rows also occur on cards with external power. Without
         # explicit absence evidence this cannot certify cables.
         if all(number(v) for v in counts) and sum(counts)>0:
-            limit('gpu_6_8_pin', [gpu, psu], sum(counts[:2]), psu.get('connectors__pcie_6_plus_2_pin'))
+            if sum(counts[:2]):  # 16-pin-only cards need no 6+2 leads; avoid a spurious unknown
+                limit('gpu_6_8_pin', [gpu, psu], sum(counts[:2]), psu.get('connectors__pcie_6_plus_2_pin'))
             # GPU-side 16-pin generations are interoperable, but catalog counts
             # do not establish this PSU's cable rating, pinout or supplied cable.
             # See docs/compatibility_standards_TH.md; never invent an adapter.
@@ -215,6 +291,15 @@ def evaluate(parts, installed_bios=None, build_options=None):
                                            'available cable count and power rating. Alternate connector evidence is incomplete.')
         else:
             add('gpu_power_connectors', 'unknown', [gpu, psu], 'Missing or all-zero GPU connector counts; external-power absence not verified')
+    if psu and cpu and number(psu.get('wattage_w')):
+        # Retail-style wattage filter: hides PSUs below the policy recommendation as
+        # soon as CPU (and GPU, if chosen) are known. Skipped when inputs are missing.
+        estimate = power_estimate(cpu, gpu, by)
+        if estimate:
+            add('psu_recommended_wattage', 'pass' if estimate['required_w'] <= psu['wattage_w'] else 'fail',
+                [p for p in (cpu, gpu, psu) if p], f"Recommended {estimate['required_w']}W ({estimate['summary']}); PSU {psu['wattage_w']}W")
+            checks[-1].update(basis='estimate', estimate=estimate,
+                              comparison=dict(required=estimate['required_w'], available=psu['wattage_w']))
     if psu:
         loads = [power_load(p) for p in parts if p['category'] != 'psu']
         complete = all(by[c] for c in ('cpu', 'motherboard', 'ram', 'case', 'cpu_cooler'))
@@ -228,7 +313,16 @@ def evaluate(parts, installed_bios=None, build_options=None):
             tdp = sum(p.get('tdp_w', 0) for p in parts if number(p.get('tdp_w')))
             if number(psu.get('wattage_w')) and tdp > psu['wattage_w']:
                 add('psu_power_lower_bound', 'fail', parts, f'CPU/GPU TDP alone ({tdp}W) exceeds PSU rating')
-            add('psu_power_budget', 'unknown', parts, 'Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals')
+            estimate = power_estimate(cpu, gpu, by) if complete else None
+            if estimate and number(psu.get('wattage_w')) and estimate['required_w'] <= psu['wattage_w']:
+                # Policy estimate may only clear a build; it never proves a conflict.
+                add('psu_power_budget', 'pass', parts, 'Policy estimate: ' + estimate['summary'])
+                checks[-1].update(basis='estimate', estimate=estimate)
+            else:
+                add('psu_power_budget', 'unknown', parts, 'Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals'
+                    + ('; policy estimate ' + estimate['summary'] + ' exceeds PSU rating' if estimate else ''))
+                if estimate:
+                    checks[-1].update(basis='estimate', estimate=estimate)
     storage = by['ssd'] + by['hdd']
     if board and options.get('motherboard_id') == board['part_id']:
         assignments = {pid: sid for pid, sid in options.get('slot_assignments', {}).items() if pid in seen}
@@ -257,24 +351,35 @@ def evaluate(parts, installed_bios=None, build_options=None):
                     'Verified resource rule ' + rule['rule_id'] + ': ' + rule['effect'] + '; remaining lanes=' + str(rule['available_lanes']))
     sata = [p for p in storage if p.get('interface_family') == 'SATA']
     m2 = [p for p in storage if str(p.get('form_factor', '')).startswith('M.2')]
-    if board and sata:
+    # M.2 SATA drives use the M.2 slot, not a SATA port or SATA power lead.
+    cabled_sata = [p for p in sata if p not in m2]
+    if board and cabled_sata:
         ports = [board.get('storage_devices__sata_' + s) for s in ('3_gb_s', '6_gb_s')]
-        limit('sata_ports', sata + [board], len([p for p in sata if p not in m2]), sum(ports) if all(number(v) for v in ports) else None)
-        add('sata_shared_resources', 'unknown', sata + [board], 'SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual')
+        limit('sata_ports', cabled_sata + [board], len(cabled_sata), sum(ports) if all(number(v) for v in ports) else None)
+    if board and sata:
+        advise('sata_shared_resources', sata + [board], 'SATA ports may be disabled by occupied M.2/PCIe slots; requires motherboard manual')
     if board and m2:
         slots = board.get('m2_slots')
         limit('m2_slot_count', m2 + [board], len(m2), sum(not non_storage_slot(s) for s in slots) if isinstance(slots, list) else None)
         match = match_m2(m2, slots)
         add('m2_interface_size', match['status'], m2 + [board],
             'Interface/length assignment: ' + str(match['assignment']))
-        add('m2_key_shared_resources', 'unknown', m2 + [board], 'Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation')
-    if psu and sata:
-        limit('sata_power', sata + [psu], len([p for p in sata if p not in m2]), psu.get('connectors__sata'))
+        advise('m2_key_shared_resources', m2 + [board], 'Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation')
+    if psu and cabled_sata:
+        limit('sata_power', cabled_sata + [psu], len(cabled_sata), psu.get('connectors__sata'))
     if case:
-        for size in ('2.5', '3.5'):
-            drives = [p for p in storage if str(p.get('form_factor', '')).startswith(size)]
-            if drives:
-                limit('drive_bays_' + size, drives + [case], len(drives), case.get('internal_' + size.replace('.', '_') + '_bays'))
+        drives = {size: [p for p in storage if str(p.get('form_factor', '')).startswith(size)] for size in ('2.5', '3.5')}
+        bays = {size: case.get('internal_' + size.replace('.', '_') + '_bays') for size in ('2.5', '3.5')}
+        if drives['3.5']:
+            limit('drive_bays_3.5', drives['3.5'] + [case], len(drives['3.5']), bays['3.5'])
+        if drives['2.5']:
+            limit('drive_bays_2.5', drives['2.5'] + [case], len(drives['2.5']), bays['2.5'])
+            if checks[-1]['status'] == 'fail':
+                # Spare 3.5" trays often, but not always, accept 2.5" drives.
+                spare = bays['3.5'] - len(drives['3.5']) if number(bays['3.5']) else None
+                if spare is None or len(drives['2.5']) <= bays['2.5'] + max(spare, 0):
+                    checks[-1]['status'] = 'unknown'
+                    checks[-1]['detail'] += '; spare 3.5" bays may accept 2.5" drives; verify tray support'
     for drive in storage:
         if drive not in sata and drive not in m2:
             add('storage_interface', 'unknown', [drive], 'Unsupported storage interface or form factor')
@@ -283,7 +388,7 @@ def evaluate(parts, installed_bios=None, build_options=None):
         add('display_path', 'pass' if display else 'unknown', [cpu] + ([board] if board else []),
             'Requires CPU integrated graphics and motherboard display output, or select a discrete GPU')
     checks.sort(key=lambda x: (x['code'], x['part_ids']))
-    status = 'fail' if any(c['status'] == 'fail' for c in checks) else 'unknown' if any(c['status'] == 'unknown' for c in checks) else 'pass' if checks else 'unknown'
+    status = overall_status(checks)
     known = [p for p in parts if p['category'] != 'psu' and number(power_load(p))]
     power = dict(known_max_load_w=sum(power_load(p) for p in known),
                  missing_load_part_ids=sorted(p['part_id'] for p in parts if p['category'] != 'psu' and not number(power_load(p))),

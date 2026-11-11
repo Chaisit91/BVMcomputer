@@ -30,7 +30,7 @@ class StandardRulesTests(unittest.TestCase):
         gpu=dict(part_id='g',category='gpu',interface='PCIe 4.0 x16')
         checks={c['code']:c['status'] for c in evaluate([board,gpu])['checks']}
         self.assertEqual(checks['gpu_pcie_slot'],'unknown')
-        self.assertEqual(checks['gpu_slot_resources'],'unknown')
+        self.assertEqual(checks['gpu_slot_resources'],'advisory')
 
     def test_m2_shape_does_not_imply_protocol_support(self):
         drive=dict(part_id='d',form_factor='M.2-2280',interface_family='SATA')

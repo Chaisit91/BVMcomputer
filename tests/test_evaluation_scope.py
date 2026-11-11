@@ -42,7 +42,8 @@ class EvaluationScopeTests(unittest.TestCase):
         parts=catalog();original=copy.deepcopy(parts)
         for anchor in parts:
             result=find_build(anchor,parts,max_evaluations=100)
-            self.assertEqual(result['status'],'needs_confirmation')
+            # Fixture specs resolve every decidable rule; only advisories remain.
+            self.assertEqual(result['status'],'verified_rules')
             self.assertIn(anchor['part_id'],result['witness_part_ids'])
             witness=[p for p in parts if p['part_id'] in result['witness_part_ids']]
             checked=assess_selection(witness)

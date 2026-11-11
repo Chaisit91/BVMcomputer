@@ -42,12 +42,12 @@ class RuleEvidenceTests(unittest.TestCase):
 
     def test_search_compares_complete_seeds_and_chooses_fewer_unknowns(self):
         known=catalog();unknown=copy.deepcopy(known)
-        next(p for p in unknown if p['category']=='cpu_cooler').pop('ram_clearance_mm')
+        next(p for p in unknown if p['category']=='case').pop('max_psu_length_mm')
         anchor=next(p for p in known if p['category']=='ssd')
         result=find_build(anchor,known,seeds=[unknown,known],max_evaluations=10)
         self.assertEqual(result['feasible_seed_builds_compared'],2)
-        self.assertNotIn('cooler_ram_clearance',[c['code'] for c in result['pending_checks']])
-        self.assertEqual(result['status'],'needs_confirmation')
+        self.assertNotIn('psu_length',[c['code'] for c in result['pending_checks']])
+        self.assertEqual(result['status'],'verified_rules')
 
 
 if __name__=='__main__':unittest.main()

@@ -1,5 +1,5 @@
 """Explain applicability without turning missing evidence into a passing check."""
-from engine import evaluate
+from engine import evaluate, overall_status
 from rule_evidence import describe
 
 CORE = {'cpu','motherboard','ram','case','psu','cpu_cooler'}
@@ -22,9 +22,10 @@ def assess_selection(parts, installed_bios=None, build_options=None, pair=False)
         if reason:
             deferred.append(dict(check,assessment_state='awaiting_selection',reason=reason))
         else:
-            applicable.append(dict(check,assessment_state='missing_evidence' if check['status']=='unknown' else 'evaluated'))
+            state={'unknown':'missing_evidence','advisory':'manual_inspection'}.get(check['status'],'evaluated')
+            applicable.append(dict(check,assessment_state=state))
     # Keep raw status/checks for compatibility with conservative existing clients.
-    status='fail' if any(c['status']=='fail' for c in applicable) else 'unknown' if any(c['status']=='unknown' for c in applicable) else 'pass' if applicable else 'unknown'
+    status=overall_status(applicable)
     missing=sorted(CORE-categories)
     if not categories & {'ssd','hdd'}:missing.append('storage')
     return dict(result,assessment=dict(context='pair' if pair else 'build',complete=complete,

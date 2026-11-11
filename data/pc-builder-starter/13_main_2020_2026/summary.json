@@ -5,8 +5,8 @@
   "year_max": 2026,
   "policy": "Explicit source-catalog release year only; unknown years are archived, never guessed. Main catalog also requires supported compatibility data.",
   "source_input_sha256": {
-    "12_verified/catalog.json": "2c8e5a0e113bcb4ba28a435995ee152bce5c2f79ecff6569d984e5e0d651af1a",
-    "12_verified/summary.json": "3d3fed7d7e6f997a46bd48cc0ce32a1e499939edf1835372191984269675b5a3",
+    "12_verified/catalog.json": "8e74694fe09bcab1ccf3a2abb71bb61c1451e2b5169f45fb756117bc18a01a3e",
+    "12_verified/summary.json": "e8b79edb7d9a5fd853f5e6ff7df7e11a951d3e260338b549d6685afb61219d23",
     "12_verified/excluded.json": "ab34d5d969c34742f612951a45b3cfcf0bef5fdea25320391529fb8fdae41ecd",
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
     "08_cleaned\\cpu\\parts.json": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
@@ -57,9 +57,9 @@
     "ssd": 2457
   },
   "review_status_counts": {
-    "source_catalog": 2841,
-    "manufacturer_fields_reviewed": 11
+    "source_catalog": 2839,
+    "manufacturer_fields_reviewed": 13
   },
-  "catalog_sha256": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96",
+  "catalog_sha256": "c32a74df7cded062345d082f6350685a5960dd9e7614dbcfaa7c43f24ca9c117",
   "archive_sha256": "395dcfbf6e34b494bc49f8a3f47604926a3e4b3df15d362e1f6301d81bc2b139"
 }

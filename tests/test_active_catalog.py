@@ -67,7 +67,7 @@ class ActiveCatalogTests(unittest.TestCase):
         case=next(p for p in self.service.catalog if p['category']=='case')
         result=self.service.request('evaluate',dict(selected_ids=[liquid['part_id'],case['part_id']]))
         checks={c['code']:c['status'] for c in result['selection']['checks']}
-        self.assertEqual(checks['radiator_fit'],'unknown')
+        self.assertEqual(checks['radiator_fit'],'advisory')
         self.assertNotIn('cooler_height',checks)
         ram=next(p for p in self.service.catalog if p['category']=='ram')
         result=self.service.request('evaluate',dict(selected_ids=[board['part_id'],ram['part_id']]))

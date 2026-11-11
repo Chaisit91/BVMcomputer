@@ -8163,7 +8163,17 @@
   },
   {
     "category": "cpu_cooler",
-    "compatibility_evidence": [],
+    "compatibility_evidence": [
+      {
+        "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+        "expected_name": "Deepcool AK400 Air 155mm Black / Silver",
+        "field": "ram_clearance_unlimited",
+        "value": true,
+        "source_url": "https://uk.deepcool.com/company/pressroom/newsrelease/2022/16285.shtml",
+        "checked_at": "2026-11-11",
+        "note": "DeepCool AK400 announcement (26 April 2022): 'the installation of RAM modules with large heatsinks is possible without any problems due to 100% RAM clearance.' Applies to the original AK400 (127x97x155 mm) only; AK400 G2 (offset heat pipes) and ZERO DARK not reviewed here."
+      }
+    ],
     "cooler_type": "air",
     "cpu_sockets": [
       "AM4",
@@ -8191,9 +8201,12 @@
     "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
     "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json",
     "water_cooled": false,
-    "review_status": "source_catalog",
+    "ram_clearance_unlimited": true,
+    "review_status": "manufacturer_fields_reviewed",
     "review_scope": "Only fields listed in compatibility_evidence have additional manufacturer review; other values are from the cleaned source catalog",
-    "review_notes": [],
+    "review_notes": [
+      "DeepCool AK400 announcement (26 April 2022): 'the installation of RAM modules with large heatsinks is possible without any problems due to 100% RAM clearance.' Applies to the original AK400 (127x97x155 mm) only; AK400 G2 (offset heat pipes) and ZERO DARK not reviewed here."
+    ],
     "catalog_group": "main_2020_2026"
   },
   {
@@ -127660,11 +127673,39 @@
   },
   {
     "category": "psu",
-    "compatibility_evidence": [],
+    "compatibility_evidence": [
+      {
+        "part_id": "49db5faf-8d78-431f-a80b-9880b52a0b95",
+        "expected_name": "Lian Li EDGE Black ATX 1300W Fully Modular 80+ Platinum Certified",
+        "field": "connectors__eps_8_pin",
+        "value": 2,
+        "source_url": "https://lian-li.com/product/edge/",
+        "checked_at": "2026-11-11",
+        "note": "Official EDGE 1300W cable table: 2 x 8/4+4 pin CPU/ATX12V, 4 x 8/6+2 pin PCIe, 1 x native 12V-2x6. A second 12V-2x6 (2 x 8-pin PSU side) cable exists but is not counted as a native 12V-2x6 output. Source catalog zeros were missing data. Do not mix 850W/1000W cables with the 1300W unit."
+      },
+      {
+        "part_id": "49db5faf-8d78-431f-a80b-9880b52a0b95",
+        "expected_name": "Lian Li EDGE Black ATX 1300W Fully Modular 80+ Platinum Certified",
+        "field": "connectors__pcie_6_plus_2_pin",
+        "value": 4,
+        "source_url": "https://lian-li.com/product/edge/",
+        "checked_at": "2026-11-11",
+        "note": "Official EDGE 1300W cable table: 2 x 8/4+4 pin CPU/ATX12V, 4 x 8/6+2 pin PCIe, 1 x native 12V-2x6. A second 12V-2x6 (2 x 8-pin PSU side) cable exists but is not counted as a native 12V-2x6 output. Source catalog zeros were missing data. Do not mix 850W/1000W cables with the 1300W unit."
+      },
+      {
+        "part_id": "49db5faf-8d78-431f-a80b-9880b52a0b95",
+        "expected_name": "Lian Li EDGE Black ATX 1300W Fully Modular 80+ Platinum Certified",
+        "field": "connectors__pcie_12v_2x6",
+        "value": 1,
+        "source_url": "https://lian-li.com/product/edge/",
+        "checked_at": "2026-11-11",
+        "note": "Official EDGE 1300W cable table: 2 x 8/4+4 pin CPU/ATX12V, 4 x 8/6+2 pin PCIe, 1 x native 12V-2x6. A second 12V-2x6 (2 x 8-pin PSU side) cable exists but is not counted as a native 12V-2x6 output. Source catalog zeros were missing data. Do not mix 850W/1000W cables with the 1300W unit."
+      }
+    ],
     "connectors__atx_24_pin": 1,
-    "connectors__eps_8_pin": 0,
+    "connectors__eps_8_pin": 2,
     "connectors__pcie_12vhpwr": 0,
-    "connectors__pcie_6_plus_2_pin": 0,
+    "connectors__pcie_6_plus_2_pin": 4,
     "connectors__sata": 12,
     "form_factor": "ATX",
     "identifiers__identifiers": [
@@ -127702,9 +127743,12 @@
     "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
     "source_record": "01_raw/buildcores/PSU/49db5faf-8d78-431f-a80b-9880b52a0b95.json",
     "wattage_w": 1300,
-    "review_status": "source_catalog",
+    "connectors__pcie_12v_2x6": 1,
+    "review_status": "manufacturer_fields_reviewed",
     "review_scope": "Only fields listed in compatibility_evidence have additional manufacturer review; other values are from the cleaned source catalog",
-    "review_notes": [],
+    "review_notes": [
+      "Official EDGE 1300W cable table: 2 x 8/4+4 pin CPU/ATX12V, 4 x 8/6+2 pin PCIe, 1 x native 12V-2x6. A second 12V-2x6 (2 x 8-pin PSU side) cable exists but is not counted as a native 12V-2x6 output. Source catalog zeros were missing data. Do not mix 850W/1000W cables with the 1300W unit."
+    ],
     "catalog_group": "main_2020_2026"
   },
   {

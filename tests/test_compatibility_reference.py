@@ -38,7 +38,8 @@ class ReferenceEvaluationTests(unittest.TestCase):
         self.assertEqual(report['summary']['missing_or_error'], 0)
         for row in report['cases']:
             with self.subTest(case=row['id']):
-                self.assertEqual(row['observed'], row['expected'])
+                # Advisory never decides pass/fail, so it satisfies an abstention label.
+                self.assertIn(row['observed'], ('unknown', 'advisory') if row['expected'] == 'unknown' else (row['expected'],))
 
 
 if __name__ == '__main__':

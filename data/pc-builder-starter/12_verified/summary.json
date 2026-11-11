@@ -3,7 +3,7 @@
   "checked_at": "2026-11-04",
   "scope": "Source catalog with exact reviewed field overrides. Partial checks and unknowns are allowed. No full-build certification.",
   "source_input_sha256": {
-    "05_manual_data\\active_catalog_evidence.json": "d56e2d62d60ab96c4528a3c6e50a381e2c1bb6f57fd4aac6def53126c626638e",
+    "05_manual_data\\active_catalog_evidence.json": "5c7ae4ac923b3fb8c7b1bde5ab7220aa929b837a2413649d80823d0b2700786e",
     "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
     "08_cleaned\\cpu\\parts.json": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
     "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
@@ -86,6 +86,12 @@
     {
       "part_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
       "field": "has_integrated_graphics",
+      "before": null,
+      "after": true
+    },
+    {
+      "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+      "field": "ram_clearance_unlimited",
       "before": null,
       "after": true
     },
@@ -419,6 +425,24 @@
       "after": 2
     },
     {
+      "part_id": "49db5faf-8d78-431f-a80b-9880b52a0b95",
+      "field": "connectors__eps_8_pin",
+      "before": 0,
+      "after": 2
+    },
+    {
+      "part_id": "49db5faf-8d78-431f-a80b-9880b52a0b95",
+      "field": "connectors__pcie_6_plus_2_pin",
+      "before": 0,
+      "after": 4
+    },
+    {
+      "part_id": "49db5faf-8d78-431f-a80b-9880b52a0b95",
+      "field": "connectors__pcie_12v_2x6",
+      "before": null,
+      "after": 1
+    },
+    {
       "part_id": "6c445c07-bb8d-4d6b-b3f8-fee46d951405",
       "field": "rated_12v_power_w",
       "before": null,
@@ -502,6 +526,7 @@
     "intel-13900t": 1,
     "amd-7800x3d": 2,
     "audit-7970x-trx50-memory": 1,
+    "deepcool-ak400-ram-clearance": 1,
     "arctic-alpine12co": 1,
     "noctua-d15-black": 1,
     "asus4090og": 1,
@@ -524,6 +549,7 @@
     "audit-rm650x-2021-pcie-connectors": 1,
     "rmx-CP-9020198": 2,
     "rmx-CP-9020199": 1,
+    "audit-lianli-edge-1300-connectors": 1,
     "rmx-CP-9020201": 1,
     "rmx-CP-9020197": 2,
     "rmx-CP-9020200": 1,
@@ -534,8 +560,8 @@
   },
   "unmatched_rules": [],
   "review_status_counts": {
-    "manufacturer_fields_reviewed": 36,
-    "source_catalog": 20781
+    "manufacturer_fields_reviewed": 38,
+    "source_catalog": 20779
   },
   "excluded_reasons": {
     "storage_connection_not_supported_by_engine": 121,
@@ -549,7 +575,7 @@
     "fully_evaluable_count": 15894,
     "partial_count": 4923,
     "checks_tested": 111764,
-    "unresolved_core_checks": 11433,
+    "unresolved_core_checks": 11306,
     "limitations": [
       "Installed BIOS and CPU support evidence",
       "Whole-system maximum electrical load and GPU cables",
@@ -558,5 +584,5 @@
       "Prices, stock, overclock stability and real assembly"
     ]
   },
-  "catalog_sha256": "2c8e5a0e113bcb4ba28a435995ee152bce5c2f79ecff6569d984e5e0d651af1a"
+  "catalog_sha256": "8e74694fe09bcab1ccf3a2abb71bb61c1451e2b5169f45fb756117bc18a01a3e"
 }

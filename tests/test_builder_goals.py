@@ -32,7 +32,7 @@ class GoalWorkflows(unittest.TestCase):
                                     for r in actual.get('candidates', [])]))
 
     def test_goal01_build_step_by_step_recomputes_all_components(self):
-        """เพิ่มครบ 9 หมวด: ทุกชิ้นผ่านกฎที่รู้ และข้อที่ไม่มีหลักฐานยังเป็น unknown"""
+        """เพิ่มครบ 9 หมวด: ทุกกฎที่ตัดสินได้ผ่าน → pass; ข้อที่ต้องตรวจตอนประกอบเป็น advisory ไม่นับในสถานะรวม"""
         selected = []
         for category in ('case', 'motherboard', 'cpu', 'ram', 'gpu', 'psu', 'cpu_cooler', 'ssd', 'hdd'):
             request = dict(category=category, selected_ids=selected, installed_bios={'motherboard': '1001'} if 'motherboard' in selected else {})
@@ -41,15 +41,16 @@ class GoalWorkflows(unittest.TestCase):
             selected.append(category)
         request = dict(selected_ids=selected, installed_bios={'motherboard': '1001'}, budget_thb=30000)
         response = self.service.request('evaluate', request)
-        self.observe(request, response, dict(known_power_w=389, psu_power_status='pass', budget_total_thb=26000, overall_status='unknown'))
+        self.observe(request, response, dict(known_power_w=389, psu_power_status='pass', budget_total_thb=26000, overall_status='pass'))
         self.assertEqual(response['selection']['power']['known_max_load_w'], 389)
         self.assertEqual(response['selection']['missing_categories'], [])
         self.assertEqual(response['budget']['known_total_thb'], 26000)
         checks = {r['code']: r['status'] for r in response['selection']['checks']}
         self.assertEqual(checks['psu_power_budget'], 'pass')
         self.assertEqual(checks['cpu_support_bios'], 'pass')
-        self.assertEqual(response['selection']['status'], 'unknown')
-        self.assertIn('unknown', checks.values())
+        self.assertEqual(response['selection']['status'], 'pass')
+        self.assertNotIn('unknown', checks.values())
+        self.assertIn('advisory', checks.values())
 
     def test_goal02_fastest_incompatible_gpu_is_never_recommended(self):
         """GPU คะแนน 999 แต่ยาวเกินเคสต้องหายจากผลลัพธ์; ตัวที่ใส่ได้เรียง 240 > 200"""
@@ -80,11 +81,12 @@ class GoalWorkflows(unittest.TestCase):
             self.assertEqual(self.service.request('evaluate', dict(selected_ids=list(PRICES)))['budget']['known_total_thb'], 26000)
 
     def test_goal04_strict_filter_does_not_certify_unknown_full_build(self):
-        """strict ซ่อนตัวที่ยังมี unknown; pass ของชุดย่อยยังรายงานหมวดที่ขาด"""
+        """strict ซ่อนตัวที่ยังมี unknown; advisory ไม่นับ จึงเหลือ GPU ที่กฎตัดสินได้ผ่านครบ; pass ของชุดย่อยยังรายงานหมวดที่ขาด"""
         request = dict(category='gpu', selected_ids=[p for p in PRICES if p != 'gpu'], include_unknown=False)
         response = self.service.request('recommend', request)
-        self.observe(request, response, dict(candidate_ids=[], reason='unverified clearances/thermal/shared resources'))
-        self.assertEqual(response['candidates'], [])
+        self.observe(request, response, dict(candidate_ids=['gpu'], reason='decidable rules pass; clearances/thermal/shared resources are advisories'))
+        self.assertEqual([r['part_id'] for r in response['candidates']], ['gpu'])
+        self.assertEqual(response['candidates'][0]['status'], 'pass')
         partial = self.service.request('evaluate', dict(selected_ids=['motherboard', 'case']))
         self.assertEqual(partial['selection']['status'], 'pass')
         self.assertIn('cpu', partial['selection']['missing_categories'])

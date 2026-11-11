@@ -45,9 +45,10 @@ def describe(check, index):
                                source_record=part.get('source_record')))
     reviewed=sum(i['source_kind']=='reviewed_field' for i in inputs)
     level='reviewed_inputs' if inputs and reviewed==len(inputs) else 'mixed_inputs' if reviewed else 'catalog_inputs' if inputs else 'unclassified'
+    if check.get('basis')=='estimate':level='policy_estimate'
     conflict=None
     if check['status']=='fail':conflict='reviewed_input_conflict' if level=='reviewed_inputs' else 'catalog_conflict_needs_review'
     return dict(check,input_evidence=inputs,evidence_level=level,conflict_class=conflict,
                 rule_topic='performance_or_stability' if check['code'] in PERFORMANCE else 'hardware_compatibility',
-                confirmation_needed='configuration_and_model_manual' if check['code'] in CONFIGURATION and check['status']=='unknown' else 'missing_specification' if check['status']=='unknown' else None,
+                confirmation_needed='inspect_during_assembly' if check['status']=='advisory' else 'configuration_and_model_manual' if check['code'] in CONFIGURATION and check['status']=='unknown' else 'missing_specification' if check['status']=='unknown' else None,
                 evidence_note='Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.')

@@ -55,6 +55,28 @@
       "specs": {"connectors__pcie_6_plus_2_pin": 4}
     },
     {
+      "key": "deepcool-ak400-ram-clearance",
+      "category": "cpu_cooler",
+      "ids": ["010abcce-a3d8-488c-a89d-9713092820c1"],
+      "mpns": ["R-AK400-BKNNMN-G-1"],
+      "manufacturer": "DeepCool",
+      "source_url": "https://uk.deepcool.com/company/pressroom/newsrelease/2022/16285.shtml",
+      "checked_at": "2026-11-11",
+      "note": "DeepCool AK400 announcement (26 April 2022): 'the installation of RAM modules with large heatsinks is possible without any problems due to 100% RAM clearance.' Applies to the original AK400 (127x97x155 mm) only; AK400 G2 (offset heat pipes) and ZERO DARK not reviewed here.",
+      "specs": {"ram_clearance_unlimited": true}
+    },
+    {
+      "key": "audit-lianli-edge-1300-connectors",
+      "category": "psu",
+      "ids": ["49db5faf-8d78-431f-a80b-9880b52a0b95"],
+      "mpns": ["EG1300"],
+      "manufacturer": "Lian Li",
+      "source_url": "https://lian-li.com/product/edge/",
+      "checked_at": "2026-11-11",
+      "note": "Official EDGE 1300W cable table: 2 x 8/4+4 pin CPU/ATX12V, 4 x 8/6+2 pin PCIe, 1 x native 12V-2x6. A second 12V-2x6 (2 x 8-pin PSU side) cable exists but is not counted as a native 12V-2x6 output. Source catalog zeros were missing data. Do not mix 850W/1000W cables with the 1300W unit.",
+      "specs": {"connectors__eps_8_pin": 2, "connectors__pcie_6_plus_2_pin": 4, "connectors__pcie_12v_2x6": 1}
+    },
+    {
       "key": "asrock-b850-pro-rs-wifi",
       "category": "motherboard",
       "ids": [

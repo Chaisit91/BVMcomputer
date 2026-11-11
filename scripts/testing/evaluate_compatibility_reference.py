@@ -23,8 +23,12 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# Advisory reminders never decide pass/fail, so they satisfy an abstention label.
+ABSTAIN = ('unknown', 'advisory')
+
+
 def summarize(rows):
-    matrix = {truth: {pred: 0 for pred in ('pass', 'fail', 'unknown', 'missing_check', 'error')}
+    matrix = {truth: {pred: 0 for pred in ('pass', 'fail', 'unknown', 'advisory', 'missing_check', 'error')}
               for truth in ('pass', 'fail', 'unknown')}
     for row in rows:
         matrix[row['expected']][row['observed']] += 1
@@ -41,7 +45,7 @@ def summarize(rows):
                 agreement_on_labelled=correct / len(labelled) if labelled else None,
                 decision_coverage=len(decided) / len(labelled) if labelled else None,
                 accuracy_on_decided=correct / len(decided) if decided else None,
-                abstention_policy_cases=len(policy), abstention_policy_correct=sum(r['observed'] == 'unknown' for r in policy),
+                abstention_policy_cases=len(policy), abstention_policy_correct=sum(r['observed'] in ABSTAIN for r in policy),
                 confusion_matrix=matrix)
 
 

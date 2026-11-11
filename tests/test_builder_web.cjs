@@ -58,6 +58,8 @@ async function route(hash){context.location.hash=hash;listeners.hashchange();awa
   assert(state('checkReason('+JSON.stringify(psuCheck)+')').includes('200 mm'));
   assert(state('checkReason('+JSON.stringify(psuCheck)+')').includes('175 mm'));
   assert(state('checkTitle({code:"psu_length",status:"unknown"})').includes('ยังตรวจยืนยันไม่ได้'));
+  assert(state('checkTitle({code:"gpu_clearance",status:"advisory"})').includes('ตรวจตอนประกอบ'),'advisory is not shown as a pass');
+  assert(state('checkTitle({code:"psu_power_budget",status:"pass",basis:"estimate"})').includes('ประมาณการ'),'estimated pass is labelled');
   assert.equal(state('groupChecks('+JSON.stringify([coolerCheck,{...boardCheck,status:'unknown'}])+').length'),2,'different verdicts must not be merged');
   await route('#/brands/cpu');assert.equal(elements.get('browse-models').hidden,true);assert.equal(elements.get('brand-grid').children.length,3);
   await route('#/models/cpu?brand=amd&page=1');assert.equal(elements.get('parts').children.length,12);assert.equal(state('brand'),'amd');
@@ -112,6 +114,8 @@ async function route(hash){context.location.hash=hash;listeners.hashchange();awa
   assert(summaryText.includes('SSD หรือ HDD'),'storage is required for a complete witness');
   assert(summaryText.includes('รอเลือกชุดครบก่อนตรวจ'),'pending selection is separate from missing evidence');
   assert.equal(elements.get('checks').children.length,0,'deferred power is not rendered as a failed or unknown applicable rule');
+  state(`renderEvaluation({selection:{status:'pass',checks:[],missing_categories:[],assessment:{applicable_checks:[{code:'cpu_socket',status:'pass',part_ids:['a','b']},{code:'gpu_clearance',status:'advisory',part_ids:['c','d']}],missing_categories:[],deferred_checks:[]}},budget:{missing_price_part_ids:[],known_total_thb:0,status:'not_requested'}})`);
+  assert.equal(elements.get('checks').children.length,2,'advisory reminders render in their own group, separate from failures');
   assert(state('checkTitle({code:"cpu_socket",status:"fail",conflict_class:"catalog_conflict_needs_review"})').includes('ข้อมูลระบุข้อขัดแย้ง'),'catalog conflicts must not be presented as physical certification');
   console.log('PASS: automatic compatibility filtering, unknown handling, removal/clear refresh, explicit test override, category switching, page memory, brand/spec filters, undo, draft restore, pagination, deferred evaluation');
 })().catch(error=>{console.error(error);process.exitCode=1;});

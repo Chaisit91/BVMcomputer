@@ -49,7 +49,7 @@ class PCBuilderTests(unittest.TestCase):
         return next(c['status'] for c in evaluate(parts)['checks'] if c['code'] == code)
 
     def test_pc01_socket_mismatch_and_bios_unknown(self):
-        self.assertEqual(self.check('cpu_support_bios', [self.cpu, self.board]), 'unknown')
+        self.assertEqual(self.check('cpu_support_bios', [self.cpu, self.board]), 'advisory')
         self.board['socket'] = 'LGA1700'
         self.assertEqual(evaluate([self.cpu, self.board])['status'], 'fail')
 
@@ -72,7 +72,10 @@ class PCBuilderTests(unittest.TestCase):
         self.cooler['height_mm'] = 161
         self.assertEqual(self.check('cooler_height', [self.case, self.cooler]), 'fail')
         self.cooler['water_cooled'] = True
-        self.assertEqual(self.check('radiator_fit', [self.case, self.cooler]), 'unknown')
+        self.assertEqual(self.check('radiator_fit', [self.case, self.cooler]), 'advisory')
+        # A missing liquid flag keeps the height limit instead of skipping it.
+        self.cooler['water_cooled'] = None
+        self.assertEqual(self.check('cooler_height', [self.case, self.cooler]), 'fail')
 
     def test_pc05_psu_tdp_is_not_maximum_and_connectors_count(self):
         self.assertEqual(self.check('psu_power_budget', [self.cpu, self.gpu, self.psu]), 'unknown')
@@ -119,6 +122,9 @@ class PCBuilderTests(unittest.TestCase):
         rows = recommend(candidates, [self.case], 'gpu', {'0': 20, '1': 30})
         self.assertEqual([r['part_id'] for r in rows], ['1', '0', '2'])
         self.assertIsNone(rows[-1]['performance_score'])
+        # Advisory reminders (gpu_clearance) alone do not block a strict pass.
+        self.assertEqual(len(recommend(candidates, [self.case], 'gpu', include_unknown=False)), 3)
+        self.case['max_gpu_length_mm'] = None
         self.assertEqual(recommend(candidates, [self.case], 'gpu', include_unknown=False), [])
 
     def test_pc12_input_validation_and_empty_selection(self):
@@ -128,7 +134,7 @@ class PCBuilderTests(unittest.TestCase):
                 evaluate(rows)
 
     def test_pc13_mixed_kits_and_back_connector_unknown(self):
-        self.assertEqual(self.check('mixed_memory_kits', [self.ram, dict(self.ram, part_id='second')]), 'unknown')
+        self.assertEqual(self.check('mixed_memory_kits', [self.ram, dict(self.ram, part_id='second')]), 'advisory')
         self.board['back_connect_connectors'] = True
         self.assertEqual(self.check('rear_connectors', [self.board, self.case]), 'unknown')
 
@@ -138,12 +144,12 @@ class PCBuilderTests(unittest.TestCase):
         self.assertEqual(self.check('m2_slot_count', [self.board, ssd]), 'fail')
         self.board['m2_slots'] = [dict(size='2280', interface='PCIe 4.0 x4')]
         self.assertEqual(self.check('m2_interface_size', [self.board, ssd]), 'pass')
-        self.assertEqual(self.check('m2_key_shared_resources', [self.board, ssd]), 'unknown')
+        self.assertEqual(self.check('m2_key_shared_resources', [self.board, ssd]), 'advisory')
 
 
     def test_pc15_cpu_qvl_evidence_and_bios_both_required(self):
         self.board['verified_cpu_support'] = {'cpu': dict(supported=True)}
-        self.assertEqual(self.check('cpu_support_bios', [self.cpu, self.board]), 'unknown')
+        self.assertEqual(self.check('cpu_support_bios', [self.cpu, self.board]), 'advisory')
         self.board['verified_cpu_support']['cpu']['bios_verified'] = True
         self.assertEqual(self.check('cpu_support_bios', [self.cpu, self.board]), 'pass')
         self.board['verified_cpu_support']['cpu']['supported'] = False
@@ -170,7 +176,7 @@ class PCBuilderTests(unittest.TestCase):
         result = evaluate([self.cpu, self.board], {'motherboard': '3001'})
         self.assertEqual(next(c['status'] for c in result['checks'] if c['code'] == 'cpu_support_bios'), 'pass')
         result = evaluate([self.cpu, self.board], {'motherboard': '9999'})
-        self.assertEqual(next(c['status'] for c in result['checks'] if c['code'] == 'cpu_support_bios'), 'unknown')
+        self.assertEqual(next(c['status'] for c in result['checks'] if c['code'] == 'cpu_support_bios'), 'advisory')
 
     def test_pc19_replace_one_storage_and_display_path(self):
         old = part('hdd', interface_family='SATA', form_factor='3.5"')
@@ -188,6 +194,83 @@ class PCBuilderTests(unittest.TestCase):
         self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'fail')
         self.board['required_cpu_power_connectors'] = 1
         self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'pass')
+
+    def test_pc20c_zero_demand_rules_are_not_emitted(self):
+        codes = lambda parts: {c['code'] for c in evaluate(parts)['checks']}
+        m2_sata = part('ssd', form_factor='M.2-2280', interface_family='SATA')
+        self.psu['connectors__sata'] = None
+        self.assertNotIn('sata_ports', codes([self.board, m2_sata]))
+        self.assertNotIn('sata_power', codes([self.psu, m2_sata]))
+        self.assertIn('sata_shared_resources', codes([self.board, m2_sata]))
+        self.gpu.update(power_connectors__pcie_8_pin=0, power_connectors__pcie_12_v_2x6=1)
+        self.psu['connectors__pcie_6_plus_2_pin'] = None
+        self.assertNotIn('gpu_6_8_pin', codes([self.gpu, self.psu]))
+
+    def test_pc20d_2_5_drives_may_use_spare_3_5_bays(self):
+        self.case.update(internal_2_5_bays=1, internal_3_5_bays=1)
+        ssds = [dict(part('ssd', form_factor='2.5"', interface_family='SATA'), part_id='s%d' % i) for i in range(3)]
+        self.assertEqual(self.check('drive_bays_2.5', [self.case] + ssds[:1]), 'pass')
+        self.assertEqual(self.check('drive_bays_2.5', [self.case] + ssds[:2]), 'unknown')
+        self.assertEqual(self.check('drive_bays_2.5', [self.case] + ssds), 'fail')
+        hdd = part('hdd', form_factor='3.5"', interface_family='SATA')
+        self.assertEqual(self.check('drive_bays_2.5', [self.case, hdd] + ssds[:2]), 'fail')
+
+    def test_pc20e_cooler_board_socket_only_when_not_implied_by_cpu(self):
+        codes = lambda parts: [c['code'] for c in evaluate(parts)['checks']]
+        self.assertIn('cooler_board_socket', codes([self.cooler, self.board]))
+        self.assertNotIn('cooler_board_socket', codes([self.cooler, self.board, self.cpu]))
+        self.cpu['socket'] = 'LGA1700'
+        self.assertIn('cooler_board_socket', codes([self.cooler, self.board, self.cpu]))
+
+    def test_pc20f_power_policy_estimate_clears_but_never_fails(self):
+        self.cpu.update(name='AMD Ryzen 7 7800X3D', tdp_w=120)  # PPT 162W
+        self.gpu['tdp_w'] = 200
+        build = [self.cpu, self.board, self.ram, self.case, self.cooler, self.gpu, self.psu]
+        check = next(c for c in evaluate(build)['checks'] if c['code'] == 'psu_power_budget')
+        # 162 + 200 + (75 + 10 RAM) = 447W; x1.25 = 559W <= 750W
+        self.assertEqual((check['status'], check['basis'], check['estimate']['required_w']), ('pass', 'estimate', 559))
+        self.psu['wattage_w'] = 550
+        check = next(c for c in evaluate(build)['checks'] if c['code'] == 'psu_power_budget')
+        self.assertEqual(check['status'], 'unknown')
+        self.gpu['tdp_w'] = 0  # missing GPU power is not an estimate input
+        self.psu['wattage_w'] = 1500
+        self.assertNotIn('basis', next(c for c in evaluate(build)['checks'] if c['code'] == 'psu_power_budget'))
+        self.cpu.update(name='Intel Core i9 14900K', socket='LGA1700', tdp_w=125)
+        from engine import cpu_power_limit
+        self.assertEqual(cpu_power_limit(self.cpu), (253, 'intel_max_turbo_power_group_max'))
+        self.cpu['tdp_w'] = 95  # unknown Intel group: no guess
+        self.assertEqual(cpu_power_limit(self.cpu), (None, None))
+
+    def test_pc20g_psu_wattage_filter_hides_underpowered_psu(self):
+        self.cpu.update(name='AMD Ryzen 7 7800X3D', tdp_w=120)  # PPT 162W
+        self.gpu['tdp_w'] = 300
+        # 162 + 300 + 75 = 537W; x1.25 = 672W
+        self.assertEqual(self.check('psu_recommended_wattage', [self.cpu, self.gpu, self.psu]), 'pass')
+        small = dict(self.psu, part_id='small', wattage_w=550)
+        rows = recommend([self.psu, small], [self.cpu, self.gpu], 'psu')
+        self.assertEqual([r['part_id'] for r in rows], ['psu'])
+        # Without a usable CPU power figure the filter is skipped, not guessed.
+        self.cpu['tdp_w'] = None
+        self.assertNotIn('psu_recommended_wattage', [c['code'] for c in evaluate([self.cpu, self.gpu, small])['checks']])
+
+    def test_pc20h_ram_clearance_without_data_is_advisory(self):
+        self.ram['height_mm'] = 44
+        self.assertEqual(self.check('cooler_ram_clearance', [self.cooler, self.ram]), 'advisory')
+        self.cooler['ram_clearance_mm'] = 40
+        self.assertEqual(self.check('cooler_ram_clearance', [self.cooler, self.ram]), 'fail')
+        self.cooler['ram_clearance_unlimited'] = True
+        self.assertEqual(self.check('cooler_ram_clearance', [self.cooler, self.ram]), 'pass')
+
+    def test_pc20b_eps_8_plus_4_and_zero_leads(self):
+        self.board['power_connectors__cpu_power'] = ['8-pin', '4-pin']
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'unknown')
+        self.psu['connectors__eps_8_pin'] = 2
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'pass')
+        # No EPS lead at all is a definite conflict even when extra sockets are optional.
+        self.psu['connectors__eps_8_pin'] = 0
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'fail')
+        self.board['power_connectors__cpu_power'] = ['8-pin', '8-pin']
+        self.assertEqual(self.check('cpu_power_connectors', [self.board, self.psu]), 'fail')
 
 
 if __name__ == '__main__':

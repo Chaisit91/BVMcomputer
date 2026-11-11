@@ -62,7 +62,7 @@ def expected_pair(a,b):
         return result
     if pair==('gpu','case'):return {'gpu_length':bound(a.get('length_mm'),b.get('max_gpu_length_mm')),'gpu_slots':bound(a.get('total_slot_width'),b.get('expansion_slots'))}
     if pair==('psu','case'):return {'psu_length':bound(a.get('length_mm'),b.get('max_psu_length_mm')),'psu_case_form':member(a.get('form_factor'),b.get('supported_power_supply_form_factors'))}
-    if pair==('cpu_cooler','case'):return {'radiator_fit':'unknown'} if a.get('water_cooled') is True else {'cooler_height':bound(a.get('height_mm'),b.get('max_cpu_cooler_height_mm'))}
+    if pair==('cpu_cooler','case'):return {'radiator_fit':'advisory'} if a.get('water_cooled') is True else {'cooler_height':bound(a.get('height_mm'),b.get('max_cpu_cooler_height_mm'))}
     if pair==('gpu','psu'):
         counts=[a.get('power_connectors__pcie_'+f) for f in ('6_pin','8_pin','12_vhpwr','12_v_2x6')]
         result={'psu_power_budget':'unknown'}
