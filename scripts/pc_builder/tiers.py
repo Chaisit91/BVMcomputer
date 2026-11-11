@@ -6,7 +6,8 @@ the colour does not change with filters. Purposes:
   editing - CPU: Blender CPU score (multi-thread), else threads x boost clock;
             GPU: shader count x boost clock; VRAM < 8 GB drops one level.
   gaming  - CPU: boost clock x L3^0.2 x min(cores, 8)^0.25 (cache-heavy CPUs
-            gain); GPU: shader count x boost clock; VRAM < 8 GB drops one level.
+            gain), coloured by share of the best CPU (>= 75% high, >= 50% mid);
+            GPU: shader count x boost clock; VRAM < 8 GB drops one level.
   general - CPU: >= 8 threads high, >= 4 mid; GPU not coloured (iGPU is enough).
 GPUs are ranked within their vendor (NVIDIA / AMD): shader counts and render
 backends are not comparable across architectures. Intel Arc is not coloured.
@@ -17,8 +18,10 @@ from bisect import bisect_left, bisect_right
 import math
 
 LOW_CUT, HIGH_CUT = 1 / 3, 2 / 3
-# CPU and GPU percentiles this far apart mark the weaker side as a bottleneck.
-BOTTLENECK_GAP = 0.5
+# CPU gaming: spread between CPUs is small, so colour by share of the best CPU
+# instead of catalog rank (rank made a decent i5-14400F red).
+RELATIVE_HIGH, RELATIVE_MID = 0.75, 0.50
+L3_CAP_MB = 96
 MIN_GROUP = 3
 MIN_VRAM_GB = 8
 PURPOSES = ('gaming', 'editing', 'render', 'general')
@@ -55,7 +58,9 @@ def positive(*values):
 
 def cpu_gaming_raw(spec):
     boost, l3, cores = spec.get('performance_boost_clock_ghz'), spec.get('cache__l3'), spec.get('core_count')
-    return boost * l3 ** 0.2 * min(cores, 8) ** 0.25 if positive(boost, l3, cores) else None
+    # Games mostly run on one CCD; multi-CCD totals (9950X3D, Threadripper) overstate
+    # usable cache. 96 MB is the largest single-CCD L3 (32 MB + 64 MB V-Cache).
+    return boost * min(l3, L3_CAP_MB) ** 0.2 * min(cores, 8) ** 0.25 if positive(boost, l3, cores) else None
 
 
 def cpu_threads_raw(spec):
@@ -86,6 +91,10 @@ class Ranking:
         else:
             self.sorted = sorted(values.values())
         self.values, self.source, self.extra = values, source, extra or {}
+
+    def relative(self, pid):
+        """Value as a share of the best value in the group."""
+        return self.values[pid] / self.sorted[-1] if pid in self.values and self.sorted and self.sorted[-1] > 0 else None
 
     def percentile(self, pid):
         if pid not in self.values or len(self.sorted) < MIN_GROUP:
@@ -190,12 +199,17 @@ class Tiers:
         if ranked is None:
             return None
         percentile, source, workload, size = ranked
-        level, note = level_of(percentile), None
+        level, note, relative = level_of(percentile), None, None
+        if purpose == 'gaming' and part['category'] == 'cpu':
+            relative = self.spec_groups()['cpu_gaming'].relative(part['part_id'])
+            level = 'high' if relative >= RELATIVE_HIGH else 'mid' if relative >= RELATIVE_MID else 'low'
         vram = spec.get('vram_gb')
         if part['category'] == 'gpu' and purpose in ('gaming', 'editing') and positive(vram) and vram < MIN_VRAM_GB and level != 'low':
             level, note = LEVELS[LEVELS.index(level) - 1], f'VRAM {vram} GB < {MIN_VRAM_GB} GB'
         result = dict(level=level, percentile=round(percentile, 3), purpose=purpose, group=group_key(part), group_size=size,
                       source=source, basis=BASIS[purpose])
+        if relative is not None:
+            result['relative_to_best'] = round(relative, 3)
         if workload:
             result['workload'] = dict(workload_id=workload['workload_id'], backend=workload['backend'],
                                       scene=workload['scene'], os=workload['os'])
@@ -204,15 +218,16 @@ class Tiers:
         return result
 
     def build(self, parts, purpose='render'):
-        """Tiers of the selected CPU/GPU and a bottleneck flag when they are far apart."""
+        """Tiers of the selected CPU/GPU; bottleneck when one is high and the other low."""
         cpu = next((p for p in parts if p['category'] == 'cpu'), None)
         gpu = next((p for p in parts if p['category'] == 'gpu'), None)
         tiers = {c: self.tier(p, purpose) for c, p in (('cpu', cpu), ('gpu', gpu)) if p}
         bottleneck = None
         if purpose != 'general' and tiers.get('cpu') and tiers.get('gpu'):
-            gap = tiers['cpu']['percentile'] - tiers['gpu']['percentile']
-            if abs(gap) >= BOTTLENECK_GAP:
-                weak = 'cpu' if gap < 0 else 'gpu'
+            # Compare the colours the customer sees: high vs low is a mismatch.
+            levels = {c: LEVELS.index(tiers[c]['level']) for c in ('cpu', 'gpu')}
+            if abs(levels['cpu'] - levels['gpu']) == 2:
+                weak = 'cpu' if levels['cpu'] < levels['gpu'] else 'gpu'
                 bottleneck = dict(category=weak, part_id=(cpu if weak == 'cpu' else gpu)['part_id'],
-                                  gap=round(abs(gap), 3), threshold=BOTTLENECK_GAP)
+                                  levels={c: tiers[c]['level'] for c in ('cpu', 'gpu')})
         return dict(purpose=purpose, tiers=tiers, bottleneck=bottleneck, basis=BASIS[purpose])

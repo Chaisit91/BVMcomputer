@@ -256,7 +256,7 @@ function perfChip(tier,bottleneck,partId){
     return node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+' ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า '+other+' มาก','perf perf-low');}
   if(!tier)return null;
   const chip=node('span',perfNames[tier.level],'perf perf-'+tier.level);
-  const rank=tier.percentile==null?'':`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่น · `;
+  const rank=tier.relative_to_best!=null?`${Math.round(tier.relative_to_best*100)}% ของตัวที่แรงที่สุด · `:tier.percentile==null?'':`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่น · `;
   const src=tier.source==='spec'?'ประมาณจากสเปก':tier.source==='measured'?'วัดจริง':'ML ประมาณ';
   chip.title=`${purposeNames[tier.purpose]||''}: ${rank}${src}${tier.adjustment?' · ลดระดับ: '+tier.adjustment:''}`;
   return chip;
@@ -265,7 +265,7 @@ function renderPerformance(perf){
   if(!perf||!Object.keys(perf.tiers||{}).length)return null;
   const box=node('div',undefined,'perf-summary');box.append(node('h4','ประสิทธิภาพสำหรับ'+(purposeNames[perf.purpose]||'')));
   for(const [cat,t] of Object.entries(perf.tiers)){const line=node('p');line.append(node('span',labels[cat]+': '));const chip=perfChip(t,perf.bottleneck?.category===cat?perf.bottleneck:null)||node('span','ยังไม่มีคะแนน','hint');line.append(chip);box.append(line);}
-  if(perf.bottleneck)box.append(node('p',`${labels[perf.bottleneck.category]} อ่อนกว่าอีกฝั่งมาก (ระดับห่างกัน ${Math.round(perf.bottleneck.gap*100)}%) อาจเป็นคอขวด ควรเลือกให้ใกล้เคียงกัน`,'hint'));
+  if(perf.bottleneck)box.append(node('p',`${labels[perf.bottleneck.category]} อยู่ระดับต่ำ ขณะที่อีกฝั่งอยู่ระดับสูง อาจเป็นคอขวด ควรเลือกให้ระดับใกล้เคียงกัน`,'hint'));
   box.append(node('small','สีเทียบกับทุกรุ่นในหมวดเดียวกัน · การ์ด NVIDIA และ AMD เทียบแยกกัน · '+(purposeBasis[perf.purpose]||'')));
   return box;
 }

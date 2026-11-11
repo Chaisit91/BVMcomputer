@@ -103,6 +103,20 @@ class TierTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tiers.tier(cpus[0], 'mining')
 
+    def test_cpu_gaming_colour_is_share_of_best_with_single_ccd_cache_cap(self):
+        cpus = [dict(part_id=n, category='cpu', name=n) for n in ('x3d', 'tr', 'i5', 'i3')]
+        specs = {'x3d': dict(performance_boost_clock_ghz=5.2, cache__l3=96, core_count=8),
+                 'tr': dict(performance_boost_clock_ghz=5.2, cache__l3=256, core_count=32),   # multi-CCD total
+                 'i5': dict(performance_boost_clock_ghz=4.7, cache__l3=20, core_count=10),
+                 'i3': dict(performance_boost_clock_ghz=3.0, cache__l3=8, core_count=4)}
+        tiers = Tiers(FakeScorer(), cpus, specs)
+        t = {c['part_id']: tiers.tier(c, 'gaming') for c in cpus}
+        # 256 MB total is capped to one CCD's 96 MB, so it does not beat the X3D part.
+        self.assertEqual(t['tr']['relative_to_best'], t['x3d']['relative_to_best'])
+        # A mid-range i5 (~60% of best) is yellow even though it ranks low in the catalog.
+        self.assertEqual(t['i5']['level'], 'mid')
+        self.assertEqual(t['i3']['level'], 'low')
+
 
 if __name__ == '__main__':
     unittest.main()
