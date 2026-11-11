@@ -1,26 +1,50 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BVM · จัดสเปกคอมพิวเตอร์</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><header><a href="/" class="brand">BVM<span> COMPUTER / BUILDER</span></a><span id="health">กำลังเชื่อมต่อ…</span></header>
-<main><section class="intro"><div><p class="eyebrow">PC BUILDER / ทดลองจัดสเปก</p><h1>คอมชุดที่ใช่ เริ่มจากชิ้นที่คุณเลือก</h1><p>เลือกหมวดทางซ้าย กด + เพิ่มอุปกรณ์ แล้วดูความเข้ากันได้ของชุดคุณ</p></div><button class="result-link" id="jump-result">ดูผลตรวจชุดของคุณ ↗</button></section>
-<div class="workspace"><aside class="sidebar"><section class="panel category-panel"><div class="section-title"><h2>อุปกรณ์ของคุณ</h2><span id="selection-count">0 ชิ้น</span></div><div class="total-row"><span>ยอดรวม</span><strong id="build-total">ยังไม่มีราคาจริง</strong></div><nav id="category-nav" aria-label="เลือกหมวดอุปกรณ์"></nav><button id="sidebar-result" class="primary">ดูผลตรวจชุดนี้</button></section>
-<section class="panel build-panel"><div class="section-title"><h2>ชุดที่เลือก</h2><button id="clear" class="quiet">ล้างชุด</button></div><p id="build-progress" class="hint"></p><div id="build-status" aria-live="polite"></div><div id="selected"></div><div id="next-category"></div>
-<div class="settings"><label for="purpose">ใช้งานหลัก (ใช้ให้สีประสิทธิภาพ)</label><select id="purpose"><option value="gaming">เล่นเกม</option><option value="editing">ตัดต่อวิดีโอ</option><option value="render">เรนเดอร์ 3D</option><option value="general">ใช้งานทั่วไป</option></select><details><summary>ตั้งค่า BIOS / งบประมาณ</summary><label for="budget">งบประมาณ (บาท)</label><input id="budget" type="number" min="1" placeholder="เช่น 30000"><label for="bios">BIOS ที่ติดตั้งจริงบนเมนบอร์ด</label><input id="bios" placeholder="เว้นว่างถ้ายังไม่ทราบ"></details><button id="evaluate" class="primary">ดูผลตรวจทั้งหมด</button></div></section></aside>
-<div class="catalog-column"><div id="error" role="alert" hidden></div><p id="activity" role="status" aria-live="polite"></p>
-<section id="shop"><div class="catalog-heading"><div><p class="eyebrow">เลือกชิ้นส่วน / BUILD YOUR PC</p><h2 id="catalog-heading">ซีพียู</h2></div><span id="count"></span></div><select id="category" hidden aria-label="หมวดปัจจุบัน"></select>
-<div id="breadcrumbs" class="breadcrumbs" aria-label="ขั้นตอนเลือกสินค้า"></div>
-<div id="browse-categories" hidden><h3>เลือกหมวดอุปกรณ์</h3><div id="category-grid" class="browse-grid"></div></div>
-<div id="browse-brands" class="panel" hidden><div class="section-title"><h3 id="brand-heading">เลือกแบรนด์</h3><button id="back-categories">หมวดทั้งหมด</button></div><label for="brand-search">ค้นหาแบรนด์</label><input id="brand-search" type="search" placeholder="ค้นหาแบรนด์…" maxlength="100"><div id="brand-grid" class="browse-grid"></div></div>
-<div id="browse-models" hidden><div class="filter-panel"><div class="section-title"><h3 id="model-heading">สินค้าทั้งหมด</h3><button id="back-brands" class="quiet">ดูแบรนด์ทั้งหมด</button></div>
-<div class="model-toolbar"><form id="search-form"><label class="sr-only" for="search">ค้นหาชื่อสินค้า</label><div class="search"><input id="search" type="search" placeholder="ค้นหาชื่อสินค้า…" maxlength="200"><button aria-label="ค้นหาสินค้า">ค้นหา</button></div></form><label class="sort-control" for="sort"><span class="sr-only">เรียงสินค้า</span><select id="sort"><option value="default">รายการเริ่มต้น</option><option value="name_asc">ชื่อ A–Z</option><option value="name_desc">ชื่อ Z–A</option><option value="price_asc">ราคาต่ำ → สูง</option><option value="price_desc">ราคาสูง → ต่ำ</option></select></label></div>
-<div class="filter-row"><label class="filter-pill" for="brand-select">แบรนด์ <select id="brand-select"></select></label><div class="spec-filters" id="spec-filters"></div><button id="reset-filters" class="quiet">ล้างตัวกรอง</button></div>
-<div class="catalog-modes"><button id="recommend">กรองตามชุดที่เลือก · อัตโนมัติ</button><button id="catalog">ดูทั้งหมดรวมที่ขัดแย้ง (ทดสอบ)</button></div>
-<details class="advanced"><summary>คะแนนเรนเดอร์และตัวกรองเพิ่มเติม</summary><label for="workload">คะแนนสำหรับจัดอันดับ</label><select id="workload"></select><label class="inline"><input type="checkbox" id="strict"> แสดงเฉพาะตัวที่ข้อมูลสเปกครบ (ไม่มีหมายเหตุข้อมูลขาด)</label><label class="inline"><input type="checkbox" id="stock"> เฉพาะสินค้าที่มีสต็อกจริง</label></details></div>
-<p id="listing-description" class="hint" aria-live="polite"></p><div id="parts" class="product-grid"></div><nav class="pagination"><button id="previous">← ก่อนหน้า</button><label class="page-picker">หน้า <select id="page-select" aria-label="เลือกหน้ารายการสินค้า"></select></label><button id="next">ถัดไป →</button></nav><p id="page" class="hint"></p></div></section>
-<section id="result" class="panel result-panel" aria-live="polite"><div class="section-title"><h2>ผลตรวจชุดของคุณ</h2><span id="result-count"></span></div><div id="summary"></div><div id="checks"></div><details><summary>รายละเอียด API และหลักฐาน</summary><pre id="raw"></pre></details></section>
-<details class="test-tools"><summary>ชุดตัวอย่างและหลักฐานการทดสอบ</summary><p id="catalog-scope" class="hint" role="status"></p>
-<details class="validation-panel"><summary>ผลตรวจสินค้าชุดหลักครบทุกตัว</summary><button id="main-audit" class="primary">ดูผลตรวจชุดหลักล่าสุด</button><div id="main-audit-results" aria-live="polite"></div></details>
-<details class="quick-start"><summary>ลองผลตรวจจากชุดตัวอย่าง</summary><p>กดตัวอย่างแล้วดูผลตรวจได้ทันที</p><div id="examples"></div><p id="example-note" role="status"></p></details>
-<details class="validation-panel"><summary>สินค้าที่เหลือประเมินอะไรได้บ้าง?</summary><button id="coverage" class="primary">ดูผลตรวจรายสินค้า</button><div id="coverage-results"></div></details>
-<details class="validation-panel"><summary>ระบบตรวจถูกแค่ไหน?</summary><button id="validation" class="primary">ดูผลประเมินล่าสุด</button><div id="validation-results" aria-live="polite"></div></details></details></div></div>
-<div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><div><button id="undo">เลิกทำ</button><button id="notice-result">ดูผลตรวจ</button><button id="dismiss-notice" aria-label="ปิดข้อความ">×</button></div></div>
-<footer>ต้นแบบสำหรับทดสอบ · ใช้สเปกที่มีหลักฐาน · ผลผ่านเฉพาะกฎที่ตรวจได้ ยังไม่รับรองการประกอบจริงทั้งเครื่อง · คะแนนเกม: <a href="https://bottleneckpc.com" target="_blank" rel="noopener">Data from BottleneckPC</a> (CC BY 4.0) และ ML ประมาณจากสเปก</footer></main></body></html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BVM Computer · จัดสเปกคอม</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="topbar"><a href="/" class="brand">BVM<span>COMPUTER</span></a><nav class="topbar-links"><button id="jump-result" class="link-button">สรุปชุดของฉัน</button></nav></header>
+<main>
+<section class="hero">
+  <div><h1>จัดสเปกคอมของคุณ</h1><p>เลือกการใช้งาน แล้วเลือกอุปกรณ์ทีละชิ้น ระบบจะซ่อนชิ้นที่ใช้ร่วมกันไม่ได้ให้อัตโนมัติ</p></div>
+  <div class="purpose-picker" role="radiogroup" aria-label="ใช้คอมทำอะไร" id="purpose-buttons"></div>
+  <select id="purpose" hidden aria-hidden="true"><option value="gaming">เล่นเกม</option><option value="editing">ตัดต่อวิดีโอ</option><option value="render">เรนเดอร์ 3D</option><option value="general">ใช้งานทั่วไป</option></select>
+</section>
+<div class="workspace">
+<aside class="sidebar">
+  <section class="panel build-panel">
+    <div class="panel-head"><h2>ชุดของคุณ</h2><button id="clear" class="link-button">ล้างชุด</button></div>
+    <div id="build-status" aria-live="polite"></div>
+    <div id="selected" class="slots"></div>
+    <div class="budget-row" id="budget-row"><label for="budget">งบประมาณ (บาท)</label><input id="budget" type="number" min="1" inputmode="numeric" placeholder="เช่น 30000"></div>
+    <div class="total-row" id="total-row"><span>ราคารวม</span><strong id="build-total">–</strong></div>
+    <button id="sidebar-result" class="primary">ดูสรุปชุด</button>
+  </section>
+</aside>
+<div class="catalog-column">
+  <div id="error" class="error" role="alert" hidden></div>
+  <section id="shop">
+    <nav id="category-nav" class="category-tabs" aria-label="หมวดอุปกรณ์"></nav>
+    <select id="category" hidden aria-hidden="true"></select>
+    <div class="toolbar">
+      <form id="search-form" class="search"><label class="sr-only" for="search">ค้นหาสินค้า</label><input id="search" type="search" placeholder="ค้นหารุ่น เช่น 14400F, RTX 5070" maxlength="200"><button aria-label="ค้นหา">ค้นหา</button></form>
+      <label class="select-pill" for="brand-select"><span>แบรนด์</span><select id="brand-select"></select></label>
+      <div id="spec-filters" class="spec-filters"></div>
+      <label class="select-pill" for="sort"><span>เรียง</span><select id="sort"><option value="default">แนะนำ</option><option value="name_asc">ชื่อ A–Z</option><option value="name_desc">ชื่อ Z–A</option><option value="price_asc">ราคาต่ำ → สูง</option><option value="price_desc">ราคาสูง → ต่ำ</option></select></label>
+      <label class="inline" id="stock-filter" hidden><input type="checkbox" id="stock"> มีของ</label>
+      <button id="reset-filters" class="link-button">ล้างตัวกรอง</button>
+    </div>
+    <div class="list-head"><p id="listing-description" aria-live="polite"></p><span id="count"></span></div>
+    <p id="activity" class="activity" role="status" aria-live="polite"></p>
+    <div id="parts" class="product-grid"></div>
+    <nav class="pagination"><button id="previous">← ก่อนหน้า</button><label class="page-picker">หน้า <select id="page-select" aria-label="เลือกหน้า"></select></label><button id="next">ถัดไป →</button></nav>
+  </section>
+  <section id="result" class="panel result-panel" aria-live="polite" hidden>
+    <div class="panel-head"><h2>สรุปชุดของคุณ</h2><span id="result-count"></span></div>
+    <div id="summary"></div>
+    <div id="checks"></div>
+  </section>
+</div>
+</div>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><div><button id="undo">เลิกทำ</button><button id="notice-result">ดูสรุป</button><button id="dismiss-notice" aria-label="ปิด">×</button></div></div>
+</main>
+<footer>ผลตรวจความเข้ากันได้อ้างอิงจากสเปกในฐานข้อมูล ควรตรวจกับคู่มือผู้ผลิตอีกครั้งก่อนประกอบ · คะแนนเกม: <a href="https://bottleneckpc.com" target="_blank" rel="noopener">Data from BottleneckPC</a> (CC BY 4.0) และ ML ประมาณจากสเปก</footer>
+</body></html>
