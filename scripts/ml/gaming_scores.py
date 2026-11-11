@@ -114,7 +114,8 @@ def frame(rows, category):
 
 
 def model():
-    return CatBoostRegressor(iterations=600, depth=4, learning_rate=0.05, loss_function='MAE', random_seed=SEED, verbose=False)
+    return CatBoostRegressor(iterations=600, depth=4, learning_rate=0.05, loss_function='MAE', random_seed=SEED, verbose=False,
+                             allow_writing_files=False)
 
 
 def train(category, labelled):
