@@ -253,7 +253,7 @@ const purposeBasis={gaming:'ประมาณจากสเปก: การ�
 function perfChip(tier,bottleneck,partId){
   if(bottleneck){const other=bottleneck.category==='cpu'?'การ์ดจอ':'CPU';
     // partId given = product card: say whether this part is the weak side or would be held back.
-    return node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+'ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า'+other+'มาก','perf perf-low');}
+    return node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+' ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า '+other+' มาก','perf perf-low');}
   if(!tier)return null;
   const chip=node('span',perfNames[tier.level],'perf perf-'+tier.level);
   const rank=tier.percentile==null?'':`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่น · `;
@@ -274,7 +274,7 @@ function renderEvaluation(data) {
   const s=data.selection, b=data.budget, box=node('div',undefined,'summary');
   $('build-total').textContent=!offersAvailable?'ยังไม่มีราคาจริง':b.missing_price_part_ids.length?'รอราคาครบทุกรายการ':'฿'+b.known_total_thb.toLocaleString('th-TH');
   const displayChecks=groupChecks(s.assessment?.applicable_checks||s.checks),counts={pass:0,fail:0,unknown:0,advisory:0}; for(const c of displayChecks) counts[c.status]++;
-  $('build-status').replaceChildren();if(selected.length){$('build-status').append(badge(s.status),node('p',`${counts.fail} จุดที่ต้องแก้ · ${counts.unknown+counts.advisory} หมายเหตุ`,'hint'));}
+  $('build-status').replaceChildren();if(selected.length){$('build-status').append(badge(s.status==='unknown'&&!(counts.unknown+counts.advisory)?'pass':s.status),node('p',`${counts.fail} จุดที่ต้องแก้ · ${counts.unknown+counts.advisory} หมายเหตุ`,'hint'));}
   $('result-count').textContent=selected.length+' ชิ้นที่เลือก';
   const headline=!selected.length?'เริ่มด้วยปุ่มตัวอย่างด้านบน':s.status==='fail'?'พบข้อขัดแย้งที่ต้องตรวจสอบก่อนจัดชุด':s.missing_categories.length?'ชิ้นที่เลือกเข้ากันได้ เลือกหมวดที่เหลือต่อได้เลย':s.status==='unknown'?'เข้ากันได้ตามข้อมูลที่มี มีหมายเหตุบางข้อให้ตรวจ':'เข้ากันได้ทั้งชุด';
   box.append(node('h3',headline,'result-headline '+(selected.length?s.status:'')));
@@ -355,7 +355,7 @@ async function load() {
     add.setAttribute('aria-label',(isSelected?'อยู่ในชุดแล้ว: ':'เพิ่มลงในชุด: ')+p.name);add.title=isSelected?'อยู่ในชุดแล้ว':'เพิ่มลงในชุด';if(isSelected)add.dataset.selected='true';
     add.onclick=()=>task(()=>choose(p));bottom.append(node('span',p.offer?'฿'+p.offer.price_thb.toLocaleString('th-TH'):'ยังไม่มีราคาจริง','price'+(p.offer?'':' missing')),add);row.append(bottom);
     if(p.evaluable_rules?.length){const details=node('details');details.append(node('summary','ตรวจอะไรได้บ้าง'),node('p',p.evaluable_rules.map(code=>topicNames[code]||code).join(' · ')));if(p.pending_rules?.length)details.append(node('p','ยังยืนยันไม่ได้: '+p.pending_rules.map(code=>topicNames[code]||code).join(' · ')));row.append(details);}
-    if(p.score_detail) {const d=p.score_detail; row.append(node('small',d.score==null?'ไม่มีคะแนนที่เทียบได้':`${d.source==='measured'?'วัดจริง':'ML ทำนาย'}: ${d.score.toFixed(2)} ${d.unit}`));}
+    if(p.score_detail&&p.score_detail.score!=null) {const d=p.score_detail; row.append(node('small',d.score==null?'ไม่มีคะแนนที่เทียบได้':`${d.source==='measured'?'วัดจริง':'ML ทำนาย'}: ${d.score.toFixed(2)} ${d.unit}`));}
     if(p.checks?.length) {const details=node('details'), summary=node('summary','ดูผลตรวจเมื่อนำตัวนี้ใส่ในชุด'); details.append(summary);const names=new Map([...selected,p].map(item=>[item.part_id,item.name]));for(const c of groupChecks(p.checks))details.append(checkCard(c,names));row.append(details);}
     $('parts').append(row);
   }

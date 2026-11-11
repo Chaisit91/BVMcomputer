@@ -7,3 +7,4 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .perf{display:inline-block;margin:6px 0 0 6px;padding:3px 9px;font-size:10px;font-weight:700;border-radius:20px}.perf-high{background:#e3f6ea;color:#1f7a47}.perf-mid{background:#fff4d6;color:#8a6410}.perf-low{background:#ffe6ea;color:#b4213f}.perf-summary{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.perf-summary h4{margin:0 0 6px;font-size:13px}.perf-summary p{margin:4px 0;font-size:13px}
+.part>.badge,.part>.perf{align-self:flex-start;margin-left:0}

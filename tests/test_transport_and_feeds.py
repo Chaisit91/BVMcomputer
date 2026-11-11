@@ -67,6 +67,11 @@ class HTTPContractTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(cpu['part_id'], [p['part_id'] for p in result['parts']])
         self.assertEqual(self.call('GET', '/v1/parts?category=cpu&q=' + 'a' * 201)[0], 400)
+        # The web app always sends purpose for performance colours.
+        status, result = self.call('GET', '/v1/parts?category=cpu&purpose=general')
+        self.assertEqual(status, 200)
+        self.assertIn('performance_tier', result['parts'][0])
+        self.assertEqual(self.call('GET', '/v1/parts?category=cpu&purpose=mining')[0], 400)
         self.assertEqual(self.call('GET', '/../README.md')[0], 404)
 
     def test_brand_browsing_routes(self):
