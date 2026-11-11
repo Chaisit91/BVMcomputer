@@ -11,6 +11,7 @@ from relation_tables import assemble, apply_support
 from catalog_years import load_main
 from assessment import assess
 from evaluation_scope import assess_selection
+from tiers import Tiers
 from presentation import FIELDS, specs, validate as validate_presentation, matches as matches_spec, ordered
 
 
@@ -51,6 +52,7 @@ class BuilderService:
         if self.catalog_assessment and self.catalog_assessment['evaluable_count'] != len(self.catalog):
             raise ValueError('Active catalog contains products with no useful core evaluation')
         self.scorer = Scorer(root, model_dir, self.tables['benchmark_results'])
+        self.tiers = Tiers(self.scorer, self.catalog)
         self.score_cache = {}
         self.offers = {}
         offers_path = offers_path or root / '05_manual_data/prices_stock.csv'
@@ -148,6 +150,7 @@ class BuilderService:
         return dict(total=len(rows), offset=offset, parts=[dict(part_id=p['part_id'], name=p['name'], category=category, brand=p.get('manufacturer'),
                                                                evaluable_rules=assessments.get(p['part_id'],{}).get('evaluated_rules',[]),
                                                                specs=specs(p),
+                                                               performance_tier=self.tiers.tier(p),
                                                                review_status=p.get('review_status','source_catalog'),
                                                                release_year=p.get('metadata__release_year'),
                                                                pending_rules=sorted({r['code'] for r in assessments.get(p['part_id'],{}).get('issues',[])}),
@@ -182,7 +185,8 @@ class BuilderService:
         budget = payload.get('budget_thb')
         if budget is not None and (not number(budget) or budget <= 0):
             raise ValueError('budget_thb must be a positive finite number')
-        response = dict(api_version='v1', selection=assess_selection(selected, bios, options), budget=self.budget(selected, budget))
+        response = dict(api_version='v1', selection=assess_selection(selected, bios, options), budget=self.budget(selected, budget),
+                        performance=self.tiers.build(selected))
         if action == 'evaluate':
             return response
         category = payload.get('category')
@@ -230,6 +234,11 @@ class BuilderService:
             row['release_year']=part.get('metadata__release_year')
             row['score_detail'] = scores.get(row['part_id'], dict(score=None, source='unscored', reason='No comparable measurement or in-domain prediction'))
             row['performance_score'] = row['score_detail']['score']
+            row['performance_tier'] = self.tiers.tier(part)
+            if category in ('cpu', 'gpu'):
+                # Mismatch either way is "not recommended": a weak candidate is the
+                # bottleneck, a much stronger one would be held back by the selection.
+                row['bottleneck'] = self.tiers.build(base + [part])['bottleneck']
             row['offer'] = self.offers.get(row['part_id'])
             row['budget'] = self.budget(base + [self.index[row['part_id']]], budget)
             if budget is not None and row['budget']['status'] == 'over_budget':

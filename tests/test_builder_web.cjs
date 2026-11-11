@@ -60,6 +60,10 @@ async function route(hash){context.location.hash=hash;listeners.hashchange();awa
   assert(state('checkTitle({code:"psu_length",status:"unknown"})').includes('ยังตรวจยืนยันไม่ได้'));
   assert(state('checkTitle({code:"gpu_clearance",status:"advisory"})').includes('ตรวจตอนประกอบ'),'advisory is not shown as a pass');
   assert(state('checkTitle({code:"psu_power_budget",status:"pass",basis:"estimate"})').includes('ประมาณการ'),'estimated pass is labelled');
+  const tier={level:'high',percentile:0.9,group_size:10,source:'measured',workload:{backend:'OPTIX'}};
+  assert.equal(state('perfChip('+JSON.stringify(tier)+',null).textContent'),'ประสิทธิภาพสูง','performance tier is shown');
+  assert(state('perfChip('+JSON.stringify(tier)+',{category:"cpu"}).textContent').includes('คอขวด'),'bottleneck overrides tier colour');
+  assert.equal(state('perfChip(null,null)'),null,'unscored parts get no colour');
   assert.equal(state('groupChecks('+JSON.stringify([coolerCheck,{...boardCheck,status:'unknown'}])+').length'),2,'different verdicts must not be merged');
   await route('#/brands/cpu');assert.equal(elements.get('browse-models').hidden,true);assert.equal(elements.get('brand-grid').children.length,3);
   await route('#/models/cpu?brand=amd&page=1');assert.equal(elements.get('parts').children.length,12);assert.equal(state('brand'),'amd');

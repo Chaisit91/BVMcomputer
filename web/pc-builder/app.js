@@ -245,6 +245,25 @@ function renderSelected() {
   if(next){const button=node('button','เลือก '+labels[next]+' ต่อ →','primary');button.onclick=()=>openCategory(next);$('next-category').append(button);}
   renderCategoryNav();
 }
+// Performance colour: green/yellow/red rank within a comparable Blender group; red also marks a bottleneck.
+const perfNames={high:'ประสิทธิภาพสูง',mid:'ประสิทธิภาพพอใช้',low:'ประสิทธิภาพต่ำ'};
+function perfChip(tier,bottleneck,partId){
+  if(bottleneck){const other=bottleneck.category==='cpu'?'การ์ดจอ':'CPU';
+    // partId given = product card: say whether this part is the weak side or would be held back.
+    return node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+'ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า'+other+'มาก','perf perf-low');}
+  if(!tier)return null;
+  const chip=node('span',perfNames[tier.level],'perf perf-'+tier.level);
+  chip.title=`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่นในกลุ่ม ${tier.workload.backend} · คะแนนเรนเดอร์ Blender (${tier.source==='measured'?'วัดจริง':'ML ประมาณ'}) ไม่ใช่ FPS เกม`;
+  return chip;
+}
+function renderPerformance(perf){
+  if(!perf||!Object.keys(perf.tiers||{}).length)return null;
+  const box=node('div',undefined,'perf-summary');box.append(node('h4','ประสิทธิภาพ (คะแนนเรนเดอร์ Blender)'));
+  for(const [cat,t] of Object.entries(perf.tiers)){const line=node('p');line.append(node('span',labels[cat]+': '));const chip=perfChip(t,perf.bottleneck?.category===cat?perf.bottleneck:null)||node('span','ยังไม่มีคะแนน','hint');line.append(chip);box.append(line);}
+  if(perf.bottleneck)box.append(node('p',`${labels[perf.bottleneck.category]} อ่อนกว่าอีกฝั่งมาก (ระดับห่างกัน ${Math.round(perf.bottleneck.gap*100)}%) อาจเป็นคอขวด ควรเลือกให้ใกล้เคียงกัน`,'hint'));
+  box.append(node('small','สีเทียบในหมวดเดียวกัน · การ์ด NVIDIA และ AMD เทียบแยกกันเพราะวัดคนละ backend · เป็นงานเรนเดอร์ ไม่ใช่ FPS เกม'));
+  return box;
+}
 function renderEvaluation(data) {
   $('result').hidden=selected.length===0;
   const s=data.selection, b=data.budget, box=node('div',undefined,'summary');
@@ -265,6 +284,7 @@ function renderEvaluation(data) {
     box.append(node('p',b.missing_price_part_ids.length?'งบประมาณ: ยังประเมินไม่ได้ เพราะไม่มีราคาครบทุกรายการ':'ราคารวมเฉพาะที่ทราบ: ฿'+b.known_total_thb.toLocaleString('th-TH')));
     box.append(node('small',b.status==='over_budget'?'เกินงบที่กำหนด':b.status==='within_selected_budget'?'รายการที่เลือกอยู่ในงบ ยังไม่รวมหมวดที่ขาด':b.missing_price_part_ids.length?'ขาดราคา '+b.missing_price_part_ids.length+' รายการ — ยังยืนยันงบไม่ได้':'กรอกงบเพื่อเปรียบเทียบราคา'));
   }
+  const perfBox=renderPerformance(data.performance);if(perfBox)box.append(perfBox);
   $('summary').replaceChildren(box); $('checks').replaceChildren();
   const names=new Map(selected.map(p=>[p.part_id,p.name]));
   const severity={fail:0,unknown:1,advisory:2,pass:3};
@@ -323,6 +343,7 @@ async function load() {
     if(p.release_year)row.append(node('small','ปีเปิดตัวตาม catalog: '+p.release_year));
     // Listed candidates already passed the compatibility filter; colour is left for performance tiers.
     if(p.status)row.append(node('span',p.status==='fail'?statuses.fail:'เข้ากันได้','badge compat '+(p.status==='fail'?'fail':'ok')));
+    const chip=perfChip(p.performance_tier,p.bottleneck,p.part_id);if(chip)row.append(chip);
     const facts=node('dl',undefined,'product-specs');
     for(const spec of (p.specs||[]).slice(0,3)){const pair=node('div',undefined,'spec-row');pair.append(node('dt',spec.label),node('dd',valueText(spec.value)));facts.append(pair);}row.append(facts);
     const bottom=node('div',undefined,'card-bottom'),isSelected=selected.some(x=>x.part_id===p.part_id),add=node('button',isSelected?'✓':'+','add-part');
