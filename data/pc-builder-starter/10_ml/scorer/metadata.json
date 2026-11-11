@@ -406,11 +406,11 @@
     "rows": 165
   },
   "dataset_sha256": "0fc1a1cebb89b3997fcb0142c930ab4900fda9987cafa1eff647809d59fbfe2f",
-  "model_sha256": "a134068f20b00ad641b393e9ab85d494b959571a3c1966acdc51c37c0044edee",
+  "model_sha256": "644dc61478f6f0ff51a1ca68b6736b55e8564b67bef37b755255b7cf1175d30a",
   "catalog_feature_compatibility": "All original measured hardware feature values match current catalog; optional schema extension only",
   "feature_catalog_sha256": "515408faca8ab53e0f9aed5325795c3149d7d4af63632a2ff83c2df76772b861",
   "catalog_sha256": {
-    "cpu": "83f7f96f48f7b14a0c3fd43fefd0f82be94f32cd96b7846d57bec7ab9675d1ab",
+    "cpu": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
     "gpu": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74"
   },
   "rejected_catalog_models": 29,

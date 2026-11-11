@@ -31,14 +31,14 @@
 
 | กฎ | จำนวนชุดตัวอย่างที่ติด | จำนวนชิ้นส่วนไม่ซ้ำที่ถูกอ้างในข้อค้าง |
 |---|---:|---:|
-| cooling_capacity | 2840 | 541 |
+| cooler_ram_clearance | 2840 | 887 |
 | cpu_support_bios | 2840 | 812 |
 | psu_power_budget | 2840 | 2840 |
-| cooler_ram_clearance | 2840 | 887 |
+| cooling_capacity | 2840 | 541 |
 | m2_key_shared_resources | 2833 | 702 |
 | radiator_fit | 2739 | 303 |
-| gpu_slot_resources | 2178 | 1610 |
 | gpu_clearance | 2178 | 998 |
+| gpu_slot_resources | 2178 | 1610 |
 | ram_module_format | 1234 | 1130 |
 | psu_length | 1203 | 11 |
 | gpu_12v_2x6 | 465 | 238 |
