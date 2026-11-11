@@ -11,7 +11,7 @@ from relation_tables import assemble, apply_support
 from catalog_years import load_main
 from assessment import assess
 from evaluation_scope import assess_selection
-from tiers import Tiers
+from tiers import Tiers, PURPOSES
 from presentation import FIELDS, specs, validate as validate_presentation, matches as matches_spec, ordered
 
 
@@ -52,7 +52,8 @@ class BuilderService:
         if self.catalog_assessment and self.catalog_assessment['evaluable_count'] != len(self.catalog):
             raise ValueError('Active catalog contains products with no useful core evaluation')
         self.scorer = Scorer(root, model_dir, self.tables['benchmark_results'])
-        self.tiers = Tiers(self.scorer, self.catalog)
+        # Performance specs are dropped from the runtime catalog; read them from the cleaned source.
+        self.tiers = Tiers(self.scorer, self.catalog, {p['part_id']: p for p in source_catalog})
         self.score_cache = {}
         self.offers = {}
         offers_path = offers_path or root / '05_manual_data/prices_stock.csv'
@@ -135,7 +136,9 @@ class BuilderService:
             if len(values)>1:filters.append(dict(key=key,label=label,values=sorted(values)))
         return dict(filters=filters)
 
-    def parts(self, category, offset=0, limit=20, q='', brand=None, filter_key=None, filter_value=None, sort='default'):
+    def parts(self, category, offset=0, limit=20, q='', brand=None, filter_key=None, filter_value=None, sort='default', purpose='gaming'):
+        if purpose not in PURPOSES:
+            raise ValueError('purpose must be one of ' + ', '.join(PURPOSES))
         if not isinstance(category, str) or category not in CATEGORIES or type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError('Invalid category, offset or limit (1..100)')
         if not isinstance(q, str) or len(q) > 200:
@@ -150,7 +153,7 @@ class BuilderService:
         return dict(total=len(rows), offset=offset, parts=[dict(part_id=p['part_id'], name=p['name'], category=category, brand=p.get('manufacturer'),
                                                                evaluable_rules=assessments.get(p['part_id'],{}).get('evaluated_rules',[]),
                                                                specs=specs(p),
-                                                               performance_tier=self.tiers.tier(p),
+                                                               performance_tier=self.tiers.tier(p, purpose),
                                                                review_status=p.get('review_status','source_catalog'),
                                                                release_year=p.get('metadata__release_year'),
                                                                pending_rules=sorted({r['code'] for r in assessments.get(p['part_id'],{}).get('issues',[])}),
@@ -159,7 +162,7 @@ class BuilderService:
     def request(self, action, payload):
         if action not in ('evaluate', 'recommend') or not isinstance(payload, dict):
             raise ValueError('Expected JSON object and evaluate/recommend action')
-        allowed = {'selected_ids', 'installed_bios', 'budget_thb', 'build_options'}
+        allowed = {'selected_ids', 'installed_bios', 'budget_thb', 'build_options', 'purpose'}
         if action == 'recommend':
             allowed |= {'category', 'workload_id', 'include_unknown', 'replace_part_id', 'limit', 'offset', 'in_stock_only', 'brand', 'q','filter_key','filter_value','sort'}
         if set(payload) - allowed:
@@ -185,8 +188,11 @@ class BuilderService:
         budget = payload.get('budget_thb')
         if budget is not None and (not number(budget) or budget <= 0):
             raise ValueError('budget_thb must be a positive finite number')
+        purpose = payload.get('purpose', 'gaming')
+        if purpose not in PURPOSES:
+            raise ValueError('purpose must be one of ' + ', '.join(PURPOSES))
         response = dict(api_version='v1', selection=assess_selection(selected, bios, options), budget=self.budget(selected, budget),
-                        performance=self.tiers.build(selected))
+                        performance=self.tiers.build(selected, purpose))
         if action == 'evaluate':
             return response
         category = payload.get('category')
@@ -234,11 +240,11 @@ class BuilderService:
             row['release_year']=part.get('metadata__release_year')
             row['score_detail'] = scores.get(row['part_id'], dict(score=None, source='unscored', reason='No comparable measurement or in-domain prediction'))
             row['performance_score'] = row['score_detail']['score']
-            row['performance_tier'] = self.tiers.tier(part)
+            row['performance_tier'] = self.tiers.tier(part, purpose)
             if category in ('cpu', 'gpu'):
                 # Mismatch either way is "not recommended": a weak candidate is the
                 # bottleneck, a much stronger one would be held back by the selection.
-                row['bottleneck'] = self.tiers.build(base + [part])['bottleneck']
+                row['bottleneck'] = self.tiers.build(base + [part], purpose)['bottleneck']
             row['offer'] = self.offers.get(row['part_id'])
             row['budget'] = self.budget(base + [self.index[row['part_id']]], budget)
             if budget is not None and row['budget']['status'] == 'over_budget':

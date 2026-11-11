@@ -132,7 +132,7 @@ function openCategory(category) {
 }
 function announce(text) {$('notice-text').textContent=text;$('notice').hidden=false;$('undo').hidden=!lastChange;}
 function saveDraft() {
-  try{localStorage.setItem(draftKey,JSON.stringify({selected,budget:$('budget').value,bios:$('bios').value}));}catch{persistenceAvailable=false;}
+  try{localStorage.setItem(draftKey,JSON.stringify({selected,budget:$('budget').value,bios:$('bios').value,purpose:$('purpose').value}));}catch{persistenceAvailable=false;}
 }
 async function restoreDraft(){
   let draft;
@@ -143,6 +143,7 @@ async function restoreDraft(){
   selected=resolved.parts;
   $('budget').value=offersAvailable&&typeof draft.budget==='string'&&Number(draft.budget)>0?draft.budget:'';
   $('bios').value=typeof draft.bios==='string'?draft.bios:'';
+  if(['gaming','editing','render','general'].includes(draft.purpose))$('purpose').value=draft.purpose;
   if(!selected.some(p=>p.category==='motherboard'))$('bios').value='';
   saveDraft();
   announce(resolved.removed_ids.length?`เก็บอุปกรณ์เดิมไว้ ${selected.length} รายการ · นำ ${resolved.removed_ids.length} รายการที่ไม่อยู่ในชุดหลักปี 2020–2026 ออกจากชุดที่เลือก ข้อมูลยังเก็บไว้ กรุณาเลือกทดแทน`:'เรียกชุดที่เลือกไว้ครั้งก่อนกลับมาแล้ว');
@@ -222,7 +223,7 @@ async function showRoute() {
   await load();
 }
 function payload() {
-  const p = {selected_ids:selected.map(x=>x.part_id)};
+  const p = {selected_ids:selected.map(x=>x.part_id),purpose:$('purpose').value||'gaming'};
   if($('budget').value) { const budget=Number($('budget').value); if(!Number.isFinite(budget)||budget<=0) throw new Error('กรุณาระบุงบมากกว่า 0'); p.budget_thb=budget; }
   const board=selected.find(x=>x.category==='motherboard');
   if(board && $('bios').value.trim()) p.installed_bios = {[board.part_id]:$('bios').value.trim()};
@@ -247,21 +248,25 @@ function renderSelected() {
 }
 // Performance colour: green/yellow/red rank within a comparable Blender group; red also marks a bottleneck.
 const perfNames={high:'ประสิทธิภาพสูง',mid:'ประสิทธิภาพพอใช้',low:'ประสิทธิภาพต่ำ'};
+const purposeNames={gaming:'เล่นเกม',editing:'ตัดต่อวิดีโอ',render:'เรนเดอร์ 3D',general:'ใช้งานทั่วไป'};
+const purposeBasis={gaming:'ประมาณจากสเปก: การ์ดจอ (shader × clock) และ CPU (clock + cache) ไม่ใช่ FPS ที่วัดจริง',editing:'CPU หลายคอร์ (คะแนน Blender หรือสเปก) และการ์ดจอจากสเปก ไม่ใช่ผลทดสอบโปรแกรมตัดต่อ',render:'คะแนนเรนเดอร์ Blender (วัดจริงหรือ ML ประมาณ)',general:'ดูจำนวนเธรดของ CPU งานทั่วไปไม่ต้องใช้การ์ดจอแรง'};
 function perfChip(tier,bottleneck,partId){
   if(bottleneck){const other=bottleneck.category==='cpu'?'การ์ดจอ':'CPU';
     // partId given = product card: say whether this part is the weak side or would be held back.
     return node('span',partId&&bottleneck.part_id!==partId?'ไม่แนะนำ: '+labels[bottleneck.category]+'ที่เลือกจะเป็นคอขวด':'คอขวด: อ่อนกว่า'+other+'มาก','perf perf-low');}
   if(!tier)return null;
   const chip=node('span',perfNames[tier.level],'perf perf-'+tier.level);
-  chip.title=`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่นในกลุ่ม ${tier.workload.backend} · คะแนนเรนเดอร์ Blender (${tier.source==='measured'?'วัดจริง':'ML ประมาณ'}) ไม่ใช่ FPS เกม`;
+  const rank=tier.percentile==null?'':`อันดับ ${Math.round(tier.percentile*100)}% จาก ${tier.group_size} รุ่น · `;
+  const src=tier.source==='spec'?'ประมาณจากสเปก':tier.source==='measured'?'วัดจริง':'ML ประมาณ';
+  chip.title=`${purposeNames[tier.purpose]||''}: ${rank}${src}${tier.adjustment?' · ลดระดับ: '+tier.adjustment:''}`;
   return chip;
 }
 function renderPerformance(perf){
   if(!perf||!Object.keys(perf.tiers||{}).length)return null;
-  const box=node('div',undefined,'perf-summary');box.append(node('h4','ประสิทธิภาพ (คะแนนเรนเดอร์ Blender)'));
+  const box=node('div',undefined,'perf-summary');box.append(node('h4','ประสิทธิภาพสำหรับ'+(purposeNames[perf.purpose]||'')));
   for(const [cat,t] of Object.entries(perf.tiers)){const line=node('p');line.append(node('span',labels[cat]+': '));const chip=perfChip(t,perf.bottleneck?.category===cat?perf.bottleneck:null)||node('span','ยังไม่มีคะแนน','hint');line.append(chip);box.append(line);}
   if(perf.bottleneck)box.append(node('p',`${labels[perf.bottleneck.category]} อ่อนกว่าอีกฝั่งมาก (ระดับห่างกัน ${Math.round(perf.bottleneck.gap*100)}%) อาจเป็นคอขวด ควรเลือกให้ใกล้เคียงกัน`,'hint'));
-  box.append(node('small','สีเทียบในหมวดเดียวกัน · การ์ด NVIDIA และ AMD เทียบแยกกันเพราะวัดคนละ backend · เป็นงานเรนเดอร์ ไม่ใช่ FPS เกม'));
+  box.append(node('small','สีเทียบกับทุกรุ่นในหมวดเดียวกัน · การ์ด NVIDIA และ AMD เทียบแยกกัน · '+(purposeBasis[perf.purpose]||'')));
   return box;
 }
 function renderEvaluation(data) {
@@ -325,7 +330,7 @@ async function load() {
     const data=await api('/v1/recommend',p); rows=data.candidates; total=data.candidate_count;hasBuildConflict=data.selection.status==='fail';renderEvaluation(data);
   } else {
     const params=new URLSearchParams({category,offset,limit:size,q:$('search').value});if(brand)params.set('brand',brand);
-    params.set('sort',sorting);if(specKey&&specValue){params.set('filter_key',specKey);params.set('filter_value',specValue);}
+    params.set('sort',sorting);params.set('purpose',$('purpose').value||'gaming');if(specKey&&specValue){params.set('filter_key',specKey);params.set('filter_value',specValue);}
     const data=await api('/v1/parts?'+params); rows=data.parts; total=data.total;
   }
   if((total && offset>=total)||(!total&&offset)){go(modelRoute(total?Math.ceil(total/size):1));return;}
@@ -377,7 +382,7 @@ $('clear').onclick=()=>task(async()=>{snapshot();selected=[];$('bios').value='';
 $('undo').onclick=()=>task(async()=>{if(!lastChange)return;selected=lastChange.selected;$('bios').value=lastChange.bios;lastChange=null;renderSelected();await evaluate();await load();saveDraft();announce('เรียกชุดก่อนหน้ากลับมาแล้ว');});
 $('dismiss-notice').onclick=()=>{$('notice').hidden=true;};
 $('notice-result').onclick=()=>{if(selected.length)$('result').scrollIntoView({behavior:'smooth',block:'start'});};
-for(const id of ['budget','bios'])$(id).onchange=()=>task(async()=>{await evaluate();saveDraft();await load();});
+for(const id of ['budget','bios','purpose'])$(id).onchange=()=>task(async()=>{await evaluate();saveDraft();await load();});
 $('validation').onclick=()=>task(async()=>{
   const report=await api('/v1/validation'), s=report.summary, target=$('validation-results');
   target.replaceChildren(node('h3',`ตรงกับเอกสาร ${s.correct} / ${s.labelled_constraints} ข้อ`));

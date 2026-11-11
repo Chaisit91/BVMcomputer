@@ -74,5 +74,35 @@ class TierTests(unittest.TestCase):
         self.assertIsNone(self.tiers.build([self.index['c1'], self.index['x']])['bottleneck'])
 
 
+    def test_purpose_spec_proxies(self):
+        cpus = [dict(part_id=f'p{i}', category='cpu', name=f'CPU {i}') for i in range(4)]
+        specs = {'p0': dict(performance_boost_clock_ghz=5.0, cache__l3=96, core_count=8, thread_count=16),   # X3D-like
+                 'p1': dict(performance_boost_clock_ghz=5.0, cache__l3=32, core_count=8, thread_count=16),
+                 'p2': dict(performance_boost_clock_ghz=4.4, cache__l3=32, core_count=16, thread_count=32),
+                 'p3': dict(performance_boost_clock_ghz=3.6, cache__l3=8, core_count=2, thread_count=4)}
+        gpus = [dict(part_id=f'g{i}', category='gpu', name='GeForce RTX') for i in range(4)]
+        specs.update({'g0': dict(chipset='A', core_count=16000, boost_clock_mhz=2500, vram_gb=24),
+                      'g1': dict(chipset='B', core_count=8000, boost_clock_mhz=2500, vram_gb=6),
+                      'g1b': dict(chipset='B', core_count=8000, boost_clock_mhz=2600, vram_gb=6),
+                      'g2': dict(chipset='C', core_count=4000, boost_clock_mhz=2500, vram_gb=8),
+                      'g3': dict(chipset='D', core_count=2000, boost_clock_mhz=2000, vram_gb=8)})
+        gpus.append(dict(part_id='g1b', category='gpu', name='GeForce RTX OC'))
+        tiers = Tiers(FakeScorer(), cpus + gpus, specs)
+        lvl = lambda p, u: (tiers.tier(p, u) or {}).get('level')
+        # Gaming favours cache over cores; editing favours threads.
+        self.assertGreater(tiers.tier(cpus[0], 'gaming')['percentile'], tiers.tier(cpus[2], 'gaming')['percentile'])
+        self.assertEqual(lvl(cpus[2], 'editing'), 'high')
+        self.assertEqual([lvl(c, 'general') for c in cpus], ['high', 'high', 'high', 'mid'])
+        self.assertIsNone(tiers.tier(gpus[0], 'general'))
+        # Variants of chip B count once and share a tier; VRAM < 8 GB drops one level.
+        self.assertEqual(tiers.tier(gpus[1], 'gaming')['group_size'], 4)
+        self.assertEqual(lvl(gpus[1], 'gaming'), 'mid')
+        self.assertIn('VRAM', tiers.tier(gpus[1], 'gaming')['adjustment'])
+        self.assertEqual(tiers.build([cpus[3], gpus[0]], 'gaming')['bottleneck']['category'], 'cpu')
+        self.assertIsNone(tiers.build([cpus[3], gpus[0]], 'general')['bottleneck'])
+        with self.assertRaises(ValueError):
+            tiers.tier(cpus[0], 'mining')
+
+
 if __name__ == '__main__':
     unittest.main()

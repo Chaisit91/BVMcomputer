@@ -90,7 +90,7 @@ def handler_for(service):
                     args = parse_qs(parsed.query, keep_blank_values=True)
                     if set(args) - {'category', 'offset', 'limit', 'q', 'brand','filter_key','filter_value','sort'} or any(len(v) != 1 for v in args.values()):
                         raise ValueError('Unknown or repeated query parameters')
-                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]), args.get('q', [''])[0], args.get('brand', [None])[0],args.get('filter_key',[None])[0],args.get('filter_value',[None])[0],args.get('sort',['default'])[0])
+                    body = service.parts(args.get('category', [None])[0], int(args.get('offset', ['0'])[0]), int(args.get('limit', ['20'])[0]), args.get('q', [''])[0], args.get('brand', [None])[0],args.get('filter_key',[None])[0],args.get('filter_value',[None])[0],args.get('sort',['default'])[0],args.get('purpose',['gaming'])[0])
                 else:
                     self.send_json(404, dict(error='not_found')); return
                 self.send_json(200, body)
