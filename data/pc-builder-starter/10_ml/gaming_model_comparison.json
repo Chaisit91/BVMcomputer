@@ -1,0 +1,193 @@
+{
+ "protocol": "5-fold CV x seeds [42, 173, 2026], identical folds per model; rows = one per CPU model / GPU chip+VRAM",
+ "rows": {
+  "cpu": 122,
+  "gpu": 109
+ },
+ "results": {
+  "cpu": {
+   "Dummy (mean)": {
+    "mae": {
+     "mean": 12.388,
+     "sd": 0.045
+    },
+    "rmse": {
+     "mean": 15.159,
+     "sd": 0.038
+    },
+    "spearman": {
+     "mean": -0.158,
+     "sd": 0.03
+    },
+    "seconds": 0.0
+   },
+   "Ridge": {
+    "mae": {
+     "mean": 3.377,
+     "sd": 0.152
+    },
+    "rmse": {
+     "mean": 4.906,
+     "sd": 0.347
+    },
+    "spearman": {
+     "mean": 0.957,
+     "sd": 0.006
+    },
+    "seconds": 0.1
+   },
+   "KNN (k=5)": {
+    "mae": {
+     "mean": 4.056,
+     "sd": 0.085
+    },
+    "rmse": {
+     "mean": 6.108,
+     "sd": 0.074
+    },
+    "spearman": {
+     "mean": 0.931,
+     "sd": 0.002
+    },
+    "seconds": 0.2
+   },
+   "Random Forest": {
+    "mae": {
+     "mean": 3.933,
+     "sd": 0.077
+    },
+    "rmse": {
+     "mean": 5.847,
+     "sd": 0.246
+    },
+    "spearman": {
+     "mean": 0.926,
+     "sd": 0.006
+    },
+    "seconds": 0.9
+   },
+   "LightGBM": {
+    "mae": {
+     "mean": 3.278,
+     "sd": 0.08
+    },
+    "rmse": {
+     "mean": 5.363,
+     "sd": 0.296
+    },
+    "spearman": {
+     "mean": 0.939,
+     "sd": 0.001
+    },
+    "seconds": 4.9
+   },
+   "CatBoost": {
+    "mae": {
+     "mean": 2.628,
+     "sd": 0.099
+    },
+    "rmse": {
+     "mean": 3.888,
+     "sd": 0.159
+    },
+    "spearman": {
+     "mean": 0.964,
+     "sd": 0.004
+    },
+    "seconds": 299.0
+   }
+  },
+  "gpu": {
+   "Dummy (mean)": {
+    "mae": {
+     "mean": 21.509,
+     "sd": 0.056
+    },
+    "rmse": {
+     "mean": 25.2,
+     "sd": 0.151
+    },
+    "spearman": {
+     "mean": -0.131,
+     "sd": 0.057
+    },
+    "seconds": 0.1
+   },
+   "Ridge": {
+    "mae": {
+     "mean": 4.98,
+     "sd": 0.177
+    },
+    "rmse": {
+     "mean": 7.259,
+     "sd": 0.118
+    },
+    "spearman": {
+     "mean": 0.977,
+     "sd": 0.003
+    },
+    "seconds": 1.0
+   },
+   "KNN (k=5)": {
+    "mae": {
+     "mean": 6.082,
+     "sd": 0.13
+    },
+    "rmse": {
+     "mean": 7.843,
+     "sd": 0.134
+    },
+    "spearman": {
+     "mean": 0.951,
+     "sd": 0.002
+    },
+    "seconds": 0.6
+   },
+   "Random Forest": {
+    "mae": {
+     "mean": 5.918,
+     "sd": 0.123
+    },
+    "rmse": {
+     "mean": 8.206,
+     "sd": 0.023
+    },
+    "spearman": {
+     "mean": 0.941,
+     "sd": 0.002
+    },
+    "seconds": 5.5
+   },
+   "LightGBM": {
+    "mae": {
+     "mean": 5.464,
+     "sd": 0.095
+    },
+    "rmse": {
+     "mean": 8.081,
+     "sd": 0.293
+    },
+    "spearman": {
+     "mean": 0.941,
+     "sd": 0.004
+    },
+    "seconds": 5.4
+   },
+   "CatBoost": {
+    "mae": {
+     "mean": 4.021,
+     "sd": 0.065
+    },
+    "rmse": {
+     "mean": 5.544,
+     "sd": 0.203
+    },
+    "spearman": {
+     "mean": 0.975,
+     "sd": 0.002
+    },
+    "seconds": 189.8
+   }
+  }
+ }
+}

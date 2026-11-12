@@ -118,8 +118,9 @@ def model():
                              allow_writing_files=False)
 
 
-def train(category, labelled):
-    """One row per chip/model (median specs of its SKUs) so popular chips do not dominate."""
+def training_table(category, labelled):
+    """(X, y, categorical columns): one row per chip/model (median specs of its SKUs)
+    so popular chips do not dominate. Shared with compare_gaming_models.py."""
     groups = {}
     for part, score in labelled:
         key = cpu_key(part['name']) if category == 'cpu' else gpu_key(part.get('chipset'))[0] + ':' + str(part.get('vram_gb'))
@@ -131,7 +132,16 @@ def train(category, labelled):
         rows.append(row)
         y.append(members[0][1])
     X, cats = frame(rows, category)
-    y = np.array(y, dtype=float)
+    return X, np.array(y, dtype=float), cats
+
+
+def labelled_parts(category, cpus, gpus):
+    parts = json.loads((ROOT / '08_cleaned' / category / 'parts.json').read_text(encoding='utf-8'))
+    return parts, [(p, m[0]) for p in parts for m in [match(p, cpus, gpus)] if m]
+
+
+def train(category, labelled):
+    X, y, cats = training_table(category, labelled)
     errors = []
     for train_idx, test_idx in KFold(5, shuffle=True, random_state=SEED).split(X):
         m = model().fit(X.iloc[train_idx], y[train_idx], cat_features=cats)
@@ -147,8 +157,7 @@ def main():
     active = {p['part_id'] for p in json.loads((ROOT / '13_main_2020_2026/catalog.json').read_text(encoding='utf-8'))}
     scores, report = {}, {}
     for category in ('cpu', 'gpu'):
-        parts = json.loads((ROOT / '08_cleaned' / category / 'parts.json').read_text(encoding='utf-8'))
-        labelled = [(p, m[0]) for p in parts for m in [match(p, cpus, gpus)] if m]
+        parts, labelled = labelled_parts(category, cpus, gpus)
         reg, stats = train(category, labelled)
         matched = 0
         for p in parts:
