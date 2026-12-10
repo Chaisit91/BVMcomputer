@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Banner" ADD COLUMN     "tag" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "tagColor" TEXT NOT NULL DEFAULT '';

@@ -15,6 +15,8 @@ function mapBannerFromApi(raw: any): Banner {
     endDate: raw.endDate ? raw.endDate.split('T')[0] : '',
     active: raw.active,
     status: deriveBannerStatus(raw.active, raw.endDate),
+    tag: raw.tag,
+    tagColor: raw.tagColor,
     previewTone: raw.previewTone,
     imageUrl: raw.imageUrl,
     imageWidth: raw.imageWidth,
@@ -48,4 +50,14 @@ export function updateBannerActive(id: string, active: boolean): Promise<void> {
 
 export function deleteBanner(id: string): Promise<void> {
   return api.delete(`/banners/${id}`).then(() => undefined)
+}
+
+export function uploadBannerImage(id: string, file: File): Promise<void> {
+  const form = new FormData()
+  form.append('file', file)
+  return api.post(`/banners/${id}/image`, form).then(() => undefined)
+}
+
+export function deleteBannerImage(id: string): Promise<void> {
+  return api.delete(`/banners/${id}/image`).then(() => undefined)
 }

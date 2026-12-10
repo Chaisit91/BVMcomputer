@@ -11,6 +11,8 @@ export interface Banner {
   active: boolean
   // Derived from active + endDate (see lib/bannerStatus.ts) — not a stored field.
   status: BannerStatus
+  tag: string
+  tagColor: 'red' | 'yellow' | ''
   previewTone: string
   imageUrl: string
   imageWidth: number | null

@@ -8,4 +8,6 @@ export const bannerService = {
   create: (data: unknown) => bannerRepository.create(data),
   update: (id: string, data: unknown) => bannerRepository.update(id, data),
   remove: (id: string) => bannerRepository.remove(id),
+  setImage: (id: string, image: { url: string; format: string }) => bannerRepository.setImage(id, image),
+  clearImage: (id: string) => bannerRepository.clearImage(id),
 }

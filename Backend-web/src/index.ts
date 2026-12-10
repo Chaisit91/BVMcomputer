@@ -11,6 +11,7 @@ import { adminPasswordSetupRouter } from './modules/admin/admin-password-setup.r
 import { adminRouter } from './modules/admin/admin.router'
 import { announcementRouter } from './modules/announcement/announcement.router'
 import { authRouter } from './modules/auth/auth.router'
+import { bannerPublicRouter } from './modules/banner/banner-public.router'
 import { bannerRouter } from './modules/banner/banner.router'
 import { caseRouter } from './modules/case/case.router'
 import { chatPublicRouter } from './modules/chat/chat-public.router'
@@ -18,7 +19,17 @@ import { chatRouter } from './modules/chat/chat.router'
 import { computerUpgradePublicRouter } from './modules/computer-upgrade/computer-upgrade-public.router'
 import { computerUpgradeRouter } from './modules/computer-upgrade/computer-upgrade.router'
 import { coolingRouter } from './modules/cooling/cooling.router'
+import { couponPublicRouter } from './modules/coupon/coupon-public.router'
+import { couponRouter } from './modules/coupon/coupon.router'
 import { customBuildRouter } from './modules/custom-build/custom-build.router'
+import { customerAddressAdminRouter } from './modules/customer-address/customer-address-admin.router'
+import { customerAddressRouter } from './modules/customer-address/customer-address.router'
+import { customerPaymentMethodAdminRouter } from './modules/customer-payment-method/customer-payment-method-admin.router'
+import { customerTaxAddressAdminRouter } from './modules/customer-tax-address/customer-tax-address-admin.router'
+import { customerAuthRouter } from './modules/customer-auth/customer-auth.router'
+import { customerPaymentMethodRouter } from './modules/customer-payment-method/customer-payment-method.router'
+import { customerTaxAddressRouter } from './modules/customer-tax-address/customer-tax-address.router'
+import { customerWishlistRouter } from './modules/customer-wishlist/customer-wishlist.router'
 import { customerRouter } from './modules/customer/customer.router'
 import { desktopPcRouter } from './modules/desktop-pc/desktop-pc.router'
 import { gpuRouter } from './modules/gpu/gpu.router'
@@ -93,8 +104,19 @@ app.use('/api/public/admin-password-setup', adminPasswordSetupRouter)
 // No auth — customer-sent chat messages land here directly once the
 // storefront exists; same reasoning as the public routers above.
 app.use('/api/public/chats', chatPublicRouter)
+app.use('/api/public/banners', bannerPublicRouter)
+app.use('/api/public/auth', customerAuthRouter)
+app.use('/api/public/account/addresses', customerAddressRouter)
+app.use('/api/public/account/tax-addresses', customerTaxAddressRouter)
+app.use('/api/public/account/payment-methods', customerPaymentMethodRouter)
+app.use('/api/public/wishlist', customerWishlistRouter)
+app.use('/api/public/coupons', couponPublicRouter)
 app.use('/api/customers', ...sales, customerRouter)
+app.use('/api/customers/:customerId/addresses', ...sales, customerAddressAdminRouter)
+app.use('/api/customers/:customerId/tax-addresses', ...sales, customerTaxAddressAdminRouter)
+app.use('/api/customers/:customerId/payment-methods', ...sales, customerPaymentMethodAdminRouter)
 app.use('/api/orders', ...sales, orderRouter)
+app.use('/api/coupons', ...sales, couponRouter)
 app.use('/api/chats', ...sales, chatRouter)
 app.use('/api/banners', ...content, bannerRouter)
 // adminRouter guards itself per-route (list/create/delete are super_admin

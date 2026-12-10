@@ -54,6 +54,13 @@ enum ProductStatus {
   discontinued
 }
 
+enum ProductBadge {
+  sale
+  bestseller
+  new
+  hot
+}
+
 // Admin-account active/inactive is a separate concept from product status —
 // kept as its own enum so the two can't accidentally be conflated.
 enum AdminAccountStatus {
@@ -150,6 +157,16 @@ model Product {
   status             ProductStatus   @default(active)
   publishImmediately Boolean         @default(true)
   description        String          @default("")
+  // Storefront merchandising, all admin-set — frontendweb's Product.badge,
+  // "/products/popular" (bestseller|hot), "/deals/special" (sale), and
+  // "/products/recommendations" (isRecommended) all read off these.
+  badge              ProductBadge?
+  isRecommended      Boolean         @default(false)
+  // Snapshot of `stock` taken when this product is put on a "sale" deal —
+  // lets the storefront show a sold-percent progress bar (dealStartStock -
+  // stock) / dealStartStock without a separate sales-ledger table. Cleared
+  // when badge stops being 'sale'.
+  dealStartStock     Int?
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
 
@@ -174,6 +191,7 @@ model Product {
   customBuildSlots     CustomBuildComponent[]
   computerUpgradeSlots ComputerUpgradeItem[]
   orderLineItems       OrderLineItem[]
+  wishlistedBy         CustomerWishlistItem[]
 
   @@index([category])
   @@index([status])
@@ -447,11 +465,114 @@ model Customer {
   status          CustomerStatus @default(active)
   shippingAddress String         @default("")
   note            String         @default("")
+  // Nullable — existing/guest-checkout customers have no login yet; set the
+  // first time they register through the storefront.
+  passwordHash    String?
 
   orders           Order[]
   customBuilds     CustomBuild[]
   computerUpgrades ComputerUpgrade[]
   chatConversation ChatConversation?
+  addresses        CustomerAddress[]
+  taxAddresses     CustomerTaxAddress[]
+  paymentMethods   CustomerPaymentMethod[]
+  wishlistItems    CustomerWishlistItem[]
+}
+
+// `category` is never stored — frontendweb's WishlistEntry.category is
+// derived from the real Product.category at read time (see
+// customer-wishlist.repository.ts's slug mapping), so it can't drift if a
+// product is ever recategorized.
+model CustomerWishlistItem {
+  id         String   @id @default(cuid())
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId  String
+  addedAt    DateTime @default(now())
+
+  @@unique([customerId, productId])
+  @@index([customerId])
+}
+
+enum CardBrand {
+  visa
+  mastercard
+  jcb
+  amex
+  unknown
+}
+
+// Deliberately holds only what a payment gateway's tokenize response is safe
+// to keep server-side (frontendweb's own CardToken type) — never a full card
+// number or CVV, and never written to directly from raw card input. No
+// gateway is wired up yet on either side (frontendweb's own tokenizeCard()
+// still throws "ยังไม่ได้เชื่อมต่อระบบ Payment Gateway") — ready to receive
+// brand/last4/bankName/exp once one is chosen; see customer-payment-method.router.ts.
+model CustomerPaymentMethod {
+  id         String    @id @default(cuid())
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId String
+  brand      CardBrand @default(unknown)
+  last4      String
+  holderName String
+  expMonth   Int
+  expYear    Int
+  bankName   String?
+  isDefault  Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+
+  @@index([customerId])
+}
+
+enum TaxPayerType {
+  individual
+  company
+}
+
+// Same "exactly one default" invariant as CustomerAddress — see
+// customer-tax-address.repository.ts. taxId is the 13-digit Thai taxpayer ID.
+model CustomerTaxAddress {
+  id          String       @id @default(cuid())
+  customer    Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId  String
+  payerType   TaxPayerType
+  name        String
+  taxId       String
+  phone       String
+  addressLine String
+  subdistrict String
+  district    String
+  province    String
+  postalCode  String
+  isDefault   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([customerId])
+}
+
+// Storefront-managed shipping addresses — matches frontendweb's SavedAddress
+// contract field-for-field (see its src/types/api.ts) since there's no prior
+// internal naming to stay consistent with here. Exactly one row per customer
+// has isDefault true whenever the list isn't empty; enforced in
+// customer-address.repository.ts, never left to the client to guarantee.
+model CustomerAddress {
+  id            String   @id @default(cuid())
+  customer      Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId    String
+  recipientName String
+  phone         String
+  addressLine   String
+  subdistrict   String
+  district      String
+  province      String
+  postalCode    String
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([customerId])
 }
 
 // customerName/Phone/shippingAddress stay on Order (not just via the Customer
@@ -624,6 +745,10 @@ model Banner {
   startDate   DateTime
   endDate     DateTime
   active      Boolean    @default(true)
+  // Storefront card copy — frontendweb's promo cards need these even when no
+  // image is set yet (see previewTone, the CSS-gradient fallback below).
+  tag         String     @default("")
+  tagColor    String     @default("")
   previewTone String     @default("")
   imageUrl    String     @default("")
   imageWidth  Int?
@@ -631,6 +756,28 @@ model Banner {
   imageFormat String     @default("")
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
+}
+
+enum CouponDiscountType {
+  fixed
+  percent
+}
+
+// Matches frontendweb's /coupons/validate contract (code + subtotal in,
+// {valid, discount, message?} out) — see customer-coupon.repository.ts.
+model Coupon {
+  id            String             @id @default(cuid())
+  code          String             @unique
+  discountType  CouponDiscountType
+  discountValue Decimal            @db.Decimal(10, 2)
+  minSubtotal   Decimal            @default(0) @db.Decimal(10, 2)
+  // Caps how much a `percent` coupon can take off in baht; ignored for `fixed`.
+  maxDiscount   Decimal?           @db.Decimal(10, 2)
+  startDate     DateTime
+  endDate       DateTime
+  active        Boolean            @default(true)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
 }
 
 // ---------- Admin accounts (RBAC) ----------

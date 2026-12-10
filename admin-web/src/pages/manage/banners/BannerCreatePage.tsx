@@ -1,10 +1,11 @@
+import { useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiUpload } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
-import { createBanner } from '../../../services/banner.service'
+import { createBanner, uploadBannerImage } from '../../../services/banner.service'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -17,6 +18,8 @@ const typeOptions = [
 
 export function BannerCreatePage() {
   const navigate = useNavigate()
+  const [stagedImage, setStagedImage] = useState<File | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const {
     register,
@@ -33,6 +36,9 @@ export function BannerCreatePage() {
       startDate: '',
       endDate: '',
       active: true,
+      tag: '',
+      tagColor: '',
+      previewTone: '',
     },
   })
 
@@ -40,7 +46,8 @@ export function BannerCreatePage() {
   const active = watch('active')
 
   const onSubmit = handleSubmit(async (values) => {
-    await createBanner(values)
+    const created = await createBanner(values)
+    if (stagedImage) await uploadBannerImage(created.id, stagedImage)
     navigate('/manage/banners')
   })
 
@@ -85,6 +92,32 @@ export function BannerCreatePage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
+                    <label className="mb-1.5 block text-sm font-medium text-gray-700">ป้ายข้อความ (Tag)</label>
+                    <input type="text" placeholder="เช่น ลดสูงสุด 40%" className={inputClass} {...register('tag')} />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium text-gray-700">สีป้าย (Tag Color)</label>
+                    <select className={inputClass} {...register('tagColor')}>
+                      <option value="">ไม่มี</option>
+                      <option value="red">แดง</option>
+                      <option value="yellow">เหลือง</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">โทนสีพื้นหลัง (ใช้ตอนยังไม่มีรูปภาพ)</label>
+                  <input
+                    type="text"
+                    placeholder="เช่น from-brand-dark via-ink to-ink-light"
+                    className={inputClass}
+                    {...register('previewTone')}
+                  />
+                  <p className="mt-1 text-xs text-gray-400">
+                    ใช้ไล่สีพื้นหลังแบบ CSS gradient แสดงแทนรูปภาพ ถ้ายังไม่ได้อัปโหลดรูป
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
                     <label className="mb-1.5 block text-sm font-medium text-gray-700">
                       วันเริ่มต้น <span className="text-rose-500">*</span>
                     </label>
@@ -111,15 +144,31 @@ export function BannerCreatePage() {
                 <FiImage className="text-rose-500" />
                 รูปภาพแบนเนอร์ (Banner Image)
               </h2>
-              <div className="flex h-56 items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-xs text-gray-400">
-                ยังไม่ได้เลือกรูปภาพ
-              </div>
+              {stagedImage ? (
+                <img
+                  src={URL.createObjectURL(stagedImage)}
+                  alt={stagedImage.name}
+                  className="h-56 w-full rounded-2xl object-cover"
+                />
+              ) : (
+                <div className="flex h-56 items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-xs text-gray-400">
+                  ยังไม่ได้เลือกรูปภาพ
+                </div>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => setStagedImage(event.target.files?.[0] ?? null)}
+              />
               <button
                 type="button"
+                onClick={() => fileInputRef.current?.click()}
                 className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-rose-50 py-2 text-sm font-medium text-rose-500 hover:bg-rose-100"
               >
                 <FiUpload size={14} />
-                อัปโหลดรูปภาพ
+                {stagedImage ? 'เปลี่ยนรูปภาพ' : 'อัปโหลดรูปภาพ'}
               </button>
             </div>
           </div>

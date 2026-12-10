@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiTrash2, FiUpload } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
-import { getBannerDetail, saveBanner } from '../../../services/banner.service'
+import { deleteBannerImage, getBannerDetail, saveBanner, uploadBannerImage } from '../../../services/banner.service'
 import type { Banner } from '../../../types/banner'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
@@ -24,6 +24,8 @@ export function BannerEditPage() {
   const navigate = useNavigate()
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [detail, setDetail] = useState<Banner | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const {
     register,
@@ -54,6 +56,9 @@ export function BannerEditPage() {
           startDate: result.startDate,
           endDate: result.endDate,
           active: result.active,
+          tag: result.tag,
+          tagColor: result.tagColor,
+          previewTone: result.previewTone,
         })
         setStatus('success')
       })
@@ -73,6 +78,23 @@ export function BannerEditPage() {
     await saveBanner(bannerId, values)
     navigate('/manage/banners')
   })
+
+  const handleImageSelected = async (file: File | null) => {
+    if (!file) return
+    setUploading(true)
+    try {
+      await uploadBannerImage(bannerId, file)
+      setDetail(await getBannerDetail(bannerId))
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
+  }
+
+  const handleImageDelete = async () => {
+    await deleteBannerImage(bannerId)
+    setDetail(await getBannerDetail(bannerId))
+  }
 
   if (status === 'loading') {
     return (
@@ -140,6 +162,29 @@ export function BannerEditPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
+                    <label className="mb-1.5 block text-sm font-medium text-gray-700">ป้ายข้อความ (Tag)</label>
+                    <input type="text" placeholder="เช่น ลดสูงสุด 40%" className={inputClass} {...register('tag')} />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium text-gray-700">สีป้าย (Tag Color)</label>
+                    <select className={inputClass} {...register('tagColor')}>
+                      <option value="">ไม่มี</option>
+                      <option value="red">แดง</option>
+                      <option value="yellow">เหลือง</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">โทนสีพื้นหลัง (ใช้ตอนยังไม่มีรูปภาพ)</label>
+                  <input
+                    type="text"
+                    placeholder="เช่น from-brand-dark via-ink to-ink-light"
+                    className={inputClass}
+                    {...register('previewTone')}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
                     <label className="mb-1.5 block text-sm font-medium text-gray-700">
                       วันเริ่มต้น <span className="text-rose-500">*</span>
                     </label>
@@ -181,17 +226,28 @@ export function BannerEditPage() {
                 ขนาด: {detail.imageWidth && detail.imageHeight ? `${detail.imageWidth} x ${detail.imageHeight} px` : '-'} | รูปแบบ:{' '}
                 {detail.imageFormat || '-'}
               </p>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => handleImageSelected(event.target.files?.[0] ?? null)}
+              />
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                  disabled={uploading}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:cursor-default disabled:opacity-60"
                 >
                   <FiUpload size={14} />
-                  เปลี่ยนรูปภาพ
+                  {uploading ? 'กำลังอัปโหลด...' : 'เปลี่ยนรูปภาพ'}
                 </button>
                 <button
                   type="button"
-                  className="btn-danger-outline"
+                  disabled={!detail.imageUrl}
+                  onClick={handleImageDelete}
+                  className="btn-danger-outline disabled:cursor-default disabled:opacity-60"
                 >
                   <FiTrash2 size={14} />
                   ลบรูปภาพ

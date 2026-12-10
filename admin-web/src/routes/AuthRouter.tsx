@@ -50,6 +50,9 @@ import { ChatListPage } from '../pages/manage/chats/ChatListPage'
 import { BannerCreatePage } from '../pages/manage/banners/BannerCreatePage'
 import { BannerEditPage } from '../pages/manage/banners/BannerEditPage'
 import { BannerListPage } from '../pages/manage/banners/BannerListPage'
+import { CouponCreatePage } from '../pages/manage/coupons/CouponCreatePage'
+import { CouponEditPage } from '../pages/manage/coupons/CouponEditPage'
+import { CouponListPage } from '../pages/manage/coupons/CouponListPage'
 import { OrderEditPage } from '../pages/manage/orders/OrderEditPage'
 import { OrderListPage } from '../pages/manage/orders/OrderListPage'
 import { UserCreatePage } from '../pages/manage/users/UserCreatePage'
@@ -127,6 +130,9 @@ export function AuthRouter() {
           <Route path="/manage/banners" element={<BannerListPage />} />
           <Route path="/manage/banners/new" element={<BannerCreatePage />} />
           <Route path="/manage/banners/:bannerId/edit" element={<BannerEditPage />} />
+          <Route path="/manage/coupons" element={<CouponListPage />} />
+          <Route path="/manage/coupons/new" element={<CouponCreatePage />} />
+          <Route path="/manage/coupons/:couponId/edit" element={<CouponEditPage />} />
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/admins" element={<AdminListPage />} />
           <Route path="/admins/new" element={<AdminCreatePage />} />

@@ -20,7 +20,7 @@ export const manageMenuItems: ManageMenuItem[] = [
   { id: 'orders', name: 'จัดการคำสั่งซื้อ', description: 'ตรวจสอบและอัปเดตสถานะคำสั่งซื้อ', icon: <FiFileText />, path: '/manage/orders' },
   { id: 'chats', name: 'แชทลูกค้า', description: 'ตอบแชทและข้อความสอบถามจากลูกค้าทุกช่องทางในระบบ', icon: <FiMessageCircle />, path: '/manage/chats' },
   { id: 'banners', name: 'จัดการโฆษณาและแบนเนอร์', description: 'จัดการภาพประชาสัมพันธ์ที่แสดงบนหน้าบ้าน', icon: <HiMegaphone />, path: '/manage/banners' },
-  { id: 'promotions', name: 'จัดการโปรโมชั่น', description: 'จัดการคูปองและส่วนลด', icon: <FiPercent /> },
+  { id: 'promotions', name: 'จัดการโปรโมชั่น', description: 'จัดการคูปองและส่วนลด', icon: <FiPercent />, path: '/manage/coupons' },
 ]
 
 // isOpen retriggers the stagger every time the dropdown opens, not just on

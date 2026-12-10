@@ -4,6 +4,9 @@ import { useForm } from 'react-hook-form'
 import { FiPackage, FiSettings, FiUser, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { CustomerAddressSection } from '../../../components/customers/CustomerAddressSection'
+import { CustomerPaymentMethodSection } from '../../../components/customers/CustomerPaymentMethodSection'
+import { CustomerTaxAddressSection } from '../../../components/customers/CustomerTaxAddressSection'
 import { formatDateTime } from '../../../lib/formatDate'
 import { customerFormSchema, type CustomerFormValues } from '../../../schemas/customer.schema'
 import { getCustomerDetail, saveCustomer } from '../../../services/customer.service'
@@ -273,6 +276,10 @@ export function UserEditPage() {
             </div>
           )}
         </div>
+
+        <CustomerAddressSection customerId={userId} />
+        <CustomerTaxAddressSection customerId={userId} />
+        <CustomerPaymentMethodSection customerId={userId} />
 
         <div className="flex flex-wrap justify-end gap-3">
           <button
