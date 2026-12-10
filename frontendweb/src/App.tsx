@@ -1,0 +1,86 @@
+import { Provider } from 'react-redux';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { store } from './app/store';
+import { Layout } from './components/layout/Layout';
+import { HomePage } from './pages/HomePage';
+import { CpuCategoryPage } from './pages/CpuCategoryPage';
+import { GpuCategoryPage } from './pages/GpuCategoryPage';
+import { MotherboardCategoryPage } from './pages/MotherboardCategoryPage';
+import { RamCategoryPage } from './pages/RamCategoryPage';
+import { StorageCategoryPage } from './pages/StorageCategoryPage';
+import { PsuCategoryPage } from './pages/PsuCategoryPage';
+import { CaseCategoryPage } from './pages/CaseCategoryPage';
+import { CoolingCategoryPage } from './pages/CoolingCategoryPage';
+import { DesktopPcCategoryPage } from './pages/DesktopPcCategoryPage';
+import { PcSetCategoryPage } from './pages/PcSetCategoryPage';
+import { BuildCategoryPage } from './pages/BuildCategoryPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { UpgradePcPage } from './pages/UpgradePcPage';
+import { UpgradeSelectPartsPage } from './pages/UpgradeSelectPartsPage';
+import { UpgradeAnalyzePage } from './pages/UpgradeAnalyzePage';
+import { UpgradeSummaryPage } from './pages/UpgradeSummaryPage';
+import { SearchPage } from './pages/SearchPage';
+import { UpgradeFlowLayout } from './components/upgrade/UpgradeFlowLayout';
+import { AccountProfilePage } from './pages/AccountProfilePage';
+import { AccountProfileEditPage } from './pages/AccountProfileEditPage';
+import { AccountWishlistPage } from './pages/AccountWishlistPage';
+import { AccountOrdersPage } from './pages/AccountOrdersPage';
+import { AccountOrderDetailPage } from './pages/AccountOrderDetailPage';
+import { ArticlesPage } from './pages/ArticlesPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { HelpPage } from './pages/HelpPage';
+import { AccountAddressesPage } from './pages/AccountAddressesPage';
+import { AccountTaxAddressesPage } from './pages/AccountTaxAddressesPage';
+import { AccountPaymentMethodsPage } from './pages/AccountPaymentMethodsPage';
+
+function App() {
+  return (
+    <Provider store={store}>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/category/cpu" element={<CpuCategoryPage />} />
+            <Route path="/category/gpu" element={<GpuCategoryPage />} />
+            <Route path="/category/motherboard" element={<MotherboardCategoryPage />} />
+            <Route path="/category/ram" element={<RamCategoryPage />} />
+            <Route path="/category/storage" element={<StorageCategoryPage />} />
+            <Route path="/category/psu" element={<PsuCategoryPage />} />
+            <Route path="/category/case" element={<CaseCategoryPage />} />
+            <Route path="/category/cooling" element={<CoolingCategoryPage />} />
+            <Route path="/category/desktop-pc" element={<DesktopPcCategoryPage />} />
+            <Route path="/category/pc-sets" element={<PcSetCategoryPage />} />
+            <Route path="/build" element={<BuildCategoryPage />} />
+            <Route path="/product/:category/:id" element={<ProductDetailPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/account" element={<Navigate to="/account/profile" replace />} />
+            <Route path="/account/profile" element={<AccountProfilePage />} />
+            <Route path="/account/profile/edit" element={<AccountProfileEditPage />} />
+            <Route path="/account/wishlist" element={<AccountWishlistPage />} />
+            <Route path="/account/orders" element={<AccountOrdersPage />} />
+            <Route path="/account/orders/:orderId" element={<AccountOrderDetailPage />} />
+            <Route path="/account/orders/:orderId/tracking" element={<AccountOrderDetailPage />} />
+            <Route path="/account/addresses" element={<AccountAddressesPage />} />
+            <Route path="/account/tax-addresses" element={<AccountTaxAddressesPage />} />
+            <Route path="/account/payment-methods" element={<AccountPaymentMethodsPage />} />
+            <Route element={<UpgradeFlowLayout />}>
+              <Route path="/upgrade-pc" element={<UpgradePcPage />} />
+              <Route path="/upgrade-pc/select" element={<UpgradeSelectPartsPage />} />
+              <Route path="/upgrade-pc/analyze" element={<UpgradeAnalyzePage />} />
+              <Route path="/upgrade-pc/summary" element={<UpgradeSummaryPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </Provider>
+  );
+}
+
+export default App;

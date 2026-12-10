@@ -1,0 +1,74 @@
+export type CategoryIconKey =
+  | 'cpu'
+  | 'desktop'
+  | 'motherboard'
+  | 'gpu'
+  | 'ram'
+  | 'storage'
+  | 'psu'
+  | 'case'
+  | 'cooling'
+  | 'keyboard'
+  | 'mouse'
+  | 'headset'
+  | 'monitor'
+  | 'accessory';
+
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  icon: CategoryIconKey;
+}
+
+export type ProductBadge = 'sale' | 'new' | 'bestseller' | 'hot';
+
+export interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  originalPrice?: number;
+  category: CategoryIconKey;
+  badge?: ProductBadge;
+  rating?: number;
+  reviewCount?: number;
+  /** Optional extras — populated where the source data has them (e.g. the product detail page), used by the cart drawer. */
+  brand?: string;
+  skuCode?: string;
+  imageUrl?: string;
+  /** Short "key spec" line (e.g. "CORE i7 · 3.4GHz · 20C 28T") for the cart/checkout item list. */
+  shortSpec?: string;
+}
+
+/** Upsell item in the cart drawer's "สินค้าที่คุณอาจสนใจ" section — a Product plus a short type line. */
+export interface CartRecommendationItem extends Product {
+  /** Short product-type line shown under the name, e.g. "Air Cooler", "SSD M.2 NVMe". */
+  subtitle: string;
+}
+
+export interface PromoBanner {
+  id: string;
+  title: string;
+  tag: string;
+  tagColor: 'red' | 'yellow';
+  gradient: string;
+  href: string;
+}
+
+export interface SpecialDeal {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  originalPrice: number;
+  discountPercent: number;
+  category: CategoryIconKey;
+  stockLeft: number;
+  /** 0–100, how much of the deal's stock has already sold — drives the progress bar. */
+  soldPercent: number;
+  /** Seconds left on the shared "Special deals" countdown at the moment this data was loaded. */
+  endsInSeconds: number;
+  /** Real product photo, once available — falls back to the category icon when absent. */
+  image?: string;
+}
