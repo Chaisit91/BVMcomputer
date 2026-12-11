@@ -1,16 +1,22 @@
 import { api } from '../lib/api'
 import type { ChatConversation, ChatMessage, ChatUnreadSummary } from '../types/chat'
 
+function lastMessagePreview(lastMessage: any): string {
+  if (lastMessage?.content) return lastMessage.content
+  if (lastMessage?.spec) return '📐 แชร์สเปคคอม'
+  if (lastMessage?._count?.attachments > 0) return '📎 ไฟล์แนบ'
+  return ''
+}
+
 function mapConversationFromApi(raw: any): ChatConversation {
   const lastMessage = raw.messages?.[0]
-  const hasAttachmentsOnly = Boolean(lastMessage && !lastMessage.content && lastMessage._count?.attachments > 0)
   return {
     id: raw.id,
     customerId: raw.customer.id,
     customerName: raw.customer.fullName,
     customerCode: raw.customer.customerCode,
     lastMessageAt: raw.lastMessageAt,
-    lastMessagePreview: hasAttachmentsOnly ? '📎 ไฟล์แนบ' : (lastMessage?.content ?? ''),
+    lastMessagePreview: lastMessagePreview(lastMessage),
     unreadCount: raw.unreadCount,
   }
 }
@@ -29,6 +35,7 @@ function mapMessageFromApi(raw: any): ChatMessage {
       contentType: a.contentType,
       fileSizeBytes: a.fileSizeBytes,
     })),
+    spec: raw.spec ?? undefined,
   }
 }
 

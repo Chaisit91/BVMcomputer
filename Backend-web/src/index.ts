@@ -33,6 +33,7 @@ import { customerTaxAddressRouter } from './modules/customer-tax-address/custome
 import { customerWishlistRouter } from './modules/customer-wishlist/customer-wishlist.router'
 import { customerProfileRouter } from './modules/customer-profile/customer-profile.router'
 import { customerRouter } from './modules/customer/customer.router'
+import { customerLookupRouter } from './modules/customer/customer-lookup.router'
 import { desktopPcRouter } from './modules/desktop-pc/desktop-pc.router'
 import { gpuRouter } from './modules/gpu/gpu.router'
 import { motherboardRouter } from './modules/motherboard/motherboard.router'
@@ -108,7 +109,7 @@ app.use('/api/public/computer-upgrades', computerUpgradePublicRouter)
 app.use('/api/public/admin-password-setup', adminPasswordSetupRouter)
 // No auth — customer-sent chat messages land here directly once the
 // storefront exists; same reasoning as the public routers above.
-app.use('/api/public/chats', chatPublicRouter)
+app.use('/api/public/support', chatPublicRouter)
 app.use('/api/public/banners', bannerPublicRouter)
 app.use('/api/public/auth', customerAuthRouter)
 app.use('/api/public/account/addresses', customerAddressRouter)
@@ -125,6 +126,7 @@ app.use('/api/public/account/orders', customerOrderHistoryRouter)
 // routes are just /profile and /summary, but as the shortest prefix it would
 // otherwise intercept /account/orders, /account/addresses, etc. first.
 app.use('/api/public/account', customerProfileRouter)
+app.use('/api/customer-lookup', authMiddleware, requireRole('inventory_manager', 'sales_staff'), customerLookupRouter)
 app.use('/api/customers', ...sales, customerRouter)
 app.use('/api/customers/:customerId/addresses', ...sales, customerAddressAdminRouter)
 app.use('/api/customers/:customerId/tax-addresses', ...sales, customerTaxAddressAdminRouter)

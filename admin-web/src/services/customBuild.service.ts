@@ -50,3 +50,23 @@ export function uploadAiPreviewImage(id: string, file: File): Promise<CustomBuil
   formData.append('image', file)
   return api.post<any>(`/custom-builds/${id}/ai-preview-image`, formData).then((res) => fromApi(res.data))
 }
+
+export interface ConvertToOrderInput {
+  customerPhone?: string
+  shippingAddress?: string
+  subdistrict?: string
+  district?: string
+  province?: string
+  postalCode?: string
+  paymentMethod?: string
+}
+
+export interface ConvertToOrderResult {
+  orderId: string
+  orderCode: string
+  total: number
+}
+
+export function convertCustomBuildToOrder(id: string, input: ConvertToOrderInput): Promise<ConvertToOrderResult> {
+  return api.post<ConvertToOrderResult>(`/custom-builds/${id}/convert-to-order`, input).then((res) => res.data)
+}

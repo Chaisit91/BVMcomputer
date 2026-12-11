@@ -9,11 +9,20 @@ export const chatService = {
   markRead: (conversationId: string) => chatRepository.markRead(conversationId),
   unreadSummary: () => chatRepository.unreadSummary(),
   countMyRepliesToday: (adminId: string) => chatRepository.countRepliesToday(adminId),
-  // Called by the public (no-auth) endpoint once the storefront exists.
+  // Logged-in customer side (frontendweb's support-chat widget) below.
+  ensureConversation: (customerId: string) => chatRepository.ensureConversationForCustomer(customerId),
+  getMessagesForCustomer: (customerId: string, conversationId: string, afterId?: string) =>
+    chatRepository.findMessagesForCustomer(customerId, conversationId, afterId),
   // First message from a given customer opens their one running thread.
-  receiveFromCustomer: async (customerId: string, content: string, attachments: IncomingAttachment[] = []) => {
-    const conversation =
-      (await chatRepository.findByCustomerId(customerId)) ?? (await chatRepository.createConversation(customerId))
-    return chatRepository.appendMessage(conversation.id, 'customer', content, undefined, attachments)
+  receiveFromCustomer: async (customerId: string, content: string, attachments: IncomingAttachment[] = [], spec?: unknown) => {
+    const conversation = await chatRepository.ensureConversationForCustomer(customerId)
+    return chatRepository.appendMessage(conversation.id, 'customer', content, undefined, attachments, spec)
+  },
+  getSupportStatus: async () => {
+    const [online, replyTimeMinutes] = await Promise.all([
+      chatRepository.isSupportOnline(),
+      chatRepository.averageReplyTimeMinutes(),
+    ])
+    return { availability: online ? ('online' as const) : ('offline' as const), replyTimeMinutes }
   },
 }

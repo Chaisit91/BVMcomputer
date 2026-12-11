@@ -9,4 +9,5 @@ export const customBuildService = {
   update: (id: string, data: unknown) => customBuildRepository.update(id, data),
   remove: (id: string) => customBuildRepository.remove(id),
   setAiPreviewImage: (id: string, imageUrl: string) => customBuildRepository.setAiPreviewImage(id, imageUrl),
+  convertToOrder: (id: string, data: unknown) => customBuildRepository.convertToOrder(id, data as any),
 }

@@ -622,6 +622,9 @@ model Order {
   items                 OrderLineItem[]
   trackingEvents        OrderTrackingEvent[]
   trackingUpdates       OrderTrackingUpdate[]
+  // Back-reference only — the FK (orderId) lives on CustomBuild, set when
+  // "แปลงเป็นคำสั่งซื้อ" creates this Order from that build.
+  customBuild           CustomBuild?
   createdAt             DateTime        @default(now())
   updatedAt             DateTime        @updatedAt
 
@@ -699,6 +702,12 @@ model CustomBuild {
   // aiRecommendation), so admin can review whether the generated image
   // actually looks right for what the customer picked.
   aiPreviewImageUrl    String?
+  // Set once "แปลงเป็นคำสั่งซื้อ" has run — lets a customer with no storefront
+  // account still pay (admin hands them the order code + bank details
+  // directly, no login/frontendweb needed) and stops a second click from
+  // creating a duplicate Order for the same build.
+  orderId              String?     @unique
+  order                Order?      @relation(fields: [orderId], references: [id])
   createdAt            DateTime    @default(now())
   updatedAt            DateTime    @updatedAt
 
@@ -944,6 +953,11 @@ model ChatMessage {
   senderAdmin    AdminAccount?    @relation(fields: [senderAdminId], references: [id])
   senderAdminId  String?
   content        String
+  // A customer sharing their jatsapec/upgrade picks inline — frontendweb's
+  // SharedSpecItem[] stored verbatim (field/label/value/productId?/sku?).
+  // Never queried into, just displayed, so JSON beats a relational table.
+  // content stays "" for a spec-only message; never both at once.
+  spec           Json?
   createdAt      DateTime         @default(now())
 
   attachments ChatMessageAttachment[]

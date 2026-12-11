@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
+import { CustomerPicker } from '../../../components/ui/CustomerPicker'
 import { ProductPicker } from '../../../components/ui/ProductPicker'
 import { customBuildCreateSchema, type CustomBuildCreateFormValues } from '../../../schemas/customBuild.schema'
 import { createCustomBuild } from '../../../services/customBuild.service'
@@ -31,6 +32,7 @@ export function CustomBuildCreatePage() {
     resolver: zodResolver(customBuildCreateSchema),
     defaultValues: {
       customer: '',
+      customerId: null,
       status: 'pending',
       components: { cpu: '', gpu: '', motherboard: '', ram: '', storage: '', psu: '', case: '', cooling: '' },
       prices: { cpu: 0, gpu: 0, motherboard: 0, ram: 0, storage: 0, psu: 0, case: 0, cooling: 0 },
@@ -55,7 +57,15 @@ export function CustomBuildCreatePage() {
           <div>
             <h1 className="text-xl font-bold text-gray-900">เพิ่มสเปคใหม่</h1>
             <div className="mt-2 max-w-xs">
-              <input type="text" placeholder="ชื่อลูกค้า" className={inputClass} {...register('customer')} />
+              <CustomerPicker
+                customerId={watch('customerId')}
+                customerName={watch('customer')}
+                onChange={(customerId, name) => {
+                  setValue('customerId', customerId)
+                  setValue('customer', name)
+                }}
+                className={inputClass}
+              />
               {errors.customer && <p className="mt-1 text-xs text-red-500">{errors.customer.message}</p>}
             </div>
           </div>

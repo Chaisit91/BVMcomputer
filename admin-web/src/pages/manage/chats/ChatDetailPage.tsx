@@ -177,6 +177,32 @@ export function ChatDetailPage() {
                   {message.content && (
                     <p className="whitespace-pre-wrap break-words">{linkifyContent(message.content)}</p>
                   )}
+                  {message.spec && message.spec.length > 0 && (
+                    <div
+                      className={`overflow-hidden rounded-lg border text-xs ${
+                        message.sender === 'admin' ? 'border-white/30' : 'border-gray-200'
+                      }`}
+                    >
+                      <p
+                        className={`px-3 py-1.5 font-medium ${
+                          message.sender === 'admin' ? 'bg-white/10' : 'bg-gray-50 text-gray-600'
+                        }`}
+                      >
+                        ลูกค้าแชร์สเปคคอม
+                      </p>
+                      <div className="divide-y divide-black/5">
+                        {message.spec.map((item, index) => (
+                          <div key={`${item.field}-${index}`} className="flex items-start justify-between gap-3 px-3 py-1.5">
+                            <span className="opacity-70">{item.label}</span>
+                            <span className="text-right font-medium">
+                              {item.value}
+                              {item.sku && <span className="ml-1 opacity-60">({item.sku})</span>}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {message.attachments.length > 0 && (
                     <div className={`space-y-1.5 ${message.content ? 'mt-2' : ''}`}>
                       {message.attachments.map((attachment) =>

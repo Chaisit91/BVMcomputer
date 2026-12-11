@@ -8,6 +8,15 @@ export interface ChatMessageAttachment {
   fileSizeBytes: number
 }
 
+/** One line of a PC spec the customer shared inline, straight from their build/upgrade picks. */
+export interface ChatSharedSpecItem {
+  field: string
+  label: string
+  value: string
+  productId?: string
+  sku?: string
+}
+
 export interface ChatMessage {
   id: string
   sender: ChatSender
@@ -18,6 +27,9 @@ export interface ChatMessage {
   // name instead, never this.
   senderAdminName: string | null
   attachments: ChatMessageAttachment[]
+  // Set instead of a normal text message when the customer shared a spec
+  // (from จัดสเปคคอม / อัปเกรดคอม) directly in the chat.
+  spec?: ChatSharedSpecItem[]
 }
 
 export interface ChatConversation {

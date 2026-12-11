@@ -42,7 +42,7 @@ export interface ProductDetailData {
   tags: string[];
   specRows: SpecRow[];
   related: RelatedProductSummary[];
-  /** Deterministic mock rating so the same product always shows the same numbers. */
+  /** Real backend counts. rating/reviewCount are 0 until a real review system exists — never faked. */
   rating: number;
   reviewCount: number;
   soldCount: number;
@@ -88,34 +88,25 @@ function splitClock(clock: string): { base: string; turbo: string } {
   return { base: `${numbers[0]} GHz`, turbo: `${numbers[numbers.length - 1]} GHz` };
 }
 
-/** Small stable hash so mock rating/review/sold numbers stay put for a given id across renders. */
-function hashString(value: string): number {
-  let hash = 0;
-  for (let i = 0; i < value.length; i += 1) {
-    hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
-  }
-  return hash;
-}
-
-function mockEngagement(id: string) {
-  const hash = hashString(id);
-  return {
-    rating: Math.round((4.3 + (hash % 7) / 10) * 10) / 10,
-    reviewCount: 40 + (hash % 260),
-    soldCount: 400 + (hash % 4600),
-  };
-}
-
 export function skuFromId(id: string): string {
   return `SKU-${id.toUpperCase()}`;
 }
 
-function baseFields<T extends { id: string; name: string; brand: string; price: number; badge?: string; inStock: boolean; imageUrl?: string }>(
-  categorySlug: ProductCategorySlug,
-  product: T,
-) {
+function baseFields<
+  T extends {
+    id: string;
+    name: string;
+    brand: string;
+    price: number;
+    badge?: string;
+    inStock: boolean;
+    imageUrl?: string;
+    soldCount?: number;
+    rating?: number;
+    reviewCount?: number;
+  },
+>(categorySlug: ProductCategorySlug, product: T) {
   const meta = categoryMeta[categorySlug];
-  const engagement = mockEngagement(product.id);
   return {
     id: product.id,
     categorySlug,
@@ -128,7 +119,9 @@ function baseFields<T extends { id: string; name: string; brand: string; price: 
     badge: product.badge,
     inStock: product.inStock,
     imageUrl: product.imageUrl,
-    ...engagement,
+    soldCount: product.soldCount ?? 0,
+    rating: product.rating ?? 0,
+    reviewCount: product.reviewCount ?? 0,
   };
 }
 
@@ -431,5 +424,8 @@ export function buildProductDetail<K extends ProductCategorySlug>(
   product: CategoryProductMap[K],
   catalog: CategoryProductMap[K][],
 ): ProductDetailData {
-  return detailBuilders[categorySlug](product, catalog);
+  const detail = detailBuilders[categorySlug](product, catalog);
+  // A field like brand/usageType can be blank on real admin-entered data —
+  // drop it here instead of rendering a bare "#" pill for an empty tag.
+  return { ...detail, tags: detail.tags.filter(Boolean) };
 }

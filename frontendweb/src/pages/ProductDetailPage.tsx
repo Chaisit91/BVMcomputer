@@ -165,18 +165,24 @@ export function ProductDetailPage() {
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                <span className="flex items-center gap-1 text-amber-500">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <FiStar
-                      key={index}
-                      size={14}
-                      aria-hidden="true"
-                      className={index < Math.round(product.rating) ? 'fill-current' : 'text-slate-200'}
-                    />
-                  ))}
-                </span>
-                <span className="font-medium text-ink">{product.rating.toFixed(1)}</span>
-                <span className="text-slate-400">({product.reviewCount} รีวิว)</span>
+                {product.reviewCount > 0 ? (
+                  <>
+                    <span className="flex items-center gap-1 text-amber-500">
+                      {Array.from({ length: 5 }).map((_, index) => (
+                        <FiStar
+                          key={index}
+                          size={14}
+                          aria-hidden="true"
+                          className={index < Math.round(product.rating) ? 'fill-current' : 'text-slate-200'}
+                        />
+                      ))}
+                    </span>
+                    <span className="font-medium text-ink">{product.rating.toFixed(1)}</span>
+                    <span className="text-slate-400">({product.reviewCount} รีวิว)</span>
+                  </>
+                ) : (
+                  <span className="text-slate-400">ยังไม่มีรีวิว</span>
+                )}
                 <span className="text-slate-300">|</span>
                 <span className="text-slate-400">ขายแล้ว {product.soldCount.toLocaleString('th-TH')} ชิ้น</span>
               </div>
@@ -317,25 +323,28 @@ export function ProductDetailPage() {
 
             {activeTab === 'reviews' && (
               <div className="max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
-                <div className="flex items-center gap-3">
-                  <span className="text-3xl font-bold text-ink">{product.rating.toFixed(1)}</span>
-                  <div>
-                    <span className="flex items-center gap-0.5 text-amber-500">
-                      {Array.from({ length: 5 }).map((_, index) => (
-                        <FiStar
-                          key={index}
-                          size={14}
-                          aria-hidden="true"
-                          className={index < Math.round(product.rating) ? 'fill-current' : 'text-slate-200'}
-                        />
-                      ))}
-                    </span>
-                    <p className="text-xs text-slate-400">จาก {product.reviewCount} รีวิว</p>
+                {product.reviewCount > 0 ? (
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl font-bold text-ink">{product.rating.toFixed(1)}</span>
+                    <div>
+                      <span className="flex items-center gap-0.5 text-amber-500">
+                        {Array.from({ length: 5 }).map((_, index) => (
+                          <FiStar
+                            key={index}
+                            size={14}
+                            aria-hidden="true"
+                            className={index < Math.round(product.rating) ? 'fill-current' : 'text-slate-200'}
+                          />
+                        ))}
+                      </span>
+                      <p className="text-xs text-slate-400">จาก {product.reviewCount} รีวิว</p>
+                    </div>
                   </div>
-                </div>
-                <p className="mt-4 text-sm text-slate-400">
-                  ระบบแสดงรีวิวจากลูกค้าจริงกำลังจะเปิดให้ใช้งานเร็ว ๆ นี้ — ตอนนี้เป็นข้อมูลตัวอย่างสำหรับการออกแบบหน้าเท่านั้น
-                </p>
+                ) : (
+                  <p className="text-sm text-slate-400">
+                    สินค้านี้ยังไม่มีรีวิวจากลูกค้า — ระบบเขียนรีวิวกำลังจะเปิดให้ใช้งานเร็ว ๆ นี้
+                  </p>
+                )}
               </div>
             )}
 

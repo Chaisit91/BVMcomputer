@@ -51,14 +51,17 @@ const initialState: ChatState = {
   draft: '',
 };
 
-type ChatRootState = { chat: ChatState };
+type ChatRootState = { chat: ChatState; auth: { isAuthenticated: boolean } };
 
 const fromServer = (message: ChatMessage): LocalChatMessage => ({ ...message, clientId: message.id, delivery: 'sent' });
 
-/** Connect lazily — only once the customer actually opens the chat. */
+/** Connect lazily — only once the customer actually opens the chat. Chatting requires login,
+ * same as checkout/wishlist/etc. — checked here, before the real call, for a clear message
+ * instead of a raw 401 surfacing as "เชื่อมต่อระบบแชทไม่สำเร็จ". */
 export const connectChat = createAsyncThunk<ChatSession, void, { state: ChatRootState; rejectValue: string }>(
   'chat/connect',
-  async (_, { rejectWithValue }) => {
+  async (_, { getState, rejectWithValue }) => {
+    if (!getState().auth.isAuthenticated) return rejectWithValue('กรุณาเข้าสู่ระบบก่อนแชทกับเรา');
     try {
       return await connectSupportChat();
     } catch (error) {

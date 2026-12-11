@@ -88,6 +88,56 @@ test.describe('Product catalog (public API)', () => {
     }
   })
 
+  // No fabricated rating/reviewCount/soldCount — a brand-new product reports
+  // real zeros, and soldCount only grows from real (non-cancelled) orders.
+  test('soldCount reflects real order history; rating/reviewCount are honest zeros, not mock numbers', async () => {
+    const sku = `PW-SOLD-${Date.now()}`
+    const product = await prisma.product.create({
+      data: {
+        category: 'cpu',
+        sku,
+        name: 'PW Fixture Sold CPU',
+        sellingPrice: 1000,
+        stock: 20,
+        status: 'active',
+        cpu: {
+          create: {
+            series: 'x', processorLine: 'x', socket: 'AM5', processorNumber: 'x', cores: 1, threads: 1,
+            baseFrequencyGhz: 1, maxTurboFrequencyGhz: 1, l2CacheMb: 1, l3CacheMb: 1, graphics: 'x',
+            tdpWatts: 1, maxTdpWatts: 1, warrantyMonths: 12,
+          },
+        },
+      },
+    })
+    const paidOrder = await prisma.order.create({
+      data: {
+        orderCode: `PW-SOLD-ORD-${Date.now()}`,
+        customerName: 'x', customerPhone: 'x', shippingAddress: 'x', postalCode: 'x', province: 'x', district: 'x', subdistrict: 'x',
+        paymentMethod: 'bank', status: 'pending',
+        items: { create: [{ productId: product.id, name: product.name, category: 'cpu', quantity: 3, unitPrice: 1000 }] },
+      },
+    })
+    const cancelledOrder = await prisma.order.create({
+      data: {
+        orderCode: `PW-SOLD-CANCEL-${Date.now()}`,
+        customerName: 'x', customerPhone: 'x', shippingAddress: 'x', postalCode: 'x', province: 'x', district: 'x', subdistrict: 'x',
+        paymentMethod: 'bank', status: 'cancelled',
+        items: { create: [{ productId: product.id, name: product.name, category: 'cpu', quantity: 99, unitPrice: 1000 }] },
+      },
+    })
+    try {
+      const api = await playwrightRequest.newContext()
+      const res = await api.get(`${BASE}/products/cpu/${product.id}`)
+      const detail = await res.json()
+      expect(detail.soldCount).toBe(3) // only the non-cancelled order's quantity counts
+      expect(detail.rating).toBe(0)
+      expect(detail.reviewCount).toBe(0)
+    } finally {
+      await prisma.order.deleteMany({ where: { id: { in: [paidOrder.id, cancelledOrder.id] } } })
+      await prisma.product.delete({ where: { id: product.id } })
+    }
+  })
+
   test('an inactive product never appears in the public catalog', async () => {
     const sku = `PW-CPU-INACTIVE-${Date.now()}`
     const product = await prisma.product.create({

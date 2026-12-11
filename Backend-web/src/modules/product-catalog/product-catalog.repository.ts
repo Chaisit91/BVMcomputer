@@ -9,6 +9,10 @@ import type { CatalogCategory, PartCategory } from '../../../generated/prisma'
 const productInclude = {
   specValues: { include: { field: true } },
   images: { orderBy: [{ isPrimary: 'desc' as const }, { sortOrder: 'asc' as const }], take: 1 },
+  // Real "ขายแล้ว X ชิ้น" — counted the moment an order is placed (not
+  // delivery), same as how Shopee/Lazada update it; only cancelled orders
+  // don't count, everything else (pending/preparing/shipping/completed) does.
+  orderLineItems: { select: { quantity: true }, where: { order: { status: { not: 'cancelled' as const } } } },
 }
 
 type ProductWithCommon = Awaited<ReturnType<typeof findRawByCategory>>[number]
@@ -27,6 +31,10 @@ function commonFields(row: ProductWithCommon) {
     inStock: row.stock > 0,
     imageUrl: row.images[0]?.url || undefined,
     badge: toCategoryBadge(row.badge, row.isRecommended),
+    soldCount: row.orderLineItems.reduce((sum, item) => sum + item.quantity, 0),
+    // No review system exists yet — real zero, not a fabricated number, until one does.
+    rating: 0,
+    reviewCount: 0,
   }
 }
 

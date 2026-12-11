@@ -14,6 +14,10 @@ export interface DesktopPcProduct {
   price: number;
   badge?: DesktopPcBadge;
   inStock: boolean;
+  /** Real counts from the backend — absent only for still-mocked catalog data. */
+  soldCount?: number;
+  rating?: number;
+  reviewCount?: number;
   /** Real product photo URL, once the backend/team provides one — falls back to a category icon when absent. */
   imageUrl?: string;
 }

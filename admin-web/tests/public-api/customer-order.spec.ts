@@ -130,11 +130,52 @@ test.describe('Customer checkout and order history (public API)', () => {
   })
 
   test('checkout with an invalid coupon code is rejected and no order is created', async () => {
+    const email = `pw-order-coupon-${Date.now()}@test.local`
     const product = await prisma.product.create({
       data: {
         category: 'cpu',
         sku: `PW-ORDER-COUPON-${Date.now()}`,
         name: 'PW Fixture Coupon CPU',
+        sellingPrice: 1000,
+        stock: 5,
+        status: 'active',
+        cpu: {
+          create: {
+            series: 'x', processorLine: 'x', socket: 'AM5', processorNumber: 'x', cores: 1, threads: 1,
+            baseFrequencyGhz: 1, maxTurboFrequencyGhz: 1, l2CacheMb: 1, l3CacheMb: 1, graphics: 'x',
+            tdpWatts: 1, maxTdpWatts: 1, warrantyMonths: 12,
+          },
+        },
+      },
+    })
+    try {
+      const api = await playwrightRequest.newContext()
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      const res = await api.post(ORDERS_BASE, {
+        data: {
+          items: [{ productId: product.id, category: 'cpu', quantity: 1, unitPrice: 1000 }],
+          shippingAddress: fixtureAddress(),
+          shippingMethod: 'standard',
+          paymentMethod: 'bank_transfer',
+          couponCode: 'DOES-NOT-EXIST',
+          saveAddress: false,
+        },
+      })
+      expect(res.status()).toBe(400)
+      const refreshed = await prisma.product.findUniqueOrThrow({ where: { id: product.id } })
+      expect(refreshed.stock).toBe(5) // untouched — the whole checkout was rejected
+    } finally {
+      await prisma.product.deleteMany({ where: { id: product.id } })
+      await prisma.customer.deleteMany({ where: { email } })
+    }
+  })
+
+  test('checkout without a logged-in session is rejected with 401, guest checkout is gone', async () => {
+    const product = await prisma.product.create({
+      data: {
+        category: 'cpu',
+        sku: `PW-ORDER-GUEST-${Date.now()}`,
+        name: 'PW Fixture Guest CPU',
         sellingPrice: 1000,
         stock: 5,
         status: 'active',
@@ -155,13 +196,12 @@ test.describe('Customer checkout and order history (public API)', () => {
           shippingAddress: fixtureAddress(),
           shippingMethod: 'standard',
           paymentMethod: 'bank_transfer',
-          couponCode: 'DOES-NOT-EXIST',
           saveAddress: false,
         },
       })
-      expect(res.status()).toBe(400)
+      expect(res.status()).toBe(401)
       const refreshed = await prisma.product.findUniqueOrThrow({ where: { id: product.id } })
-      expect(refreshed.stock).toBe(5) // untouched — the whole checkout was rejected
+      expect(refreshed.stock).toBe(5) // untouched — never reached the checkout logic at all
     } finally {
       await prisma.product.deleteMany({ where: { id: product.id } })
     }

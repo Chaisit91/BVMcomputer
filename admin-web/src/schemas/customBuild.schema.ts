@@ -33,6 +33,9 @@ export type CustomBuildEditFormValues = z.infer<typeof customBuildEditSchema>
 
 export const customBuildCreateSchema = z.object({
   customer: z.string().min(1, 'กรุณากรอกชื่อลูกค้า'),
+  // Set only when the name above was picked from an existing customer, not
+  // typed fresh — null means this build has no linked account (guest/walk-in).
+  customerId: z.string().nullable(),
   status: z.enum(['pending', 'in_progress', 'done', 'cancelled']),
   components: componentsSchema,
   prices: pricesSchema,

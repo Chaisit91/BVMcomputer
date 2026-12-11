@@ -88,9 +88,11 @@ export const customerOrderRepository = {
     return order ? toDetail(withTotal(order)) : null
   },
 
-  // Guest-checkout friendly — customerId is null when the request has no
-  // customer session, matching how Order.customerId is already nullable.
-  create: async (customerId: string | null, body: any) => {
+  // Checkout now always requires a logged-in session (customerAuthMiddleware
+  // on the router rejects anything else before this ever runs) — kept
+  // Order.customerId nullable in the schema anyway, since admin-side flows
+  // (e.g. walk-in custom-build conversion) still create orders without one.
+  create: async (customerId: string, body: any) => {
     const { items, shippingAddress, shippingMethod, paymentMethod, couponCode, taxInvoice } = body
     if (!Array.isArray(items) || items.length === 0) throw new ValidationError('items must be a non-empty array')
 
@@ -124,7 +126,7 @@ export const customerOrderRepository = {
       return tx.order.create({
         data: {
           orderCode: generateSku('ORD'),
-          customerId: customerId ?? undefined,
+          customerId,
           customerName: shippingAddress.fullName,
           customerPhone: shippingAddress.phone,
           shippingAddress: shippingAddress.address,
@@ -143,7 +145,7 @@ export const customerOrderRepository = {
 
     // Saved separately from the order write above — a failed address-save
     // shouldn't roll back an otherwise-successful order.
-    if (customerId && body.saveAddress) {
+    if (body.saveAddress) {
       await prisma.customerAddress.create({
         data: {
           customerId,
@@ -158,7 +160,7 @@ export const customerOrderRepository = {
         },
       })
     }
-    if (customerId && taxInvoice) {
+    if (taxInvoice) {
       await prisma.customerTaxAddress.create({
         data: {
           customerId,

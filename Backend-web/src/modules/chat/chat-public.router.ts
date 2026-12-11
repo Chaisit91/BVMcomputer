@@ -1,16 +1,33 @@
-import type { NextFunction, Request, Response } from 'express'
+import type { NextFunction, Response } from 'express'
 import { Router } from 'express'
 import { z } from 'zod'
 import { ValidationError } from '../../lib/errors'
-import { customerRepository } from '../customer/customer.repository'
+import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
 import { chatAttachmentUpload, uploadChatAttachments } from './chat-attachment-upload'
 import { chatService } from './chat.service'
 
+// Mounted at /api/public/support — matches frontendweb's documented contract
+// (src/services/chat/chatService.ts) exactly: status, ensure/resume the
+// customer's one conversation, read its history, send into it. Everything
+// here requires a real customer session — identity, rate-limit key, and the
+// Storage path all come from the verified session, never a client-suppliable id.
 export const chatPublicRouter = Router()
 
-// max(2000) still applies; min(0) since an attachment-only message is valid
-// (content may be sent as "" or omitted entirely by the client).
-const incomingMessageSchema = z.object({ content: z.string().trim().max(2000).optional() })
+chatPublicRouter.use(customerAuthMiddleware)
+
+const sharedSpecItemSchema = z.object({
+  field: z.string(),
+  label: z.string(),
+  value: z.string(),
+  productId: z.string().optional(),
+  sku: z.string().optional(),
+})
+
+// Either plain text or a shared spec, same as frontendweb's SendChatMessageBody union.
+const incomingMessageSchema = z.object({
+  content: z.string().trim().max(2000).optional(),
+  spec: z.array(sharedSpecItemSchema).min(1).optional(),
+})
 
 const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX_REQUESTS = 20
@@ -21,8 +38,8 @@ const recentRequestsByCustomer = new Map<string, number[]>()
 
 // Runs before multer even starts buffering a file, so a customerId already
 // over its limit never costs us the upload work, not just the DB write.
-function rateLimitByCustomerId(req: Request, res: Response, next: NextFunction) {
-  const customerId = String(req.params.customerId)
+function rateLimitByCustomerId(req: CustomerAuthenticatedRequest, res: Response, next: NextFunction) {
+  const customerId = req.customer!.id
   const now = Date.now()
   const recent = (recentRequestsByCustomer.get(customerId) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS)
   recent.push(now)
@@ -34,31 +51,62 @@ function rateLimitByCustomerId(req: Request, res: Response, next: NextFunction) 
   next()
 }
 
-// No auth — the storefront (not built yet) will POST here directly once a
-// customer sends a chat message, same reasoning as computer-upgrade-public.router.ts.
-// Attachment types are locked down (see chat-attachment-upload.ts) precisely
-// because this endpoint has no auth at all — anyone who knows a customerId
-// can call it; the customer-existence check below runs before any file is
-// uploaded, so a made-up id can't be used to write into Supabase Storage.
+function toWireMessage(message: { id: string; sender: string; createdAt: Date; content: string; spec: unknown }) {
+  return {
+    id: message.id,
+    sender: message.sender,
+    createdAt: message.createdAt.toISOString(),
+    ...(message.spec ? { spec: message.spec } : { text: message.content }),
+  }
+}
+
+chatPublicRouter.get('/status', async (_req, res) => {
+  res.json(await chatService.getSupportStatus())
+})
+
+// Body's conversationId (frontendweb's own legacy guest-resume field) is
+// ignored — a logged-in customer's conversation is always their own,
+// resolved from the session, never a client-supplied id.
+chatPublicRouter.post('/conversations', async (req: CustomerAuthenticatedRequest, res) => {
+  const conversation = await chatService.ensureConversation(req.customer!.id)
+  res.status(201).json({ id: conversation.id })
+})
+
+chatPublicRouter.get('/conversations/:id/messages', async (req: CustomerAuthenticatedRequest, res) => {
+  const after = typeof req.query.after === 'string' ? req.query.after : undefined
+  const messages = await chatService.getMessagesForCustomer(req.customer!.id, req.params.id as string, after)
+  if (!messages) {
+    res.status(404).json({ message: 'Not found' })
+    return
+  }
+  res.json(messages.map(toWireMessage))
+})
+
+// frontendweb's SendChatMessageBody type only documents { text } / { spec },
+// but the widget can still attach files via multipart (same as admin's reply
+// endpoint) — kept working rather than dropped, since nothing about login
+// being required changes whether a customer can send a photo.
 chatPublicRouter.post(
-  '/:customerId/messages',
+  '/conversations/:id/messages',
   rateLimitByCustomerId,
   chatAttachmentUpload.array('files', 5),
-  async (req, res) => {
-    const customerId = String(req.params.customerId)
-    if (!(await customerRepository.exists(customerId))) {
-      res.status(404).json({ message: 'Customer not found' })
+  async (req: CustomerAuthenticatedRequest, res) => {
+    const customerId = req.customer!.id
+    const conversation = await chatService.ensureConversation(customerId)
+    if (conversation.id !== req.params.id) {
+      res.status(404).json({ message: 'Not found' })
       return
     }
 
     const result = incomingMessageSchema.safeParse(req.body)
     if (!result.success) throw new ValidationError(result.error.issues.map((issue) => issue.message).join(', '))
     const content = result.data.content?.trim() ?? ''
+    const spec = result.data.spec
     const files = (req.files as Express.Multer.File[] | undefined) ?? []
-    if (!content && files.length === 0) throw new ValidationError('content or at least one file is required')
+    if (!content && !spec && files.length === 0) throw new ValidationError('text, spec, or at least one file is required')
 
     const attachments = files.length > 0 ? await uploadChatAttachments(customerId, files) : []
-    const message = await chatService.receiveFromCustomer(customerId, content, attachments)
-    res.status(201).json(message)
+    const message = await chatService.receiveFromCustomer(customerId, content, attachments, spec)
+    res.status(201).json(toWireMessage(message))
   },
 )

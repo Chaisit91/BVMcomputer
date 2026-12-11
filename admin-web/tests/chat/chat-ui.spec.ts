@@ -1,12 +1,28 @@
 import { test, expect } from '@playwright/test'
 import { loginAs } from '../support/login'
 import { createFixtureAdmin, deleteFixtureAdmin, createFixtureCustomer, deleteFixtureCustomer, prisma } from '../support/fixtures'
+import { signSessionToken } from '../support/jwt'
 
 // Minimal valid 1x1 PNG, used by the attachment test below.
 const TINY_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
   'base64',
 )
+
+// The public chat endpoints now require a logged-in customer session — same
+// token shape as an admin's, just with role 'customer'.
+function customerAuthHeader(customerId: string) {
+  return { Cookie: `bvm_customer_session=${signSessionToken(customerId, 'customer')}` }
+}
+
+const SUPPORT_BASE = 'http://localhost:8080/api/public/support'
+
+// Mirrors frontendweb's connectSupportChat(): ensure the customer's
+// conversation exists before sending into it.
+async function startCustomerConversation(request: import('@playwright/test').APIRequestContext, customerId: string) {
+  const res = await request.post(`${SUPPORT_BASE}/conversations`, { headers: customerAuthHeader(customerId) })
+  return (await res.json()).id as string
+}
 
 test.describe('Customer chat — UI', () => {
   test('a new customer message shows up in the chat list, and replying shows the real admin name', async ({
@@ -17,7 +33,9 @@ test.describe('Customer chat — UI', () => {
     const admin = await createFixtureAdmin('sales_staff')
     const customer = await createFixtureCustomer()
     try {
-      await request.post(`http://localhost:8080/api/public/chats/${customer.id}/messages`, {
+      const conversationId = await startCustomerConversation(request, customer.id)
+      await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
+        headers: customerAuthHeader(customer.id),
         data: { content: 'มีการ์ดจอรุ่นนี้ในสต็อกไหมครับ' },
       })
 
@@ -48,7 +66,9 @@ test.describe('Customer chat — UI', () => {
     const admin2 = await createFixtureAdmin('sales_staff')
     const customer = await createFixtureCustomer()
     try {
-      await request.post(`http://localhost:8080/api/public/chats/${customer.id}/messages`, {
+      const conversationId = await startCustomerConversation(request, customer.id)
+      await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
+        headers: customerAuthHeader(customer.id),
         data: { content: 'สอบถามเรื่องการจัดส่งครับ' },
       })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
@@ -73,7 +93,9 @@ test.describe('Customer chat — UI', () => {
     const admin = await createFixtureAdmin('sales_staff')
     const customer = await createFixtureCustomer()
     try {
-      await request.post(`http://localhost:8080/api/public/chats/${customer.id}/messages`, {
+      const conversationId = await startCustomerConversation(request, customer.id)
+      await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
+        headers: customerAuthHeader(customer.id),
         multipart: { files: { name: 'photo.png', mimeType: 'image/png', buffer: TINY_PNG } },
       })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
@@ -106,7 +128,9 @@ test.describe('Customer chat — UI', () => {
     const admin = await createFixtureAdmin('sales_staff')
     const customer = await createFixtureCustomer()
     try {
-      await request.post(`http://localhost:8080/api/public/chats/${customer.id}/messages`, {
+      const conversationId = await startCustomerConversation(request, customer.id)
+      await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
+        headers: customerAuthHeader(customer.id),
         data: { content: 'ดูสเปกที่นี่ครับ https://example.com/product/123 ขอบคุณครับ' },
       })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
@@ -118,6 +142,45 @@ test.describe('Customer chat — UI', () => {
       await expect(link).toBeVisible()
       await expect(link).toHaveAttribute('href', 'https://example.com/product/123')
       await expect(link).toHaveAttribute('target', '_blank')
+    } finally {
+      await deleteFixtureCustomer(customer.id)
+      await deleteFixtureAdmin(admin.id)
+    }
+  })
+
+  test('sending a message without a logged-in customer session is rejected with 401', async ({ request }) => {
+    const res = await request.post(`${SUPPORT_BASE}/conversations/anything/messages`, {
+      data: { content: 'ไม่ได้ login' },
+    })
+    expect(res.status()).toBe(401)
+  })
+
+  test('support status reflects real admin activity, and sharing a spec renders as a table, not plain text', async ({
+    page,
+    context,
+    request,
+  }) => {
+    const admin = await createFixtureAdmin('sales_staff')
+    const customer = await createFixtureCustomer()
+    try {
+      // Force this fixture admin's activity timestamp fresh — a shared dev DB can have
+      // other real admins active too, so "offline" isn't a safe assertion here, but
+      // "online" is: at least this one admin is guaranteed recently active.
+      await prisma.adminAccount.update({ where: { id: admin.id }, data: { lastActiveAt: new Date() } })
+      const statusRes = await request.get(`${SUPPORT_BASE}/status`, { headers: customerAuthHeader(customer.id) })
+      expect((await statusRes.json()).availability).toBe('online')
+
+      const conversationId = await startCustomerConversation(request, customer.id)
+      await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
+        headers: customerAuthHeader(customer.id),
+        data: { spec: [{ field: 'cpu', label: 'ซีพียู', value: 'Ryzen 7 7800X3D', sku: 'SKU-CPU-1' }] },
+      })
+
+      await loginAs(context, admin.id, admin.role)
+      await page.goto(`/manage/chats/${conversationId}`)
+      await expect(page.getByText('ลูกค้าแชร์สเปคคอม')).toBeVisible()
+      await expect(page.getByText('ซีพียู')).toBeVisible()
+      await expect(page.getByText('Ryzen 7 7800X3D')).toBeVisible()
     } finally {
       await deleteFixtureCustomer(customer.id)
       await deleteFixtureAdmin(admin.id)

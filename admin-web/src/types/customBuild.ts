@@ -32,6 +32,9 @@ export interface CustomBuild {
   id: string
   orderNo: string
   customer: string
+  // Set when `customer` was linked to a real account rather than typed as a
+  // guest/walk-in name — lets the build show up in that customer's own history.
+  customerId: string | null
   status: BuildStatus
   components: CustomBuildComponents
   // slot -> real Product id, e.g. { cpu: 'ck1...' } — resolves each
@@ -43,6 +46,9 @@ export interface CustomBuild {
   // Rendered by the teammate's AI service from the chosen components — null
   // until that's wired up or an admin manually attaches one to review.
   aiPreviewImageUrl: string | null
+  // Set once "แปลงเป็นคำสั่งซื้อ" has run — lets the edit page show the
+  // resulting order instead of offering to convert a second time.
+  orderId: string | null
   createdAt: string
   updatedAt: string
 }

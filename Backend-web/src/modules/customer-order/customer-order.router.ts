@@ -1,23 +1,16 @@
 import { Router } from 'express'
-import { CUSTOMER_SESSION_COOKIE, customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
-import { verifyToken } from '../../utils/jwt'
+import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
 import { customerOrderRepository } from './customer-order.repository'
 
-// Mounted at /api/public/orders — checkout works for a guest too (customer
-// session is optional, not required), unlike every other customer-* router.
+// Mounted at /api/public/orders — checkout now requires a real session, same
+// as every other customer-* router (guest checkout was removed; browsing the
+// storefront still needs no account at all, only placing an order does).
 export const customerOrderCreateRouter = Router()
 
-customerOrderCreateRouter.post('/', async (req, res) => {
-  const token = req.cookies?.[CUSTOMER_SESSION_COOKIE]
-  let customerId: string | null = null
-  if (token) {
-    try {
-      customerId = verifyToken(token).id
-    } catch {
-      // invalid/expired session — proceed as a guest checkout rather than erroring
-    }
-  }
-  res.status(201).json(await customerOrderRepository.create(customerId, req.body))
+customerOrderCreateRouter.use(customerAuthMiddleware)
+
+customerOrderCreateRouter.post('/', async (req: CustomerAuthenticatedRequest, res) => {
+  res.status(201).json(await customerOrderRepository.create(req.customer!.id, req.body))
 })
 
 // Mounted at /api/public/account/orders — history always needs a real session.
