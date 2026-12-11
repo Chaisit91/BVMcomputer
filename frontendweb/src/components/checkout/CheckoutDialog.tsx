@@ -38,7 +38,16 @@ export function CheckoutDialog({ open, onClose, icon: Icon, title, description, 
             </Dialog.Close>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
+          {/* These dialogs are opened from inside the checkout <form>. React bubbles a submit through the
+              portal up the component tree, so without stopPropagation saving here would also place the order. */}
+          <form
+            onSubmit={(e) => {
+              e.stopPropagation();
+              onSubmit(e);
+            }}
+            noValidate
+            className="flex min-h-0 flex-1 flex-col"
+          >
             <div className="no-scrollbar grid flex-1 grid-cols-1 gap-4 overflow-y-auto px-5 py-5 sm:grid-cols-2 sm:px-6">{children}</div>
 
             <div className="flex flex-col-reverse gap-2 border-t border-slate-100 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">

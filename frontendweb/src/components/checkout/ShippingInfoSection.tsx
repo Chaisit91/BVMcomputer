@@ -79,7 +79,20 @@ interface ShippingInfoSectionProps {
   onTaxInvoiceChange: (taxInvoice: CheckoutTaxInvoice) => void;
   /** Set after a submit attempt: which required piece is still missing. */
   missing: { address: boolean; taxInvoice: boolean };
+  /**
+   * Checkout step 2: show what was chosen in step 1, read-only — no pencil, no modals, no
+   * "ขอใบกำกับภาษี" checkbox, and the tax card only if it was requested. Changes go back to step 1.
+   */
+  readOnly?: boolean;
 }
+
+/** Guest shipping address in the card's two-line format (same as the step-1 guest card). */
+const guestShippingLines = (address: ShippingAddress): ReactNode[] => [
+  <span key="name" className="font-semibold text-ink">
+    {address.fullName} <span className="font-normal text-[#596579]">({formatPhone(address.phone)})</span>
+  </span>,
+  formatAddress({ ...address, addressLine: address.address }),
+];
 
 /**
  * Checkout step 1 body: the shipping-address card, the "ขอใบกำกับภาษี" checkbox, and — only while
@@ -98,6 +111,7 @@ export function ShippingInfoSection({
   taxInvoice,
   onTaxInvoiceChange,
   missing,
+  readOnly = false,
 }: ShippingInfoSectionProps) {
   const [modal, setModal] = useState<'address' | 'tax' | null>(null);
   const [showTaxNote, setShowTaxNote] = useState(false);
@@ -122,6 +136,32 @@ export function ShippingInfoSection({
       error={missing.taxInvoice ? 'กรุณาเพิ่มข้อมูลใบกำกับภาษี หรือยกเลิก “ขอใบกำกับภาษี”' : undefined}
     />
   );
+
+  // Step 2 (read-only) — its own branch, so the step-1 rendering below stays exactly as it was.
+  if (readOnly) {
+    const shippingDetails = account
+      ? account.addresses.selected && shippingLines(account.addresses.selected)
+      : address && guestShippingLines(address);
+    const taxDetails = account
+      ? account.taxAddresses.selected && taxLines(account.taxAddresses.selected)
+      : taxInvoice && taxLines(taxInvoice);
+    // Step 1 won't move on without these, so this only shows if the data vanished meanwhile.
+    const notAvailable = (
+      <p className="mt-3 text-sm text-[#7D879C]">ไม่พบข้อมูล กรุณากลับไปขั้นตอนตรวจสอบคำสั่งซื้อ</p>
+    );
+    return (
+      <div className={cardGridClass(taxRequested, Boolean(shippingDetails), Boolean(taxDetails))}>
+        <InfoCard icon={FiMapPin} title="ที่อยู่จัดส่งสินค้า" invalid={false}>
+          {shippingDetails ? <FilledDetails lines={shippingDetails} /> : notAvailable}
+        </InfoCard>
+        {taxRequested && (
+          <InfoCard icon={FiFileText} title="ที่อยู่ออกใบกำกับภาษี" invalid={false}>
+            {taxDetails ? <FilledDetails lines={taxDetails} /> : notAvailable}
+          </InfoCard>
+        )}
+      </div>
+    );
+  }
 
   if (account) {
     const { addresses, taxAddresses } = account;

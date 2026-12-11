@@ -9,6 +9,9 @@ interface ImportMetaEnv {
   readonly VITE_API_PROXY_TARGET?: string;
 }
 
+/** Set by vite.config.ts: changes on every `npm run dev` start; '' in production builds. */
+declare const __DEV_RUN_ID__: string;
+
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }

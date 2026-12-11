@@ -52,7 +52,8 @@ interface AddCardModalProps {
   /** No backend connected — tokenise locally (demo) instead of through the payment gateway. */
   demo: boolean;
   onClose: () => void;
-  onSaved: () => void;
+  /** `savedId` = the card just added (found by diffing the returned list), so callers can select it. */
+  onSaved: (savedId?: string) => void;
 }
 
 /**
@@ -62,7 +63,7 @@ interface AddCardModalProps {
  */
 export function AddCardModal({ open, isFirst, demo, onClose, onSaved }: AddCardModalProps) {
   const dispatch = useAppDispatch();
-  const { mutationStatus, mutationError } = useAppSelector((state) => state.paymentMethod);
+  const { methods, mutationStatus, mutationError } = useAppSelector((state) => state.paymentMethod);
   const [tokenizing, setTokenizing] = useState(false);
   const [tokenError, setTokenError] = useState<string | null>(null);
   const isSaving = tokenizing || mutationStatus === 'loading';
@@ -114,13 +115,16 @@ export function AddCardModal({ open, isFirst, demo, onClose, onSaved }: AddCardM
       setTokenizing(false);
     }
 
+    const knownIds = new Set(methods.map((m) => m.id));
     const result = await dispatch(
       addPaymentMethod({
         token,
         makeDefault: isFirst || values.makeDefault,
       }),
     );
-    if (addPaymentMethod.fulfilled.match(result)) onSaved();
+    if (addPaymentMethod.fulfilled.match(result)) {
+      onSaved(result.payload.methods.find((m) => !knownIds.has(m.id))?.id);
+    }
   });
 
   const shownError = tokenError ?? mutationError;

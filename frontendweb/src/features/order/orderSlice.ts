@@ -17,7 +17,11 @@ const initialState: OrderState = {
   lastOrder: null,
 };
 
-export const placeOrder = createAsyncThunk<CreateOrderResponse, CreateOrderRequest, { rejectValue: string }>(
+export const placeOrder = createAsyncThunk<
+  CreateOrderResponse,
+  CreateOrderRequest,
+  { state: { order: OrderState }; rejectValue: string }
+>(
   'order/place',
   async (request, { dispatch, rejectWithValue }) => {
     try {
@@ -28,6 +32,11 @@ export const placeOrder = createAsyncThunk<CreateOrderResponse, CreateOrderReque
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));
     }
+  },
+  {
+    // One order at a time: a second "ชำระเงิน" while the first is in flight (double click) is dropped
+    // before any request is sent — `pending` is set synchronously by the first call.
+    condition: (_, { getState }) => getState().order.status !== 'loading',
   },
 );
 
