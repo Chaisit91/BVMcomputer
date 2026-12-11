@@ -18,6 +18,7 @@ let cache: CustomerOption[] | null = null
  * name for a guest/walk-in (customerId stays null, name-only like before),
  * or quick-create a brand-new customer row on the spot (name+phone only —
  * no password, so they still can't log in, but the build is linked for real).
+ */
 export function CustomerPicker({
   customerId,
   customerName,
