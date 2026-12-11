@@ -27,3 +27,19 @@ export function catalogCategoryToSlug(category: CatalogCategory): string {
 export function slugToCatalogCategory(slug: string): CatalogCategory | undefined {
   return FROM_SLUG[slug]
 }
+
+// frontendweb's homepage types (Product/SpecialDeal/CartRecommendationItem)
+// key their `category` field off a *different*, smaller vocabulary —
+// CategoryIconKey (see frontendweb/src/types/index.ts) — used only to look
+// up a nav/card icon, not to route anywhere. It has no "desktop-pc" or
+// "pc-sets" entry at all, so both bundle types borrow the closest icon
+// (desktop tower, and a generic box for a bundled set) instead.
+const TO_ICON_KEY: Record<CatalogCategory, string> = {
+  ...TO_SLUG,
+  desktop_pc: 'desktop',
+  promo_set: 'accessory',
+}
+
+export function catalogCategoryToIconKey(category: CatalogCategory): string {
+  return TO_ICON_KEY[category]
+}

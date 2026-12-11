@@ -69,7 +69,6 @@ export function UserEditPage() {
           email: result.email,
           phone: result.phone,
           status: result.status,
-          shippingAddress: result.shippingAddress,
           note: result.note,
         })
         setStatus('success')
@@ -183,7 +182,7 @@ export function UserEditPage() {
             <div className="lg:border-l lg:border-gray-100 lg:pl-8">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
                 <FiSettings className="text-rose-500" />
-                ข้อมูลบัญชี (Account &amp; Shipping)
+                ข้อมูลบัญชี (Account Info)
               </h2>
               <div className="space-y-4">
                 <div>
@@ -205,13 +204,6 @@ export function UserEditPage() {
                   <input type="text" disabled className={inputClass} value={formatDateTime(detail.lastActiveAt)} readOnly />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    ที่อยู่สำหรับการจัดส่ง <span className="text-rose-500">*</span>
-                  </label>
-                  <textarea rows={3} className={inputClass} {...register('shippingAddress')} />
-                  {errors.shippingAddress && <p className="mt-1 text-xs text-red-500">{errors.shippingAddress.message}</p>}
-                </div>
-                <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">หมายเหตุ</label>
                   <textarea
                     rows={3}
@@ -224,6 +216,10 @@ export function UserEditPage() {
             </div>
           </div>
         </div>
+
+        <CustomerAddressSection customerId={userId} />
+        <CustomerTaxAddressSection customerId={userId} />
+        <CustomerPaymentMethodSection customerId={userId} />
 
         <div className="card p-6">
           <div className="mb-4 flex items-center justify-between">
@@ -276,10 +272,6 @@ export function UserEditPage() {
             </div>
           )}
         </div>
-
-        <CustomerAddressSection customerId={userId} />
-        <CustomerTaxAddressSection customerId={userId} />
-        <CustomerPaymentMethodSection customerId={userId} />
 
         <div className="flex flex-wrap justify-end gap-3">
           <button

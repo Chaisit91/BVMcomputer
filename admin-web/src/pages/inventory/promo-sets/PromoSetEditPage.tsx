@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiTrash2, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ExtraPartsEditor } from '../../../components/inventory/ExtraPartsEditor'
+import { MerchandisingFields } from '../../../components/inventory/MerchandisingFields'
 import { ProductImageUpload } from '../../../components/inventory/ProductImageUpload'
 import { ProductModelAssetUpload } from '../../../components/inventory/ProductModelAssetUpload'
 import { Badge } from '../../../components/ui/Badge'
@@ -97,6 +98,9 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
           components: result.componentIds,
           description: result.description,
           notes: result.notes,
+          usageType: result.usageType,
+          badge: result.badge,
+          isRecommended: result.isRecommended,
         })
         setStatus('success')
       })
@@ -409,6 +413,19 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
                 {...register('notes')}
               />
             </section>
+
+            <section className="card p-5">
+              <h2 className="mb-4 text-sm font-semibold text-gray-800">ประเภทการใช้งาน (Usage Type)</h2>
+              <input
+                type="text"
+                disabled={readOnly}
+                placeholder="เช่น Gaming, Creator, Office, Workstation, Budget"
+                className={inputClass}
+                {...register('usageType')}
+              />
+            </section>
+
+            <MerchandisingFields register={register} readOnly={readOnly} />
           </div>
 
           <div className="space-y-6">

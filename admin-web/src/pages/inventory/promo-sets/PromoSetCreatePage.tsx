@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { ExtraPartsEditor } from '../../../components/inventory/ExtraPartsEditor'
+import { MerchandisingFields } from '../../../components/inventory/MerchandisingFields'
 import { ProductImageUpload } from '../../../components/inventory/ProductImageUpload'
 import { ProductModelAssetUpload } from '../../../components/inventory/ProductModelAssetUpload'
 import { ProductPicker } from '../../../components/ui/ProductPicker'
@@ -67,6 +68,9 @@ export function PromoSetCreatePage() {
       },
       description: '',
       notes: '',
+      usageType: '',
+      badge: null,
+      isRecommended: false,
     },
   })
 
@@ -273,6 +277,18 @@ export function PromoSetCreatePage() {
                 {...register('notes')}
               />
             </section>
+
+            <section className="card p-5">
+              <h2 className="mb-4 text-sm font-semibold text-gray-800">ประเภทการใช้งาน (Usage Type)</h2>
+              <input
+                type="text"
+                placeholder="เช่น Gaming, Creator, Office, Workstation, Budget"
+                className={inputClass}
+                {...register('usageType')}
+              />
+            </section>
+
+            <MerchandisingFields register={register} />
           </div>
 
           <div className="space-y-6">

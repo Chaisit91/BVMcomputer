@@ -4,7 +4,7 @@ const keys: Record<string, string> = {
   gpu: 'baseClock memoryClock hdmiPort displayPort openGl cudaCores powerConnector powerRequirement memoryInterface dimension boostClock warranty pcieInterface',
   ram: 'memoryType capacity speed voltage casLatency warranty heatSpreader rgbLighting',
   storage: 'type capacity interface formFactor sequentialRead sequentialWrite cacheMemory mtbf warranty',
-  case: 'mbSupport caseType sidePanel dimensions weight driveBays fanSupport radiatorSupport ioPorts warranty',
+  case: 'formFactor mbSupport caseType sidePanel dimensions weight driveBays fanSupport radiatorSupport ioPorts warranty',
   psu: 'continuousPower certification modularity formFactor fanSize connectors protection warranty',
   cooling: 'coolingType socketSupport radiatorSize fanSize fanSpeed noiseLevel tdpRating rgb warranty',
 }

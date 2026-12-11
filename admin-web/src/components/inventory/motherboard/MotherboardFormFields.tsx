@@ -1,6 +1,7 @@
 import { FiPlus } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
+import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import type { MotherboardFormValues } from '../../../schemas/motherboard.schema'
@@ -128,6 +129,8 @@ export function MotherboardFormFields({
             </div>
           </div>
         </section>
+
+        <MerchandisingFields register={register} readOnly={readOnly} />
       </div>
 
       <div className="space-y-6 xl:col-span-2">

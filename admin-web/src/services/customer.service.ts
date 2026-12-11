@@ -32,7 +32,6 @@ function mapCustomerFromApi(raw: any): Customer {
     registeredAt: raw.registeredAt,
     lastActiveAt: raw.lastActiveAt,
     status: raw.status,
-    shippingAddress: raw.shippingAddress,
     note: raw.note,
     recentOrders: (raw.orders ?? []).map(mapOrderFromApi),
   }

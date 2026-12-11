@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 const specsSchema = z.object({
   cpuSupport: z.string(),
@@ -30,6 +31,8 @@ export const motherboardFormSchema = z.object({
   publishImmediately: z.boolean(),
   specs: specsSchema,
   description: z.string(),
+  badge: productBadgeSchema,
+  isRecommended: z.boolean().optional(),
 })
 
 export type MotherboardFormValues = z.infer<typeof motherboardFormSchema>

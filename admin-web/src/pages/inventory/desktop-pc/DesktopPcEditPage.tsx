@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiTrash2, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { MerchandisingFields } from '../../../components/inventory/MerchandisingFields'
 import { ProductImageUpload } from '../../../components/inventory/ProductImageUpload'
 import { ProductModelAssetUpload } from '../../../components/inventory/ProductModelAssetUpload'
 import { ProductPicker } from '../../../components/ui/ProductPicker'
@@ -95,7 +96,10 @@ export function DesktopPcEditPage({ readOnly = false }: { readOnly?: boolean }) 
           description: result.description,
           os: result.specs.os,
           warranty: result.specs.warranty,
+          usageType: result.usageType,
           components: result.componentIds,
+          badge: result.badge,
+          isRecommended: result.isRecommended,
         })
         setStatus('success')
       })
@@ -343,8 +347,20 @@ export function DesktopPcEditPage({ readOnly = false }: { readOnly?: boolean }) 
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">การรับประกัน</label>
                   <input type="text" disabled={readOnly} className={inputClass} {...register('warranty')} />
                 </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทการใช้งาน (Usage Type)</label>
+                  <input
+                    type="text"
+                    disabled={readOnly}
+                    placeholder="เช่น Gaming, Creator, Office, Workstation, Budget"
+                    className={inputClass}
+                    {...register('usageType')}
+                  />
+                </div>
               </div>
             </section>
+
+            <MerchandisingFields register={register} readOnly={readOnly} />
           </div>
 
           <div className="space-y-6">

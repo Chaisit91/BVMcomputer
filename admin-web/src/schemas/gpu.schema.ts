@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 const specsSchema = z.object({
   baseClock: z.string(),
@@ -29,6 +30,8 @@ export const gpuFormSchema = z.object({
   status: z.enum(['active', 'inactive', 'preorder', 'discontinued']),
   specs: specsSchema,
   description: z.string(),
+  badge: productBadgeSchema,
+  isRecommended: z.boolean().optional(),
 })
 
 export type GpuFormValues = z.infer<typeof gpuFormSchema>

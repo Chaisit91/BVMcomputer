@@ -1,4 +1,5 @@
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
+import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import type { GpuFormValues } from '../../../schemas/gpu.schema'
@@ -109,6 +110,8 @@ export function GpuFormFields({
           </div>
         </div>
       </section>
+
+      <MerchandisingFields register={register} readOnly={readOnly} />
 
       <section className="card p-5">
         <h2 className="mb-4 text-sm font-semibold text-gray-800">สเปคการ์ดจอ (GPU Specifications)</h2>

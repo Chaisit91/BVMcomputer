@@ -26,6 +26,10 @@ export interface Order {
   shippingNote: string
   paymentSlipFilename: string
   paymentSlipUploadedAt: string
+  carrierName: string
+  carrierPhone: string
+  estimatedDeliveryBy: string
+  trackingSteps: ('picked_up' | 'in_transit' | 'out_for_delivery' | 'delivered')[]
   items: OrderLineItem[]
 }
 

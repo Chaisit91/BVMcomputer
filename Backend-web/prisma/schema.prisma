@@ -368,6 +368,10 @@ model DesktopPc {
   specSummary String
   os          String
   warranty    String
+  // Use-case label (e.g. "Gaming"/"Creator"/"Office"/"Workstation"/"Budget") —
+  // frontendweb's DesktopPcProduct.usageType. Distinct from `category` above,
+  // which is a form-factor taxonomy (desktop/mini_pc/all_in_one/...), not a use-case one.
+  usageType   String            @default("")
 
   components DesktopPcComponent[]
   highlights DesktopPcHighlight[]
@@ -404,6 +408,8 @@ model PromoSet {
   // Admin-written marketing summary, not auto-generated from components — safe to store.
   specSummary String
   notes       String  @default("")
+  // Same use-case label as DesktopPc.usageType — frontendweb's PcSetProduct.usageType.
+  usageType   String  @default("")
 
   parts      PromoSetComponent[]
   extraParts PromoSetExtraPart[]
@@ -468,6 +474,11 @@ model Customer {
   // Nullable — existing/guest-checkout customers have no login yet; set the
   // first time they register through the storefront.
   passwordHash    String?
+  // Account-profile extras (frontendweb's GET/PUT /account/profile) — all
+  // optional, collected after registration, never required to check out.
+  birthDate       DateTime?
+  gender          String?
+  avatarUrl       String?
 
   orders           Order[]
   customBuilds     CustomBuild[]
@@ -598,7 +609,19 @@ model Order {
   shippingNote          String          @default("")
   paymentSlipFilename   String          @default("")
   paymentSlipUploadedAt DateTime?
+  // Storefront order-tracking fields — frontendweb's OrderDetail needs all
+  // of these (carrier/estimatedDeliveryBy/shippingFee/discount); trackingNumber
+  // above already covered the carrier's own reference number.
+  carrierName           String          @default("")
+  carrierPhone          String          @default("")
+  estimatedDeliveryBy   DateTime?
+  shippingFee           Decimal         @default(0) @db.Decimal(10, 2)
+  // Snapshot of the coupon discount applied at checkout — never recomputed
+  // from the live Coupon row, which could change or expire after the fact.
+  discount              Decimal         @default(0) @db.Decimal(10, 2)
   items                 OrderLineItem[]
+  trackingEvents        OrderTrackingEvent[]
+  trackingUpdates       OrderTrackingUpdate[]
   createdAt             DateTime        @default(now())
   updatedAt             DateTime        @updatedAt
 
@@ -606,6 +629,38 @@ model Order {
   @@index([status])
   @@index([paymentStatus])
   @@index([orderedAt])
+}
+
+// Discrete carrier milestones (frontendweb's OrderTrackingStep) — drives the
+// step-progress UI. Separate from OrderTrackingUpdate below, which is the
+// free-text timeline a carrier's own tracking page shows.
+enum OrderTrackingStep {
+  picked_up
+  in_transit
+  out_for_delivery
+  delivered
+}
+
+model OrderTrackingEvent {
+  id      String            @id @default(cuid())
+  order   Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId String
+  step    OrderTrackingStep
+  at      DateTime
+
+  @@unique([orderId, step])
+  @@index([orderId])
+}
+
+model OrderTrackingUpdate {
+  id          String   @id @default(cuid())
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId     String
+  at          DateTime
+  description String
+  location    String   @default("")
+
+  @@index([orderId])
 }
 
 // name/category/quantity/unitPrice are a permanent snapshot of what was

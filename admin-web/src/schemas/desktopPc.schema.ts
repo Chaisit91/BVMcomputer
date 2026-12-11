@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 const componentsSchema = z.object({
   cpu: z.string().min(1, 'กรุณาเลือก CPU'),
@@ -22,7 +23,10 @@ export const desktopPcFormSchema = z.object({
   description: z.string(),
   os: z.string(),
   warranty: z.string(),
+  usageType: z.string().optional(),
   components: componentsSchema,
+  badge: productBadgeSchema,
+  isRecommended: z.boolean().optional(),
 })
 
 export type DesktopPcFormValues = z.infer<typeof desktopPcFormSchema>

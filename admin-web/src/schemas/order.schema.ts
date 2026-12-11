@@ -16,6 +16,10 @@ export const orderFormSchema = z
     orderStatus: z.enum(['pending', 'preparing', 'shipping', 'completed', 'cancelled']),
     trackingNumber: z.string(),
     shippingNote: z.string(),
+    carrierName: z.string(),
+    carrierPhone: z.string(),
+    estimatedDeliveryBy: z.string(),
+    trackingSteps: z.array(z.enum(['picked_up', 'in_transit', 'out_for_delivery', 'delivered'])),
   })
   .refine((data) => data.paymentStatus === 'paid' || !fulfillmentRequiresPayment.includes(data.orderStatus), {
     message: 'ตั้งสถานะนี้ไม่ได้เนื่องจากลูกค้ายังไม่ได้ชำระเงิน',

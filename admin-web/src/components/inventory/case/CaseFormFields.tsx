@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FiBold, FiItalic, FiList, FiPlus, FiTrash2, FiUnderline } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
+import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import type { CaseFormValues } from '../../../schemas/case.schema'
@@ -11,6 +12,7 @@ const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['LIAN LI', 'NZXT', 'CORSAIR', 'MONTECH', 'HYTE', 'ASUS', 'DEEPCOOL', 'THERMALTAKE']
+const formFactorOptions = ['ATX', 'E-ATX', 'Micro-ATX', 'Mini-ITX']
 const mbSupportOptions = ['E-ATX, ATX, Micro-ATX', 'ATX, Micro-ATX, Mini-ITX', 'E-ATX, ATX, Micro-ATX, Mini-ITX', 'Mini-ITX']
 const caseTypeOptions = ['Mid Tower', 'Full Tower', 'Mini Tower', 'Open Frame']
 const sidePanelOptions = ['Tempered Glass', 'Mesh Panel', 'Solid Panel']
@@ -158,6 +160,8 @@ export function CaseFormFields({
             </div>
           </div>
         </section>
+
+        <MerchandisingFields register={register} readOnly={readOnly} />
       </div>
 
       <div className="space-y-6 xl:col-span-2">
@@ -181,6 +185,17 @@ export function CaseFormFields({
                 ))}
               </select>
               {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
+            </div>
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-gray-700">ฟอร์มแฟกเตอร์ของเคส (Form Factor)</label>
+              <select disabled={readOnly} className={inputClass} {...register('specs.formFactor')}>
+                <option value="">เลือกฟอร์มแฟกเตอร์...</option>
+                {formFactorOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาดเมนบอร์ด (MB Support)</label>

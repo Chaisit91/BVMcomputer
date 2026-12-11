@@ -47,6 +47,9 @@ export interface PromoSet {
   highlights: string[]
   videoLinks: string[]
   notes: string
+  usageType: string
+  badge: 'sale' | 'bestseller' | 'new' | 'hot' | null
+  isRecommended: boolean
   updatedAt: string
 }
 

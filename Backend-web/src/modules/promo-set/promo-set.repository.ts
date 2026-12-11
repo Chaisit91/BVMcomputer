@@ -14,8 +14,11 @@ const PRODUCT_FIELDS = [
   'status',
   'publishImmediately',
   'description',
+  'badge',
+  'isRecommended',
+  'dealStartStock',
 ]
-const PROMO_SET_FIELDS = ['code', 'specSummary', 'notes']
+const PROMO_SET_FIELDS = ['code', 'specSummary', 'notes', 'usageType']
 
 function split(body: Record<string, unknown>) {
   const product: any = {}
@@ -42,6 +45,7 @@ async function shape(row: any) {
     code: promoSet.code,
     specSummary: promoSet.specSummary,
     notes: promoSet.notes,
+    usageType: promoSet.usageType,
     status: deriveDisplayStatus(own.status, own.stock),
     components,
     componentIds,

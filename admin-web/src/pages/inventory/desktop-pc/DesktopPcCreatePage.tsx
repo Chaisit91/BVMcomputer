@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
+import { MerchandisingFields } from '../../../components/inventory/MerchandisingFields'
 import { ProductImageUpload } from '../../../components/inventory/ProductImageUpload'
 import { ProductModelAssetUpload } from '../../../components/inventory/ProductModelAssetUpload'
 import { ProductPicker } from '../../../components/ui/ProductPicker'
@@ -50,6 +51,9 @@ export function DesktopPcCreatePage() {
       description: '',
       os: '',
       warranty: '',
+      usageType: '',
+      badge: null,
+      isRecommended: false,
       components: {
         cpu: '',
         gpu: '',
@@ -230,8 +234,19 @@ export function DesktopPcCreatePage() {
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">การรับประกัน</label>
                   <input type="text" className={inputClass} {...register('warranty')} />
                 </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทการใช้งาน (Usage Type)</label>
+                  <input
+                    type="text"
+                    placeholder="เช่น Gaming, Creator, Office, Workstation, Budget"
+                    className={inputClass}
+                    {...register('usageType')}
+                  />
+                </div>
               </div>
             </section>
+
+            <MerchandisingFields register={register} />
           </div>
 
           <div className="space-y-6">

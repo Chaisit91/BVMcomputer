@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 const componentsSchema = z.object({
   cpu: z.string().min(1, 'กรุณาเลือก CPU'),
@@ -28,6 +29,9 @@ export const promoSetFormSchema = z
     components: componentsSchema,
     description: z.string(),
     notes: z.string(),
+    usageType: z.string().optional(),
+    badge: productBadgeSchema,
+    isRecommended: z.boolean().optional(),
   })
   .refine((data) => !data.promoEnabled || data.promoPrice <= data.regularPrice, {
     message: 'ราคาโปรโมชั่นต้องไม่มากกว่าราคาปกติ',

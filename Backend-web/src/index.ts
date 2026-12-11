@@ -27,15 +27,20 @@ import { customerAddressRouter } from './modules/customer-address/customer-addre
 import { customerPaymentMethodAdminRouter } from './modules/customer-payment-method/customer-payment-method-admin.router'
 import { customerTaxAddressAdminRouter } from './modules/customer-tax-address/customer-tax-address-admin.router'
 import { customerAuthRouter } from './modules/customer-auth/customer-auth.router'
+import { customerOrderCreateRouter, customerOrderHistoryRouter } from './modules/customer-order/customer-order.router'
 import { customerPaymentMethodRouter } from './modules/customer-payment-method/customer-payment-method.router'
 import { customerTaxAddressRouter } from './modules/customer-tax-address/customer-tax-address.router'
 import { customerWishlistRouter } from './modules/customer-wishlist/customer-wishlist.router'
+import { customerProfileRouter } from './modules/customer-profile/customer-profile.router'
 import { customerRouter } from './modules/customer/customer.router'
 import { desktopPcRouter } from './modules/desktop-pc/desktop-pc.router'
 import { gpuRouter } from './modules/gpu/gpu.router'
 import { motherboardRouter } from './modules/motherboard/motherboard.router'
 import { orderRouter } from './modules/order/order.router'
 import { productImageRouter } from './modules/product-image/product-image.router'
+import { categoryRouter } from './modules/product-catalog/category.router'
+import { dealsRouter } from './modules/product-catalog/deals.router'
+import { productCatalogRouter } from './modules/product-catalog/product-catalog.router'
 import { productModelAssetRouter } from './modules/product-model-asset/product-model-asset.router'
 import { promoSetRouter } from './modules/promo-set/promo-set.router'
 import { psuRouter } from './modules/psu/psu.router'
@@ -111,6 +116,15 @@ app.use('/api/public/account/tax-addresses', customerTaxAddressRouter)
 app.use('/api/public/account/payment-methods', customerPaymentMethodRouter)
 app.use('/api/public/wishlist', customerWishlistRouter)
 app.use('/api/public/coupons', couponPublicRouter)
+app.use('/api/public/categories', categoryRouter)
+app.use('/api/public/products', productCatalogRouter)
+app.use('/api/public/deals', dealsRouter)
+app.use('/api/public/orders', customerOrderCreateRouter)
+app.use('/api/public/account/orders', customerOrderHistoryRouter)
+// Must come after every other /api/public/account/* mount above — its own
+// routes are just /profile and /summary, but as the shortest prefix it would
+// otherwise intercept /account/orders, /account/addresses, etc. first.
+app.use('/api/public/account', customerProfileRouter)
 app.use('/api/customers', ...sales, customerRouter)
 app.use('/api/customers/:customerId/addresses', ...sales, customerAddressAdminRouter)
 app.use('/api/customers/:customerId/tax-addresses', ...sales, customerTaxAddressAdminRouter)

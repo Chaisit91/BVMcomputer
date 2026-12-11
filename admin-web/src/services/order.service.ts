@@ -24,6 +24,10 @@ function mapOrderFromApi(raw: any): Order {
     shippingNote: raw.shippingNote ?? '',
     paymentSlipFilename: raw.paymentSlipFilename ?? '',
     paymentSlipUploadedAt: raw.paymentSlipUploadedAt ?? '',
+    carrierName: raw.carrierName ?? '',
+    carrierPhone: raw.carrierPhone ?? '',
+    estimatedDeliveryBy: raw.estimatedDeliveryBy ? raw.estimatedDeliveryBy.split('T')[0] : '',
+    trackingSteps: (raw.trackingEvents ?? []).map((e: any) => e.step),
     items: (raw.items ?? []).map(
       (item: any): OrderLineItem => ({
         name: item.name,

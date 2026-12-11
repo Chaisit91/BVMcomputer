@@ -1,6 +1,8 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 const specsSchema = z.object({
+  formFactor: z.string(),
   mbSupport: z.string().min(1, 'กรุณาเลือกขนาดเมนบอร์ดที่รองรับ'),
   caseType: z.string().min(1, 'กรุณาเลือกประเภทเคส'),
   sidePanel: z.string().min(1, 'กรุณาเลือกฝาข้าง'),
@@ -26,6 +28,8 @@ export const caseFormSchema = z
     status: z.enum(['active', 'inactive', 'preorder', 'discontinued']),
     specs: specsSchema,
     description: z.string(),
+    badge: productBadgeSchema,
+    isRecommended: z.boolean().optional(),
   })
   .refine((data) => !data.promoEnabled || data.promoPrice <= data.sellingPrice, {
     message: 'ราคาโปรโมชั่นต้องไม่มากกว่าราคาปกติ',

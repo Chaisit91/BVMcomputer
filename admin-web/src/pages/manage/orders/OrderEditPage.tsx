@@ -33,6 +33,13 @@ const orderStatusOptions = (Object.keys(orderStatusMeta) as OrderStatus[]).map((
   label: orderStatusMeta[value].label,
 }))
 
+const trackingStepOptions = [
+  { value: 'picked_up', label: 'เข้ารับพัสดุแล้ว' },
+  { value: 'in_transit', label: 'อยู่ระหว่างขนส่ง' },
+  { value: 'out_for_delivery', label: 'กำลังนำส่ง' },
+  { value: 'delivered', label: 'จัดส่งสำเร็จ' },
+]
+
 export function OrderEditPage() {
   const { orderId = '' } = useParams()
   const navigate = useNavigate()
@@ -76,6 +83,10 @@ export function OrderEditPage() {
           orderStatus: result.orderStatus,
           trackingNumber: result.trackingNumber,
           shippingNote: result.shippingNote,
+          carrierName: result.carrierName,
+          carrierPhone: result.carrierPhone,
+          estimatedDeliveryBy: result.estimatedDeliveryBy,
+          trackingSteps: result.trackingSteps,
         })
         setStatus('success')
       })
@@ -250,6 +261,31 @@ export function OrderEditPage() {
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">เลขพัสดุ (Tracking Number)</label>
                   <input type="text" placeholder="-" className={inputClass} {...register('trackingNumber')} />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium text-gray-700">บริษัทขนส่ง (Carrier)</label>
+                    <input type="text" placeholder="เช่น Flash Express" className={inputClass} {...register('carrierName')} />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-sm font-medium text-gray-700">เบอร์โทรขนส่ง</label>
+                    <input type="text" placeholder="เช่น 1436" className={inputClass} {...register('carrierPhone')} />
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">วันที่คาดว่าจะส่งถึง</label>
+                  <input type="date" className={inputClass} {...register('estimatedDeliveryBy')} />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">สถานะการจัดส่ง (Tracking Steps)</label>
+                  <div className="space-y-1.5">
+                    {trackingStepOptions.map((option) => (
+                      <label key={option.value} className="flex items-center gap-2 text-sm text-gray-600">
+                        <input type="checkbox" value={option.value} {...register('trackingSteps')} />
+                        {option.label}
+                      </label>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">หมายเหตุสำหรับการจัดส่ง</label>

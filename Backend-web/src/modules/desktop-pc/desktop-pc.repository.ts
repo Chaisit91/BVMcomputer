@@ -26,10 +26,13 @@ const PRODUCT_FIELDS = [
   'status',
   'publishImmediately',
   'description',
+  'badge',
+  'isRecommended',
+  'dealStartStock',
 ]
 // DesktopPc.category (DesktopPcCategory: desktop/mini_pc/...) is a different
 // axis than Product.category (always "desktop_pc" here) — kept as its own key.
-const DESKTOP_PC_FIELDS = ['category', 'specSummary', 'os', 'warranty']
+const DESKTOP_PC_FIELDS = ['category', 'specSummary', 'os', 'warranty', 'usageType']
 
 function split(body: Record<string, unknown>) {
   const product: any = {}
@@ -57,6 +60,7 @@ async function shape(row: any) {
     category: desktopPc.category,
     status: deriveDisplayStatus(own.status, own.stock),
     specSummary: desktopPc.specSummary,
+    usageType: desktopPc.usageType,
     specs,
     componentIds,
     highlights: row.highlights.map((h: any) => h.text),

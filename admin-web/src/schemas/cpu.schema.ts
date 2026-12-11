@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 export const cpuFormSchema = z
   .object({
@@ -27,6 +28,8 @@ export const cpuFormSchema = z
     status: z.enum(['active', 'inactive', 'preorder', 'discontinued']),
     publishImmediately: z.boolean(),
     description: z.string(),
+    badge: productBadgeSchema,
+    isRecommended: z.boolean().optional(),
   })
   .refine((data) => !data.promoEnabled || data.promoPrice <= data.sellingPrice, {
     message: 'ราคาโปรโมชันต้องไม่มากกว่าราคาขาย',

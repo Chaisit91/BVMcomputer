@@ -16,6 +16,9 @@ const PRODUCT_FIELDS = [
   'status',
   'publishImmediately',
   'description',
+  'badge',
+  'isRecommended',
+  'dealStartStock',
 ] as const
 
 function splitBody(body: Record<string, unknown>, subtypeFields: readonly string[]) {

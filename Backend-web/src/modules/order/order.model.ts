@@ -21,3 +21,14 @@ export function assertValidOrderItems(items: unknown) {
     }
   }
 }
+
+// Same reason as banner.model.ts/coupon.model.ts's date coercion — a bare
+// yyyy-mm-dd string (<input type="date">'s value) passes z.coerce.date() but
+// Prisma's DateTime column rejects it outright.
+export function coerceEstimatedDeliveryBy(data: Record<string, unknown>) {
+  if (data.estimatedDeliveryBy === undefined) return {}
+  if (!data.estimatedDeliveryBy) return { estimatedDeliveryBy: null }
+  const result = z.coerce.date().safeParse(data.estimatedDeliveryBy)
+  if (!result.success) throw new ValidationError('invalid estimatedDeliveryBy')
+  return { estimatedDeliveryBy: result.data }
+}

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
 
 const specsSchema = z.object({
   memoryType: z.string().min(1, 'กรุณาเลือกประเภทแรม'),
@@ -24,6 +25,8 @@ export const ramFormSchema = z
     status: z.enum(['active', 'inactive', 'preorder', 'discontinued']),
     specs: specsSchema,
     description: z.string(),
+    badge: productBadgeSchema,
+    isRecommended: z.boolean().optional(),
   })
   .refine((data) => !data.promoEnabled || data.promoPrice <= data.sellingPrice, {
     message: 'ราคาโปรโมชั่นต้องไม่มากกว่าราคาปกติ',

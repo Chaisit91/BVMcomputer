@@ -32,6 +32,9 @@ export interface DesktopPc {
   // ProductPicker's current selection on the edit form. `specs` above only
   // has the resolved display name.
   componentIds: Record<'cpu' | 'gpu' | 'motherboard' | 'ram' | 'storage' | 'psu' | 'case' | 'cooling', string>
+  usageType: string
+  badge: 'sale' | 'bestseller' | 'new' | 'hot' | null
+  isRecommended: boolean
   updatedAt: string
 }
 

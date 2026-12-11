@@ -27,7 +27,6 @@ export interface Customer {
   registeredAt: string
   lastActiveAt: string
   status: CustomerStatus
-  shippingAddress: string
   note: string
   recentOrders: CustomerOrder[]
 }

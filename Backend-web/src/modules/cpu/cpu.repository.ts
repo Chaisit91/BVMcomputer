@@ -15,6 +15,9 @@ const PRODUCT_FIELDS = [
   'status',
   'publishImmediately',
   'description',
+  'badge',
+  'isRecommended',
+  'dealStartStock',
 ]
 const CPU_FIELDS = [
   'series',
