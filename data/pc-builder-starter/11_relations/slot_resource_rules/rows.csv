@@ -1,0 +1,4 @@
+﻿motherboard_id,rule_id,occupied_slot_ids,affected_slot_id,effect,available_lanes,source_url,checked_at,note
+015dcb05-332e-4cad-8696-9b169b99652c,m2_3-disables-pcie2,"[""m2_2""]",pcie_1,disabled,,https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp,2026-11-04,"If M2_3 is occupied, PCIE2 is disabled. Synthetic IDs mapped to manufacturer slot names in motherboard_slots."
+015dcb05-332e-4cad-8696-9b169b99652c,sata3_1-reduces-m2_4,"[""sata_0""]",m2_3,lanes_reduced,2,https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp,2026-11-04,"SATA3_1 OR SATA3_2 occupied reduces M2_4 to PCIe Gen3 x2; two separate trigger rules express OR, not AND."
+015dcb05-332e-4cad-8696-9b169b99652c,sata3_2-reduces-m2_4,"[""sata_1""]",m2_3,lanes_reduced,2,https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp,2026-11-04,"SATA3_1 OR SATA3_2 occupied reduces M2_4 to PCIe Gen3 x2; two separate trigger rules express OR, not AND."

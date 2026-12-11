@@ -1,0 +1,3061 @@
+[
+  {
+    "test_id": "test_artifact_acceptance.RealRecommendationAcceptance.test_real01_all_nine_categories_filter_against_real_case",
+    "status": "passed",
+    "data": "real retained catalog",
+    "expected": "All returned candidates satisfy evaluated constraints; unknown stays explicit",
+    "actual": {
+      "case": {
+        "returned": 47,
+        "unknown": 47,
+        "passed": 0
+      },
+      "cpu": {
+        "returned": 172,
+        "unknown": 172,
+        "passed": 0
+      },
+      "cpu_cooler": {
+        "returned": 2239,
+        "unknown": 1211,
+        "passed": 1028
+      },
+      "gpu": {
+        "returned": 2601,
+        "unknown": 2601,
+        "passed": 0
+      },
+      "hdd": {
+        "returned": 966,
+        "unknown": 53,
+        "passed": 913
+      },
+      "motherboard": {
+        "returned": 3499,
+        "unknown": 13,
+        "passed": 3486
+      },
+      "psu": {
+        "returned": 2522,
+        "unknown": 2522,
+        "passed": 0
+      },
+      "ram": {
+        "returned": 4803,
+        "unknown": 4803,
+        "passed": 0
+      },
+      "ssd": {
+        "returned": 2500,
+        "unknown": 1673,
+        "passed": 827
+      }
+    }
+  },
+  {
+    "test_id": "test_artifact_acceptance.RealRecommendationAcceptance.test_real02_measured_and_predicted_rankings_in_comparable_context",
+    "status": "passed",
+    "data": "real catalog + actual CatBoost artifact",
+    "expected": "Sorted within one context, finite scores, source labels",
+    "actual": {
+      "cpu": {
+        "workload": {
+          "workload_id": "556848e8d2a8643c",
+          "cohort": "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+          "kind": "cpu",
+          "version": "4.5.0",
+          "backend": "CPU",
+          "scene": "classroom",
+          "os": "Linux",
+          "unit": "samples_per_minute",
+          "higher_is_better": true
+        },
+        "candidate_count": 172,
+        "first": "cf33502b-5930-4faa-b387-835d0c65efc1"
+      },
+      "gpu": {
+        "workload": {
+          "workload_id": "afec28cffd755743",
+          "cohort": "gpu|4.5.0|CUDA|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+          "kind": "gpu",
+          "version": "4.5.0",
+          "backend": "CUDA",
+          "scene": "classroom",
+          "os": "Linux",
+          "unit": "samples_per_minute",
+          "higher_is_better": true
+        },
+        "candidate_count": 2601,
+        "first": "0f19eb6a-59be-46b5-9d32-5473acf029c5"
+      }
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_goal01_build_step_by_step_recomputes_all_components",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "selected_ids": [
+        "case",
+        "motherboard",
+        "cpu",
+        "ram",
+        "gpu",
+        "psu",
+        "cpu_cooler",
+        "ssd",
+        "hdd"
+      ],
+      "installed_bios": {
+        "motherboard": "1001"
+      },
+      "budget_thb": 30000
+    },
+    "expected": {
+      "known_power_w": 389,
+      "psu_power_status": "pass",
+      "budget_total_thb": 26000,
+      "overall_status": "unknown"
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "within_selected_budget",
+        "known_total_thb": 26000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": 30000,
+        "remaining_from_known_prices_thb": 4000.0,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "board_case_form": "pass",
+        "board_main_power": "pass",
+        "board_memory_capacity": "pass",
+        "cooler_board_socket": "pass",
+        "cooler_height": "pass",
+        "cooler_ram_clearance": "pass",
+        "cooler_socket": "pass",
+        "cooling_capacity": "unknown",
+        "cpu_memory_capacity": "pass",
+        "cpu_power_connectors": "pass",
+        "cpu_ram_generation": "pass",
+        "cpu_socket": "pass",
+        "cpu_support_bios": "pass",
+        "drive_bays_3.5": "pass",
+        "gpu_6_8_pin": "pass",
+        "gpu_clearance": "unknown",
+        "gpu_length": "pass",
+        "gpu_pcie_slot": "pass",
+        "gpu_slot_resources": "unknown",
+        "gpu_slots": "pass",
+        "m2_interface_size": "pass",
+        "m2_key_shared_resources": "unknown",
+        "m2_slot_count": "pass",
+        "psu_case_form": "pass",
+        "psu_length": "pass",
+        "psu_power_budget": "pass",
+        "ram_generation": "pass",
+        "ram_module_format": "pass",
+        "ram_slot_count": "pass",
+        "sata_ports": "pass",
+        "sata_power": "pass",
+        "sata_shared_resources": "unknown"
+      },
+      "candidates": []
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_goal02_fastest_incompatible_gpu_is_never_recommended",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "case",
+        "psu"
+      ],
+      "workload_id": "fixture-render"
+    },
+    "expected": {
+      "candidate_ids": [
+        "fast",
+        "gpu"
+      ],
+      "excluded": "too-long"
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 4000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_case_form": "pass",
+        "psu_length": "pass",
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "fast",
+          "status": "unknown",
+          "score": 240,
+          "source": "measured"
+        },
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": 200,
+          "source": "measured"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_goal03_replacement_does_not_double_charge_budget",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "cpu",
+        "motherboard",
+        "ram",
+        "gpu",
+        "case",
+        "psu",
+        "cpu_cooler",
+        "ssd",
+        "hdd"
+      ],
+      "budget_thb": 30000,
+      "workload_id": "fixture-render"
+    },
+    "expected": {
+      "fast_total_thb": 28000,
+      "remaining_thb": 2000
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "within_selected_budget",
+        "known_total_thb": 26000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": 30000,
+        "remaining_from_known_prices_thb": 4000.0,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "board_case_form": "pass",
+        "board_main_power": "pass",
+        "board_memory_capacity": "pass",
+        "cooler_board_socket": "pass",
+        "cooler_height": "pass",
+        "cooler_ram_clearance": "pass",
+        "cooler_socket": "pass",
+        "cooling_capacity": "unknown",
+        "cpu_memory_capacity": "pass",
+        "cpu_power_connectors": "pass",
+        "cpu_ram_generation": "pass",
+        "cpu_socket": "pass",
+        "cpu_support_bios": "unknown",
+        "drive_bays_3.5": "pass",
+        "gpu_6_8_pin": "pass",
+        "gpu_clearance": "unknown",
+        "gpu_length": "pass",
+        "gpu_pcie_slot": "pass",
+        "gpu_slot_resources": "unknown",
+        "gpu_slots": "pass",
+        "m2_interface_size": "pass",
+        "m2_key_shared_resources": "unknown",
+        "m2_slot_count": "pass",
+        "psu_case_form": "pass",
+        "psu_length": "pass",
+        "psu_power_budget": "pass",
+        "ram_generation": "pass",
+        "ram_module_format": "pass",
+        "ram_slot_count": "pass",
+        "sata_ports": "pass",
+        "sata_power": "pass",
+        "sata_shared_resources": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "fast",
+          "status": "unknown",
+          "score": 240,
+          "source": "measured"
+        },
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": 200,
+          "source": "measured"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_goal04_strict_filter_does_not_certify_unknown_full_build",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "cpu",
+        "motherboard",
+        "ram",
+        "case",
+        "psu",
+        "cpu_cooler",
+        "ssd",
+        "hdd"
+      ],
+      "include_unknown": false
+    },
+    "expected": {
+      "candidate_ids": [],
+      "reason": "unverified clearances/thermal/shared resources"
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 19000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "board_case_form": "pass",
+        "board_main_power": "pass",
+        "board_memory_capacity": "pass",
+        "cooler_board_socket": "pass",
+        "cooler_height": "pass",
+        "cooler_ram_clearance": "pass",
+        "cooler_socket": "pass",
+        "cooling_capacity": "unknown",
+        "cpu_memory_capacity": "pass",
+        "cpu_power_connectors": "pass",
+        "cpu_ram_generation": "pass",
+        "cpu_socket": "pass",
+        "cpu_support_bios": "unknown",
+        "display_path": "pass",
+        "drive_bays_3.5": "pass",
+        "m2_interface_size": "pass",
+        "m2_key_shared_resources": "unknown",
+        "m2_slot_count": "pass",
+        "psu_case_form": "pass",
+        "psu_length": "pass",
+        "psu_power_budget": "pass",
+        "ram_generation": "pass",
+        "ram_module_format": "pass",
+        "ram_slot_count": "pass",
+        "sata_ports": "pass",
+        "sata_power": "pass",
+        "sata_shared_resources": "unknown"
+      },
+      "candidates": []
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_case_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "case"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_cooler_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "cpu_cooler"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_cpu_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "cpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 5000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "display_path": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_gpu_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "gpu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 7000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_hdd_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "hdd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 1500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_motherboard_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "motherboard"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 3500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_psu_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "psu"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2500.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {
+        "psu_power_budget": "unknown"
+      },
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "pass",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ram_to_ssd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ssd",
+      "selected_ids": [
+        "ram"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ssd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ssd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_case",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "case",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "case"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "case",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_cpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_cpu_cooler",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "cpu_cooler",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "cpu_cooler"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "cpu_cooler",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_gpu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "gpu",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "gpu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "gpu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_hdd",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "hdd",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "hdd"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "hdd",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_motherboard",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "motherboard",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "motherboard"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "motherboard",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_psu",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "psu",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "psu"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "psu",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  },
+  {
+    "test_id": "test_builder_goals.GoalWorkflows.test_start_ssd_to_ram",
+    "status": "passed",
+    "data": "synthetic fixture",
+    "request": {
+      "category": "ram",
+      "selected_ids": [
+        "ssd"
+      ]
+    },
+    "expected": {
+      "candidate_ids": [
+        "ram"
+      ],
+      "no_conflict": true
+    },
+    "actual": {
+      "selection_status": "unknown",
+      "budget": {
+        "status": "not_requested",
+        "known_total_thb": 2000.0,
+        "missing_price_part_ids": [],
+        "budget_thb": null,
+        "remaining_from_known_prices_thb": null,
+        "scope": "Selected parts only; excludes missing categories and unpriced items"
+      },
+      "selected_checks": {},
+      "candidates": [
+        {
+          "part_id": "ram",
+          "status": "unknown",
+          "score": null,
+          "source": "unscored"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,1002 @@
+[
+  {
+    "part_id": "0306f233-69a0-43cd-b961-9b70184360e4",
+    "name": "Hitachi 0F27406 8TB HDD 3.5\" 7200RPM SAS 12.0 Gb/s Internal",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "03740959-31f2-48f4-9611-e104b5891c6c",
+    "name": "Seagate Exos 10TB HDD 7200RPM 3.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "0509b6b9-813f-4101-88e2-e3048f05d57e",
+    "name": "Seagate Constellation.2 1TB HDD 7200RPM 2.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "06555cc2-9a3f-41be-94fa-f0da4d32df24",
+    "name": "Seagate Enterprise Capacity 8TB HDD 3.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "07ca082a-95ec-44c1-8954-2a076812ad69",
+    "name": "Seagate Exos X18 16TB HDD 3.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "0b4ff01f-2feb-4d34-b428-215866deb59e",
+    "name": "Seagate Exos X24 24TB HDD 7200RPM 3.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "15ec3d8a-08aa-46bd-9ca7-6cae26fddba0",
+    "name": "Hitachi Ultrastar He10 10TB HDD 3.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "163fe5e6-a5c1-4d0f-b426-43a614342543",
+    "name": "Hitachi Ultrastar 7K4000 2TB 7200RPM HDD 3.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "18e7ac9a-0ab3-4094-879e-bb6eefaac18e",
+    "name": "Seagate Constellation ES.3 2TB HDD 3.5\" 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1cbd58a5-df28-4366-9efc-c2ccadb25a8c",
+    "name": "Seagate ST1000NX0373 1TB 7200RPM HDD 2.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1f835eab-fe26-4ce8-a6e5-03e8d773763a",
+    "name": "Western Digital Caviar Blue 500 GB HDD 3.5\" 7200 RPM PATA 100",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "21a00f0f-42f7-4452-a011-df36b3723b9a",
+    "name": "IBM 90Y8572 2TB HDD 7200RPM 3.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "2ce5727e-4664-4615-8371-fdff3cd978ce",
+    "name": "Hitachi Ultrastar 6TB HDD 3.5\" 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "2ee52dca-7ccb-4b1d-bf20-cb8f31193edc",
+    "name": "Hitachi Ultrastar 7K4000 3 TB 3.5\" HDD 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "30643fa7-c78b-4e3f-8ba9-806ff2fd7cae",
+    "name": "Seagate Enterprise Performance 1.8TB HDD 10000RPM 3.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "31298ba5-e794-4d86-88b6-3c5a033d25f7",
+    "name": "Seagate EXOS Enterprise 16 TB 3.5\" HDD 7200 RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "395ca3ff-0181-49e0-9033-0fc7cd36b316",
+    "name": "Seagate Constellation ES.3 4TB 3.5\" HDD 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "403a4c86-8de7-48b6-9209-18c92cb32af8",
+    "name": "Seagate Enterprise Performance 300GB 2.5\" HDD 15000 RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "421d0df0-1ac8-471d-8887-2ac1f6fbea24",
+    "name": "Western Digital Caviar SE 320GB 3.5\" HDD 7200RPM PATA 100",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "5abb633f-0911-4109-8763-95170544ef08",
+    "name": "Seagate Exos X24 16TB HDD 3.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "65291077-59e0-44e0-8529-e9cf37b27f0e",
+    "name": "Seagate Enterprise Capacity 8TB HDD 3.5\" 7200RPM SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "660a14c3-0183-4105-9702-7d59fd55652d",
+    "name": "Toshiba HDD3A01 2TB HDD 3.5\" 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "67c7f135-69f5-4f16-b583-52c0a4f8d0ee",
+    "name": "Toshiba AL13SE 900GB HDD 10500RPM 2.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "692d7aee-d48d-4341-a1ef-3a9d06d320da",
+    "name": "Seagate Cheetah 15K.7 600GB HDD 3.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "72d4fc17-0330-4fec-adfa-0eee7e0f8a09",
+    "name": "Seagate BarraCuda 160GB HDD 3.5\" 7200RPM PATA 100",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "77c744ed-94e7-4207-88cd-0940e4379966",
+    "name": "Seagate Enterprise Performance 2.4 TB HDD 10000 RPM 2.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "8773bfce-5ca3-428d-ad0a-81e0175b9900",
+    "name": "IBM 43X0805 300GB HDD 15000RPM 3.5\" SAS 3.0 Gb/s Internal",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "887f38dd-f8e6-4cd3-9aad-6e01f6754aa1",
+    "name": "Western Digital Ultrastar DC HC530 14TB Internal HDD 3.5\" 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "8acbe430-f1f2-4b0a-959c-8d6cac8ce79b",
+    "name": "Seagate Exos X24 SED 24TB 3.5\" HDD 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "8ba0ab73-f231-4f96-95b9-1b3dbfe4e9dd",
+    "name": "Toshiba MG03SCA 1TB HDD 3.5\" 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "948a696d-c5a5-4aa7-ad27-fbbf9cce5671",
+    "name": "Western Digital Caviar Blue 320GB 3.5\" HDD 7200RPM PATA 100 Internal",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a2a9a418-4eef-4c64-aa48-238f686a61f3",
+    "name": "Seagate Constellation ES 2TB HDD 3.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a425884f-1251-4dc4-8631-bedf0404e751",
+    "name": "Seagate Constellation ES.3 2TB 3.5\" HDD 7200RPM SAS 6.0 Gb/s Internal",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a5c45a2e-8e01-44c0-8119-8326bc2c1421",
+    "name": "Seagate Exos X24 SED-FIPS 24TB 3.5\" HDD 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a755ba38-9459-423e-9f7f-9602de3bf7a2",
+    "name": "Seagate Enterprise 6TB HDD 3.5\" 7200RPM SAS 12.0 Gb/s Internal",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "b1de43da-b016-4305-9f41-32289fc71234",
+    "name": "Seagate ST1800MM0128 1.8TB 2.5\" HDD 10000RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "b4c51204-34d8-4610-b866-dcca57a7ecbc",
+    "name": "Hitachi Ultrastar 6TB HDD 7200RPM 3.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "b9d1e89f-bcfd-4427-8580-7d332618e0ef",
+    "name": "Western Digital Ultrastar DC HC550 16TB 3.5\" HDD 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "ba41e08d-36d7-4666-b441-3d72df6ea59b",
+    "name": "Hitachi HUC101212CSS600 1.2TB 2.5\" HDD 10000RPM SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "bb8bc18d-86e3-4801-a3a5-df757d7dac8d",
+    "name": "Toshiba HDD3B04 1TB HDD 3.5\" 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "bb9de87a-5953-4233-977f-a06b23f61d3b",
+    "name": "Hitachi Ultrastar 7K4000 4TB Internal HDD 3.5\" 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "bc899b82-dda9-45d4-bc99-9404a2445016",
+    "name": "Seagate EXOS 1TB HDD 2.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "c07a7e9f-58cd-4ffc-9fac-8e5042e0947c",
+    "name": "Seagate Constellation ES 1TB 3.5\" HDD 7200RPM SAS 3.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "c0ce672e-7cff-4831-a044-528176f57a42",
+    "name": "Seagate IronWolf NAS 14TB HDD 7200RPM 3.5\" SATA",
+    "category": "hdd",
+    "reason": "identity_conflicts_with_manufacturer_model",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "c4775ef3-4f58-423a-ad3c-0d3c1a6a8ff5",
+    "name": "Seagate Enterprise Performance 900GB HDD 15000RPM 2.5\" SAS",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "d13b8fb2-201c-4061-bf0a-2e4d65343352",
+    "name": "Seagate Constellation.2 1TB HDD 2.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "d2ae368b-47f0-4d3f-b90b-95cacaf91b4e",
+    "name": "Western Digital Ultrastar DC HC550 18TB HDD 7200RPM 3.5\" SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "d595e8fd-17b1-4f1c-b2e7-1fbf6098308a",
+    "name": "Hitachi Ultrastar He8 8TB 3.5\" HDD 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "d6596cf9-f559-44ad-941d-1dbae31d9674",
+    "name": "Seagate Enterprise Capacity 6TB 3.5\" HDD 7200RPM SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "d6ae6877-fdce-4a42-a75f-1ea7bb1a3dc6",
+    "name": "Toshiba HDD3B03 2TB HDD 3.5\" 7200RPM SAS 6.0 Gb/s Internal",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "e2829c3a-587a-4ecb-b71d-9b2f8bc42643",
+    "name": "Dell 342-3520 1TB HDD 2.5\" SAS 3.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "e3805de8-b6da-4b69-a76f-c2f631f2df1f",
+    "name": "Seagate Constellation ES.2 3TB Internal HDD 7200RPM 3.5\" SAS 6.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "e7bd1f03-7b60-464f-9543-97af724881eb",
+    "name": "Seagate Exos X18 18TB 3.5\" HDD 7200RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "fc42aa0a-396c-41fe-9dbd-90167e29c362",
+    "name": "Hitachi HGST Ultrastar C10K1800 1.2 TB 3.5\" HDD 10500 RPM SAS 12.0 Gb/s",
+    "category": "hdd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "045adf36-e619-426b-853f-15bbe83b9626",
+    "name": "Intel 750 1.2TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "0a5dd074-d307-48d7-94dc-60458d6f1577",
+    "name": "Seagate 1200 800GB SSD 2.5\" SAS 12.0 Gb/s",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "0e9029ec-dc73-4882-8cba-15e6ee2f97df",
+    "name": "Seagate Nytro Enterprise 15.36TB SSD 2.5\" SAS 12.0 Gb/s",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "105ad753-b7e8-4407-82b4-8b2e7618008f",
+    "name": "Intel DC P3500 2TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "13f4acad-bb23-42be-9c7a-84e087f24629",
+    "name": "Intel DC P4510 1TB SSD 2.5\" U.2",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "15b1de2e-a1c5-498e-a253-2a2362edba95",
+    "name": "Hitachi Ultrastar SN260 1.6 TB SSD PCIe PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1994e547-6b56-465e-8314-77dc07213c74",
+    "name": "Plextor M6e Black Edition 256GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "19d5abca-477d-4860-9e0a-e53f2c25795e",
+    "name": "Western Digital Black AN1500 4TB SSD PCIe PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1a98a876-ec76-441f-ba6c-c4002eecb40c",
+    "name": "Intel DC P3600 1.6 TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1ae5a6bd-69a1-418c-b085-9c84cdfcc043",
+    "name": "Seagate Pulsar.2 800GB SSD 2.5\" SAS 6.0 Gb/s",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1b0d638b-76f0-4978-99d3-896b6b80be89",
+    "name": "OCZ RevoDrive 230GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "1eac7c64-dc3b-442e-bdb0-a02deab53567",
+    "name": "Western Digital Black AN1500 2TB SSD PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "2630dc7b-9228-41bb-8364-5abbc07dddf5",
+    "name": "Western Digital Black AN1500 2TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "2c5340dc-81d8-432b-8378-dd57b94d5cda",
+    "name": "Intel Optane 905P 1.5 TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "2c902998-561f-440a-8fc1-9ec17147eec1",
+    "name": "Gigabyte AORUS 1TB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "2c932310-479f-4f4b-88a7-2a808438d86b",
+    "name": "Samsung PM1633a 15.36 TB SSD 2.5\" SAS 12.0 Gb/s",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "307acd79-1635-4b44-8af5-ce34fd3c251d",
+    "name": "Intel DC P4510 2TB SSD 2.5\" U.2",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "32f8d709-0bf3-4acf-a255-5c57bd6ef311",
+    "name": "G.Skill Phoenix Blade 960GB SSD PCIe PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "37d71986-8efa-4996-a060-fb84723ad50d",
+    "name": "Intel DC P3600 800GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "3cdb2947-c927-405f-91cf-6f00380bc06a",
+    "name": "Kingston Predator 480GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "3fba1166-bd60-4265-8750-061ec9b102d8",
+    "name": "Drevo Ares 256GB PCIe SSD NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "45292d00-0a28-4e2b-ac5b-3d3d37fe9d65",
+    "name": "Asus ROG RAIDR 240GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "4fc3c385-6767-4512-813f-54d78c7a0576",
+    "name": "Intel DC P3608 4TB SSD PCIe PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "5146f3b6-8b45-4a38-8091-565f88fdfb33",
+    "name": "Intel DC P3600 1.2TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "52c82b0d-d899-46a7-b17c-3958d16ee0ae",
+    "name": "Corsair Neutron NX500 800GB SSD PCIe PCIe x1 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "5b086493-70f2-4993-8eac-9728da84fdc6",
+    "name": "Intel DC P4510 8TB SSD 2.5\" NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "5ce1c413-8484-4399-b016-fba794a2d2d0",
+    "name": "OCZ RD400A 1TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "62a06778-0659-4310-b259-21c74d7fec61",
+    "name": "Intel SSDMCEAW120A401 120GB SSD mSATA mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "66078396-f583-48a5-b13b-b93e9e937908",
+    "name": "Kingston Predator 240GB PCIe SSD PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "6b013738-e718-45b2-9aca-cdc1b7b88cd6",
+    "name": "Intel 750 400GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "6d02f187-c7cb-49b7-af41-d9809f1f5769",
+    "name": "MyDigitalSSD Super Boot Drive 8GB SSD mSATA mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "6d2fc593-95e7-4391-bebc-09129970284c",
+    "name": "Transcend TS8GPSD520 8GB SSD 2.5\" PATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "747fdef9-2fa3-46ea-8941-4136861af250",
+    "name": "Integral MO-300 1.024 TB SSD mSATA mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "74e9889b-71c7-4310-91bf-d7a9fd173867",
+    "name": "Samsung 840 Evo 500GB SSD mSATA mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "7ad9134a-18d6-47da-b2de-1174cad12e31",
+    "name": "Gigabyte AORUS 512GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "7c1e51d8-1dcb-4be3-b6f7-50fb602cba3a",
+    "name": "Intel DC P3600 400GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "7f326739-80df-4007-acd6-efda82758408",
+    "name": "MyDigitalSSD Super Boot Drive 16GB SSD mSATA SATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "83633fd6-4840-464a-962a-1d5e2d428d94",
+    "name": "OCZ RD400A 512GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "84de8890-dc61-436c-894a-54af8e9c6ae5",
+    "name": "Intel DC P3608 3.2 TB PCIe SSD NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "852747ea-103f-4243-99b4-670e7334e978",
+    "name": "Samsung 840 Evo 250GB SSD mSATA SATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "8927e339-19df-4ab9-8b49-f123ac6c7984",
+    "name": "Plextor M6e Black Edition 512GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "89916c56-11ba-4442-b9f3-96e4e3ed87b4",
+    "name": "Gigabyte AORUS 8TB PCIe SSD PCIe x16 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "8abafcb6-6844-485a-bdf6-835693c2fa62",
+    "name": "Western Digital Black AN1500 1TB SSD PCIe PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "8b82c7c1-aa12-4e4a-a606-dcc90eb34538",
+    "name": "Western Digital Black AN1500 4TB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "916f229d-ec43-411c-9109-7ce8a401f376",
+    "name": "Plextor M8Pe 1TB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "988e477b-5f77-4b1c-a852-2c2f6494eaa9",
+    "name": "OCZ RD400A 256GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "9b918fb2-dd82-42c2-989c-44aeaa934fd9",
+    "name": "Intel DC P4510 4TB SSD 2.5\" U.2",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "9eabe588-2748-46d9-a31b-54ae86ef0e2f",
+    "name": "Intel DC P3700 400GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a2113c3c-b48d-4994-828b-e9e5c60b2cf2",
+    "name": "Samsung 860 Evo 1TB SSD mSATA SATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a230dcb4-8f67-4d2d-932d-48caa108fb86",
+    "name": "Intel DC P3700 800GB PCIe SSD PCIe NVME",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "a56939a7-9d8e-4ad6-bd1b-470b2dbe5757",
+    "name": "Micron 9300 Pro 7.68TB SSD 2.5\" NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "aca3b489-3c23-4dca-acc8-a566e5e10ff6",
+    "name": "OCZ RevoDrive 3 120GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "ae4b2515-1a94-4d45-978b-10ec3250017b",
+    "name": "Intel Optane 900P 480GB SSD PCIe PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "b59b1f66-95c8-45d5-970a-6334ec669be1",
+    "name": "Hitachi S800 S846 2TB SSD 2.5\" SAS 6.0 Gb/s",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "b78b2af8-6ba1-43a1-a6ff-8917fc313a60",
+    "name": "Angelbird Wings MX2 2TB SSD PCIe PCIe x2 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "c264ea0f-3365-4f0e-8b5b-58bcc292878a",
+    "name": "Plextor M8Pe 256GB SSD PCIe PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "c4eb608c-a8cf-4a05-a284-57fe8cda4cd9",
+    "name": "Intel Optane 905P 1.5TB SSD 2.5\" NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "c6aed429-6f55-4086-8380-38e924b47c16",
+    "name": "Intel Optane 905P 960GB PCIe SSD PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "d4b22213-1927-4ad8-8147-aaf71bd4cdad",
+    "name": "Intel SSDPEDMD020T401 2TB PCIe SSD PCIe x4 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "da2ce9b2-e8d3-435c-b03f-e428ee9a1c2a",
+    "name": "Crucial M4 32GB SSD mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "db697869-f2af-4336-996c-4923664e3bbf",
+    "name": "Hitachi 0TS1351 1.92 TB SSD PCIe PCIe x8 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "dbebd765-b8b9-4d52-995d-b96d6f9196f0",
+    "name": "Kingston KC600 1.024 TB SSD mSATA mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "ddb458e4-135a-4941-ae65-b979d9d440f7",
+    "name": "OCZ RevoDrive X2 220GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "e90dbeed-b113-4e14-b265-3072c646c9c1",
+    "name": "OCZ RevoDrive 110GB SSD PCIe NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "ee37bc92-0b36-402c-b9e0-7aa6f3fc67a3",
+    "name": "Intel P3700 1.6 TB SSD PCIe NVME",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "eef186ca-69fb-456b-b74a-dea706ad0f22",
+    "name": "Integral MO-300 256GB mSATA SSD mSATA",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  },
+  {
+    "part_id": "fac63a69-97cd-47fe-a89b-4fa2d369a3d9",
+    "name": "Intel Optane 905P 960GB SSD 2.5\" U.2",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [
+      "interface_family"
+    ],
+    "review_attempt": null
+  },
+  {
+    "part_id": "ff14d550-5acf-4620-b294-81973979cbea",
+    "name": "VisionTek Data Fusion 2-way 240GB SSD PCIe PCIe x2 NVMe",
+    "category": "ssd",
+    "reason": "storage_connection_not_supported_by_engine",
+    "missing_fields": [],
+    "review_attempt": null
+  }
+]

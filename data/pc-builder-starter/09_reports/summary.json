@@ -1,0 +1,59 @@
+{
+  "pipeline_version": "1.6.0",
+  "input_sha256": {
+    "05_manual_data/verified_corrections.json": "8898d34c77255d3c4a5db33ebfa72fa8fbeabc5746eab69d1ea90a1dec18aee6",
+    "05_manual_data/gpu_reference_rules.json": "0994d5d9dcf79c57e89225c6272a1f98ef6c7ac4a2e7d61d735182525aac8136",
+    "02_catalog\\case\\parts.json": "80c4df030732a9e25f6ee2d2f4822600751824011338029b56bf931f4398ba5f",
+    "02_catalog\\cpu\\parts.json": "dbe41c8ce0f67c7a7bd261cba3e06cd9a291b508a4cafa78a959f0f669cbcc26",
+    "02_catalog\\cpu_cooler\\parts.json": "28c844c844aafcdb17335f7a18921c3db03a08ffafa4a2408ee63091683c2a51",
+    "02_catalog\\gpu\\parts.json": "6ecceb1f752983a808ee074919e7d1013336cefbe5b36cc22588cb1845aa455a",
+    "02_catalog\\hdd\\parts.json": "62d8ee35791d96d5132c86561931e8a42cd1ddad2c7740715b9ce1e5db1540c4",
+    "02_catalog\\motherboard\\parts.json": "4f16d7ed59dfddc5b8c0fb9ff30e5a508b755027ef4e84f3aab1606659156eda",
+    "02_catalog\\psu\\parts.json": "82f80a99ec078eaaaae1fda81a5d731276b48beaa702bab731247147f609b7a6",
+    "02_catalog\\ram\\parts.json": "1f887b462ced310e81b65e7a51647df7057f86780aaab5a4956bcc76e56c9695",
+    "02_catalog\\ssd\\parts.json": "afed0e2810e90035f5d9b9bb4e9add577f4b21e26830ea1ef10059b076d69206",
+    "02_catalog\\storage_other\\parts.json": "2017e4a2652fd9ad42c4295350a74255fd2b9b63bbdd7b9b6db347984881903e",
+    "05_manual_data/compatibility_evidence.json": "ef544c8854353aa0ba575a2714659a90f4fa9ec5439a06aa0c59201014ab0f0e"
+  },
+  "source_commit": "3e1f527bef5ee94596a947e70a38bdaa90417592",
+  "input_rows": 26264,
+  "output_rows": 20961,
+  "counts": {
+    "case": 47,
+    "cpu": 172,
+    "cpu_cooler": 2243,
+    "gpu": 3361,
+    "hdd": 966,
+    "motherboard": 3688,
+    "psu": 3159,
+    "ram": 4803,
+    "ssd": 2500,
+    "sshd": 22
+  },
+  "issues_by_code": {
+    "conflicting_enrichment_evidence": 16,
+    "invalid_release_year": 92,
+    "missing_conditional_measurement": 14,
+    "missing_required_for_initial_checks": 5816,
+    "nonpositive_measurement": 1210,
+    "source_unit_requires_verification": 1545
+  },
+  "records_with_issues": 5303,
+  "changes": 25438,
+  "possible_duplicate_groups": 1523,
+  "removed_records": 5303,
+  "selection_policy": "exclude_all_records_with_quality_issues",
+  "enrichment": {
+    "field_updates": 2410,
+    "manufacturer_verified_updates": 1966,
+    "inherited_updates": 444,
+    "donor_conflicts": 16,
+    "records_updated": 2334,
+    "unresolved_field_tasks": 8633
+  },
+  "duplicate_review": {
+    "different_specs_keep_separate": 1327,
+    "equivalent_specs_review_identity": 155,
+    "incomplete_specs_review": 41
+  }
+}

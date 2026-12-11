@@ -1,0 +1,846 @@
+{
+  "protocol": "Purposive diagnostic and regression set assembled during audit, including discovered defects. Expectations are documentary facts fixed before corrections. Not blinded, not random, not physical assembly, not a population-accuracy estimate. Labels cover individual constraints only.",
+  "reviewed_on": "2026-11-09",
+  "summary": {
+    "part_count": 13,
+    "field_checks": 41,
+    "field_disagreements": 0,
+    "labelled_constraints": 25,
+    "correct": 25,
+    "false_reject": 0,
+    "false_accept": 0,
+    "unknown_on_labelled": 0,
+    "missing_checks": 0,
+    "abstention_policy_cases": 4,
+    "abstention_policy_correct": 4,
+    "diagnostic_agreement": 1.0
+  },
+  "fields": [
+    {
+      "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+      "part": "Intel Core i9 13900T OEM/Tray",
+      "field": "socket",
+      "expected": "LGA1700",
+      "observed": "LGA1700",
+      "agrees": true,
+      "source": "intel"
+    },
+    {
+      "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+      "part": "Intel Core i9 13900T OEM/Tray",
+      "field": "max_memory_gb",
+      "expected": 192,
+      "observed": 192,
+      "agrees": true,
+      "source": "intel"
+    },
+    {
+      "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+      "part": "AMD Ryzen 7 7800X3D",
+      "field": "socket",
+      "expected": "AM5",
+      "observed": "AM5",
+      "agrees": true,
+      "source": "amd"
+    },
+    {
+      "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+      "part": "AMD Ryzen 7 7800X3D",
+      "field": "max_memory_gb",
+      "expected": 128,
+      "observed": 128,
+      "agrees": true,
+      "source": "amd"
+    },
+    {
+      "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+      "part": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+      "field": "socket",
+      "expected": "LGA1700",
+      "observed": "LGA1700",
+      "agrees": true,
+      "source": "asus"
+    },
+    {
+      "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+      "part": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+      "field": "ram_type",
+      "expected": "DDR4",
+      "observed": "DDR4",
+      "agrees": true,
+      "source": "asus"
+    },
+    {
+      "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+      "part": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+      "field": "memory_slot_count",
+      "expected": 2,
+      "observed": 2,
+      "agrees": true,
+      "source": "asus"
+    },
+    {
+      "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+      "part": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+      "field": "max_memory_gb",
+      "expected": 64,
+      "observed": 64,
+      "agrees": true,
+      "source": "asus"
+    },
+    {
+      "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+      "part": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+      "field": "form_factor",
+      "expected": "MICRO_ATX",
+      "observed": "MICRO_ATX",
+      "agrees": true,
+      "source": "asus"
+    },
+    {
+      "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+      "part": "Kingston FURY Beast 32GB (2x16GB) DDR4 3200 CL16 Black",
+      "field": "ram_type",
+      "expected": "DDR4",
+      "observed": "DDR4",
+      "agrees": true,
+      "source": "ddr4"
+    },
+    {
+      "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+      "part": "Kingston FURY Beast 32GB (2x16GB) DDR4 3200 CL16 Black",
+      "field": "module_count",
+      "expected": 2,
+      "observed": 2,
+      "agrees": true,
+      "source": "ddr4"
+    },
+    {
+      "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+      "part": "Kingston FURY Beast 32GB (2x16GB) DDR4 3200 CL16 Black",
+      "field": "kit_capacity_gb",
+      "expected": 32,
+      "observed": 32,
+      "agrees": true,
+      "source": "ddr4"
+    },
+    {
+      "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+      "part": "Kingston FURY Beast 32GB (2x16GB) DDR4 3200 CL16 Black",
+      "field": "module_format",
+      "expected": "DIMM",
+      "observed": "DIMM",
+      "agrees": true,
+      "source": "ddr4"
+    },
+    {
+      "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+      "part": "Kingston FURY Beast RGB 16GB (1x16GB) DDR5 5200 CL40 White",
+      "field": "ram_type",
+      "expected": "DDR5",
+      "observed": "DDR5",
+      "agrees": true,
+      "source": "ddr5"
+    },
+    {
+      "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+      "part": "Kingston FURY Beast RGB 16GB (1x16GB) DDR5 5200 CL40 White",
+      "field": "module_count",
+      "expected": 1,
+      "observed": 1,
+      "agrees": true,
+      "source": "ddr5"
+    },
+    {
+      "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+      "part": "Kingston FURY Beast RGB 16GB (1x16GB) DDR5 5200 CL40 White",
+      "field": "kit_capacity_gb",
+      "expected": 16,
+      "observed": 16,
+      "agrees": true,
+      "source": "ddr5"
+    },
+    {
+      "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+      "part": "Kingston FURY Beast RGB 16GB (1x16GB) DDR5 5200 CL40 White",
+      "field": "module_format",
+      "expected": "DIMM",
+      "observed": "DIMM",
+      "agrees": true,
+      "source": "ddr5"
+    },
+    {
+      "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+      "part": "NZXT H5 Flow (2022) ATX Mid Tower White with Tempered Glass Side Panel",
+      "field": "max_gpu_length_mm",
+      "expected": 365,
+      "observed": 365,
+      "agrees": true,
+      "source": "case"
+    },
+    {
+      "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+      "part": "NZXT H5 Flow (2022) ATX Mid Tower White with Tempered Glass Side Panel",
+      "field": "max_cpu_cooler_height_mm",
+      "expected": 165,
+      "observed": 165,
+      "agrees": true,
+      "source": "case"
+    },
+    {
+      "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+      "part": "NZXT H5 Flow (2022) ATX Mid Tower White with Tempered Glass Side Panel",
+      "field": "expansion_slots",
+      "expected": 7,
+      "observed": 7,
+      "agrees": true,
+      "source": "case"
+    },
+    {
+      "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+      "part": "NZXT H5 Flow (2022) ATX Mid Tower White with Tempered Glass Side Panel",
+      "field": "supports_rear_connecting_motherboard",
+      "expected": false,
+      "observed": false,
+      "agrees": true,
+      "source": "case"
+    },
+    {
+      "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+      "part": "Deepcool AK400 Air 155mm Black / Silver",
+      "field": "height_mm",
+      "expected": 155,
+      "observed": 155,
+      "agrees": true,
+      "source": "cooler"
+    },
+    {
+      "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+      "part": "Deepcool AK400 Air 155mm Black / Silver",
+      "field": "water_cooled",
+      "expected": false,
+      "observed": false,
+      "agrees": true,
+      "source": "cooler"
+    },
+    {
+      "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+      "part": "MSI GeForce RTX 3060 Ventus 2X 12GB GDDR6",
+      "field": "length_mm",
+      "expected": 235,
+      "observed": 235,
+      "agrees": true,
+      "source": "gpu"
+    },
+    {
+      "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+      "part": "MSI GeForce RTX 3060 Ventus 2X 12GB GDDR6",
+      "field": "power_connectors__pcie_8_pin",
+      "expected": 1,
+      "observed": 1,
+      "agrees": true,
+      "source": "gpu"
+    },
+    {
+      "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+      "part": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+      "field": "length_mm",
+      "expected": 304,
+      "observed": 304,
+      "agrees": true,
+      "source": "gpu5090"
+    },
+    {
+      "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+      "part": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+      "field": "total_slot_width",
+      "expected": 2,
+      "observed": 2,
+      "agrees": true,
+      "source": "gpu5090"
+    },
+    {
+      "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+      "part": "Corsair RM650x (2021)",
+      "field": "wattage_w",
+      "expected": 650,
+      "observed": 650,
+      "agrees": true,
+      "source": "psu650"
+    },
+    {
+      "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+      "part": "Corsair RM650x (2021)",
+      "field": "form_factor",
+      "expected": "ATX",
+      "observed": "ATX",
+      "agrees": true,
+      "source": "psu650"
+    },
+    {
+      "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+      "part": "Corsair RM650x (2021)",
+      "field": "length_mm",
+      "expected": 160,
+      "observed": 160,
+      "agrees": true,
+      "source": "psu650"
+    },
+    {
+      "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+      "part": "Corsair RM650x (2021)",
+      "field": "connectors__pcie_6_plus_2_pin",
+      "expected": 4,
+      "observed": 4,
+      "agrees": true,
+      "source": "psu650"
+    },
+    {
+      "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+      "part": "Corsair RM550x (2021)",
+      "field": "wattage_w",
+      "expected": 550,
+      "observed": 550,
+      "agrees": true,
+      "source": "psu550"
+    },
+    {
+      "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+      "part": "Corsair RM550x (2021)",
+      "field": "form_factor",
+      "expected": "ATX",
+      "observed": "ATX",
+      "agrees": true,
+      "source": "psu550"
+    },
+    {
+      "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+      "part": "Corsair RM550x (2021)",
+      "field": "length_mm",
+      "expected": 160,
+      "observed": 160,
+      "agrees": true,
+      "source": "psu550"
+    },
+    {
+      "part_id": "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+      "part": "Corsair RM550x (2021)",
+      "field": "connectors__pcie_6_plus_2_pin",
+      "expected": 2,
+      "observed": 2,
+      "agrees": true,
+      "source": "psu550"
+    },
+    {
+      "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+      "part": "Kingston NV3 PCIe 4.0 NVMe SSD 2280 1TB",
+      "field": "form_factor",
+      "expected": "M.2-2280",
+      "observed": "M.2-2280",
+      "agrees": true,
+      "source": "ssd"
+    },
+    {
+      "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+      "part": "Kingston NV3 PCIe 4.0 NVMe SSD 2280 1TB",
+      "field": "interface_family",
+      "expected": "PCIE",
+      "observed": "PCIE",
+      "agrees": true,
+      "source": "ssd"
+    },
+    {
+      "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+      "part": "Kingston NV3 PCIe 4.0 NVMe SSD 2280 1TB",
+      "field": "capacity_gb",
+      "expected": 1000,
+      "observed": 1000,
+      "agrees": true,
+      "source": "ssd"
+    },
+    {
+      "part_id": "1a4cb84d-40f4-41d7-9161-9d442d120ce4",
+      "part": "Seagate IronWolf ST16000VN001 - hard drive - 16 TB - SATA 6Gb/s",
+      "field": "form_factor",
+      "expected": "3.5\"",
+      "observed": "3.5\"",
+      "agrees": true,
+      "source": "hdd"
+    },
+    {
+      "part_id": "1a4cb84d-40f4-41d7-9161-9d442d120ce4",
+      "part": "Seagate IronWolf ST16000VN001 - hard drive - 16 TB - SATA 6Gb/s",
+      "field": "interface_family",
+      "expected": "SATA",
+      "observed": "SATA",
+      "agrees": true,
+      "source": "hdd"
+    },
+    {
+      "part_id": "1a4cb84d-40f4-41d7-9161-9d442d120ce4",
+      "part": "Seagate IronWolf ST16000VN001 - hard drive - 16 TB - SATA 6Gb/s",
+      "field": "capacity_gb",
+      "expected": 16000,
+      "observed": 16000,
+      "agrees": true,
+      "source": "hdd"
+    }
+  ],
+  "cases": [
+    {
+      "id": "intel-board",
+      "parts": [
+        "intel",
+        "board"
+      ],
+      "check": "cpu_socket",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "amd-board",
+      "parts": [
+        "amd",
+        "board"
+      ],
+      "check": "cpu_socket",
+      "expected": "fail",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+      ],
+      "observed": "fail",
+      "agrees": true
+    },
+    {
+      "id": "ddr4-board",
+      "parts": [
+        "ddr4",
+        "board"
+      ],
+      "check": "ram_generation",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "38b0687e-02a1-4863-b1b3-af0eab884a05"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "ddr5-board",
+      "parts": [
+        "ddr5",
+        "board"
+      ],
+      "check": "ram_generation",
+      "expected": "fail",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+      ],
+      "observed": "fail",
+      "agrees": true
+    },
+    {
+      "id": "dimms-two",
+      "parts": [
+        "ddr4",
+        "board"
+      ],
+      "check": "ram_slot_count",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "38b0687e-02a1-4863-b1b3-af0eab884a05"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "dimms-three",
+      "parts": [
+        "ddr4",
+        "ddr5",
+        "board"
+      ],
+      "check": "ram_slot_count",
+      "expected": "fail",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "38b0687e-02a1-4863-b1b3-af0eab884a05",
+        "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+      ],
+      "observed": "fail",
+      "agrees": true
+    },
+    {
+      "id": "capacity-32",
+      "parts": [
+        "ddr4",
+        "board"
+      ],
+      "check": "board_memory_capacity",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "38b0687e-02a1-4863-b1b3-af0eab884a05"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "intel-ddr4",
+      "parts": [
+        "intel",
+        "ddr4"
+      ],
+      "check": "cpu_ram_generation",
+      "expected": "pass",
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "38b0687e-02a1-4863-b1b3-af0eab884a05"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "intel-ddr5",
+      "parts": [
+        "intel",
+        "ddr5"
+      ],
+      "check": "cpu_ram_generation",
+      "expected": "pass",
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "amd-ddr4",
+      "parts": [
+        "amd",
+        "ddr4"
+      ],
+      "check": "cpu_ram_generation",
+      "expected": "fail",
+      "part_ids": [
+        "38b0687e-02a1-4863-b1b3-af0eab884a05",
+        "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+      ],
+      "observed": "fail",
+      "agrees": true
+    },
+    {
+      "id": "amd-ddr5",
+      "parts": [
+        "amd",
+        "ddr5"
+      ],
+      "check": "cpu_ram_generation",
+      "expected": "pass",
+      "part_ids": [
+        "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+        "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "board-case",
+      "parts": [
+        "board",
+        "case"
+      ],
+      "check": "board_case_form",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "5619fdec-6575-4d2c-887e-70da440a40ac"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "cooler-intel",
+      "parts": [
+        "cooler",
+        "intel"
+      ],
+      "check": "cooler_socket",
+      "expected": "pass",
+      "part_ids": [
+        "010abcce-a3d8-488c-a89d-9713092820c1",
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "cooler-amd",
+      "parts": [
+        "cooler",
+        "amd"
+      ],
+      "check": "cooler_socket",
+      "expected": "pass",
+      "part_ids": [
+        "010abcce-a3d8-488c-a89d-9713092820c1",
+        "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "cooler-case",
+      "parts": [
+        "cooler",
+        "case"
+      ],
+      "check": "cooler_height",
+      "expected": "pass",
+      "part_ids": [
+        "010abcce-a3d8-488c-a89d-9713092820c1",
+        "5619fdec-6575-4d2c-887e-70da440a40ac"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "gpu-case",
+      "parts": [
+        "gpu",
+        "case"
+      ],
+      "check": "gpu_length",
+      "expected": "pass",
+      "part_ids": [
+        "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "5090-case",
+      "parts": [
+        "gpu5090",
+        "case"
+      ],
+      "check": "gpu_length",
+      "expected": "pass",
+      "part_ids": [
+        "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "5619fdec-6575-4d2c-887e-70da440a40ac"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "psu-case",
+      "parts": [
+        "psu650",
+        "case"
+      ],
+      "check": "psu_case_form",
+      "expected": "pass",
+      "part_ids": [
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "5619fdec-6575-4d2c-887e-70da440a40ac"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "gpu-cable-650",
+      "parts": [
+        "gpu",
+        "psu650"
+      ],
+      "check": "gpu_6_8_pin",
+      "expected": "pass",
+      "part_ids": [
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "gpu-cable-550",
+      "parts": [
+        "gpu",
+        "psu550"
+      ],
+      "check": "gpu_6_8_pin",
+      "expected": "pass",
+      "part_ids": [
+        "cf7a5ae9-0944-48a5-b183-f9e24713ebd7",
+        "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "ssd-count",
+      "parts": [
+        "ssd",
+        "board"
+      ],
+      "check": "m2_slot_count",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "036ace82-80b8-4408-bde3-359bc999ee80"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "ssd-size-interface",
+      "parts": [
+        "ssd",
+        "board"
+      ],
+      "check": "m2_interface_size",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "036ace82-80b8-4408-bde3-359bc999ee80"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "hdd-bay",
+      "parts": [
+        "hdd",
+        "case"
+      ],
+      "check": "drive_bays_3.5",
+      "expected": "pass",
+      "part_ids": [
+        "1a4cb84d-40f4-41d7-9161-9d442d120ce4",
+        "5619fdec-6575-4d2c-887e-70da440a40ac"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "hdd-sata",
+      "parts": [
+        "hdd",
+        "board"
+      ],
+      "check": "sata_ports",
+      "expected": "pass",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "1a4cb84d-40f4-41d7-9161-9d442d120ce4"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "hdd-power",
+      "parts": [
+        "hdd",
+        "psu650"
+      ],
+      "check": "sata_power",
+      "expected": "pass",
+      "part_ids": [
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "1a4cb84d-40f4-41d7-9161-9d442d120ce4"
+      ],
+      "observed": "pass",
+      "agrees": true
+    },
+    {
+      "id": "bios-not-observed",
+      "parts": [
+        "intel",
+        "board"
+      ],
+      "check": "cpu_support_bios",
+      "expected": "unknown",
+      "part_ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+      ],
+      "observed": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "power-not-complete",
+      "parts": [
+        "intel",
+        "psu650"
+      ],
+      "check": "psu_power_budget",
+      "expected": "unknown",
+      "part_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+      ],
+      "observed": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "thermal-not-proven",
+      "parts": [
+        "amd",
+        "cooler"
+      ],
+      "check": "cooling_capacity",
+      "expected": "unknown",
+      "part_ids": [
+        "010abcce-a3d8-488c-a89d-9713092820c1",
+        "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+      ],
+      "observed": "unknown",
+      "agrees": true
+    },
+    {
+      "id": "5090-cables-not-proven",
+      "parts": [
+        "gpu5090",
+        "psu650"
+      ],
+      "check": "gpu_12v_2x6",
+      "expected": "unknown",
+      "part_ids": [
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+      ],
+      "observed": "unknown",
+      "agrees": true
+    }
+  ],
+  "sources": {
+    "intel": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+    "amd": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+    "asus": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+    "ddr4": "https://www.kingston.com/datasheets/KF432C16BBK2_32.pdf",
+    "ddr5": "https://www.kingston.com/datasheets/KF552C40BWA-16.pdf",
+    "case": "https://support.nzxt.com/hc/en-us/articles/37734705208347-H5-2022-Series-Specs",
+    "cooler": "https://deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml",
+    "gpu": "https://www.msi.com/Graphics-Card/GeForce-RTX-3060-VENTUS-2X-12G/Specification",
+    "gpu5090": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+    "psu650": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+    "psu550": "https://www.corsair.com/ww/en/p/psu/cp-9020197-kr/rmx-series-rm550x-550-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020197-kr",
+    "psu_guide": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+    "ssd": "https://www.kingston.com/datasheets/SNV3S_en.pdf",
+    "hdd": "https://www.seagate.com/www-content/datasheets/pdfs/ironwolf-16tb-DS1904-16-2005GB-en_GB.pdf"
+  },
+  "reference_sha256": "df4b31a8feaec0fea63d04a498004227a38c6e0084bb664c97b40d8621f0f316",
+  "catalog_sha256": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96"
+}

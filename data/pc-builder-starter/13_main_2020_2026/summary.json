@@ -1,0 +1,65 @@
+{
+  "format_version": 1,
+  "year_field": "metadata__release_year",
+  "year_min": 2020,
+  "year_max": 2026,
+  "policy": "Explicit source-catalog release year only; unknown years are archived, never guessed. Main catalog also requires supported compatibility data.",
+  "source_input_sha256": {
+    "12_verified/catalog.json": "8e74694fe09bcab1ccf3a2abb71bb61c1451e2b5169f45fb756117bc18a01a3e",
+    "12_verified/summary.json": "e8b79edb7d9a5fd853f5e6ff7df7e11a951d3e260338b549d6685afb61219d23",
+    "12_verified/excluded.json": "ab34d5d969c34742f612951a45b3cfcf0bef5fdea25320391529fb8fdae41ecd",
+    "08_cleaned\\case\\parts.json": "45510feade804e0f0b4a5f1f912dceb0881bdd512deb97aba8cdc712ff7134b6",
+    "08_cleaned\\cpu\\parts.json": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
+    "08_cleaned\\cpu_cooler\\parts.json": "6d8568acf020b5f48cd1e20bf66ffccafd5bb64ce8e4fb532d2b9fe8fb58a0e4",
+    "08_cleaned\\gpu\\parts.json": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74",
+    "08_cleaned\\hdd\\parts.json": "d026cc3a73ed9d5a53b1bd4e5ca3837a0030b3ac1b956e47c2b8c13a845683d3",
+    "08_cleaned\\motherboard\\parts.json": "d18fc54643172c9aaff6dfbae72fe2893aa24c72d0e6d2be54e86f30f53ff949",
+    "08_cleaned\\psu\\parts.json": "137b97dafb317b9db4e1097382293f4b8ca442c66904608f2580d51f963e7ed7",
+    "08_cleaned\\ram\\parts.json": "009873a7712d38700c4be5dfbf19f939612ab4a3283c89fc2b7a7b06f703f84b",
+    "08_cleaned\\ssd\\parts.json": "6594ab9ca47cf2609016d2445834ce7f44b40382ac288325902b9c41810a48b0"
+  },
+  "source_count": 20939,
+  "main_count": 2852,
+  "archived_count": 18087,
+  "main_by_category": {
+    "case": 9,
+    "cpu": 146,
+    "cpu_cooler": 398,
+    "gpu": 995,
+    "hdd": 10,
+    "motherboard": 670,
+    "psu": 89,
+    "ram": 492,
+    "ssd": 43
+  },
+  "main_by_year": {
+    "2020": 255,
+    "2021": 304,
+    "2022": 352,
+    "2023": 447,
+    "2024": 477,
+    "2025": 899,
+    "2026": 118
+  },
+  "archived_by_reason": {
+    "unknown_release_year": 17710,
+    "outside_2020_2026": 377
+  },
+  "archived_by_category": {
+    "case": 38,
+    "cpu": 26,
+    "cpu_cooler": 1845,
+    "gpu": 2366,
+    "hdd": 956,
+    "motherboard": 3018,
+    "psu": 3070,
+    "ram": 4311,
+    "ssd": 2457
+  },
+  "review_status_counts": {
+    "source_catalog": 2839,
+    "manufacturer_fields_reviewed": 13
+  },
+  "catalog_sha256": "c32a74df7cded062345d082f6350685a5960dd9e7614dbcfaa7c43f24ca9c117",
+  "archive_sha256": "395dcfbf6e34b494bc49f8a3f47604926a3e4b3df15d362e1f6301d81bc2b139"
+}

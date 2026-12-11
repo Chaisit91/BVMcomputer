@@ -1,0 +1,423 @@
+{
+  "format_version": 1,
+  "model_type": "CatBoostRegressor",
+  "purpose": "Blender throughput prototype; not FPS or compatibility",
+  "features": [
+    "cores",
+    "threads",
+    "base_clock",
+    "boost_clock",
+    "tdp",
+    "vram",
+    "bus",
+    "release_year",
+    "memory_clock",
+    "kind",
+    "maker",
+    "architecture",
+    "memory_type",
+    "backend",
+    "scene",
+    "os",
+    "script"
+  ],
+  "numeric": [
+    "cores",
+    "threads",
+    "base_clock",
+    "boost_clock",
+    "tdp",
+    "vram",
+    "bus",
+    "release_year",
+    "memory_clock"
+  ],
+  "categorical": [
+    "kind",
+    "maker",
+    "architecture",
+    "memory_type",
+    "backend",
+    "scene",
+    "os",
+    "script"
+  ],
+  "domains": {
+    "cpu": {
+      "signatures": [
+        [
+          "AMD",
+          "Zen 2",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "AMD",
+          "Zen 3",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "AMD",
+          "Zen 4",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "AMD",
+          "Zen 5",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "Intel",
+          "Alder Lake",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "Intel",
+          "Arrow Lake",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "Intel",
+          "Comet Lake",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "Intel",
+          "Raptor Lake",
+          "not_applicable",
+          "CPU"
+        ],
+        [
+          "Intel",
+          "Raptor Lake Refresh",
+          "not_applicable",
+          "CPU"
+        ]
+      ],
+      "numeric": {
+        "cores": [
+          4.0,
+          24.0
+        ],
+        "threads": [
+          6.0,
+          32.0
+        ],
+        "base_clock": [
+          2.0,
+          4.7
+        ],
+        "boost_clock": [
+          4.1,
+          6.0
+        ],
+        "tdp": [
+          60.0,
+          170.0
+        ],
+        "release_year": [
+          2019.0,
+          2025.0
+        ]
+      }
+    },
+    "gpu": {
+      "signatures": [
+        [
+          "AMD",
+          "unknown",
+          "GDDR6",
+          "HIP"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR5",
+          "OPTIX"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR5X",
+          "OPTIX"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR6",
+          "CUDA"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR6",
+          "OPTIX"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR6X",
+          "CUDA"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR6X",
+          "OPTIX"
+        ],
+        [
+          "NVIDIA",
+          "unknown",
+          "GDDR7",
+          "OPTIX"
+        ]
+      ],
+      "numeric": {
+        "cores": [
+          768.0,
+          21760.0
+        ],
+        "base_clock": [
+          1.088,
+          2.34
+        ],
+        "boost_clock": [
+          1.19,
+          3.01
+        ],
+        "tdp": [
+          53.0,
+          575.0
+        ],
+        "vram": [
+          4.0,
+          32.0
+        ],
+        "bus": [
+          64.0,
+          512.0
+        ],
+        "release_year": [
+          2014.0,
+          2025.0
+        ],
+        "memory_clock": [
+          1313.0,
+          21000.0
+        ]
+      }
+    }
+  },
+  "contexts": [
+    "cpu|4.5.0|CPU|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "cpu|4.5.0|CPU|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "cpu|4.5.0|CPU|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "cpu|4.5.0|CPU|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "cpu|4.5.0|CPU|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Linux|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "cpu|4.5.0|CPU|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "cpu|4.5.0|CPU|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "cpu|4.5.0|CPU|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|CUDA|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|CUDA|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|CUDA|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|HIP|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|HIP|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|HIP|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|HIP|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|HIP|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|HIP|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|HIP|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|HIP|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|HIP|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|OPTIX|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|OPTIX|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|OPTIX|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|OPTIX|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|OPTIX|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|OPTIX|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|OPTIX|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|OPTIX|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|OPTIX|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Linux|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|OPTIX|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "gpu|4.5.0|OPTIX|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Windows|2881a9f160a24ccd4282e43b861bd727e33562a4a230401343b590d10e890272",
+    "gpu|4.5.0|OPTIX|f5515a21a1337b908212d8d76733530df83014464a24c585ab7b96000da0cdce|Windows|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f"
+  ],
+  "seed": 42,
+  "fit_partition": "train only",
+  "train_hardware": [
+    "cpu:amdryzen53500x",
+    "cpu:amdryzen53600x",
+    "cpu:amdryzen54500",
+    "cpu:amdryzen55600g",
+    "cpu:amdryzen55600x",
+    "cpu:amdryzen55600x3d",
+    "cpu:amdryzen55600xt",
+    "cpu:amdryzen57500f",
+    "cpu:amdryzen57500x3d",
+    "cpu:amdryzen57600",
+    "cpu:amdryzen57600x",
+    "cpu:amdryzen57600x3d",
+    "cpu:amdryzen58400f",
+    "cpu:amdryzen59600x",
+    "cpu:amdryzen73800x",
+    "cpu:amdryzen75700",
+    "cpu:amdryzen75700x",
+    "cpu:amdryzen75700x3d",
+    "cpu:amdryzen75800x",
+    "cpu:amdryzen77700",
+    "cpu:amdryzen78700f",
+    "cpu:amdryzen79800x3d",
+    "cpu:amdryzen93900x",
+    "cpu:amdryzen93900xt",
+    "cpu:amdryzen95900xt",
+    "cpu:amdryzen95950x",
+    "cpu:amdryzen97900",
+    "cpu:amdryzen97950x",
+    "cpu:amdryzen97950x3d",
+    "cpu:amdryzen99900x3d",
+    "cpu:amdryzen99950x3d",
+    "cpu:intelcorei312100",
+    "cpu:intelcorei510400",
+    "cpu:intelcorei512400",
+    "cpu:intelcorei512400f",
+    "cpu:intelcorei512500",
+    "cpu:intelcorei512600k",
+    "cpu:intelcorei513400",
+    "cpu:intelcorei513600k",
+    "cpu:intelcorei513600kf",
+    "cpu:intelcorei514400f",
+    "cpu:intelcorei514600kf",
+    "cpu:intelcorei710700f",
+    "cpu:intelcorei712700",
+    "cpu:intelcorei712700f",
+    "cpu:intelcorei712700k",
+    "cpu:intelcorei713700",
+    "cpu:intelcorei713700f",
+    "cpu:intelcorei713700kf",
+    "cpu:intelcorei714700",
+    "cpu:intelcorei714700f",
+    "cpu:intelcorei714700kf",
+    "cpu:intelcorei912900k",
+    "cpu:intelcorei913900",
+    "cpu:intelcorei913900k",
+    "cpu:intelcorei913900ks",
+    "cpu:intelcorei914900",
+    "cpu:intelcorei914900f",
+    "cpu:intelcorei914900kf",
+    "cpu:intelcorei914900ks",
+    "cpu:intelcoreultra5225f",
+    "cpu:intelcoreultra7265",
+    "cpu:intelcoreultra7265k",
+    "gpu:geforcegtx1050ti",
+    "gpu:geforcegtx1070",
+    "gpu:geforcegtx1080ti",
+    "gpu:geforcegtx1660",
+    "gpu:geforcegtx970",
+    "gpu:geforcegtx980",
+    "gpu:geforcegtx980ti",
+    "gpu:geforcertx2060super",
+    "gpu:geforcertx2070",
+    "gpu:geforcertx2070super",
+    "gpu:geforcertx2080",
+    "gpu:geforcertx2080super",
+    "gpu:geforcertx2080ti",
+    "gpu:geforcertx3070",
+    "gpu:geforcertx3070ti",
+    "gpu:geforcertx3080ti",
+    "gpu:geforcertx3090",
+    "gpu:geforcertx3090ti",
+    "gpu:geforcertx4070super",
+    "gpu:geforcertx4070ti",
+    "gpu:geforcertx4070tisuper",
+    "gpu:geforcertx4080super",
+    "gpu:geforcertx4090",
+    "gpu:geforcertx5050",
+    "gpu:geforcertx5090",
+    "gpu:radeonaipror9700",
+    "gpu:radeonrx6400",
+    "gpu:radeonrx6600xt",
+    "gpu:radeonrx6650xt",
+    "gpu:radeonrx6700xt",
+    "gpu:radeonrx6900xt",
+    "gpu:radeonrx7700xt",
+    "gpu:radeonrx7900gre",
+    "gpu:radeonrx9070",
+    "gpu:radeonrx9070xt",
+    "gpu:rtxpro4000blackwell"
+  ],
+  "held_out_hardware": [
+    "cpu:amdryzen53600",
+    "cpu:amdryzen55600",
+    "cpu:amdryzen75700g",
+    "cpu:amdryzen75800xt",
+    "cpu:amdryzen77700x",
+    "cpu:amdryzen99900x",
+    "cpu:amdryzen99950x",
+    "cpu:intelcorei513400f",
+    "cpu:intelcorei513500",
+    "cpu:intelcorei514400",
+    "cpu:intelcorei514500",
+    "cpu:intelcorei712700kf",
+    "cpu:intelcorei713700k",
+    "cpu:intelcorei912900kf",
+    "cpu:intelcorei99900k",
+    "cpu:intelcoreultra5245k",
+    "cpu:intelcoreultra5250kplus",
+    "cpu:intelcoreultra7265f",
+    "cpu:intelcoreultra9285",
+    "cpu:intelcoreultra9285k",
+    "gpu:geforcegtx1650super",
+    "gpu:geforcegtx1660ti",
+    "gpu:geforcertx5060",
+    "gpu:geforcertx5070ti",
+    "gpu:radeonrx5600xt",
+    "gpu:radeonrx5700xt",
+    "gpu:radeonrx6600",
+    "gpu:radeonrx6750xt",
+    "gpu:radeonrx6800",
+    "gpu:radeonrx6950xt",
+    "gpu:radeonrx7600"
+  ],
+  "selection": "Existing seed-42 validation-selected depth; no new independent model-selection claim",
+  "selected_parameters": {
+    "depth": 4,
+    "iterations": 300,
+    "learning_rate": 0.05
+  },
+  "existing_test_metrics": {
+    "mae": 43.39985373735578,
+    "rmse": 87.73705379865055,
+    "log_rmse": 0.2367766634547184,
+    "r2": 0.9716809039756079,
+    "ndcg10": 0.9979136448945634,
+    "spearman": 0.9289620154281809,
+    "ranking_queries": 18,
+    "hardware": 31,
+    "rows": 165
+  },
+  "dataset_sha256": "0fc1a1cebb89b3997fcb0142c930ab4900fda9987cafa1eff647809d59fbfe2f",
+  "model_sha256": "644dc61478f6f0ff51a1ca68b6736b55e8564b67bef37b755255b7cf1175d30a",
+  "catalog_feature_compatibility": "All original measured hardware feature values match current catalog; optional schema extension only",
+  "feature_catalog_sha256": "515408faca8ab53e0f9aed5325795c3149d7d4af63632a2ff83c2df76772b861",
+  "catalog_sha256": {
+    "cpu": "aa3c51c17b8dc4949e0426c3a408a88d63f78e6e60438de570f9b23c505b605b",
+    "gpu": "722ab5ca5ed3fbfaf3fd535ae0f3aa642862275780945674b69fc726498efd74"
+  },
+  "rejected_catalog_models": 29,
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0"
+  },
+  "reload_holdout_max_absolute_difference": 0.0
+}

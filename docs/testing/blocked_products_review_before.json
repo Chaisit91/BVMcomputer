@@ -1,0 +1,286 @@
+{
+  "generated_at": "2026-11-09T15:25:31.080487+00:00",
+  "products": [
+    {
+      "part_id": "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+      "name": "AMD Ryzen Threadripper 7970X",
+      "category": "cpu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "cooler_socket": 40,
+        "cpu_memory_capacity": 1516,
+        "cpu_ram_generation": 123,
+        "cpu_socket": 521,
+        "psu_power_lower_bound": 6,
+        "ram_generation": 93,
+        "ram_slot_count": 4,
+        "board_memory_capacity": 492
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "0cc91ead-9757-4552-b2ef-adef71a8acb0",
+      "name": "Cooler Master Wraith Ripper Threadripper TR4 CPU Air Cooler",
+      "category": "cpu_cooler",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 710,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "cooler_board_socket": 710,
+        "cooler_socket": 40
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "56f1204c-84f0-4fb7-9b9d-6bea9ada4263",
+      "name": "Arctic Liquid Freezer WS360-4710",
+      "category": "cpu_cooler",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 710,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "cooler_board_socket": 710,
+        "cooler_socket": 40
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "5a069c93-11de-4844-a48a-dec29a5a0cfd",
+      "name": "Arctic Liquid Freezer WS360-SP5",
+      "category": "cpu_cooler",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 710,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "cooler_board_socket": 710,
+        "cooler_socket": 40
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "0a5e748e-3d54-471f-9208-1ed82ec89455",
+      "name": "MSI MPG Z390M GAMING EDGE AC LGA 1151 (300 Series) Intel Z390 SATA 6Gb/s Micro ATX Intel Motherboard",
+      "category": "motherboard",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 186,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "cpu_socket": 186,
+        "ram_generation": 10
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "3537f62e-e312-482c-abca-da4b227e91a6",
+      "name": "ASUS PRIME H570-PLUS LGA1200 (Intel® 11th/10th Gen) ATX motherboard (PCIe 4.0, 8 power stages, HDMI, DVI, DisplayPort, dual M.2, Intel 1Gb LAN, USB 3.2 Gen 2 Type-C®, Thunderbolt™ 4)",
+      "category": "motherboard",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "board_memory_capacity": 1875,
+        "cpu_socket": 160,
+        "ram_generation": 1727,
+        "cpu_ram_generation": 1717,
+        "cpu_memory_capacity": 33,
+        "ram_slot_count": 8
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "6016fcc5-9d99-446b-bb65-bb863b864200",
+      "name": "Gigabyte B365M DS3H",
+      "category": "motherboard",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 186,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "cpu_socket": 186,
+        "ram_generation": 10
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "71a5c4b9-f900-4acd-8c1a-949d589e4a27",
+      "name": "MSIMEGZ390GODLIKE",
+      "category": "motherboard",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 186,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "cpu_socket": 186,
+        "board_case_form": 19,
+        "ram_generation": 10
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "7dd5b755-3458-4f95-99a1-1e9a2f6d824d",
+      "name": "ASUS Pro WS TRX50-SAGE WIFI",
+      "category": "motherboard",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 1170,
+      "search_exhaustive": false,
+      "budget_exhausted": false,
+      "encountered_failures": {
+        "board_case_form": 40,
+        "board_memory_capacity": 1024,
+        "cooler_board_socket": 40,
+        "cpu_socket": 184,
+        "ram_generation": 92,
+        "cpu_ram_generation": 62,
+        "ram_slot_count": 4,
+        "cpu_memory_capacity": 492
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "0a55c5e5-9b5b-4193-ba37-1301473175a7",
+      "name": "Lian Li SP Platinum 1000W Black SP1000P",
+      "category": "psu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "psu_case_form": 715,
+        "ram_generation": 1195,
+        "board_memory_capacity": 128,
+        "cpu_memory_capacity": 18,
+        "ram_slot_count": 46,
+        "cpu_socket": 2
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "3e2b1992-3c5f-4d66-ac9a-a9fb9f8c57bb",
+      "name": "Lian Li SP Platinum 850W Black SP0850P",
+      "category": "psu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "psu_case_form": 715,
+        "ram_generation": 1195,
+        "board_memory_capacity": 128,
+        "cpu_memory_capacity": 18,
+        "ram_slot_count": 46,
+        "cpu_socket": 2
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "ad08495c-90b1-4e37-8bed-d96d56f0db8d",
+      "name": "Lian Li SP Platinum 850W White SP0850P",
+      "category": "psu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "psu_case_form": 715,
+        "ram_generation": 1195,
+        "board_memory_capacity": 128,
+        "cpu_memory_capacity": 18,
+        "ram_slot_count": 46,
+        "cpu_socket": 2
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "cd89fd83-3211-4c64-9d87-b5c4d673462a",
+      "name": "Seasonic G12 GM-650 (2024)",
+      "category": "psu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "psu_case_form": 715,
+        "ram_generation": 1195,
+        "board_memory_capacity": 128,
+        "cpu_memory_capacity": 18,
+        "ram_slot_count": 46,
+        "cpu_socket": 2
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "f026ce60-70b9-4ea7-9b47-b1a49cad9b86",
+      "name": "NZXT C850 (2026) SFX Gold",
+      "category": "psu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "psu_case_form": 715,
+        "ram_generation": 1195,
+        "board_memory_capacity": 128,
+        "cpu_memory_capacity": 18,
+        "ram_slot_count": 46,
+        "cpu_socket": 2
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    },
+    {
+      "part_id": "f8d76782-32fb-4818-b90d-820f2284c728",
+      "name": "Lian Li SP Platinum 1000W White SP1000P",
+      "category": "psu",
+      "status": "not_found_within_search",
+      "witness_part_ids": [],
+      "pending_checks": [],
+      "evaluations": 2000,
+      "search_exhaustive": false,
+      "budget_exhausted": true,
+      "encountered_failures": {
+        "psu_case_form": 715,
+        "ram_generation": 1195,
+        "board_memory_capacity": 128,
+        "cpu_memory_capacity": 18,
+        "ram_slot_count": 46,
+        "cpu_socket": 2
+      },
+      "note": "Not proof that no build exists: bounded search, one RAM kit, one storage device, no optional adapters or BIOS input."
+    }
+  ]
+}

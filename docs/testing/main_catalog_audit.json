@@ -1,0 +1,1613 @@
+{
+  "generated_at": "2026-11-10T06:45:54.878500+00:00",
+  "catalog_count": 2852,
+  "methodology": "All active IDs via real loopback HTTP; all listed elementary pair constraints via independent catalog arithmetic/membership. No random or external population-accuracy inference.",
+  "input_sha256": {
+    "data\\pc-builder-starter\\13_main_2020_2026\\catalog.json": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96",
+    "scripts\\pc_builder\\engine.py": "a365b18a98e78ed3520d4832ac206b97448662c78a7ab69774e698189795b485",
+    "scripts\\pc_builder\\service.py": "a01c269d08e175b3d077f160f3db228e0c37df4db5b147988dc1617874d9c26c",
+    "scripts\\testing\\audit_main_catalog.py": "2a91cd442e4ed36401bace0b9a9dbda179de670c1b109c8a47611abcba84f218"
+  },
+  "partial_probe_summary": {
+    "scope": "Per-product core probes against real catalog reference parts; partial results allowed. Not all pairs, accuracy or full-build certification.",
+    "active_count": 2852,
+    "evaluable_count": 2852,
+    "fully_evaluable_count": 1789,
+    "partial_count": 1063,
+    "checks_tested": 15386,
+    "unresolved_core_checks": 1606,
+    "limitations": [
+      "Installed BIOS and CPU support evidence",
+      "Whole-system maximum electrical load and GPU cables",
+      "Thermal capacity, RAM/cooler and cable clearance",
+      "CPU-dependent/shared lanes and exact slot placement",
+      "Prices, stock, overclock stability and real assembly"
+    ]
+  },
+  "categories": {
+    "case": 9,
+    "cpu": 146,
+    "cpu_cooler": 398,
+    "gpu": 995,
+    "hdd": 10,
+    "motherboard": 670,
+    "psu": 89,
+    "ram": 492,
+    "ssd": 43
+  },
+  "catalog_rule_consistency": {
+    "pairs_tested": 931983,
+    "constraints_tested": 2120418,
+    "disagreements": 0,
+    "exceptions": 0,
+    "agreement": 1.0,
+    "by_rule": {
+      "cpu_socket": {
+        "pass->pass": 24950,
+        "fail->fail": 72870
+      },
+      "ram_generation": {
+        "fail->fail": 112360,
+        "pass->pass": 217280
+      },
+      "ram_slot_count": {
+        "pass->pass": 326244,
+        "fail->fail": 3396
+      },
+      "board_memory_capacity": {
+        "pass->pass": 323123,
+        "fail->fail": 6517
+      },
+      "ram_module_format": {
+        "pass->pass": 492,
+        "unknown->unknown": 329148
+      },
+      "cpu_ram_generation": {
+        "pass->pass": 56173,
+        "fail->fail": 15659
+      },
+      "cpu_memory_capacity": {
+        "pass->pass": 70834,
+        "fail->fail": 998
+      },
+      "cooler_socket": {
+        "pass->pass": 53810,
+        "fail->fail": 4298
+      },
+      "cooler_board_socket": {
+        "pass->pass": 246558,
+        "fail->fail": 20102
+      },
+      "board_case_form": {
+        "pass->pass": 5928,
+        "fail->fail": 102
+      },
+      "rear_connectors": {
+        "pass->pass": 13,
+        "unknown->unknown": 65,
+        "fail->fail": 39
+      },
+      "gpu_length": {
+        "pass->pass": 8946,
+        "fail->fail": 9
+      },
+      "gpu_slots": {
+        "pass->pass": 3972,
+        "unknown->unknown": 4975,
+        "fail->fail": 8
+      },
+      "psu_length": {
+        "unknown->unknown": 534,
+        "pass->pass": 261,
+        "fail->fail": 6
+      },
+      "psu_case_form": {
+        "pass->pass": 756,
+        "fail->fail": 45
+      },
+      "radiator_fit": {
+        "unknown->unknown": 2664
+      },
+      "cooler_height": {
+        "pass->pass": 903,
+        "fail->fail": 15
+      },
+      "psu_power_budget": {
+        "unknown->unknown": 88555
+      },
+      "gpu_6_8_pin": {
+        "pass->pass": 77813,
+        "fail->fail": 2109
+      },
+      "gpu_12v_2x6": {
+        "unknown->unknown": 20915
+      },
+      "gpu_power_connectors": {
+        "unknown->unknown": 8633
+      },
+      "gpu_12vhpwr": {
+        "unknown->unknown": 2093,
+        "pass->pass": 6006
+      },
+      "psu_power_lower_bound": {
+        "fail->fail": 241
+      }
+    },
+    "examples": [],
+    "limitation": "Agreement with catalog data only; incorrect source specs can still produce incorrect real-world filtering."
+  },
+  "http": {
+    "listed_unique": 2852,
+    "evaluated": 2852,
+    "errors": [],
+    "single_selection_status_counts": {
+      "unknown": 2852
+    },
+    "scenarios_tested": 135,
+    "failed_candidate_leaks": 0,
+    "unexpected_missing": 0,
+    "unexpected_extra": 0,
+    "scenarios": [
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "cpu_cooler",
+        "total_returned": 381,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "motherboard",
+        "total_returned": 149,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "psu",
+        "total_returned": 89,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "ram",
+        "total_returned": 485,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "cpu_cooler",
+        "total_returned": 377,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "motherboard",
+        "total_returned": 309,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "psu",
+        "total_returned": 89,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "ram",
+        "total_returned": 459,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "09086e21-4979-41ba-a451-3f8bb1c9cc55",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "cpu",
+        "total_returned": 57,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "cpu_cooler",
+        "total_returned": 381,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "motherboard",
+        "total_returned": 670,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "psu",
+        "total_returned": 88,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "ram",
+        "total_returned": 28,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "category": "ssd",
+        "total_returned": 42,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "cpu",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "cpu_cooler",
+        "total_returned": 377,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "motherboard",
+        "total_returned": 670,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "psu",
+        "total_returned": 88,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "ram",
+        "total_returned": 459,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "00242b55-08dd-451a-98ec-07c5a5f7054e",
+        "category": "ssd",
+        "total_returned": 42,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "gpu",
+        "total_returned": 990,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "motherboard",
+        "total_returned": 669,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "psu",
+        "total_returned": 84,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "motherboard",
+        "total_returned": 669,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "psu",
+        "total_returned": 84,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "476a1ce1-a73c-4b9e-a36b-180c9372929f",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "cpu_cooler",
+        "total_returned": 393,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "gpu",
+        "total_returned": 991,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "motherboard",
+        "total_returned": 626,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "psu",
+        "total_returned": 82,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "motherboard",
+        "total_returned": 669,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "psu",
+        "total_returned": 84,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "56c8110d-7d3c-4470-9a8e-a07cc446be86",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "cpu_cooler",
+        "total_returned": 393,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "gpu",
+        "total_returned": 991,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "motherboard",
+        "total_returned": 626,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "psu",
+        "total_returned": 82,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "motherboard",
+        "total_returned": 669,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "psu",
+        "total_returned": 84,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "826938b1-1fbf-48e4-bbac-651016b7364b",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "motherboard",
+        "total_returned": 669,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "psu",
+        "total_returned": 84,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "886aba16-e22e-4bda-b181-74d25b4b06eb",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "motherboard",
+        "total_returned": 669,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "psu",
+        "total_returned": 84,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "d0d3cfce-a197-48f4-b9a0-aca21b9d87cb",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "cpu_cooler",
+        "total_returned": 393,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "gpu",
+        "total_returned": 991,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "motherboard",
+        "total_returned": 626,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "psu",
+        "total_returned": 82,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "gpu",
+        "total_returned": 992,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "motherboard",
+        "total_returned": 670,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "psu",
+        "total_returned": 89,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "case",
+        "total_returned": 9,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "cpu",
+        "total_returned": 146,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "cpu_cooler",
+        "total_returned": 398,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "gpu",
+        "total_returned": 995,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "hdd",
+        "total_returned": 10,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "motherboard",
+        "total_returned": 670,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "psu",
+        "total_returned": 87,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "ram",
+        "total_returned": 492,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      {
+        "anchor_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "category": "ssd",
+        "total_returned": 43,
+        "failed_leaks": 0,
+        "unexpected_missing": 0,
+        "unexpected_extra": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      }
+    ]
+  },
+  "catalog_unchanged_during_audit": true,
+  "data_warnings": {
+    "all_zero_gpu_connectors": [
+      {
+        "part_id": "089f0fbb-85b2-437b-a0ed-dcd9d9209432",
+        "name": "MSI GeForce RTX 3050 Low Profile OC 6GB"
+      },
+      {
+        "part_id": "117c10a0-95b0-4241-a8ab-5bb903855da5",
+        "name": "XFX Gaming Radeon RX 7900 XTX 24GB GDDR6 PCI Express 4.0 x16 Video Card RX-79XMBABF9"
+      },
+      {
+        "part_id": "15ff9abb-5bcf-44dd-8261-798ef337e8d8",
+        "name": "ASUS Dual GeForce RTX 3070 V2 OC Edition 8GB GDDR6"
+      },
+      {
+        "part_id": "180370e9-c802-43ea-8fc3-26feebc9b366",
+        "name": "MSI GeForce RTX 3050 VENTUS 2X 6G GDDR6"
+      },
+      {
+        "part_id": "237a930d-bf87-453b-bac9-03ef2fd1b61a",
+        "name": "ASRock Intel Arc A380 Low Profile 6GB GDDR6"
+      },
+      {
+        "part_id": "2a195f7b-37a6-4b8c-8622-9b05a28982e1",
+        "name": "GeForce RTX 2060 SUPER GAMING OC 3X 8G (rev. 2.0)"
+      },
+      {
+        "part_id": "3a93e28b-8c87-4b8b-ad77-de5c81cf1f99",
+        "name": "Gigabyte RX 5500 XT OC 8G"
+      },
+      {
+        "part_id": "425c1150-ee88-4d06-9508-e856e838df7a",
+        "name": "GIGABYTE Windforce GeForce RTX 4090 24GB GDDR6X PCI Express 4.0 ATX Video Card GV-N4090WF3-24GD"
+      },
+      {
+        "part_id": "45b91392-0097-43ec-af02-2c3229d03bb7",
+        "name": "MSI GeForce RTX 3050 VENTUS 2X E 6G OC GDDR6"
+      },
+      {
+        "part_id": "4cee7649-b6e0-4b7c-8511-196db30f0517",
+        "name": "PowerColor Radeon RX 6400 4GB GDDR6 PCI Express 4.0 ITX Video Card AXRX 6400 4GBD6-DH"
+      },
+      {
+        "part_id": "64976ebb-ff09-487d-a64f-d8925d9be638",
+        "name": "PowerColor Fighter Radeon RX 7700 XT 12GB GDDR6 PCI Express 4.0 x16 ATX Video Card RX7700XT 12G-F/OC"
+      },
+      {
+        "part_id": "758694a4-ea92-4e27-a7d9-ca471939f116",
+        "name": "MSI GeForce RTX 3050 GAMING X 6G GDDR6"
+      },
+      {
+        "part_id": "763e1e78-2fd3-47ab-a32d-4d30fb1bd715",
+        "name": "ASRock AMD Radeon RX 6400 Challenger ITX 4GB GDDR6"
+      },
+      {
+        "part_id": "7bf9d6a5-81e9-483c-98ce-1b7d464d10c9",
+        "name": "ASUS Dual GeForce GTX 1650 MINI OC edition 4GB GDDR6"
+      },
+      {
+        "part_id": "945dba16-051e-448c-b549-b1fa8cc7316e",
+        "name": "ASUS TUF Gaming GeForce GTX 1650 OC Edition 4GB GDDR6"
+      },
+      {
+        "part_id": "9b301b70-9cec-40ff-8ed7-e6a1594b30f7",
+        "name": "MSI GeForce RTX 3050 VENTUS 2X E 6G GDDR6"
+      },
+      {
+        "part_id": "a4bc050b-351a-43ed-a9d4-51c3aef769c0",
+        "name": "Intel Arc Pro B50 16GB GDDR6"
+      },
+      {
+        "part_id": "a5a2cd28-5b47-448f-85ad-97a4ba4bd55c",
+        "name": "Sparkle ECO Arc A310 4GB GDDR6"
+      },
+      {
+        "part_id": "bc46d8ef-12bd-41c4-9398-580678a1b73e",
+        "name": "ASUS TUF Gaming GeForce RTX 4070 Ti SUPER BTF White OC Edition 16GB GDDR6X"
+      },
+      {
+        "part_id": "c4cd0a7a-395f-43bb-8934-9dc0804f6574",
+        "name": "PNY GeForce GTX 1650 4GB Single Fan"
+      },
+      {
+        "part_id": "cbffa8b3-d43c-411f-aafd-e4854ccd88ba",
+        "name": "Gigabyte GeForce RTX 4080 Eagle OC 16G Graphics Card"
+      },
+      {
+        "part_id": "cc9155c3-3906-487d-b358-cdb6d9d9475f",
+        "name": "MSI GeForce RTX 3050 VENTUS 2X OC 6GB"
+      },
+      {
+        "part_id": "ebb22f9d-dd1a-42db-85aa-4e4c784132d5",
+        "name": "GIGABYTE GeForce RTX 3050 OC Low Profile 6G GDDR6"
+      },
+      {
+        "part_id": "ee792259-eed1-4a77-9482-b243d7f88ae3",
+        "name": "MSI GeForce RTX™ 4070 SUPER 12G VENTUS 2X OC"
+      },
+      {
+        "part_id": "f0194dd0-60f6-418e-ad91-7431fedc98db",
+        "name": "GIGABYTE Gaming GeForce RTX 3090 Ti 24GB GDDR6X PCI Express 4.0 ATX Video Card GV-N309TGAMING OC-24GD"
+      },
+      {
+        "part_id": "f98ac33b-401d-43fe-b4f8-5397f16ed4eb",
+        "name": "ASRock Intel Arc A310 Low Profile 4GB GDDR6"
+      }
+    ],
+    "note": "All-zero connector rows are insufficient evidence of absent external power; some may truly be bus-powered. No universal hardware-accuracy percentage is claimed."
+  }
+}

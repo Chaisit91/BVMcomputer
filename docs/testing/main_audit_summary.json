@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-11-10T06:45:54.878500+00:00",
+  "catalog_sha256": "abf93e986424ddcf416f0803ca4bd13712113f379fc26b387b2252cf9b938d96",
+  "engine_sha256": "a365b18a98e78ed3520d4832ac206b97448662c78a7ab69774e698189795b485",
+  "catalogue_count": 2852,
+  "http_evaluated": 2852,
+  "http_errors": 0,
+  "useful_core_probes": 2852,
+  "partial_core_probes": 1063,
+  "pair_count": 931983,
+  "catalog_constraint_count": 2120418,
+  "catalog_disagreements": 0,
+  "filter_scenarios": 135,
+  "filter_fail_leaks": 0,
+  "filter_missing": 0,
+  "filter_extra": 0,
+  "manufacturer_diagnostic": {
+    "part_count": 13,
+    "field_checks": 41,
+    "field_disagreements": 0,
+    "labelled_constraints": 25,
+    "correct": 25,
+    "false_reject": 0,
+    "false_accept": 0,
+    "unknown_on_labelled": 0,
+    "missing_checks": 0,
+    "abstention_policy_cases": 4,
+    "abstention_policy_correct": 4,
+    "diagnostic_agreement": 1.0
+  },
+  "limitation": "Technical/catalog consistency is not external hardware accuracy. Documentary diagnostic sample is small, purposive, includes regression cases, and is not physical assembly."
+}

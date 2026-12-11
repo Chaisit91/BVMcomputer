@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BVM Computer · จัดสเปกคอม</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="topbar"><a href="/" class="brand">BVM<span>COMPUTER</span></a><nav class="topbar-links"><button id="jump-result" class="link-button">สรุปชุดของฉัน</button></nav></header>
+<main>
+<section class="hero">
+  <div><h1>จัดสเปกคอมของคุณ</h1><p>เลือกการใช้งาน แล้วเลือกอุปกรณ์ทีละชิ้น ระบบจะซ่อนชิ้นที่ใช้ร่วมกันไม่ได้ให้อัตโนมัติ</p></div>
+  <div class="purpose-picker" role="radiogroup" aria-label="ใช้คอมทำอะไร" id="purpose-buttons"></div>
+  <select id="purpose" hidden aria-hidden="true"><option value="gaming">เล่นเกม</option><option value="editing">ตัดต่อวิดีโอ</option><option value="render">เรนเดอร์ 3D</option><option value="general">ใช้งานทั่วไป</option></select>
+</section>
+<div class="workspace">
+<aside class="sidebar">
+  <section class="panel build-panel">
+    <div class="panel-head"><h2>ชุดของคุณ</h2><button id="clear" class="link-button">ล้างชุด</button></div>
+    <div id="build-status" aria-live="polite"></div>
+    <div id="selected" class="slots"></div>
+    <div class="budget-row" id="budget-row"><label for="budget">งบประมาณ (บาท)</label><input id="budget" type="number" min="1" inputmode="numeric" placeholder="เช่น 30000"></div>
+    <div class="total-row" id="total-row"><span>ราคารวม</span><strong id="build-total">–</strong></div>
+    <button id="sidebar-result" class="primary">ดูสรุปชุด</button>
+  </section>
+</aside>
+<div class="catalog-column">
+  <div id="error" class="error" role="alert" hidden></div>
+  <section id="shop">
+    <nav id="category-nav" class="category-tabs" aria-label="หมวดอุปกรณ์"></nav>
+    <select id="category" hidden aria-hidden="true"></select>
+    <div class="toolbar">
+      <form id="search-form" class="search"><label class="sr-only" for="search">ค้นหาสินค้า</label><input id="search" type="search" placeholder="ค้นหารุ่น เช่น 14400F, RTX 5070" maxlength="200"><button aria-label="ค้นหา">ค้นหา</button></form>
+      <label class="select-pill" for="brand-select"><span>แบรนด์</span><select id="brand-select"></select></label>
+      <div id="spec-filters" class="spec-filters"></div>
+      <label class="select-pill" for="sort"><span>เรียง</span><select id="sort"><option value="default">แนะนำ</option><option value="name_asc">ชื่อ A–Z</option><option value="name_desc">ชื่อ Z–A</option><option value="price_asc">ราคาต่ำ → สูง</option><option value="price_desc">ราคาสูง → ต่ำ</option></select></label>
+      <label class="inline" id="stock-filter" hidden><input type="checkbox" id="stock"> มีของ</label>
+      <button id="reset-filters" class="link-button">ล้างตัวกรอง</button>
+    </div>
+    <div class="list-head"><p id="listing-description" aria-live="polite"></p><span id="count"></span></div>
+    <p id="activity" class="activity" role="status" aria-live="polite"></p>
+    <div id="parts" class="product-grid"></div>
+    <nav class="pagination"><button id="previous">← ก่อนหน้า</button><label class="page-picker">หน้า <select id="page-select" aria-label="เลือกหน้า"></select></label><button id="next">ถัดไป →</button></nav>
+  </section>
+  <section id="result" class="panel result-panel" aria-live="polite" hidden>
+    <div class="panel-head"><h2>สรุปชุดของคุณ</h2><span id="result-count"></span></div>
+    <div id="summary"></div>
+    <div id="checks"></div>
+  </section>
+</div>
+</div>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><div><button id="undo">เลิกทำ</button><button id="notice-result">ดูสรุป</button><button id="dismiss-notice" aria-label="ปิด">×</button></div></div>
+</main>
+<footer>ผลตรวจความเข้ากันได้อ้างอิงจากสเปกในฐานข้อมูล ควรตรวจกับคู่มือผู้ผลิตอีกครั้งก่อนประกอบ · คะแนนเกม: <a href="https://bottleneckpc.com" target="_blank" rel="noopener">Data from BottleneckPC</a> (CC BY 4.0) และ ML ประมาณจากสเปก</footer>
+</body></html>

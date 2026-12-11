@@ -1,0 +1,26 @@
+[
+  {
+    "title": "1. CPU กับบอร์ด socket ตรงกัน",
+    "note": "CPU และเมนบอร์ดเป็น AM5 ตรงกัน แต่ยังต้องตรวจรายการรองรับ CPU และ BIOS ที่ติดตั้งจริง ไม่ใช่ชุดครบเครื่อง",
+    "parts": [
+      {"part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43", "name": "AMD Ryzen 7 7800X3D", "category": "cpu"},
+      {"part_id": "00242b55-08dd-451a-98ec-07c5a5f7054e", "name": "MSI B850 PRO B850M-VC WIFI6E AM5 DDR5 Micro ATX", "category": "motherboard"}
+    ]
+  },
+  {
+    "title": "2. CPU กับบอร์ด socket คนละแบบ",
+    "note": "CPU AM5 กับเมนบอร์ด LGA1700 ใช้ร่วมกันไม่ได้",
+    "parts": [
+      {"part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43", "name": "AMD Ryzen 7 7800X3D", "category": "cpu"},
+      {"part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277", "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX", "category": "motherboard"}
+    ]
+  },
+  {
+    "title": "3. RAM ผิดชนิด",
+    "note": "RAM DDR5 กับเมนบอร์ด DDR4 ใช้ร่วมกันไม่ได้ ตัวอย่างทั้งหมดมาจากชุดหลักปี 2020–2026",
+    "parts": [
+      {"part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277", "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX", "category": "motherboard"},
+      {"part_id": "001a1e21-a4f0-4c44-aadd-8e7af7203a2e", "name": "TEAMGROUP T-Force Xtreem 48GB (2x24GB) DDR5-6800 CL34 Pink", "category": "ram"}
+    ]
+  }
+]

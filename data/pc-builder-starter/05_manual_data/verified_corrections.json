@@ -1,0 +1,867 @@
+[
+  {
+    "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+    "expected_mpns": [
+      "FD-CA-MESH-C-BKO"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+    "checked_on": "2026-10-23",
+    "note": "Exact SKU on official page; net weight 6.2 kg converted to source schema pounds. PSU 175 mm with drive cage; retain installation conditions in evidence, not a guarantee with radiator."
+  },
+  {
+    "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+    "expected_mpns": [
+      "FD-CA-MESH-C-BKO"
+    ],
+    "field": "max_psu_length",
+    "value": 175,
+    "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+    "checked_on": "2026-10-23",
+    "note": "Exact SKU on official page; net weight 6.2 kg converted to source schema pounds. PSU 175 mm with drive cage; retain installation conditions in evidence, not a guarantee with radiator."
+  },
+  {
+    "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+    "expected_mpns": [
+      "FD-CA-MESH-C-BKO"
+    ],
+    "field": "weight",
+    "value": 13.66866026,
+    "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+    "checked_on": "2026-10-23",
+    "note": "Exact SKU on official page; net weight 6.2 kg converted to source schema pounds. PSU 175 mm with drive cage; retain installation conditions in evidence, not a guarantee with radiator."
+  },
+  {
+    "part_id": "000a0d8c-7590-4fd6-a724-41c36a3a4a9f",
+    "expected_mpns": [
+      "R-CH510-BKNSE1-G-1"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://jp.deepcool.com/products/Cases/CH510-MESH-DIGITAL-Mid-Tower-ATX-Case/2022/16218.shtml",
+    "checked_on": "2026-10-23",
+    "note": "Exact PN in official technical spec; ATX PS2, cooler height 175 mm, PSU length 170 mm. No claim about front radiator clearance."
+  },
+  {
+    "part_id": "000a0d8c-7590-4fd6-a724-41c36a3a4a9f",
+    "expected_mpns": [
+      "R-CH510-BKNSE1-G-1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 175,
+    "source_url": "https://jp.deepcool.com/products/Cases/CH510-MESH-DIGITAL-Mid-Tower-ATX-Case/2022/16218.shtml",
+    "checked_on": "2026-10-23",
+    "note": "Exact PN in official technical spec; ATX PS2, cooler height 175 mm, PSU length 170 mm. No claim about front radiator clearance."
+  },
+  {
+    "part_id": "000a0d8c-7590-4fd6-a724-41c36a3a4a9f",
+    "expected_mpns": [
+      "R-CH510-BKNSE1-G-1"
+    ],
+    "field": "max_psu_length",
+    "value": 170,
+    "source_url": "https://jp.deepcool.com/products/Cases/CH510-MESH-DIGITAL-Mid-Tower-ATX-Case/2022/16218.shtml",
+    "checked_on": "2026-10-23",
+    "note": "Exact PN in official technical spec; ATX PS2, cooler height 175 mm, PSU length 170 mm. No claim about front radiator clearance."
+  },
+  {
+    "part_id": "08021e0d-66d3-479f-b1be-bddd88c1916e",
+    "expected_mpns": [
+      "R-CH510-BKNNE1-G-1"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.deepcool.com/products/Cases/CH510-Mid-Tower-ATX-Case/2022/15764.shtml",
+    "checked_on": "2026-10-23",
+    "note": "Exact PN in official technical spec; applies only to black CH510, not inferred for other variants."
+  },
+  {
+    "part_id": "08021e0d-66d3-479f-b1be-bddd88c1916e",
+    "expected_mpns": [
+      "R-CH510-BKNNE1-G-1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 175,
+    "source_url": "https://www.deepcool.com/products/Cases/CH510-Mid-Tower-ATX-Case/2022/15764.shtml",
+    "checked_on": "2026-10-23",
+    "note": "Exact PN in official technical spec; applies only to black CH510, not inferred for other variants."
+  },
+  {
+    "part_id": "08021e0d-66d3-479f-b1be-bddd88c1916e",
+    "expected_mpns": [
+      "R-CH510-BKNNE1-G-1"
+    ],
+    "field": "max_psu_length",
+    "value": 170,
+    "source_url": "https://www.deepcool.com/products/Cases/CH510-Mid-Tower-ATX-Case/2022/15764.shtml",
+    "checked_on": "2026-10-23",
+    "note": "Exact PN in official technical spec; applies only to black CH510, not inferred for other variants."
+  },
+  {
+    "part_id": "0f9901ce-8907-4d04-91ea-783b07b876d9",
+    "expected_mpns": [
+      "CA-H510i-B1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "14d9ab20-35fd-4849-acb2-f16e28466764",
+    "expected_mpns": [
+      "CA-H52FB-01"
+    ],
+    "field": "weight",
+    "value": 14.55,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official listed model weight in lb; retain upstream case weight unit. Applies only to the exact standard SKU listed on the official page."
+  },
+  {
+    "part_id": "29133c68-e164-4773-a2bf-30ae2f6bed63",
+    "expected_mpns": [
+      "CA-H510B-BR"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "58262c93-3e90-4378-b38a-96115e94ea7e",
+    "expected_mpns": [
+      "CA-H510E-B1"
+    ],
+    "field": "weight",
+    "value": 16.53,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official listed model weight in lb; retain upstream case weight unit. Applies only to the exact standard SKU listed on the official page."
+  },
+  {
+    "part_id": "9302d1b4-a0b9-48b3-b84c-2a6d0d04478f",
+    "expected_mpns": [
+      "CA-H510E-W1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "a716ae3d-6f02-478d-91d5-618a56e8cb7b",
+    "expected_mpns": [
+      "CA-H510B-W1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "c298f197-7bda-4cb7-ab79-c8d6bb105265",
+    "expected_mpns": [
+      "CA-H52FB-01",
+      "CA-H52FW-01"
+    ],
+    "field": "weight",
+    "value": 14.55,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official listed model weight in lb; retain upstream case weight unit. Applies only to the exact standard SKU listed on the official page."
+  },
+  {
+    "part_id": "c6125f2f-565b-45b6-a207-76a1b86f690d",
+    "expected_mpns": [
+      "CA-H510i-W1",
+      "CA-H510I-W1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "c864f7fa-0d91-46a7-aac4-95a9d5444431",
+    "expected_mpns": [
+      "CA-H510i-BR"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "cbbbd03d-56fe-4bb7-a7e4-a43641752e6f",
+    "expected_mpns": [
+      "CA-H510B-B1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 165,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official H510 series clearance, all listed standard H510/H510i/Elite/Flow SKUs. Millimetres."
+  },
+  {
+    "part_id": "9ee32220-f378-49ac-bf96-d6e2477e2063",
+    "expected_mpns": [
+      "CD8067303611000"
+    ],
+    "field": "metadata.releaseYear",
+    "value": 2017,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/123767/intel-core-i77820x-xseries-processor-11m-cache-up-to-4-30-ghz/specifications.html",
+    "checked_on": "2026-10-27",
+    "note": "Intel i7-7820X official Launch Date Q2 2017. Correct source typo 20117; not inferred by removing digits."
+  },
+  {
+    "part_id": "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+    "expected_mpns": [
+      "100-100001351WOF"
+    ],
+    "field": "metadata.releaseYear",
+    "value": 2023,
+    "source_url": "https://www.amd.com/en/newsroom/press-releases/2023-10-19-amd-introduces-new-amd-ryzen-threadripper-7000-ser.html",
+    "checked_on": "2026-10-27",
+    "note": "Official announcement identifies 7970X and retail availability November 21 2023. Release year, not manufacture year."
+  },
+  {
+    "part_id": "73759732-ef83-4d7a-b836-8b24de028c54",
+    "expected_mpns": [
+      "R-CH510-WHNNE1-G-1"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://deepcool.com/products/Cases/CH510-WH-Mid-Tower-ATX-Case-White/2022/15781.shtml",
+    "checked_on": "2026-10-27",
+    "note": "Official Power Supply Type ATX PS2. Records specification only; does not perform build compatibility validation."
+  },
+  {
+    "part_id": "73759732-ef83-4d7a-b836-8b24de028c54",
+    "expected_mpns": [
+      "R-CH510-WHNNE1-G-1"
+    ],
+    "field": "max_cpu_cooler_height",
+    "value": 175,
+    "source_url": "https://deepcool.com/products/Cases/CH510-WH-Mid-Tower-ATX-Case-White/2022/15781.shtml",
+    "checked_on": "2026-10-27",
+    "note": "Official CPU Cooler Height Limit, millimetres."
+  },
+  {
+    "part_id": "06fba849-864d-4331-84d6-eefe2eb07705",
+    "expected_mpns": [
+      "IW-CS-A5BLK-1AM120S"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.in-win.com/en/gaming-chassis/a5",
+    "checked_on": "2026-10-27",
+    "note": "Official A5 table explicitly lists both model numbers; PSII ATX12V; CPU heatsink 162 mm; net weight 12.92 lb, not gross weight. PSU/GPU length conditions remain in manufacturer page; no build validation performed."
+  },
+  {
+    "part_id": "06fba849-864d-4331-84d6-eefe2eb07705",
+    "expected_mpns": [
+      "IW-CS-A5BLK-1AM120S"
+    ],
+    "field": "weight",
+    "value": 12.92,
+    "source_url": "https://www.in-win.com/en/gaming-chassis/a5",
+    "checked_on": "2026-10-27",
+    "note": "Official A5 table explicitly lists both model numbers; PSII ATX12V; CPU heatsink 162 mm; net weight 12.92 lb, not gross weight. PSU/GPU length conditions remain in manufacturer page; no build validation performed."
+  },
+  {
+    "part_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+    "expected_mpns": [
+      "MPG GUNGNIR 211R AIRFLOW PZ"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://us.msi.com/PC-Case/MPG-GUNGNIR-211R-AIRFLOW-PZ/Specification",
+    "checked_on": "2026-10-27",
+    "note": "Official 211R AIRFLOW PZ specifications: ATX PSU; cooler 175 mm; net weight 24.03 lb. Do not use gross shipping weight 29.1 lb."
+  },
+  {
+    "part_id": "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+    "expected_mpns": [
+      "MPG GUNGNIR 211R AIRFLOW PZ"
+    ],
+    "field": "weight",
+    "value": 24.03,
+    "source_url": "https://us.msi.com/PC-Case/MPG-GUNGNIR-211R-AIRFLOW-PZ/Specification",
+    "checked_on": "2026-10-27",
+    "note": "Official 211R AIRFLOW PZ specifications: ATX PSU; cooler 175 mm; net weight 24.03 lb. Do not use gross shipping weight 29.1 lb."
+  },
+  {
+    "part_id": "091e47d6-a671-4078-a18b-4d6e73175321",
+    "expected_mpns": [
+      "MAG PANO 100R PZ"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://au.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+    "checked_on": "2026-10-27",
+    "note": "Official full-size 100R PZ specifications, not the smaller M100R PZ. ATX PSU and cooler height 166 mm."
+  },
+  {
+    "part_id": "091e47d6-a671-4078-a18b-4d6e73175321",
+    "expected_mpns": [
+      "MAG PANO 100R PZ"
+    ],
+    "field": "general_product_information.manufacturer_url",
+    "value": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ",
+    "source_url": "https://au.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+    "checked_on": "2026-10-27",
+    "note": "Correct manufacturer link from M100R to full-size 100R model; official specification confirms model."
+  },
+  {
+    "part_id": "0ed4c639-74e5-4be7-a359-90071c8c4dc3",
+    "expected_mpns": [
+      "Dark Blader X5 White",
+      "DARK BLADER X5 WHITE"
+    ],
+    "field": "weight",
+    "value": 14.83711,
+    "source_url": "https://cougargaming.com/products/cases/darkblader-x5/",
+    "checked_on": "2026-10-27",
+    "note": "Official DarkBlader X5 page identifies White model separately from X5 RGB/X7. Net weight 6.73 kg converted to lb using 1 lb = 0.45359237 kg; cooler height 170 mm. PSU type not specified on page, left unresolved."
+  },
+  {
+    "part_id": "11ec6b37-24c2-4e1f-821f-bdfe476ebcd3",
+    "expected_mpns": [
+      "KLM-003"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://kolink.eu/Home/case-1/micro-atx/klm-003.html",
+    "checked_on": "2026-10-27",
+    "note": "Official KLM-003 page: standard ATX PSU; approximately 150 mm CPU cooler height; approximately 2.9 kg weight converted to lb using 1 lb = 0.45359237 kg. Approximate source values remain approximate."
+  },
+  {
+    "part_id": "11ec6b37-24c2-4e1f-821f-bdfe476ebcd3",
+    "expected_mpns": [
+      "KLM-003"
+    ],
+    "field": "weight",
+    "value": 6.393406,
+    "source_url": "https://kolink.eu/Home/case-1/micro-atx/klm-003.html",
+    "checked_on": "2026-10-27",
+    "note": "Official KLM-003 page: standard ATX PSU; approximately 150 mm CPU cooler height; approximately 2.9 kg weight converted to lb using 1 lb = 0.45359237 kg. Approximate source values remain approximate."
+  },
+  {
+    "part_id": "12ebed9d-7312-4456-aa82-d37c6e4ef8ae",
+    "expected_mpns": [
+      "GS-ATX-MACUBE310-WHG0P"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://deepcool.com/products/Cases/Macube-310-White-Mid-Tower-ATX-Case/2021/4662.shtml",
+    "checked_on": "2026-10-27",
+    "note": "Official MACUBE 310 WH specifications. ATX PS2; cooler limit 165 mm; net weight 8.33 kg converted to lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "12ebed9d-7312-4456-aa82-d37c6e4ef8ae",
+    "expected_mpns": [
+      "GS-ATX-MACUBE310-WHG0P"
+    ],
+    "field": "weight",
+    "value": 18.364506,
+    "source_url": "https://deepcool.com/products/Cases/Macube-310-White-Mid-Tower-ATX-Case/2021/4662.shtml",
+    "checked_on": "2026-10-27",
+    "note": "Official MACUBE 310 WH specifications. ATX PS2; cooler limit 165 mm; net weight 8.33 kg converted to lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "554ba1bb-99c6-4fd0-9ed2-a467d965d303",
+    "expected_mpns": [
+      "MAG PANO 100R PZ"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://au.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+    "checked_on": "2026-10-27",
+    "note": "Official full-size 100R PZ specifications, not the smaller M100R PZ. ATX PSU and cooler height 166 mm."
+  },
+  {
+    "part_id": "07dbe228-5151-4bbb-9bb1-ba17a3e940c4",
+    "expected_mpns": [
+      "FD-C-NOR1C-05"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.fractal-design.com/products/cases/north-series/north-momentum-edition/north-momentum-edition/",
+    "checked_on": "2026-10-27",
+    "note": "Official page explicitly lists FD-C-NOR1C-05. ATX PSU; CPU cooler 170 mm; net weight 7.9 kg converted to case schema lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "07dbe228-5151-4bbb-9bb1-ba17a3e940c4",
+    "expected_mpns": [
+      "FD-C-NOR1C-05"
+    ],
+    "field": "weight",
+    "value": 17.416519,
+    "source_url": "https://www.fractal-design.com/products/cases/north-series/north-momentum-edition/north-momentum-edition/",
+    "checked_on": "2026-10-27",
+    "note": "Official page explicitly lists FD-C-NOR1C-05. ATX PSU; CPU cooler 170 mm; net weight 7.9 kg converted to case schema lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "2a1a8f7b-a245-4752-8245-4a95abbc56c3",
+    "expected_mpns": [
+      "CA-1T4-00M1WN-02"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://thermaltake.com/products/divider-500-tg-air-mid-tower-chassis",
+    "checked_on": "2026-10-27",
+    "note": "Official exact P/N table: Standard PS2 PSU normalized to ATX; weight 22.69 lb. Conditional cooler/GPU/PSU length clearances not flattened into unconditional values."
+  },
+  {
+    "part_id": "2a1a8f7b-a245-4752-8245-4a95abbc56c3",
+    "expected_mpns": [
+      "CA-1T4-00M1WN-02"
+    ],
+    "field": "weight",
+    "value": 22.69,
+    "source_url": "https://thermaltake.com/products/divider-500-tg-air-mid-tower-chassis",
+    "checked_on": "2026-10-27",
+    "note": "Official exact P/N table: Standard PS2 PSU normalized to ATX; weight 22.69 lb. Conditional cooler/GPU/PSU length clearances not flattened into unconditional values."
+  },
+  {
+    "part_id": "0aaeae5d-c1e4-4805-8a3d-22981b4fc4f4",
+    "expected_mpns": [
+      "FD-C-TOR1A-07"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.fractal-design.com/app/uploads/2022/12/Torrent_Product-Sheet_EN.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official Torrent product sheet pages 5 and 7 list common ATX PSU / 188 mm cooler clearance and exact seven SKUs. Does not apply to Torrent Compact or Nano. Weight withheld because variant-specific values require separate confirmation."
+  },
+  {
+    "part_id": "6960793f-387a-4df5-9625-45a4f0d30bf1",
+    "expected_mpns": [
+      "ca-h52fb-01"
+    ],
+    "field": "weight",
+    "value": 14.55,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official listed model weight in lb; retain upstream case weight unit. Applies only to the exact standard SKU listed on the official page. Applied to another source record with same manufacturer and exact MPN; complete variant signature and known color checked against 14d9ab20-35fd-4849-acb2-f16e28466764."
+  },
+  {
+    "part_id": "db39b83e-baed-4d65-9fed-723809f6edbf",
+    "expected_mpns": [
+      "ca-h510e-b1"
+    ],
+    "field": "weight",
+    "value": 16.53,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official listed model weight in lb; retain upstream case weight unit. Applies only to the exact standard SKU listed on the official page. Applied to another source record with same manufacturer and exact MPN; complete variant signature and known color checked against 58262c93-3e90-4378-b38a-96115e94ea7e."
+  },
+  {
+    "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+    "expected_mpns": [
+      "ca-h52fw-01"
+    ],
+    "field": "weight",
+    "value": 14.55,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "checked_on": "2026-10-27",
+    "note": "Official listed model weight in lb; retain upstream case weight unit. Applies only to the exact standard SKU listed on the official page. Applied to another source record with same manufacturer and exact MPN; complete variant signature and known color checked against c298f197-7bda-4cb7-ab79-c8d6bb105265."
+  },
+  {
+    "part_id": "170ea77f-4033-4739-ab7a-78aec2c373cc",
+    "expected_mpns": [
+      "FD-C-POS1M-01",
+      "FD-C-POS1M-01"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-silent/pop-mini-silent-black-solid/",
+    "checked_on": "2026-10-27",
+    "note": "Official exact SKU FD-C-POS1M-01. ATX PSU; cooler 170 mm; net weight 6.2 kg converted to lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "170ea77f-4033-4739-ab7a-78aec2c373cc",
+    "expected_mpns": [
+      "FD-C-POS1M-01",
+      "FD-C-POS1M-01"
+    ],
+    "field": "weight",
+    "value": 13.66866,
+    "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-silent/pop-mini-silent-black-solid/",
+    "checked_on": "2026-10-27",
+    "note": "Official exact SKU FD-C-POS1M-01. ATX PSU; cooler 170 mm; net weight 6.2 kg converted to lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "1fd8dd0a-d739-41a1-b278-7bb4b5b70f5c",
+    "expected_mpns": [
+      "FD-CA-NODE-304-BL",
+      "FD-CA-NODE-304-BL"
+    ],
+    "field": "supported_power_supply_form_factors",
+    "value": [
+      "ATX"
+    ],
+    "source_url": "https://www.fractal-design.com/products/cases/node-series/node-304/node-304-black/",
+    "checked_on": "2026-10-27",
+    "note": "Official exact SKU FD-CA-NODE-304-BL. ATX PSU; cooler 165 mm; net weight 4.9 kg converted to lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "1fd8dd0a-d739-41a1-b278-7bb4b5b70f5c",
+    "expected_mpns": [
+      "FD-CA-NODE-304-BL",
+      "FD-CA-NODE-304-BL"
+    ],
+    "field": "weight",
+    "value": 10.802651,
+    "source_url": "https://www.fractal-design.com/products/cases/node-series/node-304/node-304-black/",
+    "checked_on": "2026-10-27",
+    "note": "Official exact SKU FD-CA-NODE-304-BL. ATX PSU; cooler 165 mm; net weight 4.9 kg converted to lb using 1 lb = 0.45359237 kg."
+  },
+  {
+    "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+    "expected_mpns": [
+      "ST12000DM0007"
+    ],
+    "field": "storage_type",
+    "value": "HDD",
+    "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official 3.5-inch BarraCuda Pro HDD datasheet includes exact ST12000DM0007 column: 12 TB and SATA 6 Gb/s. Capacity converted using decimal 1 TB = 1000 GB. Do not infer specs for other listed MPN aliases."
+  },
+  {
+    "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+    "expected_mpns": [
+      "ST12000DM0007"
+    ],
+    "field": "capacity",
+    "value": 12000,
+    "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official 3.5-inch BarraCuda Pro HDD datasheet includes exact ST12000DM0007 column: 12 TB and SATA 6 Gb/s. Capacity converted using decimal 1 TB = 1000 GB. Do not infer specs for other listed MPN aliases."
+  },
+  {
+    "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+    "expected_mpns": [
+      "ST12000DM0007"
+    ],
+    "field": "form_factor",
+    "value": "3.5\"",
+    "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official 3.5-inch BarraCuda Pro HDD datasheet includes exact ST12000DM0007 column: 12 TB and SATA 6 Gb/s. Capacity converted using decimal 1 TB = 1000 GB. Do not infer specs for other listed MPN aliases."
+  },
+  {
+    "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+    "expected_mpns": [
+      "ST12000DM0007"
+    ],
+    "field": "interface",
+    "value": "SATA 6 Gb/s",
+    "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official 3.5-inch BarraCuda Pro HDD datasheet includes exact ST12000DM0007 column: 12 TB and SATA 6 Gb/s. Capacity converted using decimal 1 TB = 1000 GB. Do not infer specs for other listed MPN aliases."
+  },
+  {
+    "part_id": "6b6b9644-931c-46cd-af54-77f855c6097a",
+    "expected_mpns": [
+      "ST12000DM0007"
+    ],
+    "field": "metadata.manufacturer",
+    "value": "Seagate",
+    "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official 3.5-inch BarraCuda Pro HDD datasheet includes exact ST12000DM0007 column: 12 TB and SATA 6 Gb/s. Capacity converted using decimal 1 TB = 1000 GB. Do not infer specs for other listed MPN aliases."
+  },
+  {
+    "part_id": "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c",
+    "expected_mpns": [
+      "ASU800SS-2TT-C"
+    ],
+    "field": "storage_type",
+    "value": "SSD",
+    "source_url": "https://www.adata.com/upload/downloadfile/Datasheet_SU800_EN_20180629.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official SU800 datasheet ordering table lists exact ASU800SS-2TT-C as 2 TB; 2.5-inch SATA III SSD, not NVMe. Capacity converted using decimal 1 TB = 1000 GB."
+  },
+  {
+    "part_id": "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c",
+    "expected_mpns": [
+      "ASU800SS-2TT-C"
+    ],
+    "field": "capacity",
+    "value": 2000,
+    "source_url": "https://www.adata.com/upload/downloadfile/Datasheet_SU800_EN_20180629.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official SU800 datasheet ordering table lists exact ASU800SS-2TT-C as 2 TB; 2.5-inch SATA III SSD, not NVMe. Capacity converted using decimal 1 TB = 1000 GB."
+  },
+  {
+    "part_id": "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c",
+    "expected_mpns": [
+      "ASU800SS-2TT-C"
+    ],
+    "field": "form_factor",
+    "value": "2.5\"",
+    "source_url": "https://www.adata.com/upload/downloadfile/Datasheet_SU800_EN_20180629.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official SU800 datasheet ordering table lists exact ASU800SS-2TT-C as 2 TB; 2.5-inch SATA III SSD, not NVMe. Capacity converted using decimal 1 TB = 1000 GB."
+  },
+  {
+    "part_id": "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c",
+    "expected_mpns": [
+      "ASU800SS-2TT-C"
+    ],
+    "field": "interface",
+    "value": "SATA 6 Gb/s",
+    "source_url": "https://www.adata.com/upload/downloadfile/Datasheet_SU800_EN_20180629.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official SU800 datasheet ordering table lists exact ASU800SS-2TT-C as 2 TB; 2.5-inch SATA III SSD, not NVMe. Capacity converted using decimal 1 TB = 1000 GB."
+  },
+  {
+    "part_id": "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c",
+    "expected_mpns": [
+      "ASU800SS-2TT-C"
+    ],
+    "field": "nvme",
+    "value": false,
+    "source_url": "https://www.adata.com/upload/downloadfile/Datasheet_SU800_EN_20180629.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official SU800 datasheet ordering table lists exact ASU800SS-2TT-C as 2 TB; 2.5-inch SATA III SSD, not NVMe. Capacity converted using decimal 1 TB = 1000 GB."
+  },
+  {
+    "part_id": "e8e8fbda-3c09-47b0-8c69-6c9c6a1b9c9c",
+    "expected_mpns": [
+      "ASU800SS-2TT-C"
+    ],
+    "field": "metadata.manufacturer",
+    "value": "ADATA",
+    "source_url": "https://www.adata.com/upload/downloadfile/Datasheet_SU800_EN_20180629.pdf",
+    "checked_on": "2026-10-27",
+    "note": "Official SU800 datasheet ordering table lists exact ASU800SS-2TT-C as 2 TB; 2.5-inch SATA III SSD, not NVMe. Capacity converted using decimal 1 TB = 1000 GB."
+  },
+  {
+    "part_id": "28eca4dd-614a-4566-a988-18f92f4f0c79",
+    "expected_mpns": [
+      "CMT16GX4M2C3466C16",
+      "CMT16GX4M2K4266C19"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "2f630ff0-22d2-4906-9905-309fabf28a61",
+    "expected_mpns": [
+      "CMW16GX4M2D3600C18"
+    ],
+    "field": "height",
+    "value": 51,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "38a2027c-a94b-4c76-9ff7-eed61d90ff6c",
+    "expected_mpns": [
+      "CMP64GX5M4B6400C32W"
+    ],
+    "field": "height",
+    "value": 56.75,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "3b1e075f-ea3e-4289-b8b6-d0d29ea4a00a",
+    "expected_mpns": [
+      "CMT128GX4M8C3200C16W"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "5087f5df-90a7-4bc8-97c4-3c3ca0fd1eea",
+    "expected_mpns": [
+      "CMT32GX4M2C3466C16"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "51ba1e70-a1fc-4e31-88a0-7f1b14c75042",
+    "expected_mpns": [
+      "CMK64GX5M2B5600C40W"
+    ],
+    "field": "height",
+    "value": 35,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "5a8ec341-1470-452e-9072-3aba8da69058",
+    "expected_mpns": [
+      "CMW64GX4M4C3200C16",
+      "CMW64GX4M4E3200C16"
+    ],
+    "field": "height",
+    "value": 51,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "8a0c9cba-fac2-48ab-b28d-2554d5e937ed",
+    "expected_mpns": [
+      "CMT32GX4M2C3200C16W",
+      "CMT32GX4M2E3200C16W"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "951a58fe-34c5-41e2-9904-a4ebfa8828d9",
+    "expected_mpns": [
+      "CMT32GX4M4Z3200C16W"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "c4f5640b-f244-4030-a37d-75660a668710",
+    "expected_mpns": [
+      "CMK16GX4M2Z5000C18"
+    ],
+    "field": "height",
+    "value": 33.53,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "cef5d714-c6bd-402a-9b4c-0ee72fbd9634",
+    "expected_mpns": [
+      "CMT64GX5M2B5600C40W"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "e8b3753f-c45c-42cd-a4b0-c99aed73ca06",
+    "expected_mpns": [
+      "CMT64GX4M4C3200C16W"
+    ],
+    "field": "height",
+    "value": 56,
+    "source_url": "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions",
+    "checked_on": "2026-10-27",
+    "note": "Official Corsair module dimensions table maps this SKU prefix and DDR generation to height in mm. For CMP DDR5, use stock top bar installed (56.75 mm), not the lower height after removing the top bar. This is family-table evidence, not measurement of a physical kit."
+  },
+  {
+    "part_id": "3537f62e-e312-482c-abca-da4b227e91a6",
+    "expected_mpns": [
+      "PRIME H570-PLUS"
+    ],
+    "field": "memory.max",
+    "value": 128,
+    "source_url": "https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus",
+    "checked_on": "2026-11-10",
+    "note": "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+  },
+  {
+    "part_id": "cd030ee7-8539-4b8a-8fa8-1738ad51e50b",
+    "expected_mpns": [
+      "100-100001351WOF"
+    ],
+    "field": "specifications.memory.maxSupport",
+    "value": 1024,
+    "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+    "checked_on": "2026-11-10",
+    "note": "AMD lists 7970X in Threadripper 7000 and TRX50 support up to 1 TB DDR5 RDIMM. Memory module convention: 1 TB = 1024 GB. This is a capacity ceiling, not validation of any particular kit, timings or BIOS. Registered memory is mandatory; never promote ordinary DDR5 UDIMM by fixing capacity alone. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+  },
+  {
+    "part_id": "7dd5b755-3458-4f95-99a1-1e9a2f6d824d",
+    "expected_mpns": [
+      "PRO WS TRX50-SAGE WIFI"
+    ],
+    "field": "memory.max",
+    "value": 1024,
+    "source_url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/",
+    "checked_on": "2026-11-10",
+    "note": "Exact non-A Pro WS TRX50-SAGE WIFI: ASUS states up to 1 TB ECC R-DIMM DDR5, four slots, 1DPC. Convert memory capacity to 1024 GB. Registered-type check does not certify ECC operation, QVL, BIOS or memory overclock. SSI-CEB case requirement remains unchanged. Applied at raw enrichment before cleaning as well as reviewed runtime view."
+  },
+  {
+    "part_id": "247c298b-6d94-4740-ac2f-ff7171d70499",
+    "expected_mpns": [
+      "100-100000454WOF"
+    ],
+    "field": "specifications.memory.maxSupport",
+    "value": 2048,
+    "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+    "checked_on": "2026-11-10",
+    "note": "AMD WRX90 platform supports up to 2 TB DDR5 RDIMM, normalized to 2048 GB. TRX50 has a lower platform ceiling. This correction alone does not admit this record or certify memory buffering, BIOS, motherboard limits or QVL; other data-quality exclusions remain in force."
+  },
+  {
+    "part_id": "b5cbaa67-8991-4ab6-9a7c-8fbcb1609861",
+    "expected_mpns": [
+      "100-100000724WOF"
+    ],
+    "field": "specifications.memory.maxSupport",
+    "value": 2048,
+    "source_url": "https://www.amd.com/en/blogs/2025/amd-introduces-new-zen-5-based-ryzen-threadripper-pro.html",
+    "checked_on": "2026-11-10",
+    "note": "AMD WRX90 platform supports up to 2 TB DDR5 RDIMM, normalized to 2048 GB. TRX50 has a lower platform ceiling. This correction alone does not admit this record or certify memory buffering, BIOS, motherboard limits or QVL; other data-quality exclusions remain in force."
+  }
+]

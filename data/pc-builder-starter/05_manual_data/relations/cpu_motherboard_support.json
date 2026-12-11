@@ -1,0 +1,26 @@
+[
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "cpu_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+    "supported": true,
+    "minimum_bios_version": "3.11",
+    "compatible_bios_versions": [
+      "3.11"
+    ],
+    "source_url": "https://www.asrock.com/support/cpu.asp?s=AM5&u=711",
+    "checked_at": "2026-11-04",
+    "note": "Official CPU row 7800X3D (100-000000910), exact B850 Pro RS WiFi support BIOS 3.11. Retail/OEM same processor; does not attest installed BIOS or enumerate later versions."
+  },
+  {
+    "motherboard_id": "015dcb05-332e-4cad-8696-9b169b99652c",
+    "cpu_id": "d17da031-a70f-4dce-91bf-1b29d8aca3a8",
+    "supported": true,
+    "minimum_bios_version": "3.11",
+    "compatible_bios_versions": [
+      "3.11"
+    ],
+    "source_url": "https://www.asrock.com/support/cpu.asp?s=AM5&u=711",
+    "checked_at": "2026-11-04",
+    "note": "Official CPU row 7800X3D (100-000000910), exact B850 Pro RS WiFi support BIOS 3.11. Retail/OEM same processor; does not attest installed BIOS or enumerate later versions."
+  }
+]

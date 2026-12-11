@@ -1,0 +1,724 @@
+[
+  {
+    "name": "cpu_case_to_board",
+    "selected": [
+      {
+        "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "name": "Intel Core i9 13900T OEM/Tray"
+      },
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "name": "Fractal Design Meshify C ATX Mid Tower Black"
+      }
+    ],
+    "category": "motherboard",
+    "ranking_context": null,
+    "candidate_count": 586,
+    "unknown_count": 586,
+    "scored_count": 0,
+    "candidates": [
+      {
+        "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+        "category": "motherboard",
+        "performance_score": null,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277"
+            ],
+            "detail": "Case must explicitly support board form factor"
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "CPU and motherboard sockets must match"
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "display_path",
+            "status": "unknown",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "Without discrete GPU, verify CPU integrated graphics and motherboard display outputs"
+          }
+        ],
+        "missing_categories": [
+          "cpu_cooler",
+          "psu",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "021f8667-c720-481b-9ffd-38306c0dd323",
+        "name": "MAXSUN B760 iCraft B760M CROSS LGA1700 DDR5 Micro ATX",
+        "category": "motherboard",
+        "performance_score": null,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "021f8667-c720-481b-9ffd-38306c0dd323"
+            ],
+            "detail": "Case must explicitly support board form factor"
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "021f8667-c720-481b-9ffd-38306c0dd323"
+            ],
+            "detail": "CPU and motherboard sockets must match"
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "021f8667-c720-481b-9ffd-38306c0dd323"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "display_path",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "021f8667-c720-481b-9ffd-38306c0dd323"
+            ],
+            "detail": "Without discrete GPU, verify CPU integrated graphics and motherboard display outputs"
+          }
+        ],
+        "missing_categories": [
+          "cpu_cooler",
+          "psu",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "03090354-e1c4-4671-be8d-2a2e5384e308",
+        "name": "MSI Z790 MPG EDGE MONSTER HUNTER EDITION DDR5 ATX",
+        "category": "motherboard",
+        "performance_score": null,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "03090354-e1c4-4671-be8d-2a2e5384e308"
+            ],
+            "detail": "Case must explicitly support board form factor"
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "03090354-e1c4-4671-be8d-2a2e5384e308"
+            ],
+            "detail": "CPU and motherboard sockets must match"
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "03090354-e1c4-4671-be8d-2a2e5384e308"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "display_path",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "03090354-e1c4-4671-be8d-2a2e5384e308"
+            ],
+            "detail": "Without discrete GPU, verify CPU integrated graphics and motherboard display outputs"
+          }
+        ],
+        "missing_categories": [
+          "cpu_cooler",
+          "psu",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "0343e5fe-1325-47bf-8a22-9db5fcc62788",
+        "name": "Gigabyte B760 DS3H AX DDR5 ATX",
+        "category": "motherboard",
+        "performance_score": null,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "0343e5fe-1325-47bf-8a22-9db5fcc62788"
+            ],
+            "detail": "Case must explicitly support board form factor"
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "0343e5fe-1325-47bf-8a22-9db5fcc62788"
+            ],
+            "detail": "CPU and motherboard sockets must match"
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "0343e5fe-1325-47bf-8a22-9db5fcc62788"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "display_path",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "0343e5fe-1325-47bf-8a22-9db5fcc62788"
+            ],
+            "detail": "Without discrete GPU, verify CPU integrated graphics and motherboard display outputs"
+          }
+        ],
+        "missing_categories": [
+          "cpu_cooler",
+          "psu",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "0456fa65-e049-4ae0-ba3f-bab1e470d82e",
+        "name": "Asus H610 PRIME H610M-K LGA1700 DDR5 Micro ATX",
+        "category": "motherboard",
+        "performance_score": null,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "0456fa65-e049-4ae0-ba3f-bab1e470d82e"
+            ],
+            "detail": "Case must explicitly support board form factor"
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "0456fa65-e049-4ae0-ba3f-bab1e470d82e"
+            ],
+            "detail": "CPU and motherboard sockets must match"
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "0456fa65-e049-4ae0-ba3f-bab1e470d82e"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "display_path",
+            "status": "unknown",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "0456fa65-e049-4ae0-ba3f-bab1e470d82e"
+            ],
+            "detail": "Without discrete GPU, verify CPU integrated graphics and motherboard display outputs"
+          }
+        ],
+        "missing_categories": [
+          "cpu_cooler",
+          "psu",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      }
+    ]
+  },
+  {
+    "name": "case_psu_to_gpu",
+    "selected": [
+      {
+        "part_id": "0000caee-142c-48f6-99be-9c6f4dd18845",
+        "name": "Fractal Design Meshify C ATX Mid Tower Black"
+      },
+      {
+        "part_id": "004a6e95-434c-4d19-aea4-9af4d726c217",
+        "name": "Cougar GEX X2 Black 1000W Fully Modular 80+ Gold Certified"
+      }
+    ],
+    "category": "gpu",
+    "ranking_context": "gpu|4.5.0|OPTIX|8ff812a02f720433de1403dab447be9541eecca71cc919224a7790d017c1b2ce|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+    "candidate_count": 2601,
+    "unknown_count": 2601,
+    "scored_count": 978,
+    "candidates": [
+      {
+        "part_id": "3abe46e1-090c-4998-947f-6bd607f1cfe8",
+        "name": "NVIDIA GeForce RTX 5090 Founders Edition 32 GDDR7",
+        "category": "gpu",
+        "performance_score": 7622.641444825429,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "gpu_12v_2x6",
+            "status": "unknown",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+            ],
+            "detail": "required=1; available=None"
+          },
+          {
+            "code": "gpu_6_8_pin",
+            "status": "pass",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+            ],
+            "detail": "required=0; available=6"
+          },
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+            ],
+            "detail": "required=304; available=315"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+            ],
+            "detail": "required=2; available=7"
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "PSU mounting form factor"
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "required=140; available=175"
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          }
+        ],
+        "missing_categories": [
+          "cpu",
+          "cpu_cooler",
+          "motherboard",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "495f002e-3107-4877-95e3-ce6644d46430",
+        "name": "ZOTAC GAMING GeForce RTX 5090 ARCTICSTORM AIO 32GB GDDR7",
+        "category": "gpu",
+        "performance_score": 7622.641444825429,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "gpu_12v_2x6",
+            "status": "unknown",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "495f002e-3107-4877-95e3-ce6644d46430"
+            ],
+            "detail": "required=1; available=None"
+          },
+          {
+            "code": "gpu_6_8_pin",
+            "status": "pass",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "495f002e-3107-4877-95e3-ce6644d46430"
+            ],
+            "detail": "required=0; available=6"
+          },
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "495f002e-3107-4877-95e3-ce6644d46430"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "495f002e-3107-4877-95e3-ce6644d46430"
+            ],
+            "detail": "required=251.6; available=315"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "495f002e-3107-4877-95e3-ce6644d46430"
+            ],
+            "detail": "required=2.5; available=7"
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "PSU mounting form factor"
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "required=140; available=175"
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "495f002e-3107-4877-95e3-ce6644d46430"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          }
+        ],
+        "missing_categories": [
+          "cpu",
+          "cpu_cooler",
+          "motherboard",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "68630907-3ec4-4111-a43a-3084b6bc61cd",
+        "name": "Asus ROG Astral LC GeForce RTX 5090 32 GB",
+        "category": "gpu",
+        "performance_score": 7622.641444825429,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "gpu_6_8_pin",
+            "status": "pass",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "68630907-3ec4-4111-a43a-3084b6bc61cd"
+            ],
+            "detail": "required=0; available=6"
+          },
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "68630907-3ec4-4111-a43a-3084b6bc61cd"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "68630907-3ec4-4111-a43a-3084b6bc61cd"
+            ],
+            "detail": "required=288; available=315"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "68630907-3ec4-4111-a43a-3084b6bc61cd"
+            ],
+            "detail": "required=3; available=7"
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "PSU mounting form factor"
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "required=140; available=175"
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "68630907-3ec4-4111-a43a-3084b6bc61cd"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          }
+        ],
+        "missing_categories": [
+          "cpu",
+          "cpu_cooler",
+          "motherboard",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "6b12da07-e8c1-4400-b430-c0ba7b5202cd",
+        "name": "ASUS ProArt GeForce RTX 5090 32GB GDDR7 OC Edition",
+        "category": "gpu",
+        "performance_score": 7622.641444825429,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "6b12da07-e8c1-4400-b430-c0ba7b5202cd"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "6b12da07-e8c1-4400-b430-c0ba7b5202cd"
+            ],
+            "detail": "required=304; available=315"
+          },
+          {
+            "code": "gpu_power_connectors",
+            "status": "unknown",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "6b12da07-e8c1-4400-b430-c0ba7b5202cd"
+            ],
+            "detail": "Missing GPU connector counts"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "6b12da07-e8c1-4400-b430-c0ba7b5202cd"
+            ],
+            "detail": "required=2.5; available=7"
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "PSU mounting form factor"
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "required=140; available=175"
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "6b12da07-e8c1-4400-b430-c0ba7b5202cd"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          }
+        ],
+        "missing_categories": [
+          "cpu",
+          "cpu_cooler",
+          "motherboard",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      },
+      {
+        "part_id": "947dd804-e941-43d3-abdb-8b0258b284f0",
+        "name": "MSI GeForce RTX 5090 32G SUPRIM LIQUID SOC GDDR7",
+        "category": "gpu",
+        "performance_score": 7622.641444825429,
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "gpu_12v_2x6",
+            "status": "unknown",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "947dd804-e941-43d3-abdb-8b0258b284f0"
+            ],
+            "detail": "required=1; available=None"
+          },
+          {
+            "code": "gpu_6_8_pin",
+            "status": "pass",
+            "part_ids": [
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "947dd804-e941-43d3-abdb-8b0258b284f0"
+            ],
+            "detail": "required=0; available=6"
+          },
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "947dd804-e941-43d3-abdb-8b0258b284f0"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "947dd804-e941-43d3-abdb-8b0258b284f0"
+            ],
+            "detail": "required=280; available=315"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "947dd804-e941-43d3-abdb-8b0258b284f0"
+            ],
+            "detail": "required=2.5; available=7"
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "PSU mounting form factor"
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217"
+            ],
+            "detail": "required=140; available=175"
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "0000caee-142c-48f6-99be-9c6f4dd18845",
+              "004a6e95-434c-4d19-aea4-9af4d726c217",
+              "947dd804-e941-43d3-abdb-8b0258b284f0"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          }
+        ],
+        "missing_categories": [
+          "cpu",
+          "cpu_cooler",
+          "motherboard",
+          "ram"
+        ],
+        "scope": "checked constraints only; not a complete-build certification"
+      }
+    ]
+  }
+]

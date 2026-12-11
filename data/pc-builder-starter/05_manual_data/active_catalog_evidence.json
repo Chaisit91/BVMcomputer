@@ -1,0 +1,552 @@
+{
+  "format_version": 1,
+  "checked_at": "2026-11-04",
+  "scope": "Manufacturer-reviewed core interface/mechanical specifications. Not certification of a complete build, thermal adequacy, electrical transients, QVL, BIOS installed, advertised overclock speed, or current retail availability. Unreviewed compatibility fields are removed from the active view.",
+  "rules": [
+    {
+      "key": "audit-7970x-trx50-memory",
+      "category": "cpu",
+      "ids": ["cd030ee7-8539-4b8a-8fa8-1738ad51e50b"],
+      "source_url": "https://ir.amd.com/news-events/press-releases/detail/1162/amd-introduces-new-amd-ryzen-threadripper-7000-series-processors-and-ryzen-threadripper-pro-7000-wx-series-processors-for-the-ultimate-workstation",
+      "checked_at": "2026-11-10",
+      "note": "AMD lists 7970X in Threadripper 7000 and TRX50 support up to 1 TB DDR5 RDIMM. Memory module convention: 1 TB = 1024 GB. This is a capacity ceiling, not validation of any particular kit, timings or BIOS. Registered memory is mandatory; never promote ordinary DDR5 UDIMM by fixing capacity alone.",
+      "specs": {"max_memory_gb": 1024, "supported_registration_types": ["Registered"]}
+    },
+    {
+      "key": "audit-trx50-sage-memory",
+      "category": "motherboard",
+      "ids": ["7dd5b755-3458-4f95-99a1-1e9a2f6d824d"],
+      "source_url": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/",
+      "checked_at": "2026-11-10",
+      "note": "Exact non-A Pro WS TRX50-SAGE WIFI: ASUS states up to 1 TB ECC R-DIMM DDR5, four slots, 1DPC. Convert memory capacity to 1024 GB. Registered-type check does not certify ECC operation, QVL, BIOS or memory overclock. SSI-CEB case requirement remains unchanged.",
+      "specs": {"max_memory_gb": 1024, "supported_registration_types": ["Registered"]}
+    },
+    {
+      "key": "audit-h570-plus-memory-capacity",
+      "category": "motherboard",
+      "ids": ["3537f62e-e312-482c-abca-da4b227e91a6"],
+      "mpns": ["PRIME H570-PLUS"],
+      "manufacturer": "Asus",
+      "source_url": "https://www.kingston.com/en/memory/search/model/102513/asus-prime-h570-plus",
+      "checked_at": "2026-11-09",
+      "note": "Kingston's exact-board compatibility page specifies maximum 128 GB (4 x 32 GB), not the source catalog's 1 GB. This corrects capacity only; CPU-specific rates, QVL and BIOS remain separate.",
+      "specs": {"max_memory_gb": 128}
+    },
+    {
+      "key": "audit-g12-gm-650-atx-form",
+      "category": "psu",
+      "ids": ["cd89fd83-3211-4c64-9d87-b5c4d673462a"],
+      "mpns": ["G12 GM-650", "G12-GM-650"],
+      "manufacturer": "Seasonic",
+      "source_url": "https://seasonic.com/g12-gm/",
+      "checked_at": "2026-11-09",
+      "note": "Official G12 GM-650 section specifies ATX 12 V and 140 x 150 x 86 mm. Normalize the mounting form ATX/EPS to ATX for this exact product only. Catalog also contains an unrelated FOCUS GM-650 MPN: do not treat it as an alias for cable/connector evidence. Revision year and other fields remain source-catalog claims.",
+      "specs": {"form_factor": "ATX"}
+    },
+    {
+      "key": "audit-rm650x-2021-pcie-connectors",
+      "category": "psu",
+      "ids": ["099aa583-5c2c-4d87-a163-b257d9b7d8cf"],
+      "mpns": ["CP-9020198-NA"],
+      "manufacturer": "Corsair",
+      "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+      "checked_at": "2026-11-09",
+      "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks.",
+      "specs": {"connectors__pcie_6_plus_2_pin": 4}
+    },
+    {
+      "key": "deepcool-ak400-ram-clearance",
+      "category": "cpu_cooler",
+      "ids": ["010abcce-a3d8-488c-a89d-9713092820c1"],
+      "mpns": ["R-AK400-BKNNMN-G-1"],
+      "manufacturer": "DeepCool",
+      "source_url": "https://uk.deepcool.com/company/pressroom/newsrelease/2022/16285.shtml",
+      "checked_at": "2026-11-11",
+      "note": "DeepCool AK400 announcement (26 April 2022): 'the installation of RAM modules with large heatsinks is possible without any problems due to 100% RAM clearance.' Applies to the original AK400 (127x97x155 mm) only; AK400 G2 (offset heat pipes) and ZERO DARK not reviewed here.",
+      "specs": {"ram_clearance_unlimited": true}
+    },
+    {
+      "key": "audit-lianli-edge-1300-connectors",
+      "category": "psu",
+      "ids": ["49db5faf-8d78-431f-a80b-9880b52a0b95"],
+      "mpns": ["EG1300"],
+      "manufacturer": "Lian Li",
+      "source_url": "https://lian-li.com/product/edge/",
+      "checked_at": "2026-11-11",
+      "note": "Official EDGE 1300W cable table: 2 x 8/4+4 pin CPU/ATX12V, 4 x 8/6+2 pin PCIe, 1 x native 12V-2x6. A second 12V-2x6 (2 x 8-pin PSU side) cable exists but is not counted as a native 12V-2x6 output. Source catalog zeros were missing data. Do not mix 850W/1000W cables with the 1300W unit.",
+      "specs": {"connectors__eps_8_pin": 2, "connectors__pcie_6_plus_2_pin": 4, "connectors__pcie_12v_2x6": 1}
+    },
+    {
+      "key": "asrock-b850-pro-rs-wifi",
+      "category": "motherboard",
+      "ids": [
+        "015dcb05-332e-4cad-8696-9b169b99652c"
+      ],
+      "mpns": [
+        "B850 Pro RS WiFi"
+      ],
+      "source_url": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp",
+      "note": "Exact board. Four SATA ports (two chipset plus two ASM1061); four storage M.2 slots; separate Key-E WiFi socket is not an SSD slot. CPU-dependent bandwidth and sharing remain conditional.",
+      "specs": {
+        "socket": "AM5",
+        "ram_type": "DDR5",
+        "memory_slot_count": 4,
+        "max_memory_gb": 256,
+        "form_factor": "ATX",
+        "supported_module_formats": [
+          "DIMM"
+        ],
+        "has_display_output": true,
+        "storage_devices__sata_3_gb_s": 0,
+        "storage_devices__sata_6_gb_s": 4,
+        "power_connectors__main_power": "24-pin",
+        "power_connectors__cpu_power": [
+          "8-pin",
+          "8-pin"
+        ],
+        "pcie_slots": [
+          {
+            "gen": "5.0",
+            "quantity": 1,
+            "lanes": 16
+          },
+          {
+            "gen": "4.0",
+            "quantity": 1,
+            "lanes": 4
+          }
+        ],
+        "m2_slots": [
+          {
+            "size": "2280",
+            "key": "M",
+            "interface": "PCIe 5.0 x4"
+          },
+          {
+            "size": "2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          },
+          {
+            "size": "2230/2242/2260/2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          },
+          {
+            "size": "2280",
+            "key": "M",
+            "interface": "PCIe 3.0 x4"
+          }
+        ]
+      }
+    },
+    {
+      "key": "asrock-eps-minimum",
+      "category": "motherboard",
+      "ids": [
+        "015dcb05-332e-4cad-8696-9b169b99652c"
+      ],
+      "mpns": [
+        "B850 Pro RS WiFi"
+      ],
+      "source_url": "https://download.asrock.com/Manual/B850%20Pro%20RS%20WiFi.pdf",
+      "note": "Printed page 46 (PDF page 50): ATX12V2 optional; primary ATX12V1 accepts documented 4-pin arrangement too. This engine checks native 8-pin EPS provision, one sufficient for that check only.",
+      "specs": {
+        "cpu_power_8pin_sufficient": true
+      }
+    },
+    {
+      "key": "asus-b760-d4",
+      "category": "motherboard",
+      "ids": [
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277"
+      ],
+      "mpns": [
+        "B760M-AYW WIFI D4"
+      ],
+      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone.",
+      "specs": {
+        "socket": "LGA1700",
+        "ram_type": "DDR4",
+        "memory_slot_count": 2,
+        "max_memory_gb": 64,
+        "form_factor": "MICRO_ATX",
+        "supported_module_formats": [
+          "DIMM"
+        ],
+        "has_display_output": true,
+        "power_connectors__main_power": "24-pin",
+        "power_connectors__cpu_power": [
+          "8-pin"
+        ],
+        "storage_devices__sata_3_gb_s": 0,
+        "storage_devices__sata_6_gb_s": 4,
+        "pcie_slots": [
+          {
+            "gen": "4.0",
+            "quantity": 1,
+            "lanes": 16
+          },
+          {
+            "gen": "4.0",
+            "quantity": 2,
+            "lanes": 1
+          }
+        ],
+        "m2_slots": [
+          {
+            "size": "2242/2260/2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          },
+          {
+            "size": "2242/2260/2280",
+            "key": "M",
+            "interface": "PCIe 4.0 x4"
+          }
+        ]
+      }
+    },
+    {
+      "key": "msi-am4",
+      "category": "motherboard",
+      "ids": [
+        "0122d16b-843c-4ab1-a189-d07d2d94dc33"
+      ],
+      "mpns": [
+        "A320M PRO-VD PLUS"
+      ],
+      "source_url": "https://www.msi.com/Motherboard/A320M-PRO-VD-PLUS/Specification",
+      "note": "Capacity 64GB requires stated ComboPI BIOS; CPU QVL and BIOS must still be checked.",
+      "specs": {
+        "socket": "AM4",
+        "ram_type": "DDR4",
+        "memory_slot_count": 2,
+        "max_memory_gb": 64,
+        "form_factor": "MICRO_ATX",
+        "supported_module_formats": [
+          "DIMM"
+        ],
+        "has_display_output": true,
+        "power_connectors__main_power": "24-pin",
+        "power_connectors__cpu_power": [
+          "8-pin"
+        ],
+        "storage_devices__sata_3_gb_s": 0,
+        "storage_devices__sata_6_gb_s": 4
+      }
+    },
+    {
+      "key": "intel-13900t",
+      "category": "cpu",
+      "ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+      ],
+      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+      "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound.",
+      "specs": {
+        "socket": "LGA1700",
+        "specifications__memory__types": [
+          "DDR4",
+          "DDR5"
+        ],
+        "max_memory_gb": 192,
+        "tdp_w": 35,
+        "max_power_w": 106,
+        "power_profile": "manufacturer_defaults",
+        "power_basis": "maximum_turbo_power",
+        "has_integrated_graphics": true
+      }
+    },
+    {
+      "key": "amd-7800x3d",
+      "category": "cpu",
+      "mpns": [
+        "100-100000910WOF",
+        "100-000000910"
+      ],
+      "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+      "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler.",
+      "specs": {
+        "socket": "AM5",
+        "specifications__memory__types": [
+          "DDR5"
+        ],
+        "max_memory_gb": 128,
+        "tdp_w": 120,
+        "has_integrated_graphics": true
+      }
+    },
+    {
+      "key": "meshify-c",
+      "category": "case",
+      "ids": [
+        "0000caee-142c-48f6-99be-9c6f4dd18845"
+      ],
+      "mpns": [
+        "FD-CA-MESH-C-BKO"
+      ],
+      "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/meshify-c/",
+      "note": "Stock layout with front fan and drive cage. Removing components or adding a radiator changes usable clearances; no inference of radiator stack thickness.",
+      "specs": {
+        "supported_motherboard_form_factors": [
+          "ATX",
+          "MICRO_ATX",
+          "MINI_ITX"
+        ],
+        "supported_power_supply_form_factors": [
+          "ATX"
+        ],
+        "max_gpu_length_mm": 315,
+        "max_cpu_cooler_height_mm": 170,
+        "max_psu_length_mm": 175,
+        "expansion_slots": 7,
+        "internal_2_5_bays": 3,
+        "internal_3_5_bays": 2,
+        "radiator_mounts": [
+          {
+            "mount_id": "front",
+            "position": "front",
+            "supported_sizes_mm": [
+              120,
+              140,
+              240,
+              280,
+              360
+            ],
+            "max_stack_thickness_mm": null
+          },
+          {
+            "mount_id": "top",
+            "position": "top",
+            "supported_sizes_mm": [
+              120,
+              240
+            ],
+            "max_stack_thickness_mm": null
+          },
+          {
+            "mount_id": "rear",
+            "position": "rear",
+            "supported_sizes_mm": [
+              120
+            ],
+            "max_stack_thickness_mm": null
+          }
+        ]
+      }
+    },
+    {
+      "key": "arctic-alpine12co",
+      "category": "cpu_cooler",
+      "ids": [
+        "04f093cb-5d23-49db-b40a-3baaeefd9327"
+      ],
+      "mpns": [
+        "ACALP00031A"
+      ],
+      "source_url": "https://www.arctic.de/en/Alpine-12-CO/ACALP00031A",
+      "note": "CO model exact identity. Manufacturer says RAM clearance unlimited; represented as boolean, never a fabricated numeric limit. 77mm overall height used conservatively; listed installation height differs.",
+      "specs": {
+        "cpu_sockets": [
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1156",
+          "LGA1200"
+        ],
+        "cooler_type": "air",
+        "water_cooled": false,
+        "height_mm": 77,
+        "ram_clearance_unlimited": true
+      }
+    },
+    {
+      "key": "noctua-d15-black",
+      "category": "cpu_cooler",
+      "ids": [
+        "47be70e3-d8c1-4ffe-b74a-9b0dcc71a7ee"
+      ],
+      "mpns": [
+        "NH-D15 chromax.black"
+      ],
+      "source_url": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+      "note": "Current manufacturer specification 168mm replaces archived 165mm for current packaged configuration only. Actual mounting kit and fan position must be verified on older stock; RAM clearance unverified.",
+      "specs": {
+        "cpu_sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1156",
+          "LGA1200"
+        ],
+        "cooler_type": "air",
+        "water_cooled": false,
+        "height_mm": 168
+      }
+    },
+    {
+      "key": "corsair-ddr4",
+      "category": "ram",
+      "mpns": [
+        "CMK16GX4M2E3200C16"
+      ],
+      "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+      "note": "Generation/count/capacity and UDIMM package verified. Tested data rate is not a guarantee for every CPU/board/XMP setup.",
+      "specs": {
+        "ram_type": "DDR4",
+        "module_format": "DIMM",
+        "module_count": 2,
+        "module_capacity_gb": 8,
+        "kit_capacity_gb": 16,
+        "speed_mts": 3200
+      }
+    },
+    {
+      "key": "corsair-ddr5",
+      "category": "ram",
+      "ids": [
+        "0180965b-df72-41b5-a7db-0b0415f385ec"
+      ],
+      "mpns": [
+        "CMH64GX5M4B6600C32"
+      ],
+      "source_url": "https://www.corsair.com/us/en/p/memory/cmh64gx5m4b6600c32/vengeance-rgb-64gb-4x16gb-ddr5-dram-6600mhz-c32-memory-kit-black-cmh64gx5m4b6600c32",
+      "note": "Four-module UDIMM kit. Intel profile and advertised tested speed do not establish AMD QVL/overclock stability.",
+      "specs": {
+        "ram_type": "DDR5",
+        "module_format": "DIMM",
+        "module_count": 4,
+        "module_capacity_gb": 16,
+        "kit_capacity_gb": 64,
+        "speed_mts": 6600
+      }
+    },
+    {
+      "key": "nvidia5090fe",
+      "category": "gpu",
+      "ids": [
+        "3abe46e1-090c-4998-947f-6bd607f1cfe8"
+      ],
+      "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+      "note": "Founders Edition design only; catalog NVGFT590 is not claimed as manufacturer MPN. 2-slot body differs from recommended 3-slot clearance. 575W is TGP, not an unrestricted peak. Native connector subtype and adapters need separate evidence.",
+      "specs": {
+        "length_mm": 304,
+        "height_mm": 137,
+        "total_slot_width": 2,
+        "interface": "PCIe 5.0",
+        "tdp_w": 575
+      }
+    },
+    {
+      "key": "asus4090og",
+      "category": "gpu",
+      "ids": [
+        "08690e09-bcad-4acd-99d9-72f0093db590"
+      ],
+      "mpns": [
+        "TUF-RTX4090-O24G-OG-GAMING"
+      ],
+      "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4090-o24g-og-gaming/techspec/",
+      "note": "Exact OG OC board; 16-pin listing does not alone establish native cable subtype/interchangeability.",
+      "specs": {
+        "length_mm": 325.9,
+        "height_mm": 140.2,
+        "thickness_mm": 62.8,
+        "total_slot_width": 3.2,
+        "interface": "PCIe 4.0"
+      }
+    },
+    {
+      "key": "samsung970plus1tb",
+      "category": "ssd",
+      "ids": [
+        "0c9f0982-b9f0-48cd-8c3f-b33865cfe2ad"
+      ],
+      "source_url": "https://www.samsung.com/uk/memory-storage/nvme-ssd/970-evo-plus-nvme-m-2-ssd-1tb-mz-v7s1t0bw/",
+      "note": "1TB 970 EVO Plus hardware; regional retail suffix excluded from warranty claims. PCIe/NVMe form factor, not boot/QVL certification.",
+      "specs": {
+        "capacity_gb": 1000,
+        "form_factor": "M.2-2280",
+        "interface_family": "PCIE",
+        "interface": "PCIe 3.0 x4 NVMe",
+        "nvme": true
+      }
+    }
+  ],
+  "families": {
+    "corsair_rmx_2021": {
+      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+      "models": [
+        {
+          "mpn": "CP-9020197",
+          "watts": 550,
+          "eps": 1,
+          "sata": 7,
+          "rail12": 549.6
+        },
+        {
+          "mpn": "CP-9020198",
+          "watts": 650,
+          "eps": 2,
+          "sata": 7,
+          "rail12": 648
+        },
+        {
+          "mpn": "CP-9020199",
+          "watts": 750,
+          "eps": 2,
+          "sata": 10,
+          "rail12": 750
+        },
+        {
+          "mpn": "CP-9020200",
+          "watts": 850,
+          "eps": 3,
+          "sata": 14,
+          "rail12": 849.6
+        },
+        {
+          "mpn": "CP-9020201",
+          "watts": 1000,
+          "eps": 3,
+          "sata": 14,
+          "rail12": 999.6
+        }
+      ],
+      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+    },
+    "seagate_barracuda_pro": {
+      "source_url": "https://www.seagate.com/www-content/datasheets/pdfs/barracuda-pro-14-tb-DS1901-10-2006US-en_US.pdf",
+      "models": {
+        "ST14000DM001": 14000,
+        "ST12000DM001": 12000,
+        "ST12000DM0007": 12000,
+        "ST10000DM001": 10000,
+        "ST10000DM0004": 10000,
+        "ST8000DM0004": 8000,
+        "ST6000DM004": 6000,
+        "ST4000DM006": 4000,
+        "ST2000DM009": 2000
+      },
+      "note": "Exact models in datasheet columns, 3.5-inch SATA; decimal TB to GB. Typical operating watts/startup amperes do not become max_power_w."
+    }
+  },
+  "blocked_attempts": [
+    {
+      "part_id": "001b8acb-1e90-4025-bc27-4d99540aee45",
+      "source_url": "https://www.crucial.com/memory/ddr5/cp2k64g56c46u5",
+      "reason": "Official exact-SKU page rejected access. Third-party seller descriptions not promoted to manufacturer verification."
+    },
+    {
+      "part_id": "01d0c3a7-cc11-4c35-9dff-639be0c121ec",
+      "source_url": "https://www.evga.com/products/product.aspx?pn=220-P3-1200-X1",
+      "reason": "Official product URL redirects to generic homepage. Exact-model specifications not recovered in this audit."
+    }
+  ]
+}

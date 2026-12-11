@@ -1,0 +1,280 @@
+{
+  "health": {
+    "status": "ok",
+    "api_version": "v1",
+    "catalog_count": 2852,
+    "model_enabled": true,
+    "offers_count": 0,
+    "evidence_fields": 56,
+    "catalog_policy": "release_year_2020_2026",
+    "archive_count": 20939,
+    "excluded_count": 18087,
+    "evaluable_count": 2852,
+    "core_checks_tested": 15386,
+    "partial_count": 1063,
+    "review_status_counts": {
+      "source_catalog": 2845,
+      "manufacturer_fields_reviewed": 7
+    },
+    "year_range": [
+      2020,
+      2026
+    ],
+    "archived_by_reason": {
+      "unknown_release_year": 17710,
+      "outside_2020_2026": 377
+    },
+    "relation_counts": {
+      "cpu_motherboard_support": 0,
+      "motherboard_slots": 4091,
+      "slot_resource_rules": 0,
+      "benchmark_results": 750
+    }
+  },
+  "coverage": [
+    {
+      "workload": {
+        "workload_id": "556848e8d2a8643c",
+        "cohort": "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+        "kind": "cpu",
+        "version": "4.5.0",
+        "backend": "CPU",
+        "scene": "classroom",
+        "os": "Linux",
+        "unit": "samples_per_minute",
+        "higher_is_better": true
+      },
+      "scored_parts": 126,
+      "measured_parts": 54,
+      "predicted_parts": 72
+    },
+    {
+      "workload": {
+        "workload_id": "afec28cffd755743",
+        "cohort": "gpu|4.5.0|CUDA|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+        "kind": "gpu",
+        "version": "4.5.0",
+        "backend": "CUDA",
+        "scene": "classroom",
+        "os": "Linux",
+        "unit": "samples_per_minute",
+        "higher_is_better": true
+      },
+      "scored_parts": 173,
+      "measured_parts": 23,
+      "predicted_parts": 150
+    }
+  ],
+  "examples": [
+    {
+      "method": "POST",
+      "path": "/v1/recommend",
+      "request": {
+        "selected_ids": [
+          "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+          "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+        ],
+        "category": "cpu",
+        "workload_id": "556848e8d2a8643c",
+        "limit": 3
+      },
+      "response": {
+        "api_version": "v1",
+        "selection": {
+          "status": "fail",
+          "checks": [
+            {
+              "code": "psu_case_form",
+              "status": "fail",
+              "part_ids": [
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+              ],
+              "detail": "PSU mounting form factor",
+              "observed_values": [
+                [
+                  "ATX"
+                ],
+                "SFX"
+              ]
+            },
+            {
+              "code": "psu_length",
+              "status": "unknown",
+              "part_ids": [
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+              ],
+              "detail": "required=100; available=None",
+              "comparison": {
+                "required": 100,
+                "available": null
+              }
+            },
+            {
+              "code": "psu_power_budget",
+              "status": "unknown",
+              "part_ids": [
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+              ],
+              "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+            }
+          ],
+          "power": {
+            "known_max_load_w": 0,
+            "missing_load_part_ids": [
+              "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d"
+            ],
+            "headroom_fraction": 0.25,
+            "psu_wattage_w": 1000,
+            "assumptions": [
+              "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
+              "Only listed loads counted; include fans and accessories in supplied maximum loads"
+            ]
+          },
+          "evidence": [],
+          "missing_categories": [
+            "cpu",
+            "cpu_cooler",
+            "motherboard",
+            "ram"
+          ],
+          "scope": "checked constraints only; not a complete-build certification"
+        },
+        "budget": {
+          "status": "not_requested",
+          "known_total_thb": 0,
+          "missing_price_part_ids": [
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+          ],
+          "budget_thb": null,
+          "remaining_from_known_prices_thb": null,
+          "scope": "Selected parts only; excludes missing categories and unpriced items"
+        },
+        "candidate_count": 0,
+        "offset": 0,
+        "candidates": [],
+        "ranking_context": {
+          "workload_id": "556848e8d2a8643c",
+          "cohort": "cpu|4.5.0|CPU|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+          "kind": "cpu",
+          "version": "4.5.0",
+          "backend": "CPU",
+          "scene": "classroom",
+          "os": "Linux",
+          "unit": "samples_per_minute",
+          "higher_is_better": true
+        },
+        "ranking_basis": "Comparable workload score; measured preferred per hardware, guarded ML only for supported Blender contexts",
+        "feasibility": "No full-build budget guarantee; all candidates evaluated against current selection only"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/recommend",
+      "request": {
+        "selected_ids": [
+          "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+          "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+        ],
+        "category": "gpu",
+        "workload_id": "afec28cffd755743",
+        "limit": 3
+      },
+      "response": {
+        "api_version": "v1",
+        "selection": {
+          "status": "fail",
+          "checks": [
+            {
+              "code": "psu_case_form",
+              "status": "fail",
+              "part_ids": [
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+              ],
+              "detail": "PSU mounting form factor",
+              "observed_values": [
+                [
+                  "ATX"
+                ],
+                "SFX"
+              ]
+            },
+            {
+              "code": "psu_length",
+              "status": "unknown",
+              "part_ids": [
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+              ],
+              "detail": "required=100; available=None",
+              "comparison": {
+                "required": 100,
+                "available": null
+              }
+            },
+            {
+              "code": "psu_power_budget",
+              "status": "unknown",
+              "part_ids": [
+                "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+                "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+              ],
+              "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+            }
+          ],
+          "power": {
+            "known_max_load_w": 0,
+            "missing_load_part_ids": [
+              "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d"
+            ],
+            "headroom_fraction": 0.25,
+            "psu_wattage_w": 1000,
+            "assumptions": [
+              "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
+              "Only listed loads counted; include fans and accessories in supplied maximum loads"
+            ]
+          },
+          "evidence": [],
+          "missing_categories": [
+            "cpu",
+            "cpu_cooler",
+            "motherboard",
+            "ram"
+          ],
+          "scope": "checked constraints only; not a complete-build certification"
+        },
+        "budget": {
+          "status": "not_requested",
+          "known_total_thb": 0,
+          "missing_price_part_ids": [
+            "08efd7f1-73a2-4e14-a6ca-8240a7da2f4d",
+            "0a55c5e5-9b5b-4193-ba37-1301473175a7"
+          ],
+          "budget_thb": null,
+          "remaining_from_known_prices_thb": null,
+          "scope": "Selected parts only; excludes missing categories and unpriced items"
+        },
+        "candidate_count": 0,
+        "offset": 0,
+        "candidates": [],
+        "ranking_context": {
+          "workload_id": "afec28cffd755743",
+          "cohort": "gpu|4.5.0|CUDA|936f0a528f03eba291c67ea87743a0ebde58938fb87471b262721b89b46b875d|Linux|5a706e14279da13b2bed2dbb9e0a47c2588b9ea4f37cf8f9c7d79c8b7c634c1f",
+          "kind": "gpu",
+          "version": "4.5.0",
+          "backend": "CUDA",
+          "scene": "classroom",
+          "os": "Linux",
+          "unit": "samples_per_minute",
+          "higher_is_better": true
+        },
+        "ranking_basis": "Comparable workload score; measured preferred per hardware, guarded ML only for supported Blender contexts",
+        "feasibility": "No full-build budget guarantee; all candidates evaluated against current selection only"
+      }
+    }
+  ]
+}

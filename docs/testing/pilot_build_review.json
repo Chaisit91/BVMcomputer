@@ -1,0 +1,3945 @@
+{
+  "generated_at": "2026-11-10T06:46:17.141117+00:00",
+  "selection_basis": "Representative Intel DDR4 and AMD AM5 DDR5 builds using existing documented IDs; no sales/popularity dataset.",
+  "builds": [
+    {
+      "name": "Intel DDR4",
+      "selected_ids": [
+        "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+        "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+        "38b0687e-02a1-4863-b1b3-af0eab884a05",
+        "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "010abcce-a3d8-488c-a89d-9713092820c1",
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "036ace82-80b8-4408-bde3-359bc999ee80"
+      ],
+      "documentation": [
+        {
+          "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+          "name": "Intel Core i9 13900T OEM/Tray",
+          "sources": [
+            "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html"
+          ],
+          "documented_fields": {
+            "socket": "LGA1700",
+            "max_memory_gb": 192
+          },
+          "field_comparisons": [
+            {
+              "field": "socket",
+              "documented": "LGA1700",
+              "catalog": "LGA1700",
+              "matches": true
+            },
+            {
+              "field": "max_memory_gb",
+              "documented": 192,
+              "catalog": 192,
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+          "name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+          "sources": [
+            "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/"
+          ],
+          "documented_fields": {
+            "socket": "LGA1700",
+            "ram_type": "DDR4",
+            "memory_slot_count": 2,
+            "max_memory_gb": 64,
+            "form_factor": "MICRO_ATX"
+          },
+          "field_comparisons": [
+            {
+              "field": "socket",
+              "documented": "LGA1700",
+              "catalog": "LGA1700",
+              "matches": true
+            },
+            {
+              "field": "ram_type",
+              "documented": "DDR4",
+              "catalog": "DDR4",
+              "matches": true
+            },
+            {
+              "field": "memory_slot_count",
+              "documented": 2,
+              "catalog": 2,
+              "matches": true
+            },
+            {
+              "field": "max_memory_gb",
+              "documented": 64,
+              "catalog": 64,
+              "matches": true
+            },
+            {
+              "field": "form_factor",
+              "documented": "MICRO_ATX",
+              "catalog": "MICRO_ATX",
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+          "name": "Kingston FURY Beast 32GB (2x16GB) DDR4 3200 CL16 Black",
+          "sources": [
+            "https://www.kingston.com/datasheets/KF432C16BBK2_32.pdf"
+          ],
+          "documented_fields": {
+            "ram_type": "DDR4",
+            "module_count": 2,
+            "kit_capacity_gb": 32,
+            "module_format": "DIMM"
+          },
+          "field_comparisons": [
+            {
+              "field": "ram_type",
+              "documented": "DDR4",
+              "catalog": "DDR4",
+              "matches": true
+            },
+            {
+              "field": "module_count",
+              "documented": 2,
+              "catalog": 2,
+              "matches": true
+            },
+            {
+              "field": "kit_capacity_gb",
+              "documented": 32,
+              "catalog": 32,
+              "matches": true
+            },
+            {
+              "field": "module_format",
+              "documented": "DIMM",
+              "catalog": "DIMM",
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+          "name": "MSI GeForce RTX 3060 Ventus 2X 12GB GDDR6",
+          "sources": [
+            "https://www.msi.com/Graphics-Card/GeForce-RTX-3060-VENTUS-2X-12G/Specification"
+          ],
+          "documented_fields": {
+            "length_mm": 235,
+            "power_connectors__pcie_8_pin": 1
+          },
+          "field_comparisons": [
+            {
+              "field": "length_mm",
+              "documented": 235,
+              "catalog": 235,
+              "matches": true
+            },
+            {
+              "field": "power_connectors__pcie_8_pin",
+              "documented": 1,
+              "catalog": 1,
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+          "name": "NZXT H5 Flow (2022) ATX Mid Tower White with Tempered Glass Side Panel",
+          "sources": [
+            "https://support.nzxt.com/hc/en-us/articles/37734705208347-H5-2022-Series-Specs"
+          ],
+          "documented_fields": {
+            "max_gpu_length_mm": 365,
+            "max_cpu_cooler_height_mm": 165,
+            "expansion_slots": 7,
+            "supports_rear_connecting_motherboard": false
+          },
+          "field_comparisons": [
+            {
+              "field": "max_gpu_length_mm",
+              "documented": 365,
+              "catalog": 365,
+              "matches": true
+            },
+            {
+              "field": "max_cpu_cooler_height_mm",
+              "documented": 165,
+              "catalog": 165,
+              "matches": true
+            },
+            {
+              "field": "expansion_slots",
+              "documented": 7,
+              "catalog": 7,
+              "matches": true
+            },
+            {
+              "field": "supports_rear_connecting_motherboard",
+              "documented": false,
+              "catalog": false,
+              "matches": true
+            }
+          ],
+          "conditions": "365mm applies without a front fan/radiator; exact 2022 CC-H51FW-01 only. Catalog also contains other variant MPNs; treat identity as needing review before physical certification."
+        },
+        {
+          "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+          "name": "Deepcool AK400 Air 155mm Black / Silver",
+          "sources": [
+            "https://deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml"
+          ],
+          "documented_fields": {
+            "height_mm": 155,
+            "water_cooled": false
+          },
+          "field_comparisons": [
+            {
+              "field": "height_mm",
+              "documented": 155,
+              "catalog": 155,
+              "matches": true
+            },
+            {
+              "field": "water_cooled",
+              "documented": false,
+              "catalog": false,
+              "matches": true
+            }
+          ],
+          "conditions": "Nominal standard fan height only; does not establish CPU thermal adequacy or RAM clearance."
+        },
+        {
+          "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+          "name": "Corsair RM650x (2021)",
+          "sources": [
+            "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr"
+          ],
+          "documented_fields": {
+            "wattage_w": 650,
+            "form_factor": "ATX",
+            "length_mm": 160,
+            "connectors__pcie_6_plus_2_pin": 4
+          },
+          "field_comparisons": [
+            {
+              "field": "wattage_w",
+              "documented": 650,
+              "catalog": 650,
+              "matches": true
+            },
+            {
+              "field": "form_factor",
+              "documented": "ATX",
+              "catalog": "ATX",
+              "matches": true
+            },
+            {
+              "field": "length_mm",
+              "documented": 160,
+              "catalog": 160,
+              "matches": true
+            },
+            {
+              "field": "connectors__pcie_6_plus_2_pin",
+              "documented": 4,
+              "catalog": 4,
+              "matches": true
+            }
+          ],
+          "conditions": "Same CP-9020198 DC cable family as the official regional KR page; universal 2021 guide independently identifies two PCIe 6+2 cables. Connector count is not a guarantee of independent-cable routing or power adequacy."
+        },
+        {
+          "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+          "name": "Kingston NV3 PCIe 4.0 NVMe SSD 2280 1TB",
+          "sources": [
+            "https://www.kingston.com/datasheets/SNV3S_en.pdf"
+          ],
+          "documented_fields": {
+            "form_factor": "M.2-2280",
+            "interface_family": "PCIE",
+            "capacity_gb": 1000
+          },
+          "field_comparisons": [
+            {
+              "field": "form_factor",
+              "documented": "M.2-2280",
+              "catalog": "M.2-2280",
+              "matches": true
+            },
+            {
+              "field": "interface_family",
+              "documented": "PCIE",
+              "catalog": "PCIE",
+              "matches": true
+            },
+            {
+              "field": "capacity_gb",
+              "documented": 1000,
+              "catalog": 1000,
+              "matches": true
+            }
+          ],
+          "conditions": null
+        }
+      ],
+      "evaluation": {
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "Case must explicitly support board form factor",
+            "observed_values": [
+              [
+                "ATX",
+                "MICRO_ATX",
+                "MINI_ITX"
+              ],
+              "MICRO_ATX"
+            ]
+          },
+          {
+            "code": "board_main_power",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+            ],
+            "detail": "required=1; available=1",
+            "comparison": {
+              "required": 1,
+              "available": 1
+            }
+          },
+          {
+            "code": "board_memory_capacity",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "required=32; available=64",
+            "comparison": {
+              "required": 32,
+              "available": 64
+            }
+          },
+          {
+            "code": "cooler_board_socket",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "010abcce-a3d8-488c-a89d-9713092820c1"
+            ],
+            "detail": "Cooler mounting kit must support selected motherboard socket, even before CPU selection",
+            "observed_values": [
+              [
+                "AM4",
+                "AM5",
+                "LGA1150",
+                "LGA1151",
+                "LGA1155",
+                "LGA1156",
+                "LGA1200",
+                "LGA1700",
+                "LGA1851"
+              ],
+              "LGA1700"
+            ]
+          },
+          {
+            "code": "cooler_height",
+            "status": "pass",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "required=155; available=165",
+            "comparison": {
+              "required": 155,
+              "available": 165
+            }
+          },
+          {
+            "code": "cooler_ram_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "required=34; available=None",
+            "comparison": {
+              "required": 34,
+              "available": null
+            }
+          },
+          {
+            "code": "cooler_socket",
+            "status": "pass",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "Mounting kit must support CPU socket",
+            "observed_values": [
+              [
+                "AM4",
+                "AM5",
+                "LGA1150",
+                "LGA1151",
+                "LGA1155",
+                "LGA1156",
+                "LGA1200",
+                "LGA1700",
+                "LGA1851"
+              ],
+              "LGA1700"
+            ]
+          },
+          {
+            "code": "cooling_capacity",
+            "status": "unknown",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "Socket support alone does not establish thermal capacity"
+          },
+          {
+            "code": "cpu_memory_capacity",
+            "status": "pass",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "required=32; available=192",
+            "comparison": {
+              "required": 32,
+              "available": 192
+            }
+          },
+          {
+            "code": "cpu_power_connectors",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+            ],
+            "detail": "required=1; available=2",
+            "comparison": {
+              "required": 1,
+              "available": 2
+            }
+          },
+          {
+            "code": "cpu_ram_generation",
+            "status": "pass",
+            "part_ids": [
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "CPU memory controller must support DDR generation",
+            "observed_values": [
+              [
+                "DDR4",
+                "DDR5"
+              ],
+              "DDR4"
+            ]
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "CPU and motherboard sockets must match",
+            "observed_values": [
+              "LGA1700",
+              "LGA1700"
+            ]
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "gpu_6_8_pin",
+            "status": "pass",
+            "part_ids": [
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "required=1; available=4",
+            "comparison": {
+              "required": 1,
+              "available": 4
+            }
+          },
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "required=235; available=365",
+            "comparison": {
+              "required": 235,
+              "available": 365
+            }
+          },
+          {
+            "code": "gpu_pcie_slot",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Conservative lane check; slot wiring/physical slot and shared resources require manual confirmation"
+          },
+          {
+            "code": "gpu_slot_resources",
+            "status": "unknown",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Physical slot length, occupied lanes and shared-slot restrictions not catalogued"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "required=2; available=7",
+            "comparison": {
+              "required": 2,
+              "available": 7
+            }
+          },
+          {
+            "code": "m2_interface_size",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "036ace82-80b8-4408-bde3-359bc999ee80"
+            ],
+            "detail": "Interface/length assignment: [{'part_id': '036ace82-80b8-4408-bde3-359bc999ee80', 'slot_index': 0}]"
+          },
+          {
+            "code": "m2_key_shared_resources",
+            "status": "unknown",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "036ace82-80b8-4408-bde3-359bc999ee80"
+            ],
+            "detail": "Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation"
+          },
+          {
+            "code": "m2_slot_count",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "036ace82-80b8-4408-bde3-359bc999ee80"
+            ],
+            "detail": "required=1; available=2",
+            "comparison": {
+              "required": 1,
+              "available": 2
+            }
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "PSU mounting form factor",
+            "observed_values": [
+              [
+                "ATX"
+              ],
+              "ATX"
+            ]
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "required=160; available=200",
+            "comparison": {
+              "required": 160,
+              "available": 200
+            }
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+              "036ace82-80b8-4408-bde3-359bc999ee80",
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05",
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          },
+          {
+            "code": "ram_generation",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "DDR generations must match",
+            "observed_values": [
+              "DDR4",
+              "DDR4"
+            ]
+          },
+          {
+            "code": "ram_module_format",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "Requires verified DIMM/SODIMM support"
+          },
+          {
+            "code": "ram_slot_count",
+            "status": "pass",
+            "part_ids": [
+              "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+              "38b0687e-02a1-4863-b1b3-af0eab884a05"
+            ],
+            "detail": "required=2; available=2",
+            "comparison": {
+              "required": 2,
+              "available": 2
+            }
+          }
+        ],
+        "power": {
+          "known_max_load_w": 106,
+          "missing_load_part_ids": [
+            "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "010abcce-a3d8-488c-a89d-9713092820c1",
+            "036ace82-80b8-4408-bde3-359bc999ee80",
+            "38b0687e-02a1-4863-b1b3-af0eab884a05",
+            "5619fdec-6575-4d2c-887e-70da440a40ac",
+            "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+          ],
+          "headroom_fraction": 0.25,
+          "psu_wattage_w": 650,
+          "assumptions": [
+            "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
+            "Only listed loads counted; include fans and accessories in supplied maximum loads"
+          ]
+        },
+        "evidence": [
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "form_factor",
+            "value": "MICRO_ATX",
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "has_display_output",
+            "value": true,
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "has_display_output",
+            "value": true,
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-10-28",
+            "note": "Rear HDMI output listed; operation requires compatible CPU with integrated graphics."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "m2_slots",
+            "value": [
+              {
+                "size": "2242/2260/2280",
+                "key": "M",
+                "interface": "PCIe 4.0 x4"
+              },
+              {
+                "size": "2242/2260/2280",
+                "key": "M",
+                "interface": "PCIe 4.0 x4"
+              }
+            ],
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "max_memory_gb",
+            "value": 64,
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "memory_slot_count",
+            "value": 2,
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "pcie_slots",
+            "value": [
+              {
+                "gen": "4.0",
+                "quantity": 1,
+                "lanes": 16
+              },
+              {
+                "gen": "4.0",
+                "quantity": 2,
+                "lanes": 1
+              }
+            ],
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "power_connectors__cpu_power",
+            "value": [
+              "8-pin"
+            ],
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "power_connectors__main_power",
+            "value": "24-pin",
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "ram_type",
+            "value": "DDR4",
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "socket",
+            "value": "LGA1700",
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "storage_devices__sata_3_gb_s",
+            "value": 0,
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "storage_devices__sata_6_gb_s",
+            "value": 4,
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "supported_module_formats",
+            "value": [
+              "DIMM"
+            ],
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-11-04",
+            "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+          },
+          {
+            "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+            "expected_name": "ASUS B760M-AYW WIFI D4 LGA1700 DDR4 Micro-ATX",
+            "field": "supported_module_formats",
+            "value": [
+              "DIMM"
+            ],
+            "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+            "checked_at": "2026-10-28",
+            "note": "Exact motherboard specification states 2 x DIMM, max 64GB, DDR4. Does not establish CPU QVL/BIOS support."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "has_integrated_graphics",
+            "value": true,
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "has_integrated_graphics",
+            "value": true,
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-10-28",
+            "note": "Intel UHD Graphics 770 listed for this exact processor."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "max_memory_gb",
+            "value": 192,
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "max_power_w",
+            "value": 106,
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "max_power_w",
+            "value": 106,
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-10-28",
+            "note": "Manufacturer Maximum Turbo Power, applicable only with Intel default power limits enforced. Not an overclock/unlimited-power or electrical-transient guarantee. Base power 35W is not used as maximum."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "power_basis",
+            "value": "maximum_turbo_power",
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "power_basis",
+            "value": "maximum_turbo_power",
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-10-28",
+            "note": "Manufacturer Maximum Turbo Power, applicable only with Intel default power limits enforced. Not an overclock/unlimited-power or electrical-transient guarantee. Base power 35W is not used as maximum."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "power_profile",
+            "value": "manufacturer_defaults",
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "power_profile",
+            "value": "manufacturer_defaults",
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-10-28",
+            "note": "Manufacturer Maximum Turbo Power, applicable only with Intel default power limits enforced. Not an overclock/unlimited-power or electrical-transient guarantee. Base power 35W is not used as maximum."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "socket",
+            "value": "LGA1700",
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "specifications__memory__types",
+            "value": [
+              "DDR4",
+              "DDR5"
+            ],
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+            "expected_name": "Intel Core i9 13900T OEM/Tray",
+            "field": "tdp_w",
+            "value": 35,
+            "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+            "checked_at": "2026-11-04",
+            "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__atx_24_pin",
+            "value": 1,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__eps_8_pin",
+            "value": 2,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__pcie_6_plus_2_pin",
+            "value": 4,
+            "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+            "checked_at": "2026-11-09",
+            "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__sata",
+            "value": 7,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "form_factor",
+            "value": "ATX",
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "length_mm",
+            "value": 160,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "rated_12v_power_w",
+            "value": 648,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "wattage_w",
+            "value": 650,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          }
+        ],
+        "missing_categories": [],
+        "scope": "checked constraints only; not a complete-build certification",
+        "assessment": {
+          "context": "build",
+          "complete": true,
+          "status": "unknown",
+          "applicable_checks": [
+            {
+              "code": "board_case_form",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "Case must explicitly support board form factor",
+              "observed_values": [
+                [
+                  "ATX",
+                  "MICRO_ATX",
+                  "MINI_ITX"
+                ],
+                "MICRO_ATX"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "form_factor",
+                  "value": "MICRO_ATX",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "supported_motherboard_form_factors",
+                  "value": [
+                    "ATX",
+                    "MICRO_ATX",
+                    "MINI_ITX"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "board_main_power",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+              ],
+              "detail": "required=1; available=1",
+              "comparison": {
+                "required": 1,
+                "available": 1
+              },
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "power_connectors__main_power",
+                  "value": "24-pin",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "connectors__atx_24_pin",
+                  "value": 1,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                }
+              ],
+              "evidence_level": "reviewed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "board_memory_capacity",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "required=32; available=64",
+              "comparison": {
+                "required": 32,
+                "available": 64
+              },
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "max_memory_gb",
+                  "value": 64,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                  "field": "kit_capacity_gb",
+                  "value": 32,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/38b0687e-02a1-4863-b1b3-af0eab884a05.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooler_board_socket",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "010abcce-a3d8-488c-a89d-9713092820c1"
+              ],
+              "detail": "Cooler mounting kit must support selected motherboard socket, even before CPU selection",
+              "observed_values": [
+                [
+                  "AM4",
+                  "AM5",
+                  "LGA1150",
+                  "LGA1151",
+                  "LGA1155",
+                  "LGA1156",
+                  "LGA1200",
+                  "LGA1700",
+                  "LGA1851"
+                ],
+                "LGA1700"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "socket",
+                  "value": "LGA1700",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+                  "field": "cpu_sockets",
+                  "value": [
+                    "AM4",
+                    "AM5",
+                    "LGA1150",
+                    "LGA1151",
+                    "LGA1155",
+                    "LGA1156",
+                    "LGA1200",
+                    "LGA1700",
+                    "LGA1851"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooler_height",
+              "status": "pass",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "required=155; available=165",
+              "comparison": {
+                "required": 155,
+                "available": 165
+              },
+              "input_evidence": [
+                {
+                  "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+                  "field": "height_mm",
+                  "value": 155,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "max_cpu_cooler_height_mm",
+                  "value": 165,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooler_ram_clearance",
+              "status": "unknown",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "required=34; available=None",
+              "comparison": {
+                "required": 34,
+                "available": null
+              },
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "cooler_socket",
+              "status": "pass",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+              ],
+              "detail": "Mounting kit must support CPU socket",
+              "observed_values": [
+                [
+                  "AM4",
+                  "AM5",
+                  "LGA1150",
+                  "LGA1151",
+                  "LGA1155",
+                  "LGA1156",
+                  "LGA1200",
+                  "LGA1700",
+                  "LGA1851"
+                ],
+                "LGA1700"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+                  "field": "cpu_sockets",
+                  "value": [
+                    "AM4",
+                    "AM5",
+                    "LGA1150",
+                    "LGA1151",
+                    "LGA1155",
+                    "LGA1156",
+                    "LGA1200",
+                    "LGA1700",
+                    "LGA1851"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json"
+                },
+                {
+                  "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                  "field": "socket",
+                  "value": "LGA1700",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/01c38047-7ff9-4c99-9e81-402b8aa3bb58.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooling_capacity",
+              "status": "unknown",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+              ],
+              "detail": "Socket support alone does not establish thermal capacity",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "performance_or_stability",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "cpu_memory_capacity",
+              "status": "pass",
+              "part_ids": [
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "required=32; available=192",
+              "comparison": {
+                "required": 32,
+                "available": 192
+              },
+              "input_evidence": [
+                {
+                  "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                  "field": "max_memory_gb",
+                  "value": 192,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/01c38047-7ff9-4c99-9e81-402b8aa3bb58.json"
+                },
+                {
+                  "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                  "field": "kit_capacity_gb",
+                  "value": 32,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/38b0687e-02a1-4863-b1b3-af0eab884a05.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_power_connectors",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+              ],
+              "detail": "required=1; available=2",
+              "comparison": {
+                "required": 1,
+                "available": 2
+              },
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_ram_generation",
+              "status": "pass",
+              "part_ids": [
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "CPU memory controller must support DDR generation",
+              "observed_values": [
+                [
+                  "DDR4",
+                  "DDR5"
+                ],
+                "DDR4"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                  "field": "specifications__memory__types",
+                  "value": [
+                    "DDR4",
+                    "DDR5"
+                  ],
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/01c38047-7ff9-4c99-9e81-402b8aa3bb58.json"
+                },
+                {
+                  "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                  "field": "ram_type",
+                  "value": "DDR4",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/38b0687e-02a1-4863-b1b3-af0eab884a05.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_socket",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+              ],
+              "detail": "CPU and motherboard sockets must match",
+              "observed_values": [
+                "LGA1700",
+                "LGA1700"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "socket",
+                  "value": "LGA1700",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                  "field": "socket",
+                  "value": "LGA1700",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.intel.com/content/www/us/en/products/sku/230498/intel-core-i913900t-processor-36m-cache-up-to-5-30-ghz/specifications.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact processor. Maximum Turbo Power at manufacturer default limits, not unrestricted power or transient bound."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/01c38047-7ff9-4c99-9e81-402b8aa3bb58.json"
+                }
+              ],
+              "evidence_level": "reviewed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_support_bios",
+              "status": "unknown",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58"
+              ],
+              "detail": "Requires official CPU support and verified installed BIOS",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "configuration_and_model_manual",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "gpu_6_8_pin",
+              "status": "pass",
+              "part_ids": [
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "required=1; available=4",
+              "comparison": {
+                "required": 1,
+                "available": 4
+              },
+              "input_evidence": [
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "connectors__pcie_6_plus_2_pin",
+                  "value": 4,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+                      "checked_at": "2026-11-09",
+                      "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "power_connectors__pcie_6_pin",
+                  "value": 0,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "power_connectors__pcie_8_pin",
+                  "value": 1,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "gpu_clearance",
+              "status": "unknown",
+              "part_ids": [
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Height, power-cable bend and radiator-dependent clearance require verification",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "gpu_length",
+              "status": "pass",
+              "part_ids": [
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "required=235; available=365",
+              "comparison": {
+                "required": 235,
+                "available": 365
+              },
+              "input_evidence": [
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "max_gpu_length_mm",
+                  "value": 365,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "length_mm",
+                  "value": 235,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "gpu_pcie_slot",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Conservative lane check; slot wiring/physical slot and shared resources require manual confirmation",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "gpu_slot_resources",
+              "status": "unknown",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Physical slot length, occupied lanes and shared-slot restrictions not catalogued",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "configuration_and_model_manual",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "gpu_slots",
+              "status": "pass",
+              "part_ids": [
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "required=2; available=7",
+              "comparison": {
+                "required": 2,
+                "available": 7
+              },
+              "input_evidence": [
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "expansion_slots",
+                  "value": 7,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "total_slot_width",
+                  "value": 2,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "m2_interface_size",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "036ace82-80b8-4408-bde3-359bc999ee80"
+              ],
+              "detail": "Interface/length assignment: [{'part_id': '036ace82-80b8-4408-bde3-359bc999ee80', 'slot_index': 0}]",
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "m2_slots",
+                  "value": [
+                    {
+                      "size": "2242/2260/2280",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    },
+                    {
+                      "size": "2242/2260/2280",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    }
+                  ],
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+                  "field": "form_factor",
+                  "value": "M.2-2280",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Storage/036ace82-80b8-4408-bde3-359bc999ee80.json"
+                },
+                {
+                  "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+                  "field": "interface_family",
+                  "value": "PCIE",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Storage/036ace82-80b8-4408-bde3-359bc999ee80.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "m2_key_shared_resources",
+              "status": "unknown",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "036ace82-80b8-4408-bde3-359bc999ee80"
+              ],
+              "detail": "Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "configuration_and_model_manual",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "m2_slot_count",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "036ace82-80b8-4408-bde3-359bc999ee80"
+              ],
+              "detail": "required=1; available=2",
+              "comparison": {
+                "required": 1,
+                "available": 2
+              },
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "m2_slots",
+                  "value": [
+                    {
+                      "size": "2242/2260/2280",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    },
+                    {
+                      "size": "2242/2260/2280",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    }
+                  ],
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+                  "field": "form_factor",
+                  "value": "M.2-2280",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Storage/036ace82-80b8-4408-bde3-359bc999ee80.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "psu_case_form",
+              "status": "pass",
+              "part_ids": [
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "PSU mounting form factor",
+              "observed_values": [
+                [
+                  "ATX"
+                ],
+                "ATX"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "form_factor",
+                  "value": "ATX",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "supported_power_supply_form_factors",
+                  "value": [
+                    "ATX"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "psu_length",
+              "status": "pass",
+              "part_ids": [
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "required=160; available=200",
+              "comparison": {
+                "required": 160,
+                "available": 200
+              },
+              "input_evidence": [
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "length_mm",
+                  "value": 160,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "max_psu_length_mm",
+                  "value": 200,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "psu_power_budget",
+              "status": "unknown",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "01c38047-7ff9-4c99-9e81-402b8aa3bb58",
+                "036ace82-80b8-4408-bde3-359bc999ee80",
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "ram_generation",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "DDR generations must match",
+              "observed_values": [
+                "DDR4",
+                "DDR4"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "ram_type",
+                  "value": "DDR4",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                  "field": "ram_type",
+                  "value": "DDR4",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/38b0687e-02a1-4863-b1b3-af0eab884a05.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "ram_module_format",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "Requires verified DIMM/SODIMM support",
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "supported_module_formats",
+                  "value": [
+                    "DIMM"
+                  ],
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    },
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-10-28",
+                      "note": "Exact motherboard specification states 2 x DIMM, max 64GB, DDR4. Does not establish CPU QVL/BIOS support."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                  "field": "module_format",
+                  "value": "DIMM",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/38b0687e-02a1-4863-b1b3-af0eab884a05.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "ram_slot_count",
+              "status": "pass",
+              "part_ids": [
+                "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                "38b0687e-02a1-4863-b1b3-af0eab884a05"
+              ],
+              "detail": "required=2; available=2",
+              "comparison": {
+                "required": 2,
+                "available": 2
+              },
+              "input_evidence": [
+                {
+                  "part_id": "000deb7d-a2c6-4134-9d33-ffc0508cb277",
+                  "field": "memory_slot_count",
+                  "value": 2,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.asus.com/ph/motherboards-components/motherboards/others/b760m-ayw-wifi-d4/techspec/",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact board; no CPU QVL or installed BIOS certification from socket alone."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/Motherboard/000deb7d-a2c6-4134-9d33-ffc0508cb277.json"
+                },
+                {
+                  "part_id": "38b0687e-02a1-4863-b1b3-af0eab884a05",
+                  "field": "module_count",
+                  "value": 2,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/38b0687e-02a1-4863-b1b3-af0eab884a05.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            }
+          ],
+          "deferred_checks": [],
+          "missing_categories": [],
+          "note": "Non-applicable rules are not emitted; deferred checks are not passes. Complete is a category checklist, not certification."
+        }
+      },
+      "physical_test_status": "not_performed",
+      "release_status": "needs_review",
+      "documentary_mismatches": [],
+      "required_signoff": [
+        "Verify exact SKU/revision and installed BIOS against CPU support list",
+        "Verify RAM kit QVL, buffering and chosen stock/overclock settings",
+        "Inspect cooler mounting hardware, RAM clearance and thermal load limits",
+        "Confirm case layout, drive bays and GPU cable bend clearance",
+        "Confirm supplied PSU cables, power requirements and actual slot assignments",
+        "Technician records POST, memory test, CPU/GPU load temperatures, stability and power conditions"
+      ]
+    },
+    {
+      "name": "AMD AM5 DDR5",
+      "selected_ids": [
+        "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+        "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+        "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+        "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+        "5619fdec-6575-4d2c-887e-70da440a40ac",
+        "010abcce-a3d8-488c-a89d-9713092820c1",
+        "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+        "036ace82-80b8-4408-bde3-359bc999ee80"
+      ],
+      "documentation": [
+        {
+          "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+          "name": "AMD Ryzen 7 7800X3D",
+          "sources": [
+            "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+          ],
+          "documented_fields": {
+            "socket": "AM5",
+            "max_memory_gb": 128
+          },
+          "field_comparisons": [
+            {
+              "field": "socket",
+              "documented": "AM5",
+              "catalog": "AM5",
+              "matches": true
+            },
+            {
+              "field": "max_memory_gb",
+              "documented": 128,
+              "catalog": 128,
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+          "name": "MSI PRO B650M-P",
+          "sources": [
+            "https://www.msi.com/Motherboard/PRO-B650M-P/Specification"
+          ],
+          "documented_fields": {
+            "socket": "AM5",
+            "ram_type": "DDR5",
+            "memory_slot_count": 4,
+            "max_memory_gb": 256,
+            "storage_devices__sata_6_gb_s": 4,
+            "form_factor": "MICRO_ATX"
+          },
+          "field_comparisons": [
+            {
+              "field": "socket",
+              "documented": "AM5",
+              "catalog": "AM5",
+              "matches": true
+            },
+            {
+              "field": "ram_type",
+              "documented": "DDR5",
+              "catalog": "DDR5",
+              "matches": true
+            },
+            {
+              "field": "memory_slot_count",
+              "documented": 4,
+              "catalog": 4,
+              "matches": true
+            },
+            {
+              "field": "max_memory_gb",
+              "documented": 256,
+              "catalog": 256,
+              "matches": true
+            },
+            {
+              "field": "storage_devices__sata_6_gb_s",
+              "documented": 4,
+              "catalog": 4,
+              "matches": true
+            },
+            {
+              "field": "form_factor",
+              "documented": "MICRO_ATX",
+              "catalog": "MICRO_ATX",
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+          "name": "Kingston FURY Beast RGB 16GB (1x16GB) DDR5 5200 CL40 White",
+          "sources": [
+            "https://www.kingston.com/datasheets/KF552C40BWA-16.pdf"
+          ],
+          "documented_fields": {
+            "ram_type": "DDR5",
+            "module_count": 1,
+            "kit_capacity_gb": 16,
+            "module_format": "DIMM"
+          },
+          "field_comparisons": [
+            {
+              "field": "ram_type",
+              "documented": "DDR5",
+              "catalog": "DDR5",
+              "matches": true
+            },
+            {
+              "field": "module_count",
+              "documented": 1,
+              "catalog": 1,
+              "matches": true
+            },
+            {
+              "field": "kit_capacity_gb",
+              "documented": 16,
+              "catalog": 16,
+              "matches": true
+            },
+            {
+              "field": "module_format",
+              "documented": "DIMM",
+              "catalog": "DIMM",
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+          "name": "MSI GeForce RTX 3060 Ventus 2X 12GB GDDR6",
+          "sources": [
+            "https://www.msi.com/Graphics-Card/GeForce-RTX-3060-VENTUS-2X-12G/Specification"
+          ],
+          "documented_fields": {
+            "length_mm": 235,
+            "power_connectors__pcie_8_pin": 1
+          },
+          "field_comparisons": [
+            {
+              "field": "length_mm",
+              "documented": 235,
+              "catalog": 235,
+              "matches": true
+            },
+            {
+              "field": "power_connectors__pcie_8_pin",
+              "documented": 1,
+              "catalog": 1,
+              "matches": true
+            }
+          ],
+          "conditions": null
+        },
+        {
+          "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+          "name": "NZXT H5 Flow (2022) ATX Mid Tower White with Tempered Glass Side Panel",
+          "sources": [
+            "https://support.nzxt.com/hc/en-us/articles/37734705208347-H5-2022-Series-Specs"
+          ],
+          "documented_fields": {
+            "max_gpu_length_mm": 365,
+            "max_cpu_cooler_height_mm": 165,
+            "expansion_slots": 7,
+            "supports_rear_connecting_motherboard": false
+          },
+          "field_comparisons": [
+            {
+              "field": "max_gpu_length_mm",
+              "documented": 365,
+              "catalog": 365,
+              "matches": true
+            },
+            {
+              "field": "max_cpu_cooler_height_mm",
+              "documented": 165,
+              "catalog": 165,
+              "matches": true
+            },
+            {
+              "field": "expansion_slots",
+              "documented": 7,
+              "catalog": 7,
+              "matches": true
+            },
+            {
+              "field": "supports_rear_connecting_motherboard",
+              "documented": false,
+              "catalog": false,
+              "matches": true
+            }
+          ],
+          "conditions": "365mm applies without a front fan/radiator; exact 2022 CC-H51FW-01 only. Catalog also contains other variant MPNs; treat identity as needing review before physical certification."
+        },
+        {
+          "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+          "name": "Deepcool AK400 Air 155mm Black / Silver",
+          "sources": [
+            "https://deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml"
+          ],
+          "documented_fields": {
+            "height_mm": 155,
+            "water_cooled": false
+          },
+          "field_comparisons": [
+            {
+              "field": "height_mm",
+              "documented": 155,
+              "catalog": 155,
+              "matches": true
+            },
+            {
+              "field": "water_cooled",
+              "documented": false,
+              "catalog": false,
+              "matches": true
+            }
+          ],
+          "conditions": "Nominal standard fan height only; does not establish CPU thermal adequacy or RAM clearance."
+        },
+        {
+          "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+          "name": "Corsair RM650x (2021)",
+          "sources": [
+            "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr"
+          ],
+          "documented_fields": {
+            "wattage_w": 650,
+            "form_factor": "ATX",
+            "length_mm": 160,
+            "connectors__pcie_6_plus_2_pin": 4
+          },
+          "field_comparisons": [
+            {
+              "field": "wattage_w",
+              "documented": 650,
+              "catalog": 650,
+              "matches": true
+            },
+            {
+              "field": "form_factor",
+              "documented": "ATX",
+              "catalog": "ATX",
+              "matches": true
+            },
+            {
+              "field": "length_mm",
+              "documented": 160,
+              "catalog": 160,
+              "matches": true
+            },
+            {
+              "field": "connectors__pcie_6_plus_2_pin",
+              "documented": 4,
+              "catalog": 4,
+              "matches": true
+            }
+          ],
+          "conditions": "Same CP-9020198 DC cable family as the official regional KR page; universal 2021 guide independently identifies two PCIe 6+2 cables. Connector count is not a guarantee of independent-cable routing or power adequacy."
+        },
+        {
+          "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+          "name": "Kingston NV3 PCIe 4.0 NVMe SSD 2280 1TB",
+          "sources": [
+            "https://www.kingston.com/datasheets/SNV3S_en.pdf"
+          ],
+          "documented_fields": {
+            "form_factor": "M.2-2280",
+            "interface_family": "PCIE",
+            "capacity_gb": 1000
+          },
+          "field_comparisons": [
+            {
+              "field": "form_factor",
+              "documented": "M.2-2280",
+              "catalog": "M.2-2280",
+              "matches": true
+            },
+            {
+              "field": "interface_family",
+              "documented": "PCIE",
+              "catalog": "PCIE",
+              "matches": true
+            },
+            {
+              "field": "capacity_gb",
+              "documented": 1000,
+              "catalog": 1000,
+              "matches": true
+            }
+          ],
+          "conditions": null
+        }
+      ],
+      "evaluation": {
+        "status": "unknown",
+        "checks": [
+          {
+            "code": "board_case_form",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "Case must explicitly support board form factor",
+            "observed_values": [
+              [
+                "ATX",
+                "MICRO_ATX",
+                "MINI_ITX"
+              ],
+              "MICRO_ATX"
+            ]
+          },
+          {
+            "code": "board_main_power",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+            ],
+            "detail": "required=1; available=1",
+            "comparison": {
+              "required": 1,
+              "available": 1
+            }
+          },
+          {
+            "code": "board_memory_capacity",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+            ],
+            "detail": "required=16; available=256",
+            "comparison": {
+              "required": 16,
+              "available": 256
+            }
+          },
+          {
+            "code": "cooler_board_socket",
+            "status": "pass",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6"
+            ],
+            "detail": "Cooler mounting kit must support selected motherboard socket, even before CPU selection",
+            "observed_values": [
+              [
+                "AM4",
+                "AM5",
+                "LGA1150",
+                "LGA1151",
+                "LGA1155",
+                "LGA1156",
+                "LGA1200",
+                "LGA1700",
+                "LGA1851"
+              ],
+              "AM5"
+            ]
+          },
+          {
+            "code": "cooler_height",
+            "status": "pass",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "required=155; available=165",
+            "comparison": {
+              "required": 155,
+              "available": 165
+            }
+          },
+          {
+            "code": "cooler_ram_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+            ],
+            "detail": "required=42; available=None",
+            "comparison": {
+              "required": 42,
+              "available": null
+            }
+          },
+          {
+            "code": "cooler_socket",
+            "status": "pass",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+            ],
+            "detail": "Mounting kit must support CPU socket",
+            "observed_values": [
+              [
+                "AM4",
+                "AM5",
+                "LGA1150",
+                "LGA1151",
+                "LGA1155",
+                "LGA1156",
+                "LGA1200",
+                "LGA1700",
+                "LGA1851"
+              ],
+              "AM5"
+            ]
+          },
+          {
+            "code": "cooling_capacity",
+            "status": "unknown",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+            ],
+            "detail": "Socket support alone does not establish thermal capacity"
+          },
+          {
+            "code": "cpu_memory_capacity",
+            "status": "pass",
+            "part_ids": [
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+            ],
+            "detail": "required=16; available=128",
+            "comparison": {
+              "required": 16,
+              "available": 128
+            }
+          },
+          {
+            "code": "cpu_power_connectors",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+            ],
+            "detail": "required=1; available=2",
+            "comparison": {
+              "required": 1,
+              "available": 2
+            }
+          },
+          {
+            "code": "cpu_ram_generation",
+            "status": "pass",
+            "part_ids": [
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+            ],
+            "detail": "CPU memory controller must support DDR generation",
+            "observed_values": [
+              [
+                "DDR5"
+              ],
+              "DDR5"
+            ]
+          },
+          {
+            "code": "cpu_socket",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+            ],
+            "detail": "CPU and motherboard sockets must match",
+            "observed_values": [
+              "AM5",
+              "AM5"
+            ]
+          },
+          {
+            "code": "cpu_support_bios",
+            "status": "unknown",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+            ],
+            "detail": "Requires official CPU support and verified installed BIOS"
+          },
+          {
+            "code": "gpu_6_8_pin",
+            "status": "pass",
+            "part_ids": [
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "required=1; available=4",
+            "comparison": {
+              "required": 1,
+              "available": 4
+            }
+          },
+          {
+            "code": "gpu_clearance",
+            "status": "unknown",
+            "part_ids": [
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Height, power-cable bend and radiator-dependent clearance require verification"
+          },
+          {
+            "code": "gpu_length",
+            "status": "pass",
+            "part_ids": [
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "required=235; available=365",
+            "comparison": {
+              "required": 235,
+              "available": 365
+            }
+          },
+          {
+            "code": "gpu_pcie_slot",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Conservative lane check; slot wiring/physical slot and shared resources require manual confirmation"
+          },
+          {
+            "code": "gpu_slot_resources",
+            "status": "unknown",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Physical slot length, occupied lanes and shared-slot restrictions not catalogued"
+          },
+          {
+            "code": "gpu_slots",
+            "status": "pass",
+            "part_ids": [
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "required=2; available=7",
+            "comparison": {
+              "required": 2,
+              "available": 7
+            }
+          },
+          {
+            "code": "m2_interface_size",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "036ace82-80b8-4408-bde3-359bc999ee80"
+            ],
+            "detail": "Interface/length assignment: [{'part_id': '036ace82-80b8-4408-bde3-359bc999ee80', 'slot_index': 0}]"
+          },
+          {
+            "code": "m2_key_shared_resources",
+            "status": "unknown",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "036ace82-80b8-4408-bde3-359bc999ee80"
+            ],
+            "detail": "Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation"
+          },
+          {
+            "code": "m2_slot_count",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "036ace82-80b8-4408-bde3-359bc999ee80"
+            ],
+            "detail": "required=1; available=2",
+            "comparison": {
+              "required": 1,
+              "available": 2
+            }
+          },
+          {
+            "code": "psu_case_form",
+            "status": "pass",
+            "part_ids": [
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "PSU mounting form factor",
+            "observed_values": [
+              [
+                "ATX"
+              ],
+              "ATX"
+            ]
+          },
+          {
+            "code": "psu_length",
+            "status": "pass",
+            "part_ids": [
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "5619fdec-6575-4d2c-887e-70da440a40ac"
+            ],
+            "detail": "required=160; available=200",
+            "comparison": {
+              "required": 160,
+              "available": 200
+            }
+          },
+          {
+            "code": "psu_power_budget",
+            "status": "unknown",
+            "part_ids": [
+              "010abcce-a3d8-488c-a89d-9713092820c1",
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "036ace82-80b8-4408-bde3-359bc999ee80",
+              "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+              "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+              "5619fdec-6575-4d2c-887e-70da440a40ac",
+              "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+            ],
+            "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals"
+          },
+          {
+            "code": "ram_generation",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+            ],
+            "detail": "DDR generations must match",
+            "observed_values": [
+              "DDR5",
+              "DDR5"
+            ]
+          },
+          {
+            "code": "ram_module_format",
+            "status": "unknown",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+            ],
+            "detail": "Requires verified DIMM/SODIMM support"
+          },
+          {
+            "code": "ram_slot_count",
+            "status": "pass",
+            "part_ids": [
+              "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+              "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+            ],
+            "detail": "required=1; available=4",
+            "comparison": {
+              "required": 1,
+              "available": 4
+            }
+          }
+        ],
+        "power": {
+          "known_max_load_w": 0,
+          "missing_load_part_ids": [
+            "010abcce-a3d8-488c-a89d-9713092820c1",
+            "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+            "036ace82-80b8-4408-bde3-359bc999ee80",
+            "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+            "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+            "5619fdec-6575-4d2c-887e-70da440a40ac",
+            "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+          ],
+          "headroom_fraction": 0.25,
+          "psu_wattage_w": 650,
+          "assumptions": [
+            "Manufacturer/default power limits enforced; excludes overclock/unlimited settings",
+            "Only listed loads counted; include fans and accessories in supplied maximum loads"
+          ]
+        },
+        "evidence": [
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__atx_24_pin",
+            "value": 1,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__eps_8_pin",
+            "value": 2,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__pcie_6_plus_2_pin",
+            "value": 4,
+            "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+            "checked_at": "2026-11-09",
+            "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "connectors__sata",
+            "value": 7,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "form_factor",
+            "value": "ATX",
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "length_mm",
+            "value": 160,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "rated_12v_power_w",
+            "value": 648,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+            "expected_name": "RMx Series™ RM650x — 650 Watt 80 PLUS Gold Fully Modular ATX PSU",
+            "field": "wattage_w",
+            "value": 650,
+            "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+            "checked_at": "2026-11-04",
+            "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+          },
+          {
+            "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+            "expected_name": "AMD Ryzen 7 7800X3D",
+            "field": "has_integrated_graphics",
+            "value": true,
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+            "checked_at": "2026-11-04",
+            "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+          },
+          {
+            "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+            "expected_name": "AMD Ryzen 7 7800X3D",
+            "field": "max_memory_gb",
+            "value": 128,
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+            "checked_at": "2026-11-04",
+            "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+          },
+          {
+            "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+            "expected_name": "AMD Ryzen 7 7800X3D",
+            "field": "socket",
+            "value": "AM5",
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+            "checked_at": "2026-11-04",
+            "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+          },
+          {
+            "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+            "expected_name": "AMD Ryzen 7 7800X3D",
+            "field": "specifications__memory__types",
+            "value": [
+              "DDR5"
+            ],
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+            "checked_at": "2026-11-04",
+            "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+          },
+          {
+            "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+            "expected_name": "AMD Ryzen 7 7800X3D",
+            "field": "tdp_w",
+            "value": 120,
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+            "checked_at": "2026-11-04",
+            "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+          }
+        ],
+        "missing_categories": [],
+        "scope": "checked constraints only; not a complete-build certification",
+        "assessment": {
+          "context": "build",
+          "complete": true,
+          "status": "unknown",
+          "applicable_checks": [
+            {
+              "code": "board_case_form",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "Case must explicitly support board form factor",
+              "observed_values": [
+                [
+                  "ATX",
+                  "MICRO_ATX",
+                  "MINI_ITX"
+                ],
+                "MICRO_ATX"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "form_factor",
+                  "value": "MICRO_ATX",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "supported_motherboard_form_factors",
+                  "value": [
+                    "ATX",
+                    "MICRO_ATX",
+                    "MINI_ITX"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "board_main_power",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+              ],
+              "detail": "required=1; available=1",
+              "comparison": {
+                "required": 1,
+                "available": 1
+              },
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "power_connectors__main_power",
+                  "value": "24-pin",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "connectors__atx_24_pin",
+                  "value": 1,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "board_memory_capacity",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+              ],
+              "detail": "required=16; available=256",
+              "comparison": {
+                "required": 16,
+                "available": 256
+              },
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "max_memory_gb",
+                  "value": 256,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                  "field": "kit_capacity_gb",
+                  "value": 16,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/3fd33b36-daa5-419c-b14f-dfdd3714fbc8.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooler_board_socket",
+              "status": "pass",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6"
+              ],
+              "detail": "Cooler mounting kit must support selected motherboard socket, even before CPU selection",
+              "observed_values": [
+                [
+                  "AM4",
+                  "AM5",
+                  "LGA1150",
+                  "LGA1151",
+                  "LGA1155",
+                  "LGA1156",
+                  "LGA1200",
+                  "LGA1700",
+                  "LGA1851"
+                ],
+                "AM5"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+                  "field": "cpu_sockets",
+                  "value": [
+                    "AM4",
+                    "AM5",
+                    "LGA1150",
+                    "LGA1151",
+                    "LGA1155",
+                    "LGA1156",
+                    "LGA1200",
+                    "LGA1700",
+                    "LGA1851"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json"
+                },
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "socket",
+                  "value": "AM5",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooler_height",
+              "status": "pass",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "required=155; available=165",
+              "comparison": {
+                "required": 155,
+                "available": 165
+              },
+              "input_evidence": [
+                {
+                  "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+                  "field": "height_mm",
+                  "value": 155,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "max_cpu_cooler_height_mm",
+                  "value": 165,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooler_ram_clearance",
+              "status": "unknown",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+              ],
+              "detail": "required=42; available=None",
+              "comparison": {
+                "required": 42,
+                "available": null
+              },
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "cooler_socket",
+              "status": "pass",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+              ],
+              "detail": "Mounting kit must support CPU socket",
+              "observed_values": [
+                [
+                  "AM4",
+                  "AM5",
+                  "LGA1150",
+                  "LGA1151",
+                  "LGA1155",
+                  "LGA1156",
+                  "LGA1200",
+                  "LGA1700",
+                  "LGA1851"
+                ],
+                "AM5"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "010abcce-a3d8-488c-a89d-9713092820c1",
+                  "field": "cpu_sockets",
+                  "value": [
+                    "AM4",
+                    "AM5",
+                    "LGA1150",
+                    "LGA1151",
+                    "LGA1155",
+                    "LGA1156",
+                    "LGA1200",
+                    "LGA1700",
+                    "LGA1851"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/CPUCooler/010abcce-a3d8-488c-a89d-9713092820c1.json"
+                },
+                {
+                  "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+                  "field": "socket",
+                  "value": "AM5",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/4dcfffec-423b-4052-8aca-db6c0f84bb43.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cooling_capacity",
+              "status": "unknown",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+              ],
+              "detail": "Socket support alone does not establish thermal capacity",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "performance_or_stability",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "cpu_memory_capacity",
+              "status": "pass",
+              "part_ids": [
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+              ],
+              "detail": "required=16; available=128",
+              "comparison": {
+                "required": 16,
+                "available": 128
+              },
+              "input_evidence": [
+                {
+                  "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                  "field": "kit_capacity_gb",
+                  "value": 16,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/3fd33b36-daa5-419c-b14f-dfdd3714fbc8.json"
+                },
+                {
+                  "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+                  "field": "max_memory_gb",
+                  "value": 128,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/4dcfffec-423b-4052-8aca-db6c0f84bb43.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_power_connectors",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf"
+              ],
+              "detail": "required=1; available=2",
+              "comparison": {
+                "required": 1,
+                "available": 2
+              },
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_ram_generation",
+              "status": "pass",
+              "part_ids": [
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+              ],
+              "detail": "CPU memory controller must support DDR generation",
+              "observed_values": [
+                [
+                  "DDR5"
+                ],
+                "DDR5"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                  "field": "ram_type",
+                  "value": "DDR5",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/3fd33b36-daa5-419c-b14f-dfdd3714fbc8.json"
+                },
+                {
+                  "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+                  "field": "specifications__memory__types",
+                  "value": [
+                    "DDR5"
+                  ],
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/4dcfffec-423b-4052-8aca-db6c0f84bb43.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_socket",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+              ],
+              "detail": "CPU and motherboard sockets must match",
+              "observed_values": [
+                "AM5",
+                "AM5"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "socket",
+                  "value": "AM5",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+                  "field": "socket",
+                  "value": "AM5",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+                      "checked_at": "2026-11-04",
+                      "note": "Retail/OEM same processor silicon. Official TDP is not used as maximum power. Liquid cooler recommendation does not certify any selected cooler."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/CPU/4dcfffec-423b-4052-8aca-db6c0f84bb43.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "cpu_support_bios",
+              "status": "unknown",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43"
+              ],
+              "detail": "Requires official CPU support and verified installed BIOS",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "configuration_and_model_manual",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "gpu_6_8_pin",
+              "status": "pass",
+              "part_ids": [
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "required=1; available=4",
+              "comparison": {
+                "required": 1,
+                "available": 4
+              },
+              "input_evidence": [
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "connectors__pcie_6_plus_2_pin",
+                  "value": 4,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://www.corsair.com/ww/en/p/psu/cp-9020198-kr/rmx-series-rm650x-650-watt-80-plus-gold-fully-modular-atx-psu-kr-cp-9020198-kr",
+                      "checked_at": "2026-11-09",
+                      "note": "CP-9020198 2021 DC cable family: four PCIe connectors, corroborated by two PCIe cables in universal 2021 guide. Regional AC lead differs. Independent cable routing and whole-system power remain separate checks."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "power_connectors__pcie_6_pin",
+                  "value": 0,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "power_connectors__pcie_8_pin",
+                  "value": 1,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "gpu_clearance",
+              "status": "unknown",
+              "part_ids": [
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Height, power-cable bend and radiator-dependent clearance require verification",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "gpu_length",
+              "status": "pass",
+              "part_ids": [
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "required=235; available=365",
+              "comparison": {
+                "required": 235,
+                "available": 365
+              },
+              "input_evidence": [
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "max_gpu_length_mm",
+                  "value": 365,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "length_mm",
+                  "value": 235,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "gpu_pcie_slot",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Conservative lane check; slot wiring/physical slot and shared resources require manual confirmation",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "gpu_slot_resources",
+              "status": "unknown",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Physical slot length, occupied lanes and shared-slot restrictions not catalogued",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "configuration_and_model_manual",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "gpu_slots",
+              "status": "pass",
+              "part_ids": [
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "required=2; available=7",
+              "comparison": {
+                "required": 2,
+                "available": 7
+              },
+              "input_evidence": [
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "expansion_slots",
+                  "value": 7,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                },
+                {
+                  "part_id": "e92b889c-6c80-41a8-9006-bdc6dce764b3",
+                  "field": "total_slot_width",
+                  "value": 2,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/GPU/e92b889c-6c80-41a8-9006-bdc6dce764b3.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "m2_interface_size",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "036ace82-80b8-4408-bde3-359bc999ee80"
+              ],
+              "detail": "Interface/length assignment: [{'part_id': '036ace82-80b8-4408-bde3-359bc999ee80', 'slot_index': 0}]",
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "m2_slots",
+                  "value": [
+                    {
+                      "size": "2280/2260",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    },
+                    {
+                      "size": "2280/2260",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    }
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+                  "field": "form_factor",
+                  "value": "M.2-2280",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Storage/036ace82-80b8-4408-bde3-359bc999ee80.json"
+                },
+                {
+                  "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+                  "field": "interface_family",
+                  "value": "PCIE",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Storage/036ace82-80b8-4408-bde3-359bc999ee80.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "m2_key_shared_resources",
+              "status": "unknown",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "036ace82-80b8-4408-bde3-359bc999ee80"
+              ],
+              "detail": "Key, CPU-dependent slots and PCIe/SATA resource sharing require manual validation",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "configuration_and_model_manual",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "m2_slot_count",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "036ace82-80b8-4408-bde3-359bc999ee80"
+              ],
+              "detail": "required=1; available=2",
+              "comparison": {
+                "required": 1,
+                "available": 2
+              },
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "m2_slots",
+                  "value": [
+                    {
+                      "size": "2280/2260",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    },
+                    {
+                      "size": "2280/2260",
+                      "key": "M",
+                      "interface": "PCIe 4.0 x4"
+                    }
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "036ace82-80b8-4408-bde3-359bc999ee80",
+                  "field": "form_factor",
+                  "value": "M.2-2280",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Storage/036ace82-80b8-4408-bde3-359bc999ee80.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "psu_case_form",
+              "status": "pass",
+              "part_ids": [
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "PSU mounting form factor",
+              "observed_values": [
+                [
+                  "ATX"
+                ],
+                "ATX"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "form_factor",
+                  "value": "ATX",
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "supported_power_supply_form_factors",
+                  "value": [
+                    "ATX"
+                  ],
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "psu_length",
+              "status": "pass",
+              "part_ids": [
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "5619fdec-6575-4d2c-887e-70da440a40ac"
+              ],
+              "detail": "required=160; available=200",
+              "comparison": {
+                "required": 160,
+                "available": 200
+              },
+              "input_evidence": [
+                {
+                  "part_id": "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                  "field": "length_mm",
+                  "value": 160,
+                  "source_kind": "reviewed_field",
+                  "sources": [
+                    {
+                      "source_url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/WW_RMx_Series_2021_QSG_Web_AD.pdf",
+                      "checked_at": "2026-11-04",
+                      "note": "Exact 2021 part-number families and supplied cable counts. Native newer GPU connectors/adapters not inferred. PSU length 160mm; source guide power tables and cable table."
+                    }
+                  ],
+                  "source_record": "01_raw/buildcores/PSU/099aa583-5c2c-4d87-a163-b257d9b7d8cf.json"
+                },
+                {
+                  "part_id": "5619fdec-6575-4d2c-887e-70da440a40ac",
+                  "field": "max_psu_length_mm",
+                  "value": 200,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/PCCase/5619fdec-6575-4d2c-887e-70da440a40ac.json"
+                }
+              ],
+              "evidence_level": "mixed_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "psu_power_budget",
+              "status": "unknown",
+              "part_ids": [
+                "010abcce-a3d8-488c-a89d-9713092820c1",
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "036ace82-80b8-4408-bde3-359bc999ee80",
+                "099aa583-5c2c-4d87-a163-b257d9b7d8cf",
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                "4dcfffec-423b-4052-8aca-db6c0f84bb43",
+                "5619fdec-6575-4d2c-887e-70da440a40ac",
+                "e92b889c-6c80-41a8-9006-bdc6dce764b3"
+              ],
+              "detail": "Requires complete selection and verified maximum loads; TDP is not maximum power. Policy headroom=25%, excludes unlisted peripherals",
+              "input_evidence": [],
+              "evidence_level": "unclassified",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "ram_generation",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+              ],
+              "detail": "DDR generations must match",
+              "observed_values": [
+                "DDR5",
+                "DDR5"
+              ],
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "ram_type",
+                  "value": "DDR5",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                  "field": "ram_type",
+                  "value": "DDR5",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/3fd33b36-daa5-419c-b14f-dfdd3714fbc8.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            },
+            {
+              "code": "ram_module_format",
+              "status": "unknown",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+              ],
+              "detail": "Requires verified DIMM/SODIMM support",
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "supported_module_formats",
+                  "value": null,
+                  "source_kind": "missing",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                  "field": "module_format",
+                  "value": "DIMM",
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/3fd33b36-daa5-419c-b14f-dfdd3714fbc8.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": "missing_specification",
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "missing_evidence"
+            },
+            {
+              "code": "ram_slot_count",
+              "status": "pass",
+              "part_ids": [
+                "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                "3fd33b36-daa5-419c-b14f-dfdd3714fbc8"
+              ],
+              "detail": "required=1; available=4",
+              "comparison": {
+                "required": 1,
+                "available": 4
+              },
+              "input_evidence": [
+                {
+                  "part_id": "011e1664-de3e-4923-9e24-1ba2dbb138e6",
+                  "field": "memory_slot_count",
+                  "value": 4,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/Motherboard/011e1664-de3e-4923-9e24-1ba2dbb138e6.json"
+                },
+                {
+                  "part_id": "3fd33b36-daa5-419c-b14f-dfdd3714fbc8",
+                  "field": "module_count",
+                  "value": 1,
+                  "source_kind": "source_catalog",
+                  "sources": [],
+                  "source_record": "01_raw/buildcores/RAM/3fd33b36-daa5-419c-b14f-dfdd3714fbc8.json"
+                }
+              ],
+              "evidence_level": "catalog_inputs",
+              "conflict_class": null,
+              "rule_topic": "hardware_compatibility",
+              "confirmation_needed": null,
+              "evidence_note": "Reviewed inputs cover only listed fields and source conditions; not physical assembly certification. Unmapped rules remain unclassified.",
+              "assessment_state": "evaluated"
+            }
+          ],
+          "deferred_checks": [],
+          "missing_categories": [],
+          "note": "Non-applicable rules are not emitted; deferred checks are not passes. Complete is a category checklist, not certification."
+        }
+      },
+      "physical_test_status": "not_performed",
+      "release_status": "needs_review",
+      "documentary_mismatches": [],
+      "required_signoff": [
+        "Verify exact SKU/revision and installed BIOS against CPU support list",
+        "Verify RAM kit QVL, buffering and chosen stock/overclock settings",
+        "Inspect cooler mounting hardware, RAM clearance and thermal load limits",
+        "Confirm case layout, drive bays and GPU cable bend clearance",
+        "Confirm supplied PSU cables, power requirements and actual slot assignments",
+        "Technician records POST, memory test, CPU/GPU load temperatures, stability and power conditions"
+      ]
+    }
+  ]
+}
