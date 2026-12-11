@@ -40,6 +40,8 @@ export interface CreateOrderRequest {
   shippingMethod: ShippingMethodId;
   paymentMethod: PaymentMethodId;
   couponCode?: string;
+  /** paymentMethod 'card' only: id of the saved account card (GET /account/payment-methods) to charge. */
+  savedCardId?: string;
   saveAddress: boolean;
   /** Present only when the customer ticked "ขอใบกำกับภาษี" at checkout. */
   taxInvoice?: CheckoutTaxInvoice;

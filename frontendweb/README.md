@@ -98,6 +98,10 @@ Backend ส่ง JSON ของ resource ตรง ๆ เป็น body (ไ�
 
 ถ้าส่ง `paymentUrl` กลับมา (บัตรเครดิต / QR) หน้าเว็บจะพาผู้ใช้ไปหน้าชำระเงินนั้นต่อ
 
+**บัตรเครดิตใน Checkout:** เลือก "บัตรเครดิต / เดบิต" แล้วจะแสดงบัตรที่บันทึกไว้จาก `GET /account/payment-methods` (ระบบเดียวกับหน้า Account)
+และส่ง `savedCardId` (id ของบัตรที่เลือก) มากับ `CreateOrderRequest` — ไม่มีเลขบัตรหรือ CVV ใน request
+การเพิ่มบัตรใช้ `POST /account/payment-methods` เดิม (ส่งแค่ token จาก Payment Gateway) ซึ่งยังต้องเชื่อม gateway ก่อนจึงจะใช้กับ backend จริงได้
+
 **ที่อยู่ใน Checkout**
 - ลูกค้าที่ login: ใช้ที่อยู่จาก `/account/addresses` และ `/account/tax-addresses` (ไม่มีที่เก็บแยก) เลือกได้ต่อคำสั่งซื้อโดยไม่เปลี่ยนที่อยู่หลัก
   `shippingAddress` / `taxInvoice` ใน `CreateOrderRequest` คือสำเนาของที่อยู่ที่เลือก และ `saveAddress` เป็น `false` เสมอ

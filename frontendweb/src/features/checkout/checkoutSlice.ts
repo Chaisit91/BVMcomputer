@@ -17,6 +17,10 @@ export interface CheckoutDraft {
   /** Saved account address chosen for this order (not the account's default — that is never changed here). */
   selectedAddressId: string | null;
   selectedTaxAddressId: string | null;
+  /** Saved account card chosen for "บัตรเครดิต / เดบิต". */
+  selectedCardId: string | null;
+  /** Checkout stage to come back to ('review' = step 1, 'payment' = step 2). */
+  stage?: 'review' | 'payment';
 }
 
 const emptyDraft: CheckoutDraft = {
@@ -27,6 +31,7 @@ const emptyDraft: CheckoutDraft = {
   taxRequested: false,
   selectedAddressId: null,
   selectedTaxAddressId: null,
+  selectedCardId: null,
 };
 
 interface CheckoutState {
