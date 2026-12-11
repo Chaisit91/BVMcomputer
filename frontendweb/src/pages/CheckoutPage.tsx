@@ -13,13 +13,10 @@ import { FiAlertCircle, FiCheck, FiLock, FiShoppingCart, FiTag } from 'react-ico
 import type { IconType } from 'react-icons';
 import { TbCalendar, TbTruck } from 'react-icons/tb';
 import { FastDeliveryVanIcon } from '../components/checkout/FastDeliveryVanIcon';
-<<<<<<< HEAD
 import { RequireLogin } from '../components/account/RequireLogin';
-=======
 import { CardPaymentPanel } from '../components/checkout/CardPaymentPanel';
 import { AddCardModal } from '../components/account/AddCardModal';
 import { fetchPaymentMethods } from '../features/paymentMethod/paymentMethodSlice';
->>>>>>> origin/Frontend-Web
 import { Container } from '../components/ui/Container';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Spinner } from '../components/ui/Spinner';
@@ -129,6 +126,7 @@ function CheckoutContent() {
   const navigate = useNavigate();
   const items = useAppSelector(selectCartItems);
   const { status: orderStatus, error: orderError, lastOrder } = useAppSelector((state) => state.order);
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const addressState = useAppSelector((state) => state.address);
   const taxAddressState = useAppSelector((state) => state.taxAddress);
 
@@ -142,18 +140,18 @@ function CheckoutContent() {
     },
   });
 
+  // Guest checkout — details kept for this order only (nothing is saved to an account).
+  const [guestAddress, setGuestAddress] = useState<ShippingAddress | null>(null);
+  const [saveAddress, setSaveAddress] = useState(false);
   const [taxRequested, setTaxRequested] = useState(draft?.taxRequested ?? false);
+  const [guestTaxInvoice, setGuestTaxInvoice] = useState<CheckoutTaxInvoice | null>(null);
 
-  // Which saved account address this order uses (the account default is never changed here).
+  // Signed in — which saved account address this order uses (the account default is never changed here).
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(draft?.selectedAddressId ?? null);
   const [selectedTaxAddressId, setSelectedTaxAddressId] = useState<string | null>(draft?.selectedTaxAddressId ?? null);
-  const selectedAddress = pickSaved(addressState.addresses, selectedAddressId);
-  const selectedTaxAddress = pickSaved(taxAddressState.addresses, selectedTaxAddressId);
+  const selectedAddress = isAuthenticated ? pickSaved(addressState.addresses, selectedAddressId) : null;
+  const selectedTaxAddress = isAuthenticated ? pickSaved(taxAddressState.addresses, selectedTaxAddressId) : null;
 
-<<<<<<< HEAD
-  const shippingAddress = selectedAddress && toShippingAddress(selectedAddress);
-  const taxInvoice = selectedTaxAddress && toCheckoutTaxInvoice(selectedTaxAddress);
-=======
   // "บัตรเครดิต / เดบิต" — which saved account card pays for this order (defaults to the account's default card).
   const cardState = useAppSelector((state) => state.paymentMethod);
   const [selectedCardId, setSelectedCardId] = useState<string | null>(draft?.selectedCardId ?? null);
@@ -162,7 +160,6 @@ function CheckoutContent() {
 
   const shippingAddress = isAuthenticated ? (selectedAddress && toShippingAddress(selectedAddress)) : guestAddress;
   const taxInvoice = isAuthenticated ? (selectedTaxAddress && toCheckoutTaxInvoice(selectedTaxAddress)) : guestTaxInvoice;
->>>>>>> origin/Frontend-Web
   // Only point at missing details after the customer has tried to place the order.
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
@@ -199,14 +196,11 @@ function CheckoutContent() {
   // Real side effect: load the signed-in customer's saved addresses fresh from the account every
   // time checkout opens, so anything added or edited there shows up here. Both run in parallel.
   useEffect(() => {
+    if (!isAuthenticated) return;
     void dispatch(fetchAddresses({ force: true }));
     void dispatch(fetchTaxAddresses({ force: true }));
-<<<<<<< HEAD
-  }, [dispatch]);
-=======
     void dispatch(fetchPaymentMethods({ force: true }));
   }, [isAuthenticated, dispatch]);
->>>>>>> origin/Frontend-Web
 
   /** "+ เพิ่ม…" for a signed-in customer: keep this page's picks, then add it on the account page. */
   const goAddInAccount = (kind: 'address' | 'tax') => {
@@ -231,25 +225,27 @@ function CheckoutContent() {
     });
   };
 
-  const accountBook: AccountAddressBook = {
-    addresses: {
-      items: addressState.addresses,
-      status: addressState.status,
-      error: addressState.error,
-      onRetry: () => void dispatch(fetchAddresses({ force: true })),
-      selected: selectedAddress,
-      onSelect: setSelectedAddressId,
-    },
-    taxAddresses: {
-      items: taxAddressState.addresses,
-      status: taxAddressState.status,
-      error: taxAddressState.error,
-      onRetry: () => void dispatch(fetchTaxAddresses({ force: true })),
-      selected: selectedTaxAddress,
-      onSelect: setSelectedTaxAddressId,
-    },
-    onAdd: goAddInAccount,
-  };
+  const accountBook: AccountAddressBook | undefined = isAuthenticated
+    ? {
+        addresses: {
+          items: addressState.addresses,
+          status: addressState.status,
+          error: addressState.error,
+          onRetry: () => void dispatch(fetchAddresses({ force: true })),
+          selected: selectedAddress,
+          onSelect: setSelectedAddressId,
+        },
+        taxAddresses: {
+          items: taxAddressState.addresses,
+          status: taxAddressState.status,
+          error: taxAddressState.error,
+          onRetry: () => void dispatch(fetchTaxAddresses({ force: true })),
+          selected: selectedTaxAddress,
+          onSelect: setSelectedTaxAddressId,
+        },
+        onAdd: goAddInAccount,
+      }
+    : undefined;
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const shippingFee = shippingMethods.find((m) => m.id === shippingMethod)?.fee ?? 0;
@@ -318,7 +314,7 @@ function CheckoutContent() {
         // Only the saved card's id — never any card data. The backend charges it via the gateway token it holds.
         savedCardId: payment === 'card' ? selectedCard?.id : undefined,
         // A signed-in customer's address already lives in their account.
-        saveAddress: false,
+        saveAddress: isAuthenticated ? false : saveAddress,
         taxInvoice: taxRequested && taxInvoice ? taxInvoice : undefined,
       }),
     );
@@ -424,16 +420,16 @@ function CheckoutContent() {
               <SectionTitle number={1} title="ข้อมูลการจัดส่ง" />
               <ShippingInfoSection
                 account={accountBook}
-                // account is always set now (checkout requires login) — these
-                // guest-only props are unused whenever it is, per
-                // ShippingInfoSection's own prop doc.
-                address={null}
-                saveAddress={false}
-                onAddressChange={() => {}}
+                address={guestAddress}
+                saveAddress={saveAddress}
+                onAddressChange={(next, save) => {
+                  setGuestAddress(next);
+                  setSaveAddress(save);
+                }}
                 taxRequested={taxRequested}
                 onTaxRequestedChange={setTaxRequested}
-                taxInvoice={null}
-                onTaxInvoiceChange={() => {}}
+                taxInvoice={guestTaxInvoice}
+                onTaxInvoiceChange={setGuestTaxInvoice}
                 missing={missing}
                 readOnly={stage === 'payment'}
               />
