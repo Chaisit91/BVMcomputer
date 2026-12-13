@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { createOrder } from '../../api/orderApi';
 import { getErrorMessage } from '../../api/apiError';
 import { clearCart } from '../cart/cartSlice';
+import { clearBuyNow } from '../checkout/checkoutSlice';
 import type { CreateOrderRequest, CreateOrderResponse, RequestStatus } from '../../types/api';
 
 interface OrderState {
@@ -19,15 +20,17 @@ const initialState: OrderState = {
 
 export const placeOrder = createAsyncThunk<
   CreateOrderResponse,
-  CreateOrderRequest,
+  /** `source` = where the order's items came from: the cart, or a product page's "ซื้อเลย". */
+  { request: CreateOrderRequest; source: 'cart' | 'buy-now' },
   { state: { order: OrderState }; rejectValue: string }
 >(
   'order/place',
-  async (request, { dispatch, rejectWithValue }) => {
+  async ({ request, source }, { dispatch, rejectWithValue }) => {
     try {
       const order = await createOrder(request);
-      // Only empty the cart once the backend has actually accepted the order.
-      dispatch(clearCart());
+      // Only once the backend has actually accepted the order: empty what was bought from. A buy-now
+      // order leaves the cart exactly as it was.
+      dispatch(source === 'cart' ? clearCart() : clearBuyNow());
       return order;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));

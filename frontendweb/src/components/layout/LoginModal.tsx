@@ -1,5 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { FaFacebookF } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
@@ -21,10 +22,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 interface LoginModalProps {
   /** Called right after a successful login — used to close the dialog. */
   onLoggedIn: () => void;
+  /** Close the dialog without logging in (used when leaving for the sign-up page). */
+  onClose: () => void;
 }
 
 /** Login dialog rendered inside the AccountMenu's Dialog.Root. */
-export function LoginModal({ onLoggedIn }: LoginModalProps) {
+export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
   const dispatch = useAppDispatch();
   const loginError = useAppSelector((state) => state.auth.loginError);
   const [showPassword, setShowPassword] = useState(false);
@@ -58,21 +61,26 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
           modal={true}, which would also relock page scroll — we want the dark
           backdrop without losing the ability to scroll the page behind it. */}
       <div className="fixed inset-0 z-50 bg-black/60" aria-hidden="true" />
-      <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-offset-2">
-        <div className="relative px-6 pb-6 pt-8">
+      <Dialog.Content
+        // Stays open until the customer presses X or signs in: no closing by clicking/right-clicking outside,
+        // on the backdrop, or with Esc. (X, a successful login and the in-dialog links close it explicitly.)
+        onInteractOutside={(event) => event.preventDefault()}
+        onEscapeKeyDown={(event) => event.preventDefault()}
+        className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-[500px] max-h-[94vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-offset-2">
+        <div className="relative px-5 pb-7 pt-9 sm:px-10 sm:pb-8 sm:pt-10">
           <Dialog.Close
             aria-label="ปิด"
-            className="absolute right-4 top-4 rounded-full p-1 text-slate-400 outline-none hover:bg-slate-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
+            className="absolute right-4 top-4 rounded-full p-1 sm:right-5 sm:top-5 text-slate-400 outline-none hover:bg-slate-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
           >
             <FiX size={18} aria-hidden="true" />
           </Dialog.Close>
 
-          <Dialog.Title className="text-center text-lg font-bold text-ink">เข้าสู่ระบบ</Dialog.Title>
+          <Dialog.Title className="text-center text-xl font-bold text-ink">เข้าสู่ระบบ</Dialog.Title>
 
-          <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3" noValidate>
+          <form onSubmit={onSubmit} className="mt-7 flex flex-col gap-3.5" noValidate>
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-[25px] border px-4',
                 errors.email ? 'border-red-500' : 'border-slate-200',
               )}
             >
@@ -88,7 +96,7 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
 
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-[25px] border px-4',
                 errors.password ? 'border-red-500' : 'border-slate-200',
               )}
             >
@@ -110,10 +118,10 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
               </button>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-slate-500">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm leading-5 text-slate-600">
               <input
                 type="checkbox"
-                className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+                className="h-[18px] w-[18px] shrink-0 cursor-pointer rounded-[5px] border-slate-300 text-brand focus:ring-brand"
                 {...register('remember')}
               />
               จำฉันเข้าระบบ
@@ -129,19 +137,19 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-1 flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
+              className="mt-1 flex h-[46px] w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting && <Spinner />}
               {isSubmitting ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
             </button>
           </form>
 
-          <p className="mt-3 text-center text-xs text-slate-400">หรือเข้าสู่ระบบด้วย</p>
+          <p className="mt-4 text-center text-sm text-slate-400">หรือเข้าสู่ระบบด้วย</p>
 
-          <div className="mt-3 flex flex-col gap-3">
+          <div className="mt-3.5 flex flex-col gap-3">
             <button
               type="button"
-              className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#3B5998] text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              className="flex h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#3B5998] text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
                 <FaFacebookF size={11} className="text-[#1877F2]" aria-hidden="true" />
@@ -150,27 +158,25 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
             </button>
             <button
               type="button"
-              className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#4285F4] text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              className="flex h-[46px] w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:border-slate-400"
             >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
-                <FcGoogle size={14} aria-hidden="true" />
-              </span>
+              <FcGoogle size={20} aria-hidden="true" />
               เข้าสู่ระบบด้วย Google
             </button>
           </div>
 
-          <p className="mt-3 text-center text-xs text-slate-500">
+          <p className="mt-4 text-center text-sm text-slate-500">
             ไม่ใช่สมาชิก?{' '}
-            <a href="#register" className="font-medium text-brand hover:text-brand-dark">
+            <Link to="/register" onClick={onClose} className="font-medium text-brand hover:text-brand-dark">
               สมัครสมาชิก
-            </a>
+            </Link>
           </p>
         </div>
 
-        <div className="border-t border-slate-100 bg-slate-50 py-3 text-center">
-          <a href="#forgot-password" className="text-xs text-slate-500 hover:text-ink">
+        <div className="border-t border-slate-100 bg-slate-50 py-3.5 text-center">
+          <Link to="/forgot-password" onClick={onClose} className="text-sm text-slate-500 hover:text-ink">
             ลืมรหัสผ่าน ?
-          </a>
+          </Link>
         </div>
       </Dialog.Content>
     </Dialog.Portal>

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { FiLogOut, FiPackage, FiUser } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
-import { logoutUser } from '../../features/auth/authSlice';
+import { clearLoginRequest, logoutUser } from '../../features/auth/authSlice';
 import { getInitials } from '../../lib/format';
 import { LoginModal } from './LoginModal';
 
@@ -13,10 +13,25 @@ const triggerClassName =
 const itemClassName =
   'flex h-11 items-center gap-3 rounded-lg px-4 text-sm font-medium text-[#253047] outline-none hover:bg-slate-50 focus:bg-slate-50';
 
-export function AccountMenu() {
+interface AccountMenuProps {
+  /**
+   * Open the login dialog when a page asks for it (`requestLogin`, e.g. "เข้าสู่ระบบ" on the sign-up page). Only one
+   * AccountMenu on the page should answer — the sticky header's passes false.
+   */
+  answersSignInRequests?: boolean;
+}
+
+export function AccountMenu({ answersSignInRequests = true }: AccountMenuProps) {
   const dispatch = useAppDispatch();
-  const [open, setOpen] = useState(false);
-  const { isAuthenticated, email, user } = useAppSelector((state) => state.auth);
+  const [openedByClick, setOpenedByClick] = useState(false);
+  const { isAuthenticated, email, user, loginRequested } = useAppSelector((state) => state.auth);
+
+  // Open when the customer clicked the icon, or when a page asked for the dialog — derived while rendering.
+  const open = openedByClick || (answersSignInRequests && loginRequested);
+  const handleOpenChange = (next: boolean) => {
+    setOpenedByClick(next);
+    if (!next) dispatch(clearLoginRequest());
+  };
 
   if (isAuthenticated) {
     return (
@@ -67,7 +82,7 @@ export function AccountMenu() {
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
+    <Dialog.Root open={open} onOpenChange={handleOpenChange} modal={false}>
       <Dialog.Trigger asChild>
         <button type="button" aria-label="เข้าสู่ระบบ" className={triggerClassName}>
           <FiUser size={20} aria-hidden="true" />
@@ -76,7 +91,7 @@ export function AccountMenu() {
       {/* Mounted only while open, so it's a fresh component (fresh react-hook-form
           state) every time — closing and reopening never carries over stale
           validation errors from the last attempt. */}
-      {open && <LoginModal onLoggedIn={() => setOpen(false)} />}
+      {open && <LoginModal onLoggedIn={() => handleOpenChange(false)} onClose={() => handleOpenChange(false)} />}
     </Dialog.Root>
   );
 }

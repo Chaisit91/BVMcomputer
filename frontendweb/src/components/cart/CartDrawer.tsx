@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { addToCart, clearCart, removeFromCart, setQuantity } from '../../features/cart/cartSlice';
 import { closeCart } from '../../features/cart/cartUiSlice';
+import { clearBuyNow } from '../../features/checkout/checkoutSlice';
 import {
   selectCartCount,
   selectCartItems,
@@ -214,7 +215,11 @@ export function CartDrawer() {
               <div className="mt-3 flex flex-col gap-2">
                 <Link
                   to="/checkout"
-                  onClick={() => dispatch(closeCart())}
+                  onClick={() => {
+                    // Checking out the cart — drop any earlier "ซื้อเลย" item so checkout uses the cart.
+                    dispatch(clearBuyNow());
+                    dispatch(closeCart());
+                  }}
                   className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
                 >
                   ดำเนินการสั่งซื้อ →

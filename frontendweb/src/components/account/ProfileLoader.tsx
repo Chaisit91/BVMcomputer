@@ -23,7 +23,7 @@ export function ProfileLoader({ children }: { children: (profile: UserProfile) =
 
   if (!profile) {
     return (
-      <div className="flex flex-col gap-5" aria-busy="true" aria-label="กำลังโหลดข้อมูลบัญชี">
+      <div className="flex flex-col gap-5" aria-busy="true" aria-label="กำลังโหลดข้อมูลบัญชี" data-page-loading="">
         <div className="flex items-center gap-5 rounded-2xl border border-slate-100 bg-white p-6 shadow-card">
           <Skeleton className="h-24 w-24 rounded-full" />
           <div className="flex flex-1 flex-col gap-2">

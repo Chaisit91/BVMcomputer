@@ -58,7 +58,7 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
   const isInitialLoad = (status === 'idle' || status === 'loading') && products.length === 0;
 
   const renderBody = () => {
-    if (isInitialLoad) return <ProductGridSkeleton view={view} />;
+    if (isInitialLoad) return <ProductGridSkeleton view={view} initialLoad />;
     if (status === 'failed' && products.length === 0) return <ErrorState message={error} onRetry={reload} />;
     if (visibleProducts.length === 0) {
       return (

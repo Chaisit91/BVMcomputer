@@ -1,6 +1,6 @@
 import { apiGet, apiPost, mockDelay, withMockFallback } from './request';
 import { loadSession } from './authSession';
-import type { AuthUser, LoginRequest, LoginResponse } from '../types/api';
+import type { AuthUser, ForgotPasswordResponse, LoginRequest, LoginResponse, RegisterRequest } from '../types/api';
 
 /** POST /auth/login — mock accepts any email/password so the UI can be built without a backend. */
 export function login(request: LoginRequest): Promise<LoginResponse> {
@@ -13,6 +13,36 @@ export function login(request: LoginRequest): Promise<LoginResponse> {
         user: { id: 'mock-user', email: request.email, name: request.email.split('@')[0] },
         token: 'mock-token',
       };
+    },
+  );
+}
+
+/**
+ * POST /auth/register — creates the account and returns the signed-in user (409 + { message } when the
+ * email is already taken). The mock accepts anything so the UI can be built without a backend.
+ */
+export function register(request: RegisterRequest): Promise<LoginResponse> {
+  return withMockFallback(
+    'POST /auth/register',
+    () => apiPost<LoginResponse>('/auth/register', request),
+    async () => {
+      await mockDelay(600);
+      return { user: { id: 'mock-user', email: request.email, name: request.name }, token: 'mock-token' };
+    },
+  );
+}
+
+/**
+ * POST /auth/forgot-password — asks the backend to email a reset link. Backend-web has no customer endpoint for
+ * this yet, so the mock does NOT pretend an email went out: it fails with a clear message instead.
+ */
+export function requestPasswordReset(email: string): Promise<ForgotPasswordResponse> {
+  return withMockFallback(
+    'POST /auth/forgot-password',
+    () => apiPost<ForgotPasswordResponse>('/auth/forgot-password', { email }),
+    async () => {
+      await mockDelay(500);
+      throw new Error('ระบบส่งอีเมลรีเซ็ตรหัสผ่านยังไม่เปิดให้บริการ กรุณาติดต่อเจ้าหน้าที่');
     },
   );
 }

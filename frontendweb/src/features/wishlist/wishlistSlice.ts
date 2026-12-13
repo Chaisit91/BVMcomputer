@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import * as wishlistApi from '../../api/wishlistApi';
 import { getErrorMessage } from '../../api/apiError';
-import { loginUser, logoutUser, sessionExpired } from '../auth/authSlice';
+import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
 import type { ProductCategorySlug } from '../../data/catalog';
 import type { AccountDataSource, RequestStatus, WishlistEntry } from '../../types/api';
 
@@ -133,9 +133,9 @@ const wishlistSlice = createSlice({
         state.mutationError = action.payload ?? 'นำสินค้าออกจากรายการโปรดไม่สำเร็จ';
       })
       // The list belongs to one customer — drop it whenever who's signed in changes.
-      .addCase(loginUser.fulfilled, () => initialState)
       .addCase(logoutUser.fulfilled, () => initialState)
-      .addCase(sessionExpired, () => initialState);
+      .addCase(sessionExpired, () => initialState)
+      .addMatcher(signedIn, () => initialState);
   },
 });
 

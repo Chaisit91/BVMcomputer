@@ -22,7 +22,10 @@ export function CategoryMenuDropdown({ trigger, align = 'start' }: CategoryMenuD
         <DropdownMenu.Content
           align={align}
           sideOffset={8}
-          className="z-50 flex max-h-[420px] w-80 flex-col overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-card"
+          // Radix keeps the menu mounted until its `data-[state=closed]` animation ends, so closing folds up too.
+          // The animation reveals the panel from its top edge (see `menu-in` in tailwind.config.js). Radix positions
+          // the menu with a transform on its own outer wrapper, so animating this element doesn't move the menu.
+          className="z-50 flex max-h-[420px] w-80 flex-col overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-card data-[state=closed]:animate-menu-out data-[state=open]:animate-menu-in motion-reduce:data-[state=closed]:animate-none motion-reduce:data-[state=open]:animate-none"
         >
           {categoryMenuItems.map((item) => {
             const content = (

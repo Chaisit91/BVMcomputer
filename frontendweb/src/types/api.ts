@@ -15,6 +15,23 @@ export interface LoginRequest {
   remember: boolean;
 }
 
+/** POST /auth/register — creates the account and signs the customer in (same response as login). */
+/** POST /auth/forgot-password — the backend emails a set-new-password link to this address. */
+export interface ForgotPasswordResponse {
+  /** Backend's own confirmation text, shown to the customer when present. */
+  message?: string;
+}
+
+export interface RegisterRequest {
+  name: string;
+  email: string;
+  phone: string;
+  /** At least 8 characters (the backend enforces it). */
+  password: string;
+  /** Optional, `YYYY-MM-DD`. Sent only when filled in — the backend does not store it yet. */
+  birthDate?: string;
+}
+
 /** `token` is optional — cookie-session backends can omit it and rely on withCredentials. */
 export interface LoginResponse {
   user: AuthUser;
@@ -23,6 +40,9 @@ export interface LoginResponse {
 
 export type ShippingMethodId = 'standard' | 'express';
 export type PaymentMethodId = 'bank' | 'card' | 'qr' | 'cod';
+
+/** Bank chosen under "โอนผ่านธนาคาร" (paymentMethod 'bank'). */
+export type PaymentBankId = 'scb';
 
 export interface ShippingAddress {
   fullName: string;
@@ -42,6 +62,8 @@ export interface CreateOrderRequest {
   couponCode?: string;
   /** paymentMethod 'card' only: id of the saved account card (GET /account/payment-methods) to charge. */
   savedCardId?: string;
+  /** paymentMethod 'bank' only: which bank the customer will transfer from / pay through. */
+  bank?: PaymentBankId;
   saveAddress: boolean;
   /** Present only when the customer ticked "ขอใบกำกับภาษี" at checkout. */
   taxInvoice?: CheckoutTaxInvoice;

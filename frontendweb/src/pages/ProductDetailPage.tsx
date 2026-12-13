@@ -8,11 +8,14 @@ import { ErrorState } from '../components/ui/ErrorState';
 import { Skeleton } from '../components/ui/Skeleton';
 import { ProductGallery } from '../components/product-detail/ProductGallery';
 import { ProductSpecTable } from '../components/product-detail/ProductSpecTable';
+import { TabPanelTransition } from '../components/product-detail/TabPanelTransition';
 import { ProductWishlistButton } from '../components/product-detail/ProductWishlistButton';
 import { RelatedProductsCarousel } from '../components/product-detail/RelatedProductsCarousel';
 import { productCategoryIcons } from '../components/shared/productCategoryIcons';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { addToCart } from '../features/cart/cartSlice';
+import { startBuyNow } from '../features/checkout/checkoutSlice';
+import { Toast } from '../components/ui/Toast';
 import { fetchProductDetail, productDetailKey } from '../features/productDetail/productDetailSlice';
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
@@ -54,6 +57,9 @@ export function ProductDetailPage() {
   const dispatch = useAppDispatch();
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<TabId>('specs');
+  // "เพิ่มลงตะกร้า" confirmation; a new id restarts the toast if the button is pressed again.
+  const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
+  const dismissToast = useCallback(() => setToast(null), []);
 
   const { product, status, error, key } = useAppSelector((state) => state.productDetail);
 
@@ -104,26 +110,32 @@ export function ProductDetailPage() {
 
   const Icon = productCategoryIcons[product.categorySlug];
 
-  const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i += 1) {
-      dispatch(
-        addToCart({
-          id: product.id,
-          name: product.name,
-          slug: product.id,
-          price: product.price,
-          category: toCartCategoryKey(product.categorySlug),
-          brand: product.brand,
-          skuCode: product.skuCode,
-          imageUrl: product.imageUrl,
-          shortSpec: product.tags.slice(-3).join(' · '),
-        }),
-      );
-    }
+  // The product as cart/checkout lines carry it (id, current price, display fields).
+  const lineProduct = {
+    id: product.id,
+    name: product.name,
+    slug: product.id,
+    price: product.price,
+    category: toCartCategoryKey(product.categorySlug),
+    brand: product.brand,
+    skuCode: product.skuCode,
+    imageUrl: product.imageUrl,
+    shortSpec: product.tags.slice(-3).join(' · '),
   };
 
+  // "เพิ่มลงตะกร้า": into the cart (existing cart logic adds to a line already there), badge updates,
+  // a toast confirms. Stays on this page — no checkout, no cart drawer.
+  const handleAddToCart = () => {
+    for (let i = 0; i < quantity; i += 1) {
+      dispatch(addToCart(lineProduct));
+    }
+    setToast({ id: Date.now(), message: `เพิ่ม ${product.name} จำนวน ${quantity} ชิ้นลงตะกร้าแล้ว` });
+  };
+
+  // "ซื้อเลย": straight to checkout with only this product at the chosen quantity. The cart (and its
+  // badge) isn't touched. Stock is checked again by the backend when the order is placed.
   const handleBuyNow = () => {
-    handleAddToCart();
+    dispatch(startBuyNow({ product: lineProduct, quantity }));
     navigate('/checkout');
   };
 
@@ -298,7 +310,7 @@ export function ProductDetailPage() {
             ))}
           </div>
 
-          <div className="mt-6">
+          <TabPanelTransition panelKey={activeTab} className="mt-6">
             {activeTab === 'specs' && (
               <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_320px]">
                 <ProductSpecTable rows={product.specRows} />
@@ -358,7 +370,7 @@ export function ProductDetailPage() {
                 ))}
               </div>
             )}
-          </div>
+          </TabPanelTransition>
         </Container>
       </section>
 
@@ -372,6 +384,8 @@ export function ProductDetailPage() {
           <RelatedProductsCarousel items={product.related} fallbackIcon={Icon} />
         </Container>
       </section>
+
+      {toast && <Toast key={toast.id} message={toast.message} onDismiss={dismissToast} />}
     </>
   );
 }
@@ -379,7 +393,7 @@ export function ProductDetailPage() {
 /** Same two-column shape as the loaded page, so nothing jumps when the product arrives. */
 function ProductDetailSkeleton() {
   return (
-    <section className="bg-slate-50 py-6" aria-busy="true" aria-label="กำลังโหลดข้อมูลสินค้า">
+    <section className="bg-slate-50 py-6" aria-busy="true" aria-label="กำลังโหลดข้อมูลสินค้า" data-page-loading="">
       <Container>
         <Skeleton className="mb-4 h-3 w-64 max-w-full" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">

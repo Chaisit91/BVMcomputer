@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import * as orderHistoryApi from '../../api/orderHistoryApi';
 import { getErrorMessage, toApiError } from '../../api/apiError';
-import { loginUser, logoutUser, sessionExpired } from '../auth/authSlice';
+import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
 import type { AccountDataSource, OrderDetail, OrderSummary, RequestStatus } from '../../types/api';
 
 interface OrderDetailEntry {
@@ -108,9 +108,9 @@ const orderHistorySlice = createSlice({
         };
       })
       // Orders belong to one customer — drop them whenever who's signed in changes.
-      .addCase(loginUser.fulfilled, () => initialState)
       .addCase(logoutUser.fulfilled, () => initialState)
-      .addCase(sessionExpired, () => initialState);
+      .addCase(sessionExpired, () => initialState)
+      .addMatcher(signedIn, () => initialState);
   },
 });
 

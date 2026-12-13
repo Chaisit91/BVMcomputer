@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import * as addressApi from '../../api/addressApi';
 import { getErrorMessage } from '../../api/apiError';
-import { loginUser, logoutUser, sessionExpired } from '../auth/authSlice';
+import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
 import type { AccountDataSource, RequestStatus, SavedAddress, SavedAddressInput } from '../../types/api';
 
 interface AddressState {
@@ -112,9 +112,9 @@ const addressSlice = createSlice({
 
     // Addresses belong to one customer — drop them whenever who's signed in changes.
     builder
-      .addCase(loginUser.fulfilled, () => initialState)
       .addCase(logoutUser.fulfilled, () => initialState)
-      .addCase(sessionExpired, () => initialState);
+      .addCase(sessionExpired, () => initialState)
+      .addMatcher(signedIn, () => initialState);
   },
 });
 
