@@ -27,8 +27,8 @@ interface ExtraFilterDef {
 
 const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'fanSize', title: 'ขนาดพัดลม', getValue: (item) => item.specs.fanSize },
-  { key: 'connectors', title: 'หัวเชื่อมต่อสายไฟ', getValue: (item) => item.specs.connectors },
-  { key: 'protection', title: 'ระบบป้องกันกระแสไฟ', getValue: (item) => item.specs.protection },
+  { key: 'pcieConnector', title: 'หัว PCIe', getValue: (item) => item.specs.pcieConnector },
+  { key: 'inputVoltage', title: 'Input Voltage', getValue: (item) => item.specs.inputVoltage },
   { key: 'warranty', title: 'ระยะเวลารับประกัน', getValue: (item) => item.specs.warranty },
 ]
 
@@ -102,8 +102,8 @@ export function PsuListPage() {
   const [showAddMenu, setShowAddMenu] = useState(false)
   const brandFacet = useMemo(() => facetValues(items, (item) => item.brand), [items])
   const continuousPowerFacet = useMemo(() => facetValues(items, (item) => psuPowerGroup(item.specs.continuousPower)), [items])
-  const certificationFacet = useMemo(() => facetValues(items, (item) => item.specs.certification), [items])
-  const modularityFacet = useMemo(() => facetValues(items, (item) => item.specs.modularity), [items])
+  const certificationFacet = useMemo(() => facetValues(items, (item) => item.specs.energyEfficient), [items])
+  const modularityFacet = useMemo(() => facetValues(items, (item) => item.specs.modular), [items])
   const formFactorFacet = useMemo(() => facetValues(items, (item) => item.specs.formFactor), [items])
 
   useEffect(() => {
@@ -198,8 +198,8 @@ export function PsuListPage() {
       const matchesSearch = matchesSearchText(search, item.name, item.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(item.brand)
       const matchesPower = continuousPowers.selected.size === 0 || continuousPowers.selected.has(psuPowerGroup(item.specs.continuousPower))
-      const matchesCertification = certifications.selected.size === 0 || certifications.selected.has(item.specs.certification)
-      const matchesModularity = modularities.selected.size === 0 || modularities.selected.has(item.specs.modularity)
+      const matchesCertification = certifications.selected.size === 0 || certifications.selected.has(item.specs.energyEfficient)
+      const matchesModularity = modularities.selected.size === 0 || modularities.selected.has(item.specs.modular)
       const matchesFormFactor = formFactors.selected.size === 0 || formFactors.selected.has(item.specs.formFactor)
       const matchesAdded = addedFilterKeys.every((key) => {
         const def = extraFilterDefs.find((d) => d.key === key)
@@ -406,8 +406,8 @@ export function PsuListPage() {
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.continuousPower}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.certification}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.modularity}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.energyEfficient}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.modular}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{item.sellingPrice.toLocaleString()} ฿</td>
                       <td className="py-3 pr-4 text-gray-600">{item.stock} ชิ้น</td>
                       <td className="py-3 pr-4">

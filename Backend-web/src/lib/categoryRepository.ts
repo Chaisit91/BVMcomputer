@@ -1,4 +1,5 @@
 import { prisma } from './prisma'
+import { ValidationError } from './errors'
 import { deriveDisplayStatus } from './stockStatus'
 import { presentSpecs, publicationFields } from './catalogPresentation'
 import { Product, assertValidProductPricing, generateSku } from '../modules/product/product.model'
@@ -42,7 +43,7 @@ async function assertCategoryMatch(tx: Prisma.TransactionClient, productId: stri
   }
 }
 
-async function upsertSpecValues(
+export async function upsertSpecValues(
   tx: Prisma.TransactionClient,
   category: PartCategory,
   productId: string,
@@ -50,16 +51,23 @@ async function upsertSpecValues(
 ) {
   if (!specs) return
   await assertCategoryMatch(tx, productId, category)
-  for (const [key, value] of Object.entries(specs)) {
-    const field = await tx.specField.upsert({
-      where: { category_key: { category, key } },
-      update: {},
-      create: { category, key, label: key },
-    })
+  // Only the fields of the category's spec sheet (src/lib/specCatalog.ts, synced into
+  // SpecField by `npm run specs:sync`). An unknown key is an error, never a new field.
+  const fields = await tx.specField.findMany({ where: { category, key: { in: Object.keys(specs) } } })
+  const byKey = new Map(fields.map((field) => [field.key, field]))
+  const unknown = Object.keys(specs).filter((key) => !byKey.has(key))
+  if (unknown.length) throw new ValidationError(`Unknown ${category} spec field(s): ${unknown.join(', ')}`)
+  for (const [key, raw] of Object.entries(specs)) {
+    const fieldId = byKey.get(key)!.id
+    const value = raw == null ? '' : String(raw).trim()
+    if (!value) {
+      await tx.productSpecValue.deleteMany({ where: { productId, fieldId } })
+      continue
+    }
     await tx.productSpecValue.upsert({
-      where: { productId_fieldId: { productId, fieldId: field.id } },
-      update: { value: String(value) },
-      create: { productId, fieldId: field.id, value: String(value) },
+      where: { productId_fieldId: { productId, fieldId } },
+      update: { value },
+      create: { productId, fieldId, value },
     })
   }
 }
@@ -108,6 +116,9 @@ interface CategoryRepositoryOptions {
   // (motherboard, storage) — they're pure Product rows + EAV specs.
   subtypeAccessor?: string
   subtypeFields?: readonly string[]
+  // Values for NOT NULL subtype columns that the admin form no longer sends
+  // (not on the spec sheet, src/lib/specCatalog.ts). Used on create only.
+  subtypeDefaults?: Record<string, unknown>
 }
 
 // ponytail: bodies/rows typed `any` past the split — the category tables are
@@ -120,6 +131,7 @@ export function createCategoryRepository({
   partCategory,
   subtypeAccessor,
   subtypeFields = [],
+  subtypeDefaults = {},
 }: CategoryRepositoryOptions) {
   const include = {
     specValues: { include: { field: true } },
@@ -147,7 +159,7 @@ export function createCategoryRepository({
           data: {
             ...product,
             category: catalogCategory,
-            ...(subtypeAccessor ? { [subtypeAccessor]: { create: subtype } } : {}),
+            ...(subtypeAccessor ? { [subtypeAccessor]: { create: { ...subtypeDefaults, ...subtype } } } : {}),
           },
         })
         await upsertSpecValues(tx, partCategory, row.id, specs)

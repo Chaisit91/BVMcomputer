@@ -1,0 +1,16 @@
+# The PC-builder service and its tests verify data files by the SHA-256 of their
+# exact bytes (scripts/data/*.py, scripts/pc_builder/scoring.py). Those hashes
+# were recorded from a mix of CRLF and LF copies, so each file must be checked
+# out with the line endings its hash was taken from — whatever core.autocrlf
+# says. Otherwise the service refuses to start ("catalog stale", "scorer
+# artifact hash mismatch"). If the data owner regenerates every summary from
+# LF files, replace all of this with `data/** text=auto eol=lf`.
+data/** text=auto eol=crlf
+data/compatibility-reference/cases.json text eol=lf
+data/compatibility-reference/main_2020_2026.json text eol=lf
+data/pc-builder-starter/05_manual_data/relations/benchmark_results.json text eol=lf
+data/pc-builder-starter/05_manual_data/source_review_log.json text eol=lf
+data/pc-builder-starter/12_verified/** text eol=lf
+data/pc-builder-starter/13_main_2020_2026/catalog.json text eol=lf
+data/pc-builder-starter/14_archive_others/catalog.json text eol=lf
+scripts/** text=auto eol=lf

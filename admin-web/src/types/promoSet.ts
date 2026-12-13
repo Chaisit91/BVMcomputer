@@ -52,10 +52,3 @@ export interface PromoSet {
   isRecommended: boolean
   updatedAt: string
 }
-
-export interface PromoSetSummary {
-  total: number
-  selling: number
-  lowStock: number
-  discontinued: number
-}

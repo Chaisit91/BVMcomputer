@@ -34,17 +34,7 @@ export function StorageCreatePage() {
       promoPrice: 0,
       stock: 0,
       status: 'active',
-      specs: {
-        type: '',
-        capacity: '',
-        interface: '',
-        formFactor: '',
-        sequentialRead: '',
-        sequentialWrite: '',
-        cacheMemory: '',
-        mtbf: '',
-        warranty: '',
-      },
+      specs: {},
       description: '',
     },
   })

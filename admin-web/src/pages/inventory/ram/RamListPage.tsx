@@ -27,10 +27,10 @@ interface ExtraFilterDef {
 
 const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'series', title: 'รุ่น/ซีรีส์', getValue: (ram) => ram.series },
-  { key: 'voltage', title: 'แรงดันไฟ', getValue: (ram) => ram.specs.voltage },
+  { key: 'spdVoltage', title: 'แรงดันไฟ (SPD)', getValue: (ram) => ram.specs.spdVoltage },
   { key: 'warranty', title: 'ระยะเวลารับประกัน', getValue: (ram) => ram.specs.warranty },
-  { key: 'heatSpreader', title: 'วัสดุระบายความร้อน', getValue: (ram) => ram.specs.heatSpreader },
-  { key: 'rgbLighting', title: 'ไฟส่องสว่าง (RGB)', getValue: (ram) => ram.specs.rgbLighting },
+  { key: 'memoryColor', title: 'สี', getValue: (ram) => ram.specs.memoryColor },
+  { key: 'casLatency', title: 'Cas Latency', getValue: (ram) => ram.specs.casLatency },
 ]
 
 function useToggleSet(initial: string[] = []) {

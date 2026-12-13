@@ -425,7 +425,11 @@ export function buildProductDetail<K extends ProductCategorySlug>(
   catalog: CategoryProductMap[K][],
 ): ProductDetailData {
   const detail = detailBuilders[categorySlug](product, catalog);
+  // The backend sends the category's whole spec sheet, in order (Backend-web
+  // src/lib/specCatalog.ts); the hand-built rows above remain for mock data.
+  const { specSheet } = product as { specSheet?: SpecRow[] };
+  const specRows = specSheet?.length ? specSheet : detail.specRows;
   // A field like brand/usageType can be blank on real admin-entered data —
   // drop it here instead of rendering a bare "#" pill for an empty tag.
-  return { ...detail, tags: detail.tags.filter(Boolean) };
+  return { ...detail, specRows, tags: detail.tags.filter(Boolean) };
 }

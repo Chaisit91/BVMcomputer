@@ -68,10 +68,3 @@ export interface UpgradeAnalysisResult {
   recommendations: UpgradeRecommendation[];
   analyzedAt: string;
 }
-
-export interface UpgradeFormState {
-  selected: UpgradeSelection;
-  budget: string;
-  usage: string;
-  games: string;
-}

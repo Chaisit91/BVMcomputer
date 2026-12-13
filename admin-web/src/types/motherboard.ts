@@ -1,22 +1,5 @@
-export interface MotherboardSpecs {
-  cpuSupport: string
-  socket: string
-  chipset: string
-  mainboardSupport: string
-  memorySlots: string
-  memoryType: string
-  maxMemory: string
-  maxMemorySpeed: string
-  formFactor: string
-  m2Slots: string
-  pcieSlots: string
-  usbPorts: string
-  audio: string
-  lan: string
-  wifi: string
-  bluetooth: string
-  warranty: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/motherboard).
+export type MotherboardSpecs = Record<string, string>
 
 export interface Motherboard {
   id: string
@@ -30,11 +13,4 @@ export interface Motherboard {
   specs: MotherboardSpecs
   description: string
   updatedAt: string
-}
-
-export interface MotherboardSummary {
-  totalModels: number
-  totalStock: number
-  lowStock: number
-  outOfStock: number
 }

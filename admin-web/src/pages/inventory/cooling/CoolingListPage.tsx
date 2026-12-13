@@ -27,8 +27,8 @@ interface ExtraFilterDef {
 
 const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'fanSpeed', title: 'ความเร็วพัดลม', getValue: (item) => item.specs.fanSpeed },
-  { key: 'noiseLevel', title: 'ระดับเสียง', getValue: (item) => item.specs.noiseLevel },
-  { key: 'rgb', title: 'ไฟแต่งคอม (RGB)', getValue: (item) => item.specs.rgb },
+  { key: 'fanNoise', title: 'ระดับเสียง', getValue: (item) => item.specs.fanNoise },
+  { key: 'fanLedColor', title: 'สีไฟ LED', getValue: (item) => item.specs.fanLedColor },
   { key: 'warranty', title: 'ระยะเวลารับประกัน', getValue: (item) => item.specs.warranty },
 ]
 
@@ -93,13 +93,12 @@ export function CoolingListPage() {
 
   const brands = useToggleSet()
   const coolingTypes = useToggleSet()
-  const sockets = useToggleSet()
 
   const [addedFilterKeys, setAddedFilterKeys] = useState<string[]>([])
   const [addedSelections, setAddedSelections] = useState<Record<string, Set<string>>>({})
   const [showAddMenu, setShowAddMenu] = useState(false)
   const brandFacet = useMemo(() => facetValues(items, (item) => item.brand), [items])
-  const coolingTypeFacet = useMemo(() => facetValues(items, (item) => coolingFamily(item.specs.coolingType)), [items])
+  const coolingTypeFacet = useMemo(() => facetValues(items, (item) => coolingFamily(item.specs.fanType)), [items])
 
   useEffect(() => {
     let cancelled = false
@@ -157,7 +156,6 @@ export function CoolingListPage() {
   const clearAllFilters = () => {
     brands.clear()
     coolingTypes.clear()
-    sockets.clear()
     setAddedSelections((prev) => {
       const cleared: Record<string, Set<string>> = {}
       for (const key of Object.keys(prev)) cleared[key] = new Set()
@@ -191,18 +189,16 @@ export function CoolingListPage() {
     return items.filter((item) => {
       const matchesSearch = matchesSearchText(search, item.name, item.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(item.brand)
-      const matchesType = coolingTypes.selected.size === 0 || coolingTypes.selected.has(coolingFamily(item.specs.coolingType))
-      const matchesSocket =
-        sockets.selected.size === 0 || Array.from(sockets.selected).some((value) => item.specs.socketSupport.includes(value))
+      const matchesType = coolingTypes.selected.size === 0 || coolingTypes.selected.has(coolingFamily(item.specs.fanType))
       const matchesAdded = addedFilterKeys.every((key) => {
         const def = extraFilterDefs.find((d) => d.key === key)
         const selected = addedSelections[key] ?? new Set<string>()
         if (!def || selected.size === 0) return true
         return selected.has(def.getValue(item))
       })
-      return matchesSearch && matchesBrand && matchesType && matchesSocket && matchesAdded
+      return matchesSearch && matchesBrand && matchesType && matchesAdded
     })
-  }, [items, search, brands.selected, coolingTypes.selected, sockets.selected, addedFilterKeys, addedSelections])
+  }, [items, search, brands.selected, coolingTypes.selected, addedFilterKeys, addedSelections])
 
   if (status === 'loading') {
     return (
@@ -333,8 +329,8 @@ export function CoolingListPage() {
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     <th className="pb-3 pr-4 font-medium">ประเภทชุดระบาย</th>
-                    <th className="pb-3 pr-4 font-medium">ช็อกเก็ต</th>
-                    <th className="pb-3 pr-4 font-medium">TDP</th>
+                    <th className="pb-3 pr-4 font-medium">ขนาดพัดลม</th>
+                    <th className="pb-3 pr-4 font-medium">Airflow</th>
                     <th className="pb-3 pr-4 font-medium">ราคาเริ่มต้น</th>
                     <th className="pb-3 pr-4 font-medium">คงเหลือ</th>
                     <th className="pb-3 pr-4 font-medium">สถานะ</th>
@@ -354,9 +350,9 @@ export function CoolingListPage() {
                         </Link>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.coolingType}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.socketSupport}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.tdpRating}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.fanType}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.fanSize}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.fanAirflow}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{item.sellingPrice.toLocaleString()} ฿</td>
                       <td className="py-3 pr-4 text-gray-600">{item.stock} ชิ้น</td>
                       <td className="py-3 pr-4">

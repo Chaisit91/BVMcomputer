@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import json
 
-from engine import CATEGORIES, evaluate, recommend, number
+from engine import CATEGORIES, evaluate, recommend, number, overall_status
 from evidence import apply_evidence
 from scoring import Scorer
 from relation_tables import assemble, apply_support
@@ -112,6 +112,34 @@ class BuilderService:
             raise ValueError('Expected up to 20 distinct part IDs')
         return dict(parts=[dict(part_id=pid,name=self.index[pid]['name'],category=self.index[pid]['category']) for pid in ids if pid in self.index],
                     removed_ids=[pid for pid in ids if pid not in self.index],catalog_policy=self.catalog_policy)
+
+    def check_candidates(self, payload):
+        """Verdict for each candidate part added to selected_ids, one call for a whole shop category.
+
+        Unlike recommend, which walks the whole catalog category, this checks only the given IDs
+        (the parts a shop actually sells) and keeps failures, so a storefront can mark them.
+        The caller removes the part being replaced from selected_ids itself.
+        """
+        if not isinstance(payload, dict) or set(payload) - {'selected_ids', 'candidate_ids'}:
+            raise ValueError('Expected selected_ids and candidate_ids only')
+        ids = payload.get('selected_ids', [])
+        candidates = payload.get('candidate_ids')
+        if not isinstance(ids, list) or len(ids) > 20 or len(ids) != len(set(ids)) or any(not isinstance(pid, str) or pid not in self.index for pid in ids):
+            raise ValueError('selected_ids must contain up to 20 distinct known part IDs')
+        if not isinstance(candidates, list) or not 1 <= len(candidates) <= 300 or len(candidates) != len(set(candidates)) or any(not isinstance(pid, str) or pid not in self.index for pid in candidates):
+            raise ValueError('candidate_ids must contain 1..300 distinct known part IDs')
+        selected = [self.index[pid] for pid in ids]
+        results = []
+        for pid in candidates:
+            assessment = assess_selection([p for p in selected if p['part_id'] != pid] + [self.index[pid]])['assessment']
+            # Judge the candidate by the checks it takes part in: a conflict already inside the
+            # selection (say CPU vs board) must not mark every case or PSU as failing.
+            own = [c for c in assessment['applicable_checks'] if pid in c['part_ids']]
+            # unchecked = nothing in the selection to check it against yet (e.g. the first part).
+            status=overall_status(own) if any(c['status'] != 'advisory' for c in own) else 'unchecked'
+            results.append(dict(part_id=pid, status=status,
+                                checks=[c for c in own if c['status'] in ('fail', 'unknown')]))
+        return dict(api_version='v1', results=results)
 
     @staticmethod
     def brand_key(part):

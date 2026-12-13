@@ -18,6 +18,9 @@ function resolveMode(value: string | undefined): ApiMode {
 
 export const API_MODE: ApiMode = resolveMode(import.meta.env.VITE_API_MODE);
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000/api';
+// Storefront routes live under Backend-web's /api/public. The relative default goes through the
+// Vite dev proxy (vite.config.ts) locally; a production build served from another origin sets an
+// absolute VITE_API_BASE_URL and adds that origin to Backend-web's CORS_ORIGIN.
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api/public';
 
 export const API_TIMEOUT_MS = 8000;

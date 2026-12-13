@@ -4,21 +4,8 @@
 // to the real 6-value set, 'available' usages replaced with 'active'.
 export type GpuStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'low_stock' | 'out_of_stock'
 
-export interface GpuSpecs {
-  baseClock: string
-  memoryClock: string
-  hdmiPort: string
-  displayPort: string
-  openGl: string
-  cudaCores: string
-  powerConnector: string
-  powerRequirement: string
-  memoryInterface: string
-  dimension: string
-  boostClock: string
-  warranty: string
-  pcieInterface: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/gpu).
+export type GpuSpecs = Record<string, string>
 
 export interface Gpu {
   id: string
@@ -35,8 +22,4 @@ export interface Gpu {
   specs: GpuSpecs
   description: string
   updatedAt: string
-}
-
-export interface GpuSummary {
-  total: number
 }

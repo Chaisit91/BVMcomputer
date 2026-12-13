@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { PsuFormValues } from '../../../schemas/psu.schema'
 import type { ExtraSpec } from '../../../types/psu'
 
@@ -12,10 +13,6 @@ const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['ASUS', 'CORSAIR', 'COOLER MASTER', 'FSP', 'GIGABYTE', 'MSI', 'THERMALTAKE', 'AEROCOOL']
-const continuousPowerOptions = ['550 Watt', '600 Watt', '650 Watt', '750 Watt', '850 Watt', '1000 Watt', '1200 Watt']
-const certificationOptions = ['80+ Bronze', '80+ Gold', '80+ Platinum', '80+ Titanium']
-const modularityOptions = ['Full Modular', 'Semi Modular', 'Non Modular']
-const formFactorOptions = ['ATX', 'SFX', 'SFX-L']
 const statusOptions: { value: PsuFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -173,82 +170,13 @@ export function PsuFormFields({
             ข้อมูลสเปคจะถูกนำไปใช้ในระบบตัวกรองการจัดสเปคคอมพิวเตอร์และระบบค้นหาหน้าเว็บอร์ดหลัก กรุณากรอกให้ละเอียด
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                <option value="">เลือกแบรนด์สินค้า... (เช่น CORSAIR, ASUS, GIGABYTE)</option>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">กำลังไฟ (Continuous Power)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.continuousPower')}>
-                <option value="">เลือกขนาดกำลังวัตต์... (เช่น 850 Watt, 750W)</option>
-                {continuousPowerOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.continuousPower && <p className="mt-1 text-xs text-red-500">{errors.specs.continuousPower.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">มาตรฐาน (Certification)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.certification')}>
-                <option value="">เลือกมาตรฐานรับรอง... (เช่น 80+ Gold, 80+ Bronze)</option>
-                {certificationOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.certification && <p className="mt-1 text-xs text-red-500">{errors.specs.certification.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">การถอดสาย (Modularity)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.modularity')}>
-                <option value="">เลือกรูปแบบถอดสาย... (เช่น Full Modular, Non-Modular)</option>
-                {modularityOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.modularity && <p className="mt-1 text-xs text-red-500">{errors.specs.modularity.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาด (Form Factor)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.formFactor')}>
-                <option value="">เลือกขนาดฟอร์มแฟกเตอร์... (เช่น ATX, SFX)</option>
-                {formFactorOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.formFactor && <p className="mt-1 text-xs text-red-500">{errors.specs.formFactor.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาดพัดลม (Fan Size)</label>
-              <input type="text" disabled={readOnly} placeholder="ระบุขนาดพัดลม... (เช่น 135mm)" className={inputClass} {...register('specs.fanSize')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">หัวเชื่อมต่อสายไฟ (Connectors)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 24-pin ATX, 2x 8-pin CPU, 4x PCIe" className={inputClass} {...register('specs.connectors')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระบบป้องกันกระแสไฟ (Protection)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น OVP, UVP, OCP, SCP, OPP, OTP" className={inputClass} {...register('specs.protection')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะเวลาการรับประกัน (Warranty)</label>
-              <input type="text" disabled={readOnly} placeholder="ระบุระยะเวลารับประกัน... (เช่น 10 Years)" className={inputClass} {...register('specs.warranty')} />
-            </div>
+            <SpecSheetFields
+              category="psu"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions }}
+            />
           </div>
 
           {extraSpecs.length > 0 && (

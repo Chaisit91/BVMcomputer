@@ -141,7 +141,4 @@ const wishlistSlice = createSlice({
 
 export const { clearWishlistError } = wishlistSlice.actions;
 
-export const selectIsWishlisted = (state: WishlistRootState, category: ProductCategorySlug, productId: string) =>
-  state.wishlist.entries.some((entry) => entry.category === category && entry.productId === productId);
-
 export default wishlistSlice.reducer;

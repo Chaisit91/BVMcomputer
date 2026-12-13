@@ -29,14 +29,14 @@ interface ExtraFilterDef {
 
 const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'stockStatus', title: 'สถานะสต็อก', getValue: (mb) => getStockStatus(mb.stock).label },
-  { key: 'maxMemorySpeed', title: 'ความเร็วแรมสูงสุด', getValue: (mb) => mb.specs.maxMemorySpeed },
-  { key: 'm2Slots', title: 'สล็อต M.2', getValue: (mb) => mb.specs.m2Slots },
-  { key: 'pcieSlots', title: 'สล็อต PCIe x16', getValue: (mb) => mb.specs.pcieSlots },
-  { key: 'usbPorts', title: 'ช่องต่อ USB', getValue: (mb) => mb.specs.usbPorts },
-  { key: 'audio', title: 'ชิปเสียง', getValue: (mb) => mb.specs.audio },
-  { key: 'lan', title: 'LAN', getValue: (mb) => mb.specs.lan },
-  { key: 'wifi', title: 'WiFi', getValue: (mb) => mb.specs.wifi },
-  { key: 'bluetooth', title: 'Bluetooth', getValue: (mb) => mb.specs.bluetooth },
+  { key: 'onboardGraphics', title: 'กราฟิกออนบอร์ด', getValue: (mb) => mb.specs.onboardGraphics },
+  { key: 'storage', title: 'Storage', getValue: (mb) => mb.specs.storage },
+  { key: 'expansionSlots', title: 'Expansion Slots', getValue: (mb) => mb.specs.expansionSlots },
+  { key: 'rearPanelIo', title: 'Rear Panel I/O', getValue: (mb) => mb.specs.rearPanelIo },
+  { key: 'onboardAudioChipset', title: 'ชิปเสียง', getValue: (mb) => mb.specs.onboardAudioChipset },
+  { key: 'lanChipset', title: 'LAN Chipset', getValue: (mb) => mb.specs.lanChipset },
+  { key: 'lanSpeed', title: 'LAN Speed', getValue: (mb) => mb.specs.lanSpeed },
+  { key: 'powerPin', title: 'Power Pin', getValue: (mb) => mb.specs.powerPin },
   { key: 'warranty', title: 'ระยะเวลารับประกัน', getValue: (mb) => mb.specs.warranty },
 ]
 
@@ -120,7 +120,7 @@ export function MotherboardListPage() {
   )
   const socketFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.socket), [motherboards])
   const chipsetFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.chipset), [motherboards])
-  const mainboardSupportFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.mainboardSupport), [motherboards])
+  const mainboardSupportFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.formFactor), [motherboards])
   const memorySlotsFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.memorySlots), [motherboards])
   const memoryTypeFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.memoryType), [motherboards])
   const maxMemoryFacet = useMemo(() => facetValues(motherboards, (item) => item.specs.maxMemory), [motherboards])
@@ -226,7 +226,7 @@ export function MotherboardListPage() {
       const matchesSocket = sockets.selected.size === 0 || sockets.selected.has(mb.specs.socket)
       const matchesChipset = chipsets.selected.size === 0 || chipsets.selected.has(mb.specs.chipset)
       const matchesSupport =
-        mainboardSupports.selected.size === 0 || mainboardSupports.selected.has(mb.specs.mainboardSupport)
+        mainboardSupports.selected.size === 0 || mainboardSupports.selected.has(mb.specs.formFactor)
       const matchesSlots = memorySlots.selected.size === 0 || memorySlots.selected.has(mb.specs.memorySlots)
       const matchesMemType = memoryTypes.selected.size === 0 || memoryTypes.selected.has(mb.specs.memoryType)
       const matchesMaxMem = maxMemories.selected.size === 0 || maxMemories.selected.has(mb.specs.maxMemory)

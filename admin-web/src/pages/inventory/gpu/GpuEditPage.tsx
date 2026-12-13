@@ -54,7 +54,6 @@ export function GpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
           brand: result.brand,
           series: result.series,
           model: result.model,
-          chipsetModel: result.chipsetModel,
           memorySize: result.memorySize,
           sellingPrice: result.sellingPrice,
           stock: result.stock,

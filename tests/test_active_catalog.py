@@ -111,8 +111,8 @@ class ActiveCatalogTests(unittest.TestCase):
         self.assertGreater(page['total_parts'],3)
         self.assertTrue(all(p['category']=='ram' for p in page['parts']))
 
-    def test_all_web_examples_use_active_ids_and_intended_verdicts(self):
-        examples = json.loads((REPO / 'web/pc-builder/examples.json').read_text(encoding='utf-8'))
+    def test_all_builder_examples_use_active_ids_and_intended_verdicts(self):
+        examples = json.loads((REPO / 'tests/fixtures/builder_examples.json').read_text(encoding='utf-8'))
         for example, code, expected in zip(examples, ['cpu_socket', 'cpu_socket', 'ram_generation'], ['pass', 'fail', 'fail']):
             result = self.service.request('evaluate', dict(selected_ids=[p['part_id'] for p in example['parts']]))
             checks = {c['code']: c['status'] for c in result['selection']['checks']}

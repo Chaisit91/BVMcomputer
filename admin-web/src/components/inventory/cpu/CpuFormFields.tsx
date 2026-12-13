@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { CpuFormValues } from '../../../schemas/cpu.schema'
 import type { CpuBenchmark } from '../../../types/cpu'
 
@@ -12,7 +13,7 @@ const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['AMD', 'Intel'] as const
-const socketOptions = ['AM4', 'AM5', 'sTR5', 'LGA 1700', 'LGA 1851']
+const socketOptions = ['AM4', 'AM5', 'sTR5', 'LGA1700', 'LGA1851']
 const statusOptions: { value: CpuFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่าย' },
   { value: 'inactive', label: 'ปิดการขาย' },
@@ -192,128 +193,13 @@ export function CpuFormFields({
         <section className="card p-5">
           <h2 className="mb-4 text-sm font-semibold text-gray-800">ข้อมูลสเปคทางเทคนิค (Specifications)</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ซีรีส์ (Series)</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="เช่น Ryzen 7000, Core i7"
-                className={inputClass}
-                {...register('series')}
-              />
-              {errors.series && <p className="mt-1 text-xs text-red-500">{errors.series.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">รุ่นสายผลิตภัณฑ์ (Processor Line)</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="เช่น Ryzen 7, Core i7"
-                className={inputClass}
-                {...register('processorLine')}
-              />
-              {errors.processorLine && <p className="mt-1 text-xs text-red-500">{errors.processorLine.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสประมวลผล (Processor Number)</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="เช่น Ryzen 7 7800X3D"
-                className={inputClass}
-                {...register('processorNumber')}
-              />
-              {errors.processorNumber && (
-                <p className="mt-1 text-xs text-red-500">{errors.processorNumber.message}</p>
-              )}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทซ็อกเก็ต (Socket Type)</label>
-              <select disabled={readOnly} className={inputClass} {...register('socket')}>
-                {socketOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคอร์ (Cores)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('cores', { valueAsNumber: true })} />
-              {errors.cores && <p className="mt-1 text-xs text-red-500">{errors.cores.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนเธรด (Threads)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('threads', { valueAsNumber: true })} />
-              {errors.threads && <p className="mt-1 text-xs text-red-500">{errors.threads.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความถี่พื้นฐาน (Base Frequency, GHz)</label>
-              <input
-                type="number"
-                step="0.01"
-                disabled={readOnly}
-                className={inputClass}
-                {...register('baseFrequencyGhz', { valueAsNumber: true })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                ความถี่เทอร์โบสูงสุด (Max Turbo Frequency, GHz)
-              </label>
-              <input
-                type="number"
-                step="0.01"
-                disabled={readOnly}
-                className={inputClass}
-                {...register('maxTurboFrequencyGhz', { valueAsNumber: true })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แคช L2 (MB)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('l2CacheMb', { valueAsNumber: true })} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แคช L3 (MB)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('l3CacheMb', { valueAsNumber: true })} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">โมเดลกราฟิกในตัว (Graphics Models)</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="เช่น AMD Radeon Graphics หรือ N/A"
-                className={inputClass}
-                {...register('graphics')}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">อัตราการปล่อยความร้อน (Default TDP, W)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('tdpWatts', { valueAsNumber: true })} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">TDP สูงสุด (Max TDP, W)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('maxTdpWatts', { valueAsNumber: true })} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะประกัน (เดือน)</label>
-              <input
-                type="number"
-                disabled={readOnly}
-                className={inputClass}
-                {...register('warrantyMonths', { valueAsNumber: true })}
-              />
-            </div>
+            <SpecSheetFields
+              category="cpu"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions, socket: socketOptions }}
+            />
           </div>
         </section>
 

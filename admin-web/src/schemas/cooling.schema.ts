@@ -1,17 +1,8 @@
 import { z } from 'zod'
 import { productBadgeSchema } from './productBadge.schema'
 
-const specsSchema = z.object({
-  coolingType: z.string().min(1, 'กรุณาเลือกประเภทชุดระบาย'),
-  socketSupport: z.string().min(1, 'กรุณากรอกซ็อกเก็ตที่รองรับ'),
-  radiatorSize: z.string(),
-  fanSize: z.string(),
-  fanSpeed: z.string(),
-  noiseLevel: z.string(),
-  tdpRating: z.string(),
-  rgb: z.string(),
-  warranty: z.string(),
-})
+// Keys are the category's spec sheet (GET /api/spec-fields/:category).
+const specsSchema = z.record(z.string(), z.string())
 
 export const coolingFormSchema = z
   .object({

@@ -112,7 +112,7 @@ export function GpuListPage() {
   const modelFacet = useMemo(() => facetValues(gpus, (gpu) => gpuGeneration(gpu.name, gpu.series, gpu.model)), [gpus])
   const memorySizeFacet = useMemo(() => facetValues(gpus, (gpu) => gpu.memorySize), [gpus])
   const powerRequirementFacet = useMemo(() => facetValues(gpus, (gpu) => gpu.specs.powerRequirement), [gpus])
-  const pcieInterfaceFacet = useMemo(() => facetValues(gpus, (gpu) => gpu.specs.pcieInterface), [gpus])
+  const pcieInterfaceFacet = useMemo(() => facetValues(gpus, (gpu) => gpu.specs.busStandards), [gpus])
 
   useEffect(() => {
     let cancelled = false
@@ -204,7 +204,7 @@ export function GpuListPage() {
       const matchesPower =
         powerRequirements.selected.size === 0 || powerRequirements.selected.has(gpu.specs.powerRequirement)
       const matchesInterface =
-        pcieInterfaces.selected.size === 0 || pcieInterfaces.selected.has(gpu.specs.pcieInterface)
+        pcieInterfaces.selected.size === 0 || pcieInterfaces.selected.has(gpu.specs.busStandards)
       const matchesAdded = addedFilterKeys.every((key) => {
         const def = extraFilterDefs.find((item) => item.key === key)
         const selected = addedSelections[key] ?? new Set<string>()

@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { CoolingFormValues } from '../../../schemas/cooling.schema'
 import type { ExtraSpec } from '../../../types/cooling'
 
@@ -12,9 +13,6 @@ const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['ASUS', 'COOLER MASTER', 'CORSAIR', 'DEEPCOOL', 'GIGABYTE', 'ID-COOLING', 'LIAN LI', 'NOCTUA', 'THERMALRIGHT']
-const coolingTypeOptions = ['Air Cooler', 'AIO Liquid 120mm', 'AIO Liquid 240mm', 'AIO Liquid 280mm', 'AIO Liquid 360mm']
-const radiatorSizeOptions = ['-', '120mm', '240mm', '280mm', '360mm']
-const rgbOptions = ['ไม่มี', 'Yes (ARGB)', 'Yes (iCUE Compatible)', 'Yes (LCD Display)', 'Yes (LiveDash OLED)']
 const statusOptions: { value: CoolingFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -172,83 +170,13 @@ export function CoolingFormFields({
             ข้อมูลสเปคจะถูกนำไปใช้ในระบบตัวกรองการจัดสเปคคอมพิวเตอร์และระบบค้นหาหน้าเว็บอร์ดหลัก กรุณากรอกให้ละเอียด
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                <option value="">เลือกแบรนด์สินค้า</option>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทชุดระบาย (Cooling Type)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.coolingType')}>
-                <option value="">เช่น Air Cooler หรือ AIO</option>
-                {coolingTypeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.coolingType && <p className="mt-1 text-xs text-red-500">{errors.specs.coolingType.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ซ็อกเก็ตที่รองรับ (Socket Support)</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="เช่น LGA 1700, AM5"
-                className={inputClass}
-                {...register('specs.socketSupport')}
-              />
-              {errors.specs?.socketSupport && <p className="mt-1 text-xs text-red-500">{errors.specs.socketSupport.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาดหม้อน้ำ (Radiator Size)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.radiatorSize')}>
-                <option value="">เช่น 240mm, 360mm</option>
-                {radiatorSizeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาดพัดลม (Fan Size)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 120mm x3" className={inputClass} {...register('specs.fanSize')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความเร็วพัดลม (Fan Speed)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 2100 RPM" className={inputClass} {...register('specs.fanSpeed')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระดับเสียง (Noise Level)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 36 dBA" className={inputClass} {...register('specs.noiseLevel')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">อัตราการระบายความร้อน (TDP Rating)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 250W" className={inputClass} {...register('specs.tdpRating')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ไฟแต่งคอม (RGB)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.rgb')}>
-                <option value="">มีไฟ RGB หรือไม่</option>
-                {rgbOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะเวลาการรับประกัน (Warranty)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 5 Years" className={inputClass} {...register('specs.warranty')} />
-            </div>
+            <SpecSheetFields
+              category="cooling"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions }}
+            />
           </div>
 
           {extraSpecs.length > 0 && (

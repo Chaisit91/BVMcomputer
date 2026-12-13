@@ -2,6 +2,7 @@ import { prisma } from '../../lib/prisma'
 import { catalogCategoryToIconKey, catalogCategoryToSlug, slugToCatalogCategory } from '../../lib/catalogSlug'
 import { formatClockRange, formatMb, formatWarrantyMonths, formatWatts } from '../../lib/formatSpec'
 import { toCategoryBadge, toHomeBadge } from '../../lib/publicBadge'
+import { SPEC_CATALOG } from '../../lib/specCatalog'
 import type { CatalogCategory, PartCategory } from '../../../generated/prisma'
 
 // ---- shared bits every category transform needs ----
@@ -19,6 +20,47 @@ type ProductWithCommon = Awaited<ReturnType<typeof findRawByCategory>>[number]
 
 function specMap(row: { specValues: { field: { key: string }; value: string }[] }) {
   return Object.fromEntries(row.specValues.map((v) => [v.field.key, v.value]))
+}
+
+// The product page's spec table: the category's whole spec sheet in order
+// (src/lib/specCatalog.ts), real columns and SpecField values alike. Empty
+// fields are left out rather than shown blank.
+function specSheet(row: any): { label: string; value: string }[] {
+  const entries = SPEC_CATALOG[row.category as PartCategory]
+  if (!entries) return []
+  const specs = specMap(row)
+  const n = (v: unknown) => Number(v ?? 0)
+  const columns: Record<string, () => string> = {
+    'Product.brand': () => row.brand ?? '',
+    'Cpu.series': () => row.cpu?.series ?? '',
+    'Cpu.processorNumber': () => row.cpu?.processorNumber ?? '',
+    'Cpu.socket': () => row.cpu?.socket ?? '',
+    'Cpu.cores, Cpu.threads': () => (n(row.cpu?.cores) ? `${row.cpu.cores} / ${row.cpu.threads}` : ''),
+    'Cpu.baseFrequencyGhz': () => (n(row.cpu?.baseFrequencyGhz) ? `${n(row.cpu.baseFrequencyGhz)} GHz` : ''),
+    'Cpu.maxTurboFrequencyGhz': () => (n(row.cpu?.maxTurboFrequencyGhz) ? `${n(row.cpu.maxTurboFrequencyGhz)} GHz` : ''),
+    'Cpu.l2CacheMb': () => (n(row.cpu?.l2CacheMb) ? formatMb(row.cpu.l2CacheMb) : ''),
+    'Cpu.l3CacheMb': () => (n(row.cpu?.l3CacheMb) ? formatMb(row.cpu.l3CacheMb) : ''),
+    'Cpu.graphics': () => row.cpu?.graphics ?? '',
+    'Cpu.tdpWatts': () => (n(row.cpu?.tdpWatts) ? formatWatts(row.cpu.tdpWatts) : ''),
+    'Cpu.warrantyMonths': () => (n(row.cpu?.warrantyMonths) ? formatWarrantyMonths(row.cpu.warrantyMonths) : ''),
+    'Gpu.series': () => row.gpu?.series ?? '',
+    'Gpu.model': () => row.gpu?.model ?? '',
+    'Gpu.memorySize': () => row.gpu?.memorySize ?? '',
+    'Ram.series': () => row.ram?.series ?? '',
+  }
+  return entries
+    .map((entry) => ({ label: entry.label, value: (entry.column ? columns[entry.column]?.() ?? '' : specs[entry.key] ?? '').trim() }))
+    .filter((line) => line.value)
+}
+
+// The storefront's storage filter (SSD M.2 NVMe / SSD SATA / HDD), read off the
+// sheet's Interface and Form Factor since the sheet has no type field.
+function storageType(specs: Record<string, string>) {
+  const text = `${specs.interface ?? ''} ${specs.formFactor ?? ''}`.toLowerCase()
+  if (!text.trim()) return ''
+  if (/m\.2|nvme|pcie/.test(text)) return 'SSD M.2 NVMe'
+  if (text.includes('3.5')) return 'HDD'
+  return 'SSD SATA'
 }
 
 function commonFields(row: ProductWithCommon) {
@@ -126,9 +168,9 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
     const specs = specMap(row)
     return {
       ...commonFields(row),
-      type: specs.type ?? '',
+      type: storageType(specs),
       capacity: specs.capacity ?? '',
-      readSpeed: specs.sequentialRead ?? '',
+      readSpeed: specs.readSpeed ?? '',
     }
   },
 
@@ -136,9 +178,9 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
     const specs = specMap(row)
     return {
       ...commonFields(row),
-      certification: specs.certification ?? '',
+      certification: specs.energyEfficient ?? '',
       wattage: specs.continuousPower ?? '',
-      modular: specs.modularity ?? '',
+      modular: specs.modular ?? '',
     }
   },
 
@@ -147,8 +189,9 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
     return {
       ...commonFields(row),
       formFactor: specs.formFactor ?? '',
-      caseType: specs.caseType ?? '',
-      sidePanel: specs.sidePanel ?? '',
+      // Not on the case spec sheet (src/lib/specCatalog.ts): no source for these.
+      caseType: '',
+      sidePanel: '',
     }
   },
 
@@ -156,8 +199,9 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
     const specs = specMap(row)
     return {
       ...commonFields(row),
-      socket: specs.socketSupport ?? '',
-      type: specs.coolingType ?? '',
+      // The cooler spec sheet has no socket field (src/lib/specCatalog.ts).
+      socket: '',
+      type: specs.fanType ?? '',
       fanSize: specs.fanSize ?? '',
     }
   },
@@ -202,7 +246,7 @@ export const productCatalogRepository = {
       },
     })
     if (!row) return null
-    return transforms[category](row)
+    return { ...transforms[category](row), specSheet: specSheet(row) }
   },
 
   search: async (query: string) => {

@@ -3,17 +3,8 @@
 // computed from stock at read time — see Backend-web/src/lib/stockStatus.ts.
 export type CoolingPublishStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'low_stock' | 'out_of_stock'
 
-export interface CoolingSpecs {
-  coolingType: string
-  socketSupport: string
-  radiatorSize: string
-  fanSize: string
-  fanSpeed: string
-  noiseLevel: string
-  tdpRating: string
-  rgb: string
-  warranty: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/cooling).
+export type CoolingSpecs = Record<string, string>
 
 export interface ExtraSpec {
   id: string
@@ -37,11 +28,4 @@ export interface Cooling {
   videoLinks: string[]
   description: string
   updatedAt: string
-}
-
-export interface CoolingSummary {
-  totalModels: number
-  activeRatePercent: number
-  lowStockCount: number
-  outOfStockCount: number
 }

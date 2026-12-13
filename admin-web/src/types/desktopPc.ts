@@ -37,10 +37,3 @@ export interface DesktopPc {
   isRecommended: boolean
   updatedAt: string
 }
-
-export interface DesktopPcSummary {
-  total: number
-  selling: number
-  lowStock: number
-  discontinued: number
-}

@@ -8,7 +8,3 @@ export function facetValues<T>(items: T[], getValue: (item: T) => string | null 
     ),
   ).sort((left, right) => left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' }))
 }
-
-export function matchesFacet(value: string | null | undefined, selected: Set<string>): boolean {
-  return selected.size === 0 || selected.has(value?.trim() ?? '')
-}

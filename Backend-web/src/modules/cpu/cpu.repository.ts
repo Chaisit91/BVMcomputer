@@ -1,8 +1,13 @@
 import { Product, ProductVideoLink, CpuBenchmark, assertValidProductPricing } from './cpu.model'
 import { generateSku } from '../product/product.model'
 import { deriveDisplayStatus } from '../../lib/stockStatus'
+import { upsertSpecValues } from '../../lib/categoryRepository'
+import { presentSpecs } from '../../lib/catalogPresentation'
+import { prisma } from '../../lib/prisma'
 
-const include = { cpu: { include: { benchmarks: true } }, videoLinks: true } as const
+// Most CPU specs are Cpu columns; the rest of the CPU spec sheet (src/lib/specCatalog.ts,
+// e.g. CPU Cooler) is SpecField values, same as the other categories.
+const include = { cpu: { include: { benchmarks: true } }, videoLinks: true, specValues: { include: { field: true } } } as const
 
 const PRODUCT_FIELDS = [
   'sku',
@@ -36,6 +41,10 @@ const CPU_FIELDS = [
   'warrantyMonths',
 ]
 
+// NOT NULL Cpu columns that are not on the CPU spec sheet, so the admin form no
+// longer sends them. Used on create only; updates leave stored values alone.
+const CPU_DEFAULTS = { processorLine: '', maxTdpWatts: 0 }
+
 function split(body: Record<string, unknown>) {
   const product: any = {}
   const cpu: any = {}
@@ -48,13 +57,14 @@ function split(body: Record<string, unknown>) {
 
 function shape(row: any) {
   if (!row) return row
-  const { cpu, videoLinks, ...own } = row
+  const { cpu, videoLinks, specValues, ...own } = row
   return {
     ...own,
     ...cpu,
     status: deriveDisplayStatus(own.status, own.stock),
     benchmarks: cpu.benchmarks.map(({ id, name, score, unit }: any) => ({ id, name, score, unit })),
     videoLinks: videoLinks.map((v: any) => v.url),
+    specs: presentSpecs('cpu', Object.fromEntries(specValues.map((v: any) => [v.field.key, v.value]))),
   }
 }
 
@@ -64,7 +74,7 @@ export const cpuRepository = {
   findById: async (id: string) => shape(await Product.findUnique({ where: { id }, include })),
 
   create: async (data: any) => {
-    const { benchmarks, videoLinks, ...body } = data
+    const { benchmarks, videoLinks, specs, ...body } = data
     const { product, cpu } = split(body)
     product.sku = generateSku('CPU')
     assertValidProductPricing(product)
@@ -72,9 +82,10 @@ export const cpuRepository = {
       data: {
         ...product,
         category: 'cpu',
-        cpu: { create: { ...cpu, benchmarks: { create: benchmarks ?? [] } } },
+        cpu: { create: { ...CPU_DEFAULTS, ...cpu, benchmarks: { create: benchmarks ?? [] } } },
       },
     })
+    if (specs) await prisma.$transaction((tx) => upsertSpecValues(tx, 'cpu', created.id, specs))
     if (videoLinks?.length) {
       await ProductVideoLink.createMany({
         data: videoLinks.map((url: string) => ({ productId: created.id, url })),
@@ -84,7 +95,7 @@ export const cpuRepository = {
   },
 
   update: async (id: string, data: any) => {
-    const { benchmarks, videoLinks, ...body } = data
+    const { benchmarks, videoLinks, specs, ...body } = data
     const { product, cpu } = split(body)
     assertValidProductPricing(product)
 
@@ -92,6 +103,8 @@ export const cpuRepository = {
       where: { id },
       data: { ...product, ...(Object.keys(cpu).length ? { cpu: { update: cpu } } : {}) },
     })
+
+    if (specs) await prisma.$transaction((tx) => upsertSpecValues(tx, 'cpu', id, specs))
 
     if (benchmarks) {
       await CpuBenchmark.deleteMany({ where: { cpuId: id } })

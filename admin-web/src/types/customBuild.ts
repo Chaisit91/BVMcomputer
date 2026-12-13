@@ -52,10 +52,3 @@ export interface CustomBuild {
   createdAt: string
   updatedAt: string
 }
-
-export interface CustomBuildSummary {
-  total: number
-  pending: number
-  done: number
-  cancelled: number
-}

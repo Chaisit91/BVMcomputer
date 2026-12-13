@@ -3,16 +3,8 @@
 // computed from stock at read time — see Backend-web/src/lib/stockStatus.ts.
 export type RamPublishStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'low_stock' | 'out_of_stock'
 
-export interface RamSpecs {
-  memoryType: string
-  capacity: string
-  speed: string
-  voltage: string
-  casLatency: string
-  warranty: string
-  heatSpreader: string
-  rgbLighting: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/ram).
+export type RamSpecs = Record<string, string>
 
 export interface ExtraSpec {
   id: string
@@ -36,11 +28,4 @@ export interface Ram {
   videoLinks: string[]
   description: string
   updatedAt: string
-}
-
-export interface RamSummary {
-  totalModels: number
-  activeRatePercent: number
-  totalStock: number
-  totalBrands: number
 }

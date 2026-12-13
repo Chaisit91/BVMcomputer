@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { RamFormValues } from '../../../schemas/ram.schema'
 import type { ExtraSpec } from '../../../types/ram'
 
@@ -15,11 +16,6 @@ const brandOptions = ['ADATA', 'APACER', 'CORSAIR', 'HIKSEMI', 'KINGSTON', 'LEXA
 const seriesOptions = [
   'VENGEANCE RGB', 'VENGEANCE LPX', 'TRIDENT Z', 'FURY BEAST', 'PANTHER RGB', 'THOR', 'SHARP', 'XPG LANCER BLADE', 'MEOW',
 ]
-const memoryTypeOptions = ['DDR5', 'DDR4']
-const capacityOptions = ['32GB (16GBx2)', '16GB (8GBx2)', '16GB (16GBx1)', '8GB (8GBx1)']
-const speedOptions = ['6400MHz', '6000MHz', '5600MHz', '3200MHz']
-const warrantyOptions = ['Lifetime', '3 Years', '5 Years']
-const yesNoOptions = ['มี', 'ไม่มี']
 const statusOptions: { value: RamFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -170,104 +166,13 @@ export function RamFormFields({
           </div>
           <p className="mb-4 text-xs text-gray-400">กรุณากรอกข้อมูลด้านล่างให้ครบถ้วนเพื่อกำหนดคุณสมบัติเบื้องต้นและสเปคจำเพาะให้ครบถ้วน</p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                <option value="">เลือกแบรนด์</option>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">รุ่น/ซีรีส์ (Memory Series)</label>
-              <select disabled={readOnly} className={inputClass} {...register('series')}>
-                <option value="">เลือกซีรีส์</option>
-                {seriesOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.series && <p className="mt-1 text-xs text-red-500">{errors.series.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทแรม (Memory Type)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.memoryType')}>
-                <option value="">เลือกประเภท</option>
-                {memoryTypeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความจุ (Capacity)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.capacity')}>
-                <option value="">เลือกความจุ</option>
-                {capacityOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความเร็วบัส (Speed)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.speed')}>
-                <option value="">เลือกความเร็ว</option>
-                {speedOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แรงดันไฟ (Voltage)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 1.35V หรือ 1.25V" className={inputClass} {...register('specs.voltage')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ค่าความหน่วง (CAS Latency)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น CL30-36-36-76" className={inputClass} {...register('specs.casLatency')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะเวลารับประกัน (Warranty)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.warranty')}>
-                <option value="">เลือกการรับประกัน</option>
-                {warrantyOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">วัสดุระบายความร้อน (Heat Spreader)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.heatSpreader')}>
-                <option value="">เลือก มี/ไม่มี</option>
-                {yesNoOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ไฟส่องสว่าง (RGB Lighting)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.rgbLighting')}>
-                <option value="">เลือก มี/ไม่มี</option>
-                {yesNoOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <SpecSheetFields
+              category="ram"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions, series: seriesOptions }}
+            />
           </div>
           {extraSpecs.length > 0 && (
             <div className="mt-4 space-y-2">

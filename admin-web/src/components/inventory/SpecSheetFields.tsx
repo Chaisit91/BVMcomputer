@@ -1,0 +1,103 @@
+import { useEffect, useState } from 'react'
+import type { FieldErrors, UseFormRegister } from 'react-hook-form'
+import { getSpecFields, type PartCategory, type SpecFieldDef } from '../../services/specField.service'
+
+const inputClass =
+  'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
+
+// The category's whole spec sheet, one input per field, in the backend's order
+// (GET /api/spec-fields/:category). A column field (Brand, Series, ...) binds to
+// its own form field(s); every other field binds to `specs.<key>`. Adding a
+// field in the backend list adds it here. Rendered as grid items: place it
+// inside the form's spec grid.
+//
+// `suggestions` offers typical values for a form field (e.g. brand) as a
+// datalist; any other value can still be typed.
+export function SpecSheetFields({
+  category,
+  register,
+  errors,
+  readOnly = false,
+  suggestions = {},
+}: {
+  category: PartCategory
+  // Every product form has these fields; its own field union differs per category.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  register: UseFormRegister<any>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  errors?: FieldErrors<any>
+  readOnly?: boolean
+  suggestions?: Record<string, readonly string[]>
+}) {
+  const [fields, setFields] = useState<SpecFieldDef[] | null>(null)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    getSpecFields(category)
+      .then((list) => alive && setFields(list))
+      .catch(() => alive && setFailed(true))
+    return () => {
+      alive = false
+    }
+  }, [category])
+
+  if (failed) {
+    return <p className="text-sm text-red-500 sm:col-span-2">โหลดรายการสเปกไม่สำเร็จ ลองรีเฟรชหน้า</p>
+  }
+  if (!fields) {
+    return <p className="text-sm text-gray-400 sm:col-span-2">กำลังโหลดรายการสเปก...</p>
+  }
+
+  const columnInput = (name: string, input: NonNullable<SpecFieldDef['input']>, placeholder?: string) => {
+    const options = suggestions[name]
+    const listId = options ? `${category}-${name}-options` : undefined
+    return (
+      <div key={name} className="min-w-0 flex-1">
+        <div className="relative">
+          <input
+            type={input.number ? 'number' : 'text'}
+            step={input.step}
+            list={listId}
+            placeholder={placeholder}
+            disabled={readOnly}
+            className={`${inputClass} ${input.unit ? 'pr-14' : ''}`}
+            {...register(name, input.number ? { valueAsNumber: true } : undefined)}
+          />
+          {input.unit && (
+            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-gray-400">
+              {input.unit}
+            </span>
+          )}
+        </div>
+        {options && (
+          <datalist id={listId}>
+            {options.map((option) => (
+              <option key={option} value={option} />
+            ))}
+          </datalist>
+        )}
+        {errors?.[name]?.message && <p className="mt-1 text-xs text-red-500">{String(errors[name]?.message)}</p>}
+      </div>
+    )
+  }
+
+  return (
+    <>
+      {fields.map((field) => (
+        <div key={field.key}>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">{field.label}</label>
+          {field.input ? (
+            <div className="flex gap-2">
+              {field.input.fields.map((name) =>
+                columnInput(name, field.input!, field.input!.fields.length > 1 ? name[0].toUpperCase() + name.slice(1) : undefined),
+              )}
+            </div>
+          ) : (
+            <input type="text" disabled={readOnly} className={inputClass} {...register(`specs.${field.key}`)} />
+          )}
+        </div>
+      ))}
+    </>
+  )
+}

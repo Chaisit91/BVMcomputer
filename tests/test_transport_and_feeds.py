@@ -47,17 +47,9 @@ class HTTPContractTests(unittest.TestCase):
             with self.subTest(path=path):
                 status, body = self.call('GET', path); self.assertEqual(status, 200); self.assertIn(key, body)
 
-    def test_workbench_assets_and_search(self):
-        for path, mime in [('/', 'text/html'), ('/app.js', 'text/javascript'), ('/style.css', 'text/css')]:
-            connection = http.client.HTTPConnection(*self.server.server_address, timeout=10)
-            try:
-                connection.request('GET', path)
-                response = connection.getresponse()
-                self.assertEqual(response.status, 200)
-                self.assertIn(mime, response.getheader('Content-Type'))
-                self.assertTrue(response.read())
-            finally:
-                connection.close()
+    def test_no_web_ui_and_parts_search(self):
+        # The storefront is the UI now; the service only answers JSON.
+        self.assertEqual(self.call('GET', '/')[0], 404)
         status, result = self.call('GET', '/v1/parts?category=cpu&q=no-such-hardware-xyz')
         self.assertEqual(status, 200)
         self.assertEqual(result['total'], 0)
@@ -67,12 +59,29 @@ class HTTPContractTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(cpu['part_id'], [p['part_id'] for p in result['parts']])
         self.assertEqual(self.call('GET', '/v1/parts?category=cpu&q=' + 'a' * 201)[0], 400)
-        # The web app always sends purpose for performance colours.
+        # Backend-web sends purpose for performance tiers.
         status, result = self.call('GET', '/v1/parts?category=cpu&purpose=general')
         self.assertEqual(status, 200)
         self.assertIn('performance_tier', result['parts'][0])
         self.assertEqual(self.call('GET', '/v1/parts?category=cpu&purpose=mining')[0], 400)
         self.assertEqual(self.call('GET', '/../README.md')[0], 404)
+
+    def test_check_candidates_keeps_failures_and_judges_each_candidate(self):
+        payload = dict(selected_ids=['cpu'], candidate_ids=['motherboard', 'case'])
+        status, result = self.call('POST', '/v1/check-candidates', json.dumps(payload).encode())
+        self.assertEqual(status, 200)
+        self.assertEqual([r['part_id'] for r in result['results']], ['motherboard', 'case'])
+        self.assertEqual(result, json.loads(json.dumps(self.service.check_candidates(payload))))
+        for row in result['results']:
+            self.assertIn(row['status'], {'pass', 'fail', 'unknown', 'unchecked'})
+            self.assertTrue(all(row['part_id'] in c['part_ids'] and c['status'] in ('fail', 'unknown') for c in row['checks']))
+        # With nothing selected there is nothing to check a part against yet.
+        first = self.service.check_candidates(dict(selected_ids=[], candidate_ids=['cpu']))
+        self.assertEqual(first['results'][0]['status'], 'unchecked')
+        for bad in [dict(selected_ids=[]), dict(selected_ids=[], candidate_ids=[]), dict(selected_ids=[], candidate_ids=['nope']),
+                    dict(selected_ids=[], candidate_ids=['cpu', 'cpu']), dict(selected_ids=[], candidate_ids=['cpu'], extra=1)]:
+            with self.subTest(bad=bad):
+                self.assertEqual(self.call('POST', '/v1/check-candidates', json.dumps(bad).encode())[0], 400)
 
     def test_brand_browsing_routes(self):
         status, result = self.call('GET', '/v1/brands?category=cpu')

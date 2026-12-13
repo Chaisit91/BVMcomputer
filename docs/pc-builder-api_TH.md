@@ -32,6 +32,7 @@
 | POST | `/v1/resolve` | รับ `selected_ids` คืน `parts` ที่ยังใช้งานได้และ `removed_ids` สำหรับกู้ชุดเดิม |
 | POST | `/v1/evaluate` | ตรวจชุดที่เลือก พร้อมกำลังไฟและงบที่ตรวจได้ |
 | POST | `/v1/recommend` | คัดตัวเลือกหมวดถัดไป ตรวจทุกชิ้นในชุดและเรียงคะแนน |
+| POST | `/v1/check-candidates` | รับ `selected_ids` และ `candidate_ids` (1–300) ตรวจเฉพาะ ID ที่ส่งมา คืนสถานะต่อชิ้น `pass`/`fail`/`unknown`/`unchecked` โดยนับเฉพาะกฎที่ชิ้นนั้นเกี่ยวข้อง และคง `fail` ไว้ ใช้กับหน้าจัดสเปคของร้าน ผู้เรียกต้องเอาชิ้นที่จะถูกแทนออกจาก `selected_ids` เอง |
 
 POST ใช้ `Content-Type: application/json`; body ไม่เกิน 64 KiB
 ค่าผิดตอบ HTTP 400, endpoint ไม่พบ 404, body ใหญ่เกิน 413, content type ผิด 415

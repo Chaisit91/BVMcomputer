@@ -3,18 +3,8 @@
 // computed from stock at read time — see Backend-web/src/lib/stockStatus.ts.
 export type CasePublishStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'low_stock' | 'out_of_stock'
 
-export interface CaseSpecs {
-  mbSupport: string
-  caseType: string
-  sidePanel: string
-  dimensions: string
-  weight: string
-  driveBays: string
-  fanSupport: string
-  radiatorSupport: string
-  ioPorts: string
-  warranty: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/case).
+export type CaseSpecs = Record<string, string>
 
 export interface ExtraSpec {
   id: string
@@ -38,11 +28,4 @@ export interface Case {
   videoLinks: string[]
   description: string
   updatedAt: string
-}
-
-export interface CaseSummary {
-  totalModels: number
-  activeRatePercent: number
-  totalStock: number
-  lowStockCount: number
 }

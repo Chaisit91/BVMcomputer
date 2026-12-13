@@ -4,28 +4,13 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { MotherboardFormValues } from '../../../schemas/motherboard.schema'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['ASROCK', 'ASUS', 'COLORFUL', 'GIGABYTE', 'MSI', 'COLORFIRE']
-const cpuSupportOptions = [
-  '12th Gen Intel Core', '13th Gen Intel Core', '14th Gen Intel Core', 'Intel Core Ultra',
-  'AMD Ryzen 3000 Series', 'AMD Ryzen 3000G Series', 'AMD Ryzen 4000 Series', 'AMD Ryzen 4000G Series',
-  'AMD Ryzen 5000 Series', 'AMD Ryzen 5000G Series', 'AMD Ryzen 7000 Series', 'AMD Ryzen 8000 Series', 'AMD Ryzen 9000 Series',
-]
-const socketOptions = ['AM4', 'AM5', 'LGA 1700', 'LGA 1851']
-const chipsetOptions = [
-  'Intel H610', 'AMD A520', 'Intel Z790', 'Intel B760', 'AMD B650', 'AMD X870',
-  'Intel Z890', 'Intel B860', 'AMD B850', 'Intel H810', 'AMD A620A', 'AMD B840',
-]
-const mainboardSupportOptions = ['ATX', 'Micro-ATX', 'Mini-ITX']
-const memorySlotsOptions = ['2x DIMM', '4x DIMM']
-const memoryTypeOptions = ['DDR5', 'DDR4']
-const maxMemoryOptions = ['64GB', '96GB', '128GB', '192GB', '256GB']
-const formFactorOptions = ['ATX', 'Mini-ITX', 'Micro-ATX']
-const warrantyOptions = ['1 ปี', '2 ปี', '3 ปี', 'ตลอดอายุการใช้งาน']
 
 interface MotherboardFormFieldsProps {
   mode: 'create' | 'edit'
@@ -138,155 +123,13 @@ export function MotherboardFormFields({
           <h2 className="mb-1 text-sm font-semibold text-gray-800">ข้อมูลสเปคทางเทคนิค (Specifications)</h2>
           <p className="mb-4 text-xs text-gray-400">กรอกข้อมูลเบื้องต้นของเมนบอร์ด กรุณากรอกให้ครบถ้วน</p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                <option value="">เลือกแบรนด์</option>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">CPU Support</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.cpuSupport')}>
-                <option value="">เลือก CPU รองรับ</option>
-                {cpuSupportOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ซ็อกเก็ต (CPU Socket)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.socket')}>
-                <option value="">เลือกซ็อกเก็ต</option>
-                {socketOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ชิปเซ็ต (Chipset)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.chipset')}>
-                <option value="">เลือกชิปเซ็ต</option>
-                {chipsetOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">Mainboard Support</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.mainboardSupport')}>
-                <option value="">เลือกขนาดเมนบอร์ด</option>
-                {mainboardSupportOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ช่องเสียบ (Memory Slots)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.memorySlots')}>
-                <option value="">เลือกจำนวนช่อง</option>
-                {memorySlotsOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทแรม (Memory Type)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.memoryType')}>
-                <option value="">เลือกประเภทแรม</option>
-                {memoryTypeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แรมสูงสุด (Max Memory)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.maxMemory')}>
-                <option value="">เลือกแรมสูงสุด</option>
-                {maxMemoryOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ฟอร์มแฟคเตอร์ (Form Factor)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.formFactor')}>
-                <option value="">เลือก Form Factor</option>
-                {formFactorOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความเร็วแรมสูงสุด (Max Memory Speed)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น DDR5-6400MHz" className={inputClass} {...register('specs.maxMemorySpeed')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">สล็อต M.2</label>
-              <input type="text" disabled={readOnly} placeholder="จำนวน M.2 slot เช่น 2" className={inputClass} {...register('specs.m2Slots')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">สล็อต PCIe x16</label>
-              <input type="text" disabled={readOnly} placeholder="จำนวน PCIe x16 slot เช่น 1" className={inputClass} {...register('specs.pcieSlots')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ช่องต่อ USB</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="ระบุช่อง USB เช่น USB 3.2 Gen 2 Type-C"
-                className={inputClass}
-                {...register('specs.usbPorts')}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ชิปเสียง (Audio)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น Realtek ALC4080" className={inputClass} {...register('specs.audio')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">การเชื่อมต่อเครือข่าย (LAN)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 2.5GbE" className={inputClass} {...register('specs.lan')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">เครือข่ายไร้สาย (WiFi)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น WiFi 6E หรือ ไม่มี" className={inputClass} {...register('specs.wifi')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">บลูทูธ (Bluetooth)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 5.3 หรือ ไม่มี" className={inputClass} {...register('specs.bluetooth')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะเวลารับประกัน (Warranty)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.warranty')}>
-                <option value="">เลือกระยะเวลา</option>
-                {warrantyOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <SpecSheetFields
+              category="motherboard"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions }}
+            />
           </div>
           {!readOnly && (
             <button

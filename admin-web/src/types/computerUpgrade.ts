@@ -33,13 +33,6 @@ export interface ComputerUpgrade {
   items: ComputerUpgradeItem[]
 }
 
-export interface ComputerUpgradeSummary {
-  total: number
-  pendingReview: number
-  inProgress: number
-  completed: number
-}
-
 export const computerUpgradeStatusMeta: Record<ComputerUpgradeStatus, { label: string; badgeClass: string }> = {
   pending_review: { label: 'รอตรวจสอบ', badgeClass: 'bg-amber-50 text-amber-600' },
   in_progress: { label: 'กำลังดำเนินการ', badgeClass: 'bg-blue-50 text-blue-600' },

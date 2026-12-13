@@ -1,17 +1,30 @@
 import { apiPost, withMockFallback } from '../../api/request';
+import { toApiError } from '../../api/apiError';
+import { API_MODE } from '../../api/config';
 import { mockAnalyzeUpgrade } from './mockUpgradeAnalysis';
 import type { UpgradeAnalysisRequest, UpgradeAnalysisResult } from '../../types/upgrade';
 
 /**
- * POST /upgrade/analyze — one call covers compatibility checks, score, insight and recommendations
- * for the build (current spec + chosen upgrades). The backend's AI engine (owned by a teammate)
- * should answer with `source: 'ai'`. When the backend can't be reached (API_MODE auto/mock), a
- * rule-based estimate runs in the browser instead and is marked `source: 'mock'`.
+ * POST /upgrade/analyze (Backend-web /api/public/upgrade/analyze) — one call covers compatibility
+ * checks, score, insight and recommendations for the build (current spec + chosen upgrades). The
+ * backend checks the build with the PC-builder compatibility service and answers `source: 'ai'`.
+ *
+ * Falls back to the in-browser rule-based estimate (`source: 'mock'`, shown as "Demo") when the
+ * backend can't be reached (API_MODE auto/mock, via withMockFallback) or when the backend is up but
+ * its AI service isn't (HTTP 503). Other errors — 400, 429 — are shown to the user as-is.
  */
-export function analyzeUpgrade(request: UpgradeAnalysisRequest): Promise<UpgradeAnalysisResult> {
-  return withMockFallback(
-    'POST /upgrade/analyze',
-    () => apiPost<UpgradeAnalysisResult>('/upgrade/analyze', request),
-    () => mockAnalyzeUpgrade(request),
-  );
+export async function analyzeUpgrade(request: UpgradeAnalysisRequest): Promise<UpgradeAnalysisResult> {
+  try {
+    return await withMockFallback(
+      'POST /upgrade/analyze',
+      () => apiPost<UpgradeAnalysisResult>('/upgrade/analyze', request),
+      () => mockAnalyzeUpgrade(request),
+    );
+  } catch (error) {
+    if (API_MODE !== 'mock' && toApiError(error).status === 503) {
+      console.warn('[api] AI compatibility service unavailable — using the in-browser estimate');
+      return mockAnalyzeUpgrade(request);
+    }
+    throw error;
+  }
 }

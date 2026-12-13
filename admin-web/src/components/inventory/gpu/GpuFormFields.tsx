@@ -2,6 +2,7 @@ import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { GpuFormValues } from '../../../schemas/gpu.schema'
 
 const inputClass =
@@ -19,8 +20,6 @@ const modelOptions = [
   'RX 7900 XTX', 'RX 7900 XT', 'RX 7800 XT', 'RX 7600',
 ]
 const memorySizeOptions = ['24GB', '16GB', '12GB', '8GB']
-const memoryInterfaceOptions = ['384-bit', '256-bit', '192-bit', '128-bit']
-const powerRequirementOptions = ['850W', '750W', '650W', '550W']
 const statusOptions: { value: GpuFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่าย' },
   { value: 'inactive', label: 'ปิดการขาย' },
@@ -116,155 +115,13 @@ export function GpuFormFields({
       <section className="card p-5">
         <h2 className="mb-4 text-sm font-semibold text-gray-800">สเปคการ์ดจอ (GPU Specifications)</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Brand</label>
-            <select disabled={readOnly} className={inputClass} {...register('brand')}>
-              <option value="">เลือกแบรนด์</option>
-              {brandOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Base Clock</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น 2295 MHz" className={inputClass} {...register('specs.baseClock')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">GPU Series</label>
-            <select disabled={readOnly} className={inputClass} {...register('series')}>
-              <option value="">เลือก GPU Series</option>
-              {seriesOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            {errors.series && <p className="mt-1 text-xs text-red-500">{errors.series.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Memory Clock</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น 21 Gbps" className={inputClass} {...register('specs.memoryClock')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">GPU Model</label>
-            <select disabled={readOnly} className={inputClass} {...register('model')}>
-              <option value="">เลือก GPU Model</option>
-              {modelOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            {errors.model && <p className="mt-1 text-xs text-red-500">{errors.model.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">HDMI Port</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น 1 x HDMI 2.1b" className={inputClass} {...register('specs.hdmiPort')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Memory Size</label>
-            <select disabled={readOnly} className={inputClass} {...register('memorySize')}>
-              <option value="">เลือกขนาดหน่วยความจำ</option>
-              {memorySizeOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-            {errors.memorySize && <p className="mt-1 text-xs text-red-500">{errors.memorySize.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Display Port</label>
-            <input
-              type="text"
-              disabled={readOnly}
-              placeholder='เช่น 3x DisplayPort" (2.1b)'
-              className={inputClass}
-              {...register('specs.displayPort')}
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">OpenGL</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น OpenGL 4.6" className={inputClass} {...register('specs.openGl')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Power Connector</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น 1 x 16-pin" className={inputClass} {...register('specs.powerConnector')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">CUDA Cores</label>
-            <input
-              type="text"
-              disabled={readOnly}
-              placeholder="กรอกจำนวน CUDA Cores"
-              className={inputClass}
-              {...register('specs.cudaCores')}
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Power Requirement</label>
-            <select disabled={readOnly} className={inputClass} {...register('specs.powerRequirement')}>
-              <option value="">เลือกพลังงานที่ต้องการ</option>
-              {powerRequirementOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Memory Interface</label>
-            <select disabled={readOnly} className={inputClass} {...register('specs.memoryInterface')}>
-              <option value="">เลือก Memory Interface</option>
-              {memoryInterfaceOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Dimension</label>
-            <input
-              type="text"
-              disabled={readOnly}
-              placeholder="เช่น 330.5 x 140 x 60 mm"
-              className={inputClass}
-              {...register('specs.dimension')}
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Boost Clock</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น 2452 MHz" className={inputClass} {...register('specs.boostClock')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Warranty</label>
-            <input type="text" disabled={readOnly} placeholder="เช่น 3 ปี" className={inputClass} {...register('specs.warranty')} />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">รุ่นชิปเซ็ต (Chipset Model)</label>
-            <input
-              type="text"
-              disabled={readOnly}
-              placeholder="เช่น NVIDIA RTX 4070 Ti"
-              className={inputClass}
-              {...register('chipsetModel')}
-            />
-            {errors.chipsetModel && <p className="mt-1 text-xs text-red-500">{errors.chipsetModel.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Interface (PCIe)</label>
-            <input
-              type="text"
-              disabled={readOnly}
-              placeholder="เช่น PCIe 4.0 x16"
-              className={inputClass}
-              {...register('specs.pcieInterface')}
-            />
-          </div>
+          <SpecSheetFields
+            category="gpu"
+            register={register}
+            errors={errors}
+            readOnly={readOnly}
+            suggestions={{ brand: brandOptions, series: seriesOptions, model: modelOptions, memorySize: memorySizeOptions }}
+          />
         </div>
       </section>
 

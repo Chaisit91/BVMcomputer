@@ -1,7 +1,8 @@
 """Loopback-only HTTP adapter for testing from an existing backend.
 
 Use a production application server/authenticated reverse proxy for deployment.
-Includes a local browser workbench for testing the same application service.
+Called by Backend-web (Backend-web/src/modules/ai/ai.service.ts); the storefront's
+PC-builder and upgrade pages are the user interface, so there is no web UI here.
 """
 import argparse
 import hashlib
@@ -14,10 +15,8 @@ from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from service import BuilderService
-from engine import CATEGORIES
 
 ROOT = Path(__file__).resolve().parents[2] / 'data/pc-builder-starter'
-WEB = Path(__file__).resolve().parents[2] / 'web/pc-builder'
 
 
 def handler_for(service):
@@ -42,19 +41,6 @@ def handler_for(service):
         def do_GET(self):
             parsed = urlsplit(self.path)
             try:
-                assets = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css'), '/examples.json': ('examples.json', 'application/json')}
-                assets.update({'/assets/'+c+'.svg':('assets/'+c+'.svg','image/svg+xml') for c in CATEGORIES})
-                if parsed.path in assets and not parsed.query:
-                    name, mime = assets[parsed.path]
-                    data = (WEB / name).read_bytes()
-                    self.send_response(200)
-                    self.send_header('Content-Type', mime + '; charset=utf-8')
-                    self.send_header('Content-Length', str(len(data)))
-                    self.send_header('Cache-Control', 'no-store')
-                    self.send_header('X-Content-Type-Options', 'nosniff')
-                    self.end_headers()
-                    self.wfile.write(data)
-                    return
                 if parsed.path == '/health' and not parsed.query:
                     body = service.health()
                 elif parsed.path == '/v1/categories' and not parsed.query:
@@ -98,7 +84,7 @@ def handler_for(service):
                 self.send_json(400, dict(error='invalid_request', detail=str(error)))
 
         def do_POST(self):
-            if self.path not in ('/v1/evaluate', '/v1/recommend', '/v1/resolve'):
+            if self.path not in ('/v1/evaluate', '/v1/recommend', '/v1/resolve', '/v1/check-candidates'):
                 self.send_json(404, dict(error='not_found')); return
             if self.headers.get_content_type() != 'application/json':
                 self.send_json(415, dict(error='content_type_must_be_application_json')); return
@@ -117,7 +103,9 @@ def handler_for(service):
                     raise ValueError('Nonfinite JSON number: ' + value)
                 payload = json.loads(raw, parse_constant=bad_constant)
                 with lock:
-                    body = service.resolve(payload) if self.path=='/v1/resolve' else service.request(self.path.rsplit('/', 1)[1], payload)
+                    if self.path == '/v1/resolve': body = service.resolve(payload)
+                    elif self.path == '/v1/check-candidates': body = service.check_candidates(payload)
+                    else: body = service.request(self.path.rsplit('/', 1)[1], payload)
                 self.send_json(200, body)
             except (ValueError, UnicodeDecodeError) as error:
                 self.send_json(400, dict(error='invalid_request', detail=str(error)))

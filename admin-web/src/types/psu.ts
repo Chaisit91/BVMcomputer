@@ -3,16 +3,8 @@
 // computed from stock at read time — see Backend-web/src/lib/stockStatus.ts.
 export type PsuPublishStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'low_stock' | 'out_of_stock'
 
-export interface PsuSpecs {
-  continuousPower: string
-  certification: string
-  modularity: string
-  formFactor: string
-  fanSize: string
-  connectors: string
-  protection: string
-  warranty: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/psu).
+export type PsuSpecs = Record<string, string>
 
 export interface ExtraSpec {
   id: string
@@ -36,11 +28,4 @@ export interface Psu {
   videoLinks: string[]
   description: string
   updatedAt: string
-}
-
-export interface PsuSummary {
-  totalModels: number
-  totalStock: number
-  lowStockCount: number
-  outOfStockCount: number
 }

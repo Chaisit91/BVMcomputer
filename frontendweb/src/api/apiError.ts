@@ -47,7 +47,11 @@ export function toApiError(error: unknown): ApiError {
       const message = error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT' ? TIMEOUT_MESSAGE : NETWORK_MESSAGE;
       return new ApiError(message, null, true);
     }
-    const { status, data } = error.response;
+    const { status, data, headers } = error.response;
+    // Dev proxy (vite.config.ts) answering for a Backend-web that isn't running: same as no response.
+    if (headers?.['x-dev-proxy-unreachable']) {
+      return new ApiError(NETWORK_MESSAGE, null, true);
+    }
     const message = messageFromBody(data) ?? statusMessages[status] ?? (status >= 500 ? SERVER_MESSAGE : NETWORK_MESSAGE);
     return new ApiError(message, status, false);
   }

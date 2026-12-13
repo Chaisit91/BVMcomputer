@@ -1,16 +1,8 @@
 import { z } from 'zod'
 import { productBadgeSchema } from './productBadge.schema'
 
-const specsSchema = z.object({
-  memoryType: z.string().min(1, 'กรุณาเลือกประเภทแรม'),
-  capacity: z.string().min(1, 'กรุณาเลือกความจุ'),
-  speed: z.string().min(1, 'กรุณาเลือกความเร็วบัส'),
-  voltage: z.string(),
-  casLatency: z.string(),
-  warranty: z.string(),
-  heatSpreader: z.string(),
-  rgbLighting: z.string(),
-})
+// Keys are the category's spec sheet (GET /api/spec-fields/:category).
+const specsSchema = z.record(z.string(), z.string())
 
 export const ramFormSchema = z
   .object({

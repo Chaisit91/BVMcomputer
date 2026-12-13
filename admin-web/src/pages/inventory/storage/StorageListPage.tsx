@@ -13,6 +13,16 @@ import type { Storage } from '../../../types/storage'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
+// The spec sheet has no type field: SSD/HDD is read off Interface and Form Factor
+// (same rule as the storefront, Backend-web product-catalog.repository.ts).
+function storageKind(specs: Storage['specs']): string {
+  const text = `${specs.interface ?? ''} ${specs.formFactor ?? ''}`.toLowerCase()
+  if (!text.trim()) return ''
+  if (/m\.2|nvme|pcie/.test(text)) return 'SSD M.2 NVMe'
+  if (text.includes('3.5')) return 'HDD'
+  return 'SSD SATA'
+}
+
 function getStockStatus(stock: number): { label: string; variant: 'success' | 'warning' | 'danger' } {
   if (stock === 0) return { label: 'สินค้าหมด', variant: 'danger' }
   if (stock <= 5) return { label: 'ใกล้หมด', variant: 'warning' }
@@ -27,9 +37,9 @@ interface ExtraFilterDef {
 
 const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'formFactor', title: 'ฟอร์มแฟกเตอร์', getValue: (item) => item.specs.formFactor },
-  { key: 'cacheMemory', title: 'หน่วยความจำแคช', getValue: (item) => item.specs.cacheMemory },
+  { key: 'readSpeed', title: 'ความเร็วอ่าน', getValue: (item) => item.specs.readSpeed },
   { key: 'warranty', title: 'ระยะเวลารับประกัน', getValue: (item) => item.specs.warranty },
-  { key: 'mtbf', title: 'อายุการใช้งานเฉลี่ย (MTBF)', getValue: (item) => item.specs.mtbf },
+  { key: 'writeSpeed', title: 'ความเร็วเขียน', getValue: (item) => item.specs.writeSpeed },
 ]
 
 function useToggleSet(initial: string[] = []) {
@@ -100,7 +110,7 @@ export function StorageListPage() {
   const [addedSelections, setAddedSelections] = useState<Record<string, Set<string>>>({})
   const [showAddMenu, setShowAddMenu] = useState(false)
   const brandFacet = useMemo(() => facetValues(items, (item) => item.brand), [items])
-  const typeFacet = useMemo(() => facetValues(items, (item) => storageFamily(item.specs.type)), [items])
+  const typeFacet = useMemo(() => facetValues(items, (item) => storageFamily(storageKind(item.specs))), [items])
   const capacityFacet = useMemo(() => facetValues(items, (item) => capacityGroup(item.specs.capacity)), [items])
   const interfaceFacet = useMemo(() => facetValues(items, (item) => item.specs.interface), [items])
 
@@ -194,7 +204,7 @@ export function StorageListPage() {
     return items.filter((item) => {
       const matchesSearch = matchesSearchText(search, item.name, item.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(item.brand)
-      const matchesType = types.selected.size === 0 || types.selected.has(storageFamily(item.specs.type))
+      const matchesType = types.selected.size === 0 || types.selected.has(storageFamily(storageKind(item.specs)))
       const matchesCapacity = capacities.selected.size === 0 || capacities.selected.has(capacityGroup(item.specs.capacity))
       const matchesInterface = interfaces.selected.size === 0 || interfaces.selected.has(item.specs.interface)
       const matchesAdded = addedFilterKeys.every((key) => {
@@ -364,7 +374,7 @@ export function StorageListPage() {
                         </Link>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.type}</td>
+                      <td className="py-3 pr-4 text-gray-600">{storageKind(item.specs)}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.capacity}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.interface}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{item.sellingPrice.toLocaleString()} ฿</td>

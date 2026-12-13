@@ -35,17 +35,7 @@ export function CoolingCreatePage() {
       promoPrice: 0,
       stock: 0,
       status: 'active',
-      specs: {
-        coolingType: '',
-        socketSupport: '',
-        radiatorSize: '',
-        fanSize: '',
-        fanSpeed: '',
-        noiseLevel: '',
-        tdpRating: '',
-        rgb: '',
-        warranty: '',
-      },
+      specs: {},
       description: '',
     },
   })

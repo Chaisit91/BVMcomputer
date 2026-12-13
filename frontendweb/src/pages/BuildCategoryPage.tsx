@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BsCpu, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPlug, BsSnow2 } from 'react-icons/bs';
 import { PiComputerTower } from 'react-icons/pi';
 import { Container } from '../components/ui/Container';
@@ -12,6 +12,7 @@ import { ProductPagination } from '../components/category/ProductPagination';
 import { useAppDispatch } from '../app/hooks';
 import { useCatalogs } from '../hooks/useCatalogs';
 import { addToCart } from '../features/cart/cartSlice';
+import { checkBuildCompatibility, type BuildCompatibility, type OptionCompatibilityStatus } from '../services/build/compatibilityService';
 import type { CategoryIconKey } from '../types';
 import type { StepId } from '../types/build';
 import type { CpuProduct } from '../data/cpuProducts';
@@ -27,6 +28,11 @@ import type { CoolingProduct } from '../data/coolingProducts';
 const BUILD_CATEGORIES = ['cpu', 'motherboard', 'gpu', 'ram', 'storage', 'psu', 'case', 'cooling'] as const satisfies readonly StepId[];
 
 const PAGE_SIZE = 12;
+
+// Options the AI accepts first, ones it rejects last; the shop's own order is kept within each group.
+const COMPATIBILITY_ORDER: Record<OptionCompatibilityStatus, number> = {
+  compatible: 0, unchecked: 1, warning: 2, unmapped: 3, incompatible: 4,
+};
 
 export function BuildCategoryPage() {
   const dispatch = useAppDispatch();
@@ -65,6 +71,45 @@ export function BuildCategoryPage() {
     () => (selectedCpu ? catalogs.cooling.filter((c) => c.socket === selectedCpu.socket) : catalogs.cooling),
     [selectedCpu, catalogs.cooling],
   );
+
+  // ---- AI compatibility (Backend-web -> PC-builder service) ----
+  // Re-checked whenever a pick or the browsed step changes. null = check unavailable
+  // (mock mode, backend/AI down): the builder then falls back to the socket filter above.
+  const selectedIds = useMemo(
+    () => ({
+      cpu: selectedCpu?.id, motherboard: selectedMotherboard?.id, gpu: selectedGpu?.id, ram: selectedRam?.id,
+      storage: selectedStorage?.id, psu: selectedPsu?.id, case: selectedCase?.id, cooling: selectedCooling?.id,
+    }),
+    [selectedCpu, selectedMotherboard, selectedGpu, selectedRam, selectedStorage, selectedPsu, selectedCase, selectedCooling],
+  );
+  const [compatibility, setCompatibility] = useState<BuildCompatibility | null>(null);
+  const [compatibilityLoading, setCompatibilityLoading] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    setCompatibilityLoading(true);
+    const timer = window.setTimeout(() => {
+      const picked = Object.fromEntries(Object.entries(selectedIds).filter(([, id]) => id)) as Partial<Record<StepId, string>>;
+      checkBuildCompatibility(picked, activeStep).then((result) => {
+        if (cancelled) return;
+        setCompatibility(result);
+        setCompatibilityLoading(false);
+      });
+    }, 200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [selectedIds, activeStep]);
+
+  // Verdicts only apply to the step they were computed for (a response can lag a step change).
+  const aiOptions = compatibility && compatibility.category === activeStep ? compatibility.options : null;
+  const aiOrder = <T extends { id: string }>(list: T[]) =>
+    [...list].sort(
+      (a, b) =>
+        COMPATIBILITY_ORDER[aiOptions?.[a.id]?.status ?? 'unmapped'] - COMPATIBILITY_ORDER[aiOptions?.[b.id]?.status ?? 'unmapped'],
+    );
+  // With the AI available every option is listed and marked; otherwise the socket filter applies.
+  const optionsFor = <T extends { id: string }>(all: T[], fallback: T[]) => (aiOptions ? aiOrder(all) : fallback);
 
   const totalPrice =
     (selectedCpu?.price ?? 0) +
@@ -264,12 +309,13 @@ export function BuildCategoryPage() {
   const renderStepOptions = () => {
     switch (activeStep) {
       case 'cpu':
-        return catalogs.cpu.map((p) => (
+        return optionsFor(catalogs.cpu, catalogs.cpu).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsCpu}
             selected={selectedCpu?.id === p.id}
             onSelect={() => handleSelectCpu(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedCpu(null)}
             item={{
               id: p.id,
@@ -282,12 +328,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'motherboard':
-        return compatibleMotherboards.map((p) => (
+        return optionsFor(catalogs.motherboard, compatibleMotherboards).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsMotherboard}
             selected={selectedMotherboard?.id === p.id}
             onSelect={() => setSelectedMotherboard(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedMotherboard(null)}
             item={{
               id: p.id,
@@ -300,12 +347,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'gpu':
-        return catalogs.gpu.map((p) => (
+        return optionsFor(catalogs.gpu, catalogs.gpu).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsGpuCard}
             selected={selectedGpu?.id === p.id}
             onSelect={() => setSelectedGpu(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedGpu(null)}
             item={{
               id: p.id,
@@ -318,12 +366,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'ram':
-        return catalogs.ram.map((p) => (
+        return optionsFor(catalogs.ram, catalogs.ram).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsMemory}
             selected={selectedRam?.id === p.id}
             onSelect={() => setSelectedRam(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedRam(null)}
             item={{
               id: p.id,
@@ -336,12 +385,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'storage':
-        return catalogs.storage.map((p) => (
+        return optionsFor(catalogs.storage, catalogs.storage).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsHdd}
             selected={selectedStorage?.id === p.id}
             onSelect={() => setSelectedStorage(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedStorage(null)}
             item={{
               id: p.id,
@@ -354,12 +404,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'psu':
-        return catalogs.psu.map((p) => (
+        return optionsFor(catalogs.psu, catalogs.psu).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsPlug}
             selected={selectedPsu?.id === p.id}
             onSelect={() => setSelectedPsu(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedPsu(null)}
             item={{
               id: p.id,
@@ -372,12 +423,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'case':
-        return catalogs.case.map((p) => (
+        return optionsFor(catalogs.case, catalogs.case).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={PiComputerTower}
             selected={selectedCase?.id === p.id}
             onSelect={() => setSelectedCase(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedCase(null)}
             item={{
               id: p.id,
@@ -390,12 +442,13 @@ export function BuildCategoryPage() {
           />
         ));
       case 'cooling':
-        return compatibleCoolers.map((p) => (
+        return optionsFor(catalogs.cooling, compatibleCoolers).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsSnow2}
             selected={selectedCooling?.id === p.id}
             onSelect={() => setSelectedCooling(p)}
+            compatibility={aiOptions?.[p.id]}
             onRemove={() => setSelectedCooling(null)}
             item={{
               id: p.id,
@@ -438,14 +491,26 @@ export function BuildCategoryPage() {
               onEditStep={(id) => setActiveStep(id as StepId)}
               onAddAllToCart={() => setShowCartPreview(true)}
               onReset={handleReset}
+              compatibility={compatibility?.build ?? null}
+              compatibilityLoading={compatibilityLoading}
             />
 
             <div className="min-w-0 flex-1">
               <div>
-                {(activeStep === 'motherboard' || activeStep === 'cooling') && selectedCpu && (
-                  <div className="mb-3 flex justify-end">
-                    <span className="text-xs text-slate-400">กรองให้ตรง socket: {selectedCpu.socket}</span>
-                  </div>
+                {aiOptions ? (
+                  hasSelection && (
+                    <div className="mb-3 flex justify-end">
+                      <span className="text-xs text-slate-400">
+                        {compatibilityLoading ? 'กำลังตรวจความเข้ากันได้...' : 'ตรวจความเข้ากันได้กับชิ้นที่เลือกแล้วด้วย AI'}
+                      </span>
+                    </div>
+                  )
+                ) : (
+                  (activeStep === 'motherboard' || activeStep === 'cooling') && selectedCpu && (
+                    <div className="mb-3 flex justify-end">
+                      <span className="text-xs text-slate-400">กรองให้ตรง socket: {selectedCpu.socket}</span>
+                    </div>
+                  )
                 )}
 
                 {catalogStatus === 'failed' ? (

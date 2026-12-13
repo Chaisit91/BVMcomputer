@@ -4,7 +4,7 @@ React 19 + TypeScript + Vite + Tailwind + Redux Toolkit + Radix UI
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5174 (admin-web ใช้ 5173)
 npm run build    # typecheck + production build
 npm run lint
 ```
@@ -15,8 +15,8 @@ npm run lint
 
 | ตัวแปร | ความหมาย |
 |---|---|
-| `VITE_API_BASE_URL` | URL ของ backend เช่น `http://localhost:4000/api` หรือ `/api` (ใช้คู่กับ proxy) |
-| `VITE_API_PROXY_TARGET` | (dev เท่านั้น) ให้ Vite proxy `/api` ไปที่ backend — ไม่ต้องตั้งค่า CORS |
+| `VITE_API_BASE_URL` | path สาธารณะของ Backend-web ค่าเริ่มต้น `/api/public` (ผ่าน proxy) หรือ URL เต็ม เช่น `http://localhost:8080/api/public` |
+| `VITE_API_PROXY_TARGET` | (dev เท่านั้น) ปลายทางที่ Vite proxy `/api` ไป ค่าเริ่มต้น `http://127.0.0.1:8080` — ไม่ต้องตั้งค่า CORS |
 | `VITE_API_MODE` | `mock` / `auto` / `live` (ดูด้านล่าง) |
 
 **โหมด API**

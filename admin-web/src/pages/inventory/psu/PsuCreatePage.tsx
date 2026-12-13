@@ -35,16 +35,7 @@ export function PsuCreatePage() {
       promoPrice: 0,
       stock: 0,
       status: 'active',
-      specs: {
-        continuousPower: '',
-        certification: '',
-        modularity: '',
-        formFactor: '',
-        fanSize: '',
-        connectors: '',
-        protection: '',
-        warranty: '',
-      },
+      specs: {},
       description: '',
     },
   })

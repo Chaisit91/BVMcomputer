@@ -1,25 +1,8 @@
 import { z } from 'zod'
 import { productBadgeSchema } from './productBadge.schema'
 
-const specsSchema = z.object({
-  cpuSupport: z.string(),
-  socket: z.string(),
-  chipset: z.string(),
-  mainboardSupport: z.string(),
-  memorySlots: z.string(),
-  memoryType: z.string(),
-  maxMemory: z.string(),
-  maxMemorySpeed: z.string(),
-  formFactor: z.string(),
-  m2Slots: z.string(),
-  pcieSlots: z.string(),
-  usbPorts: z.string(),
-  audio: z.string(),
-  lan: z.string(),
-  wifi: z.string(),
-  bluetooth: z.string(),
-  warranty: z.string(),
-})
+// Keys are the category's spec sheet (GET /api/spec-fields/:category).
+const specsSchema = z.record(z.string(), z.string())
 
 export const motherboardFormSchema = z.object({
   sku: z.string(),

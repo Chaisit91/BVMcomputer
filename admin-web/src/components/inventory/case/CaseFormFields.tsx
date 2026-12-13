@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { CaseFormValues } from '../../../schemas/case.schema'
 import type { ExtraSpec } from '../../../types/case'
 
@@ -12,11 +13,6 @@ const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['LIAN LI', 'NZXT', 'CORSAIR', 'MONTECH', 'HYTE', 'ASUS', 'DEEPCOOL', 'THERMALTAKE']
-const formFactorOptions = ['ATX', 'E-ATX', 'Micro-ATX', 'Mini-ITX']
-const mbSupportOptions = ['E-ATX, ATX, Micro-ATX', 'ATX, Micro-ATX, Mini-ITX', 'E-ATX, ATX, Micro-ATX, Mini-ITX', 'Mini-ITX']
-const caseTypeOptions = ['Mid Tower', 'Full Tower', 'Mini Tower', 'Open Frame']
-const sidePanelOptions = ['Tempered Glass', 'Mesh Panel', 'Solid Panel']
-const warrantyOptions = ['1 Year', '2 Years', '3 Years']
 const statusOptions: { value: CaseFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -174,100 +170,13 @@ export function CaseFormFields({
             ข้อมูลสเปคจะถูกนำไปใช้ในระบบตัวกรองการจัดสเปคคอมพิวเตอร์และระบบค้นหาหน้าเว็บอร์ดหลัก กรุณากรอกให้ละเอียด
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                <option value="">เลือกแบรนด์สินค้า...</option>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ฟอร์มแฟกเตอร์ของเคส (Form Factor)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.formFactor')}>
-                <option value="">เลือกฟอร์มแฟกเตอร์...</option>
-                {formFactorOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาดเมนบอร์ด (MB Support)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.mbSupport')}>
-                <option value="">เลือกขนาดบอร์ดที่รองรับ...</option>
-                {mbSupportOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.mbSupport && <p className="mt-1 text-xs text-red-500">{errors.specs.mbSupport.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทเคส (Case Type)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.caseType')}>
-                <option value="">เลือกประเภทเคส...</option>
-                {caseTypeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.caseType && <p className="mt-1 text-xs text-red-500">{errors.specs.caseType.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ฝาข้าง (Side Panel)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.sidePanel')}>
-                <option value="">เลือกประเภทฝาข้าง...</option>
-                {sidePanelOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.sidePanel && <p className="mt-1 text-xs text-red-500">{errors.specs.sidePanel.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ขนาดสินค้า (Dimensions)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น กว้าง x ยาว x สูง (มม.)" className={inputClass} {...register('specs.dimensions')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">น้ำหนัก (Weight)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 8.5 กิโลกรัม" className={inputClass} {...register('specs.weight')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ช่องใส่ไดรฟ์ (Drive Bays)</label>
-              <input type="text" disabled={readOnly} placeholder='เช่น 2× 3.5" HDD / 4× 2.5" SSD' className={inputClass} {...register('specs.driveBays')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">การสนับสนุนพัดลม (Fan Support)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น ด้านหน้า 3 พัดลม / ด้านหลัง 1 พัดลม" className={inputClass} {...register('specs.fanSupport')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">การสนับสนุนหม้อน้ำ (Radiator Support)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น รองรับสูงสุด 360 มม. ด้านบน" className={inputClass} {...register('specs.radiatorSupport')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">พอร์ตเชื่อมต่อ (I/O Ports)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น USB Type-C, USB 3.0" className={inputClass} {...register('specs.ioPorts')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะเวลาการรับประกัน (Warranty)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.warranty')}>
-                <option value="">เลือกระยะเวลารับประกัน...</option>
-                {warrantyOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <SpecSheetFields
+              category="case"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions }}
+            />
           </div>
 
           {extraSpecs.length > 0 && (

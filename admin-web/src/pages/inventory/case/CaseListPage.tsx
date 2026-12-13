@@ -27,7 +27,7 @@ interface ExtraFilterDef {
 
 const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'weight', title: 'น้ำหนัก', getValue: (item) => item.specs.weight },
-  { key: 'driveBays', title: 'ช่องใส่ไดรฟ์', getValue: (item) => item.specs.driveBays },
+  { key: 'driveBaysSupport', title: 'ช่องใส่ไดรฟ์', getValue: (item) => item.specs.driveBaysSupport },
   { key: 'radiatorSupport', title: 'การสนับสนุนหม้อน้ำ', getValue: (item) => item.specs.radiatorSupport },
   { key: 'warranty', title: 'ระยะเวลารับประกัน', getValue: (item) => item.specs.warranty },
 ]
@@ -100,9 +100,9 @@ export function CaseListPage() {
   const [addedSelections, setAddedSelections] = useState<Record<string, Set<string>>>({})
   const [showAddMenu, setShowAddMenu] = useState(false)
   const brandFacet = useMemo(() => facetValues(items, (item) => item.brand), [items])
-  const mbSupportFacet = useMemo(() => facetValues(items, (item) => item.specs.mbSupport), [items])
-  const caseTypeFacet = useMemo(() => facetValues(items, (item) => caseSizeFamily(item.specs.caseType)), [items])
-  const sidePanelFacet = useMemo(() => facetValues(items, (item) => item.specs.sidePanel), [items])
+  const mbSupportFacet = useMemo(() => facetValues(items, (item) => item.specs.mainboardSupport), [items])
+  const caseTypeFacet = useMemo(() => facetValues(items, (item) => caseSizeFamily(item.specs.formFactor)), [items])
+  const sidePanelFacet = useMemo(() => facetValues(items, (item) => item.specs.color), [items])
 
   useEffect(() => {
     let cancelled = false
@@ -196,9 +196,9 @@ export function CaseListPage() {
       const matchesSearch = matchesSearchText(search, item.name, item.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(item.brand)
       const matchesMbSupport =
-        mbSupports.selected.size === 0 || Array.from(mbSupports.selected).some((value) => item.specs.mbSupport.includes(value))
-      const matchesCaseType = caseTypes.selected.size === 0 || caseTypes.selected.has(caseSizeFamily(item.specs.caseType))
-      const matchesSidePanel = sidePanels.selected.size === 0 || sidePanels.selected.has(item.specs.sidePanel)
+        mbSupports.selected.size === 0 || Array.from(mbSupports.selected).some((value) => item.specs.mainboardSupport.includes(value))
+      const matchesCaseType = caseTypes.selected.size === 0 || caseTypes.selected.has(caseSizeFamily(item.specs.formFactor))
+      const matchesSidePanel = sidePanels.selected.size === 0 || sidePanels.selected.has(item.specs.color)
       const matchesAdded = addedFilterKeys.every((key) => {
         const def = extraFilterDefs.find((d) => d.key === key)
         const selected = addedSelections[key] ?? new Set<string>()
@@ -371,8 +371,8 @@ export function CaseListPage() {
                         <span className="text-xs text-gray-400">{item.sku}</span>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.mbSupport}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.caseType}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.mainboardSupport}</td>
+                      <td className="py-3 pr-4 text-gray-600">{item.specs.formFactor}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{item.sellingPrice.toLocaleString()} ฿</td>
                       <td className="py-3 pr-4">
                         <Badge variant={getStockStatus(item.stock).variant}>{getStockStatus(item.stock).label}</Badge>

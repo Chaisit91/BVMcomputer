@@ -7,7 +7,6 @@ export const cpuFormSchema = z
     name: z.string().min(1, 'กรุณากรอกชื่อสินค้า'),
     brand: z.enum(['AMD', 'Intel']),
     series: z.string().min(1, 'กรุณาเลือกซีรีส์'),
-    processorLine: z.string().min(1, 'กรุณากรอกรุ่นสายผลิตภัณฑ์'),
     processorNumber: z.string().min(1, 'กรุณากรอกรหัสประมวลผล'),
     socket: z.string().min(1, 'กรุณาเลือกประเภทซ็อกเก็ต'),
     cores: z.number().int('จำนวนคอร์ต้องเป็นจำนวนเต็ม').min(1, 'จำนวนคอร์ต้องมากกว่า 0'),
@@ -18,7 +17,6 @@ export const cpuFormSchema = z
     l3CacheMb: z.number().int().min(0, 'ขนาดแคชต้องไม่ติดลบ'),
     graphics: z.string(),
     tdpWatts: z.number().int().min(0, 'TDP ต้องไม่ติดลบ'),
-    maxTdpWatts: z.number().int().min(0, 'TDP ต้องไม่ติดลบ'),
     warrantyMonths: z.number().int().min(0, 'ระยะประกันต้องไม่ติดลบ'),
     sellingPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
     costPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
@@ -30,6 +28,9 @@ export const cpuFormSchema = z
     description: z.string(),
     badge: productBadgeSchema,
     isRecommended: z.boolean().optional(),
+    // The CPU spec-sheet fields that are not Cpu columns (GET /api/spec-fields/cpu).
+    // Processor Line and Max TDP are not on the sheet: the backend defaults them on create.
+    specs: z.record(z.string(), z.string()),
   })
   .refine((data) => !data.promoEnabled || data.promoPrice <= data.sellingPrice, {
     message: 'ราคาโปรโมชันต้องไม่มากกว่าราคาขาย',

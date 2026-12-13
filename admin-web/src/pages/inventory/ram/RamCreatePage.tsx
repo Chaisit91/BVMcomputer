@@ -35,16 +35,7 @@ export function RamCreatePage() {
       promoPrice: 0,
       stock: 0,
       status: 'active',
-      specs: {
-        memoryType: '',
-        capacity: '',
-        speed: '',
-        voltage: '',
-        casLatency: '',
-        warranty: '',
-        heatSpreader: '',
-        rgbLighting: '',
-      },
+      specs: {},
       description: '',
     },
   })

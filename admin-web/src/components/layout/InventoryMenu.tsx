@@ -28,7 +28,7 @@ export interface InventoryMenuItem {
 // Exported so Sidebar.tsx (the department-role layout) can render the same
 // list in its own vertical nav instead of keeping a second copy in sync.
 export const inventoryMenuItems: InventoryMenuItem[] = [
-  { id: 'ai-test', name: 'ทดสอบระบบ AI', description: 'ตรวจสถานะ ค้นหา และคำแนะนำจาก AI', icon: <FiActivity />, path: '/inventory/ai-test' },
+  { id: 'ai-test', name: 'ระบบ AI ตรวจสเปก', description: 'จับคู่สินค้ากับฐานข้อมูล AI และทดลองตรวจชุดอุปกรณ์', icon: <FiActivity />, path: '/inventory/ai-test' },
   { id: 'build', name: 'จัดสเปคคอม', description: 'จัดสเปคอุปกรณ์ครบชุด', icon: <FiSliders />, path: '/inventory/custom-build' },
   { id: 'upgrade', name: 'อัพเกรดคอมพิวเตอร์', description: 'ตรวจสอบเครื่องเดิมและอัพเกรดของลูกค้า', icon: <FiRefreshCw />, path: '/inventory/computer-upgrade' },
   { id: 'promo', name: 'คอมพิวเตอร์เซ็ตโปรโมชั่น', description: 'โปรโมชั่นแบบคอมพร้อมใช้', icon: <FiGift />, path: '/inventory/promo-sets' },

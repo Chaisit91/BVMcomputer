@@ -3,17 +3,8 @@
 // computed from stock at read time — see Backend-web/src/lib/stockStatus.ts.
 export type StoragePublishStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'low_stock' | 'out_of_stock'
 
-export interface StorageSpecs {
-  type: string
-  capacity: string
-  interface: string
-  formFactor: string
-  sequentialRead: string
-  sequentialWrite: string
-  cacheMemory: string
-  mtbf: string
-  warranty: string
-}
+// key -> value for the category's spec sheet (GET /api/spec-fields/storage).
+export type StorageSpecs = Record<string, string>
 
 export interface ExtraSpec {
   id: string
@@ -36,11 +27,4 @@ export interface Storage {
   videoLinks: string[]
   description: string
   updatedAt: string
-}
-
-export interface StorageSummary {
-  totalModels: number
-  totalStock: number
-  lowStockCount: number
-  outOfStockCount: number
 }

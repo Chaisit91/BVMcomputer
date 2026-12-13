@@ -11,6 +11,7 @@ export type CpuStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'l
 
 export interface Cpu {
   id: string
+  specs: Record<string, string>
   sku: string
   name: string
   brand: 'AMD' | 'Intel'
@@ -37,11 +38,4 @@ export interface Cpu {
   benchmarks: CpuBenchmark[]
   videoLinks: string[]
   description: string
-}
-
-export interface CpuSummary {
-  total: number
-  totalStock: number
-  lowStock: number
-  outOfStock: number
 }

@@ -8,3 +8,6 @@ node_modules
 /test-results
 /playwright-report
 /blob-report
+
+# Spec value backups written by `npm run specs:sync -- --apply` (product data)
+/prisma/backups

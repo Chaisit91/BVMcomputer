@@ -8,6 +8,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "seed": "ts-node prisma/seed.ts",
+    "specs:sync": "ts-node prisma/scripts/specCatalog.ts",
     "test": "playwright test"
   },
   "prisma": {

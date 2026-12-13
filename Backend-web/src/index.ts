@@ -6,7 +6,8 @@ import { authMiddleware } from './middleware/authMiddleware'
 import { errorMiddleware } from './middleware/errorMiddleware'
 import { requireRole } from './middleware/roleMiddleware'
 import { aiRouter } from './modules/ai/ai.router'
-import { catalogRouter } from './modules/ai/catalog.router'
+import { upgradePublicRouter } from './modules/ai/upgrade-public.router'
+import { buildPublicRouter } from './modules/ai/build-public.router'
 import { adminPasswordSetupRouter } from './modules/admin/admin-password-setup.router'
 import { adminRouter } from './modules/admin/admin.router'
 import { announcementRouter } from './modules/announcement/announcement.router'
@@ -47,6 +48,7 @@ import { promoSetRouter } from './modules/promo-set/promo-set.router'
 import { psuRouter } from './modules/psu/psu.router'
 import { ramRouter } from './modules/ram/ram.router'
 import { storageRouter } from './modules/storage/storage.router'
+import { specFieldRouter } from './modules/spec-field/spec-field.router'
 import { cpuRouter } from './modules/cpu/cpu.router'
 
 const app = express()
@@ -73,8 +75,6 @@ app.use(cookieParser())
 // check, uptime monitors) confirm the server is up without needing a session.
 app.get('/health', (_req, res) => res.status(200).json({ ok: true }))
 
-app.use('/api/internal/ai', catalogRouter)
-
 // Single source of truth for who can touch what — mirrors
 // admin-web/src/lib/permissions.ts's sectionPrefixes exactly, so the two
 // never drift apart. super_admin passes every requireRole check regardless
@@ -91,24 +91,28 @@ app.use('/api/storages', ...inventory, storageRouter)
 app.use('/api/cases', ...inventory, caseRouter)
 app.use('/api/psus', ...inventory, psuRouter)
 app.use('/api/coolings', ...inventory, coolingRouter)
+app.use('/api/spec-fields', ...inventory, specFieldRouter)
 app.use('/api/desktop-pcs', ...inventory, desktopPcRouter)
 app.use('/api/products/:productId/model-assets', ...inventory, productModelAssetRouter)
 app.use('/api/products/:productId/images', ...inventory, productImageRouter)
 app.use('/api/promo-sets', ...inventory, promoSetRouter)
 app.use('/api/custom-builds', ...inventory, customBuildRouter)
 app.use('/api/computer-upgrades', ...inventory, computerUpgradeRouter)
-// The browser only talks to Backend-web; this router safely forwards allowed
-// compatibility requests to ai/my-scripts/compatibility_api.py.
+// The browser only talks to Backend-web; it calls the PC-builder compatibility
+// service (scripts/pc_builder/server.py) server-side — see modules/ai/ai.service.ts.
 app.use('/api/ai', ...inventory, aiRouter)
-// No auth — the storefront (not built yet) will POST here directly once it
-// exists. Add its dev/prod origin to CORS_ORIGIN in .env when that happens,
-// same as admin-web's origins are listed there today.
+// No auth — called by the storefront (frontendweb). Its dev origin is in
+// CORS_ORIGIN (.env.example); add the production origin there too.
 app.use('/api/public/computer-upgrades', computerUpgradePublicRouter)
+// No auth, rate-limited per IP — the storefront's upgrade advisor.
+app.use('/api/public/upgrade', upgradePublicRouter)
+// No auth, rate-limited per IP — compatibility marks on the storefront's PC builder.
+app.use('/api/public/build', buildPublicRouter)
 // No auth — a brand-new admin has no session yet when they click the emailed
 // "set your password" link. Protected only by the one-time token itself.
 app.use('/api/public/admin-password-setup', adminPasswordSetupRouter)
-// No auth — customer-sent chat messages land here directly once the
-// storefront exists; same reasoning as the public routers above.
+// No auth — customer-sent chat messages from the storefront land here;
+// same reasoning as the public routers above.
 app.use('/api/public/support', chatPublicRouter)
 app.use('/api/public/banners', bannerPublicRouter)
 app.use('/api/public/auth', customerAuthRouter)
@@ -145,5 +149,5 @@ app.use('/api/auth', authRouter)
 
 app.use(errorMiddleware)
 
-const PORT = process.env.PORT ?? 4000
+const PORT = process.env.PORT ?? 8080
 app.listen(PORT, () => console.log(`Backend-web listening on port ${PORT}`))

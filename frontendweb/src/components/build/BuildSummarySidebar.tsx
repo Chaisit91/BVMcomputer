@@ -1,5 +1,7 @@
 import type { IconType } from 'react-icons';
+import { FiAlertCircle, FiCheckCircle, FiXCircle } from 'react-icons/fi';
 import { HiWrenchScrewdriver } from 'react-icons/hi2';
+import type { BuildCompatibility } from '../../services/build/compatibilityService';
 import { formatTHB } from '../../lib/format';
 import { cn } from '../../lib/cn';
 
@@ -19,6 +21,44 @@ interface BuildSummarySidebarProps {
   onEditStep: (stepId: string) => void;
   onAddAllToCart: () => void;
   onReset: () => void;
+  /** AI verdict on the current picks; null when the check isn't available. */
+  compatibility?: BuildCompatibility['build'] | null;
+  compatibilityLoading?: boolean;
+}
+
+const verdicts = {
+  pass: { text: 'ชิ้นส่วนที่เลือกเข้ากันได้', icon: FiCheckCircle, className: 'bg-emerald-50 text-emerald-700' },
+  unknown: { text: 'ไม่พบข้อขัดแย้ง แต่บางข้อยังต้องยืนยัน', icon: FiAlertCircle, className: 'bg-amber-50 text-amber-700' },
+  fail: { text: 'มีชิ้นส่วนที่ใช้ร่วมกันไม่ได้', icon: FiXCircle, className: 'bg-red-50 text-red-700' },
+} as const;
+
+function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['build']; loading: boolean }) {
+  if (result.status === 'empty' && result.issues.length === 0) return null;
+  const verdict = result.status === 'empty' ? verdicts.unknown : verdicts[result.status];
+  return (
+    <div className={cn('rounded-xl border border-slate-200 bg-white p-4', loading && 'opacity-60')}>
+      <h3 className="text-sm font-bold text-ink">ตรวจความเข้ากันได้ (AI)</h3>
+      <p className={cn('mt-2 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium', verdict.className)}>
+        <verdict.icon size={16} aria-hidden="true" className="shrink-0" />
+        {verdict.text}
+      </p>
+      {result.passedCount > 0 && <p className="mt-2 text-xs text-slate-500">ผ่านการตรวจ {result.passedCount} ข้อ</p>}
+      {result.issues.length > 0 && (
+        <ul className="mt-2 flex flex-col gap-2">
+          {result.issues.map((issue) => (
+            <li key={issue.id} className="text-xs">
+              <p className={cn('font-semibold', issue.status === 'incompatible' ? 'text-red-600' : 'text-amber-700')}>{issue.title}</p>
+              {issue.detail && <p className="text-slate-500">{issue.detail}</p>}
+              {issue.fix && <p className="text-slate-400">แนะนำ: {issue.fix}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 text-[11px] leading-snug text-slate-400">
+        ตรวจจากข้อมูลสเปคที่มี ไม่แทนการประกอบจริง ข้อที่ “ต้องยืนยัน” สอบถามแอดมินได้
+      </p>
+    </div>
+  );
 }
 
 export function BuildSummarySidebar({
@@ -28,6 +68,8 @@ export function BuildSummarySidebar({
   onEditStep,
   onAddAllToCart,
   onReset,
+  compatibility,
+  compatibilityLoading = false,
 }: BuildSummarySidebarProps) {
   return (
     <aside className="flex w-full shrink-0 flex-col gap-4 lg:sticky lg:top-4 lg:w-80">
@@ -90,6 +132,7 @@ export function BuildSummarySidebar({
           </button>
         )}
       </div>
+      {compatibility && <CompatibilityPanel result={compatibility} loading={compatibilityLoading} />}
     </aside>
   );
 }

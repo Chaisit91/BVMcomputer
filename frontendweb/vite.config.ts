@@ -1,9 +1,15 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 
+// Header the dev proxy adds when Backend-web isn't running, so src/api/apiError.ts can treat the
+// reply as "backend unreachable" (mock fallback in auto mode) instead of a real server error.
+const PROXY_UNREACHABLE_HEADER = 'x-dev-proxy-unreachable'
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  // Same default as admin-web's proxy: Backend-web runs on :8080 (Backend-web/.env.example).
+  const proxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8080'
 
   return {
     plugins: [react()],
@@ -13,11 +19,25 @@ export default defineConfig(({ command, mode }) => {
       __DEV_RUN_ID__: JSON.stringify(command === 'serve' ? String(Date.now()) : ''),
     },
     server: {
-      // Optional: set VITE_API_BASE_URL=/api and VITE_API_PROXY_TARGET=http://localhost:4000
-      // to call the backend through the dev server — same origin, so no CORS setup needed.
-      proxy: env.VITE_API_PROXY_TARGET
-        ? { '/api': { target: env.VITE_API_PROXY_TARGET, changeOrigin: true } }
-        : undefined,
+      // admin-web owns :5173; the storefront runs next to it on :5174 (listed in Backend-web CORS_ORIGIN).
+      port: 5174,
+      strictPort: true,
+      // `/api/*` goes to Backend-web through the dev server — same origin, so the customer session
+      // cookie works without any CORS setup.
+      proxy: {
+        '/api': {
+          target: proxyTarget,
+          changeOrigin: true,
+          configure: (proxy) => {
+            proxy.on('error', (_error, _req, res) => {
+              // `res` is a socket for websocket upgrades; only answer real HTTP responses.
+              if (!('writeHead' in res) || res.headersSent) return
+              res.writeHead(502, { 'Content-Type': 'application/json', [PROXY_UNREACHABLE_HEADER]: '1' })
+              res.end(JSON.stringify({ message: `Backend-web is not reachable at ${proxyTarget}` }))
+            })
+          },
+        },
+      },
     },
   }
 })

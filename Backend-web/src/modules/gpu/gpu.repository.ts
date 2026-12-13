@@ -5,4 +5,5 @@ export const gpuRepository = createCategoryRepository({
   partCategory: 'gpu',
   subtypeAccessor: 'gpu',
   subtypeFields: ['series', 'model', 'chipsetModel', 'memorySize'],
+  subtypeDefaults: { chipsetModel: '' },
 })

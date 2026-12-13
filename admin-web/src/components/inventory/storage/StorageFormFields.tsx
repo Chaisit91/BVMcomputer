@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
+import { SpecSheetFields } from '../SpecSheetFields'
 import type { StorageFormValues } from '../../../schemas/storage.schema'
 import type { ExtraSpec } from '../../../types/storage'
 
@@ -12,10 +13,6 @@ const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
 const brandOptions = ['SAMSUNG', 'WD', 'KINGSTON', 'SEAGATE', 'CRUCIAL', 'SANDISK', 'TOSHIBA']
-const typeOptions = ['SSD M.2 NVMe', 'SSD SATA 2.5 inch', 'HDD Internal 3.5 inch', 'HDD Internal 2.5 inch']
-const interfaceOptions = ['PCIe Gen 4.0 x4', 'PCIe Gen 3.0 x4', 'SATA III', 'PCIe Gen 5.0 x4']
-const formFactorOptions = ['M.2 2280', '2.5 inch', '3.5 inch']
-const warrantyOptions = ['2 Years', '3 Years', '5 Years', 'Limited Lifetime']
 const statusOptions: { value: StorageFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -63,13 +60,13 @@ export function StorageFormFields({
   const [extraSpecName, setExtraSpecName] = useState('')
   const [extraSpecDetail, setExtraSpecDetail] = useState('')
   const promoEnabled = watch('promoEnabled')
-  const specType = watch('specs.type')
-
-  const typeBadge = specType?.startsWith('SSD')
-    ? 'Solid State Drive'
-    : specType?.startsWith('HDD')
+  // Same rule as the storefront's storage type (Backend-web product-catalog.repository.ts).
+  const typeText = `${watch('specs.interface') ?? ''} ${watch('specs.formFactor') ?? ''}`.toLowerCase()
+  const typeBadge = !typeText.trim()
+    ? 'Solid State Drive / Hard Disk'
+    : typeText.includes('3.5') && !/m\.2|nvme|pcie/.test(typeText)
       ? 'Hard Disk Drive'
-      : 'Solid State Drive / Hard Disk'
+      : 'Solid State Drive'
 
   const addVideoLink = () => {
     const value = videoInput.trim()
@@ -173,92 +170,13 @@ export function StorageFormFields({
           </div>
           <p className="mb-4 text-xs text-gray-400">กรุณากรอกข้อมูลด้านล่างให้ครบถ้วนเพื่อกำหนดคุณสมบัติเบื้องต้นและสเปคจำเพาะให้ครบถ้วน</p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">แบรนด์ (Brand)</label>
-              <select disabled={readOnly} className={inputClass} {...register('brand')}>
-                <option value="">เลือกแบรนด์ เช่น SAMSUNG, WD, SEAGATE</option>
-                {brandOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.brand && <p className="mt-1 text-xs text-red-500">{errors.brand.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ประเภทการทำงาน (Type)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.type')}>
-                <option value="">เลือกประเภทอุปกรณ์</option>
-                {typeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.type && <p className="mt-1 text-xs text-red-500">{errors.specs.type.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความจุ (Capacity)</label>
-              <input
-                type="text"
-                disabled={readOnly}
-                placeholder="เช่น 500 GB, 1 TB, 2 TB, 4 TB"
-                className={inputClass}
-                {...register('specs.capacity')}
-              />
-              {errors.specs?.capacity && <p className="mt-1 text-xs text-red-500">{errors.specs.capacity.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">อินเทอร์เฟส (Interface)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.interface')}>
-                <option value="">เลือกอินเตอร์เฟส</option>
-                {interfaceOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.interface && <p className="mt-1 text-xs text-red-500">{errors.specs.interface.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ฟอร์มแฟกเตอร์ (Form Factor)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.formFactor')}>
-                <option value="">เลือกฟอร์มแฟกเตอร์</option>
-                {formFactorOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              {errors.specs?.formFactor && <p className="mt-1 text-xs text-red-500">{errors.specs.formFactor.message}</p>}
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความเร็วการอ่านสูงสุด (Sequential Read)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 7,400 MB/s" className={inputClass} {...register('specs.sequentialRead')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ความเร็วการเขียนสูงสุด (Sequential Write)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 6,900 MB/s" className={inputClass} {...register('specs.sequentialWrite')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">หน่วยความจำแคช (Cache Memory)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 2GB LPDDR4 หรือ N/A" className={inputClass} {...register('specs.cacheMemory')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">อายุการใช้งานเฉลี่ย (MTBF)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น 1.5 Million Hours" className={inputClass} {...register('specs.mtbf')} />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ระยะเวลารับประกัน (Warranty)</label>
-              <select disabled={readOnly} className={inputClass} {...register('specs.warranty')}>
-                <option value="">เลือกระยะเวลา</option>
-                {warrantyOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <SpecSheetFields
+              category="storage"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions }}
+            />
           </div>
 
           {extraSpecs.length > 0 && (
