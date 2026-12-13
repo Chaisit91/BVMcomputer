@@ -43,6 +43,7 @@ test.describe('Staged file upload on the "add new product" page', () => {
         .selectOption('AMD')
       await page.locator('input[name="series"]').fill('Test Series')
       await page.locator('input[name="processorNumber"]').fill('Test-9000')
+      await page.locator('input[name="socket"]').fill('AM5')
       await page.locator('input[name="cores"]').fill('6')
       await page.locator('input[name="threads"]').fill('12')
       await page.locator('input[name="baseFrequencyGhz"]').fill('3.5')
@@ -53,6 +54,10 @@ test.describe('Staged file upload on the "add new product" page', () => {
       await page.locator('input[name="sellingPrice"]').fill('5000')
       await page.locator('input[name="costPrice"]').fill('4000')
       await page.locator('input[name="stock"]').fill('10')
+      await page
+        .locator('label', { hasText: 'Warranty' })
+        .locator('xpath=following-sibling::div//input')
+        .fill('3')
 
       await page.getByRole('button', { name: 'บันทึกสินค้า' }).click()
       await expect(page).toHaveURL(/\/inventory\/cpu$/)

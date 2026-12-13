@@ -18,6 +18,7 @@ test.describe('CPU — brand dropdown and warranty in years', () => {
       await brandSelect.selectOption('AMD')
       await page.locator('input[name="series"]').fill('Test Series')
       await page.locator('input[name="processorNumber"]').fill('Test-9000')
+      await page.locator('input[name="socket"]').fill('AM5')
       await page.locator('input[name="cores"]').fill('6')
       await page.locator('input[name="threads"]').fill('12')
       await page.locator('input[name="baseFrequencyGhz"]').fill('3.5')
