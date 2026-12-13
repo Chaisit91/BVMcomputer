@@ -84,22 +84,6 @@ export function CustomBuildCreatePage() {
                 ))}
               </select>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/custom-build')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              ยกเลิก
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="btn-primary"
-            >
-              <FiSave size={16} />
-              {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
-            </button>
           </div>
         </div>
 
@@ -157,6 +141,25 @@ export function CustomBuildCreatePage() {
               <p className="text-xl font-bold text-rose-500">฿{total.toLocaleString()}</p>
             </div>
           </section>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/inventory/custom-build')}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            <FiX size={16} />
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn-primary"
+          >
+            <FiSave size={16} />
+            {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
+          </button>
         </div>
       </form>
     </main>

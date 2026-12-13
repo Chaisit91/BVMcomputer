@@ -50,8 +50,30 @@ export function SpecSheetFields({
   }
 
   const columnInput = (name: string, input: NonNullable<SpecFieldDef['input']>, placeholder?: string) => {
-    const options = suggestions[name]
-    const listId = options ? `${category}-${name}-options` : undefined
+    // A closed set (e.g. CPU brand) — a real <select>, no default selection,
+    // so the admin must actually pick one instead of silently keeping
+    // whichever option happened to render first.
+    if (input.options) {
+      return (
+        <div key={name} className="min-w-0 flex-1">
+          <select disabled={readOnly} className={inputClass} defaultValue="" {...register(name)}>
+            {/* Not `disabled` — some browsers skip a disabled option and fall
+                back to selecting the next one, defeating the whole point of
+                starting blank. Zod's enum already rejects "" on submit. */}
+            <option value="">-- เลือก --</option>
+            {input.options.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          {errors?.[name]?.message && <p className="mt-1 text-xs text-red-500">{String(errors[name]?.message)}</p>}
+        </div>
+      )
+    }
+
+    const suggestionList = suggestions[name]
+    const listId = suggestionList ? `${category}-${name}-options` : undefined
     return (
       <div key={name} className="min-w-0 flex-1">
         <div className="relative">
@@ -61,6 +83,10 @@ export function SpecSheetFields({
             list={listId}
             placeholder={placeholder}
             disabled={readOnly}
+            // A numeric field defaults to 0 — select it on focus so the first
+            // keystroke replaces it instead of prepending (typing "16" after
+            // a lone "0" would otherwise leave "016").
+            onFocus={input.number ? (e) => e.target.select() : undefined}
             className={`${inputClass} ${input.unit ? 'pr-14' : ''}`}
             {...register(name, input.number ? { valueAsNumber: true } : undefined)}
           />
@@ -70,9 +96,9 @@ export function SpecSheetFields({
             </span>
           )}
         </div>
-        {options && (
+        {suggestionList && (
           <datalist id={listId}>
-            {options.map((option) => (
+            {suggestionList.map((option) => (
               <option key={option} value={option} />
             ))}
           </datalist>

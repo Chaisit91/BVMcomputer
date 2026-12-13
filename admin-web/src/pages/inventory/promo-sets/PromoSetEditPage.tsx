@@ -176,31 +176,9 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold text-gray-900">{readOnly ? 'ดูเซ็ตโปรโมชั่น' : 'แก้ไขเซ็ตโปรโมชั่น'}</h1>
-            <Badge variant={statusBadgeVariant[detail.status]}>{statusDisplayLabels[detail.status]}</Badge>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/promo-sets')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              {readOnly ? 'ปิด' : 'ยกเลิก'}
-            </button>
-            {!readOnly && (
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary"
-              >
-                <FiSave size={16} />
-                {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
-              </button>
-            )}
-          </div>
+        <div className="flex items-center gap-3">
+          <h1 className="text-xl font-bold text-gray-900">{readOnly ? 'ดูเซ็ตโปรโมชั่น' : 'แก้ไขเซ็ตโปรโมชั่น'}</h1>
+          <Badge variant={statusBadgeVariant[detail.status]}>{statusDisplayLabels[detail.status]}</Badge>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
@@ -461,26 +439,39 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
                   <span className="font-medium text-gray-800">{formatDateTime(detail.updatedAt)}</span>
                 </div>
               </div>
-              {!readOnly && (
-                <>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="mt-4 w-full rounded-xl bg-rose-500 py-2.5 text-sm font-semibold text-white hover:bg-rose-600 disabled:opacity-60"
-                  >
-                    เผยแพร่การเปลี่ยนแปลง
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleDelete}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-50"
-                  >
-                    <FiTrash2 size={14} /> ลบเซ็ต
-                  </button>
-                </>
-              )}
             </section>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-6">
+          <button
+            type="button"
+            onClick={() => navigate('/inventory/promo-sets')}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            <FiX size={16} />
+            {readOnly ? 'ปิด' : 'ยกเลิก'}
+          </button>
+          {!readOnly && (
+            <>
+              <button
+                type="button"
+                onClick={handleDelete}
+                className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-50"
+              >
+                <FiTrash2 size={16} />
+                ลบเซ็ต
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary"
+              >
+                <FiSave size={16} />
+                {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
+              </button>
+            </>
+          )}
         </div>
       </form>
     </main>

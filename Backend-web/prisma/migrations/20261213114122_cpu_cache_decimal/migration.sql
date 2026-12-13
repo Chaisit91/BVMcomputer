@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Cpu" ALTER COLUMN "l2CacheMb" SET DATA TYPE DECIMAL(6,2),
+                   ALTER COLUMN "l3CacheMb" SET DATA TYPE DECIMAL(6,2);

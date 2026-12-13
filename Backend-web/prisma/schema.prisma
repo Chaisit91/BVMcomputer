@@ -304,8 +304,8 @@ model Cpu {
   threads              Int
   baseFrequencyGhz     Decimal @db.Decimal(4, 2)
   maxTurboFrequencyGhz Decimal @db.Decimal(4, 2)
-  l2CacheMb            Int
-  l3CacheMb            Int
+  l2CacheMb            Decimal @db.Decimal(6, 2)
+  l3CacheMb            Decimal @db.Decimal(6, 2)
   graphics             String
   tdpWatts             Int
   maxTdpWatts          Int

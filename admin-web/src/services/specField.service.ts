@@ -11,7 +11,7 @@ export interface SpecFieldDef {
   label: string
   /** Several values, one per line (e.g. the CPU sockets a cooler fits). */
   multiline?: boolean
-  input?: { fields: string[]; number?: boolean; step?: string; unit?: string }
+  input?: { fields: string[]; number?: boolean; step?: string; unit?: string; options?: string[] }
 }
 
 const cache = new Map<PartCategory, Promise<SpecFieldDef[]>>()

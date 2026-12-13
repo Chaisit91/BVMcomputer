@@ -38,7 +38,6 @@ const CPU_FIELDS = [
   'graphics',
   'tdpWatts',
   'maxTdpWatts',
-  'warrantyMonths',
 ]
 
 // NOT NULL Cpu columns that are not on the CPU spec sheet, so the admin form no
@@ -52,15 +51,21 @@ function split(body: Record<string, unknown>) {
     if (CPU_FIELDS.includes(key)) cpu[key] = value
     else if (PRODUCT_FIELDS.includes(key)) product[key] = value
   }
+  // The admin form collects whole years (matches how warranty is actually sold
+  // and how the storefront already displays it — formatWarrantyMonths); the
+  // column stays warrantyMonths since that's what's already stored.
+  if (typeof body.warrantyYears === 'number') cpu.warrantyMonths = body.warrantyYears * 12
   return { product, cpu }
 }
 
 function shape(row: any) {
   if (!row) return row
   const { cpu, videoLinks, specValues, ...own } = row
+  const { warrantyMonths, ...cpuRest } = cpu
   return {
     ...own,
-    ...cpu,
+    ...cpuRest,
+    warrantyYears: warrantyMonths / 12,
     status: deriveDisplayStatus(own.status, own.stock),
     benchmarks: cpu.benchmarks.map(({ id, name, score, unit }: any) => ({ id, name, score, unit })),
     videoLinks: videoLinks.map((v: any) => v.url),

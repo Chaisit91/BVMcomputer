@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiBold, FiItalic, FiList, FiPlus, FiTrash2, FiUnderline } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
@@ -6,13 +6,14 @@ import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import { SpecSheetFields } from '../SpecSheetFields'
+import { facetValues } from '../../../lib/catalogFilters'
+import { getStorages } from '../../../services/storage.service'
 import type { StorageFormValues } from '../../../schemas/storage.schema'
 import type { ExtraSpec } from '../../../types/storage'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
-const brandOptions = ['SAMSUNG', 'WD', 'KINGSTON', 'SEAGATE', 'CRUCIAL', 'SANDISK', 'TOSHIBA']
 const statusOptions: { value: StorageFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -55,6 +56,17 @@ export function StorageFormFields({
   onExtraSpecsChange,
   showSku = true,
 }: StorageFormFieldsProps) {
+  // Grows on its own from real storage products already in the catalog,
+  // instead of a hand-maintained list that goes stale.
+  const [brandOptions, setBrandOptions] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    getStorages().then((storages) => alive && setBrandOptions(facetValues(storages, (storage) => storage.brand)))
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const [videoInput, setVideoInput] = useState('')
   const [showExtraSpecForm, setShowExtraSpecForm] = useState(false)
   const [extraSpecName, setExtraSpecName] = useState('')
@@ -124,7 +136,7 @@ export function StorageFormFields({
             )}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาขาย (Selling Price)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
               {errors.sellingPrice && <p className="mt-1 text-xs text-red-500">{errors.sellingPrice.message}</p>}
             </div>
 
@@ -135,6 +147,7 @@ export function StorageFormFields({
             <input
               type="number"
               disabled={readOnly || !promoEnabled}
+              onFocus={(e) => e.target.select()}
               placeholder={promoEnabled ? '' : 'ยังไม่เปิดใช้ราคาพิเศษ'}
               className={inputClass}
               {...register('promoPrice', { valueAsNumber: true })}
@@ -143,7 +156,7 @@ export function StorageFormFields({
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือในคลัง (Stock)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('stock', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('stock', { valueAsNumber: true })} />
             </div>
 
             <div>

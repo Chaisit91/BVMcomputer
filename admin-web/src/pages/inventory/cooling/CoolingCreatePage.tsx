@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { CoolingFormFields } from '../../../components/inventory/cooling/CoolingFormFields'
 import { coolingFormSchema, type CoolingFormValues } from '../../../schemas/cooling.schema'
@@ -30,10 +29,10 @@ export function CoolingCreatePage() {
       displayCode: '',
       name: '',
       brand: '',
-      sellingPrice: 0,
+      sellingPrice: undefined,
       promoEnabled: false,
       promoPrice: 0,
-      stock: 0,
+      stock: undefined,
       status: 'active',
       specs: {},
       description: '',
@@ -50,29 +49,9 @@ export function CoolingCreatePage() {
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={onSubmit} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">เพิ่มชุดระบายความร้อนใหม่ (Add New Cooling System)</h1>
-            <p className="text-sm text-gray-400">ระบบบันทึกข้อมูลคลังสินค้าอัตโนมัติ สำหรับ BVMcomputer</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/cooling')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              ยกเลิก
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="btn-primary"
-            >
-              <FiSave size={16} />
-              {isSubmitting ? 'กำลังบันทึก...' : 'เพิ่มระบบระบายความร้อน'}
-            </button>
-          </div>
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">เพิ่มชุดระบายความร้อนใหม่ (Add New Cooling System)</h1>
+          <p className="text-sm text-gray-400">ระบบบันทึกข้อมูลคลังสินค้าอัตโนมัติ สำหรับ BVMcomputer</p>
         </div>
 
         <CoolingFormFields
