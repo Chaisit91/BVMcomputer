@@ -124,7 +124,7 @@ export function StorageFormFields({
             )}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาขาย (Selling Price)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
               {errors.sellingPrice && <p className="mt-1 text-xs text-red-500">{errors.sellingPrice.message}</p>}
             </div>
 
@@ -135,6 +135,7 @@ export function StorageFormFields({
             <input
               type="number"
               disabled={readOnly || !promoEnabled}
+              onFocus={(e) => e.target.select()}
               placeholder={promoEnabled ? '' : 'ยังไม่เปิดใช้ราคาพิเศษ'}
               className={inputClass}
               {...register('promoPrice', { valueAsNumber: true })}
@@ -143,7 +144,7 @@ export function StorageFormFields({
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือในคลัง (Stock)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('stock', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('stock', { valueAsNumber: true })} />
             </div>
 
             <div>

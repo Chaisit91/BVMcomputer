@@ -19,6 +19,13 @@ export interface ColumnInput {
   number?: boolean
   step?: string
   unit?: string
+  /**
+   * A closed set of valid values (admin-web renders a real <select>, no blank
+   * default, no free text) — for a field with a fixed real-world range, like
+   * CPU brand/socket. Omit for everything else, which stays free text with
+   * these as autocomplete suggestions only.
+   */
+  options?: string[]
 }
 export interface SpecCatalogEntry {
   key: string
@@ -35,19 +42,25 @@ const warranty: SpecCatalogEntry = { key: 'warranty', label: 'Warranty' }
 
 export const SPEC_CATALOG: Record<PartCategory, SpecCatalogEntry[]> = {
   cpu: [
-    brand(),
+    // Unlike every other category's brand() (free text — too many GPU/case/etc.
+    // manufacturers to enumerate), a CPU is always exactly one of these two —
+    // a real closed dropdown, no default, matches cpu.schema.ts's z.enum.
+    col('brand', 'Brand', 'Product.brand', ['brand'], { options: ['AMD', 'Intel'] }),
     col('series', 'Series', 'Cpu.series', ['series']),
     col('processorNumber', 'Processor Number', 'Cpu.processorNumber', ['processorNumber']),
     col('socket', 'Socket Type', 'Cpu.socket', ['socket']),
     col('coresThreads', 'Cores/Threads', 'Cpu.cores, Cpu.threads', ['cores', 'threads'], { number: true }),
     col('baseFrequency', 'Base Frequency', 'Cpu.baseFrequencyGhz', ['baseFrequencyGhz'], { number: true, step: '0.01', unit: 'GHz' }),
     col('maxTurboFrequency', 'Max Turbo Frequency', 'Cpu.maxTurboFrequencyGhz', ['maxTurboFrequencyGhz'], { number: true, step: '0.01', unit: 'GHz' }),
-    col('l2Cache', 'L2 Cache', 'Cpu.l2CacheMb', ['l2CacheMb'], { number: true, unit: 'MB' }),
-    col('l3Cache', 'L3 Cache', 'Cpu.l3CacheMb', ['l3CacheMb'], { number: true, unit: 'MB' }),
+    col('l2Cache', 'L2 Cache', 'Cpu.l2CacheMb', ['l2CacheMb'], { number: true, step: '0.01', unit: 'MB' }),
+    col('l3Cache', 'L3 Cache', 'Cpu.l3CacheMb', ['l3CacheMb'], { number: true, step: '0.01', unit: 'MB' }),
     col('graphicsModels', 'Graphics Models', 'Cpu.graphics', ['graphics']),
     { key: 'cpuCooler', label: 'CPU Cooler' },
     col('defaultTdp', 'Default TDP', 'Cpu.tdpWatts', ['tdpWatts'], { number: true, unit: 'W' }),
-    col('warranty', 'Warranty', 'Cpu.warrantyMonths', ['warrantyMonths'], { number: true, unit: 'เดือน' }),
+    // The form collects years (cpu.repository.ts converts to/from the stored
+    // warrantyMonths column) — matches how warranty is actually sold and how
+    // the storefront already displays it (formatWarrantyMonths).
+    col('warranty', 'Warranty', 'Cpu.warrantyMonths', ['warrantyYears'], { number: true, step: '0.5', unit: 'ปี' }),
   ],
   gpu: [
     brand('Brands'),

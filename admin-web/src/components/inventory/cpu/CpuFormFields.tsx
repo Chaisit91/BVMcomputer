@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiEdit2, FiPlus, FiTrash2 } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
@@ -6,14 +6,13 @@ import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import { SpecSheetFields } from '../SpecSheetFields'
+import { cpuFacetOptions, UNKNOWN_CPU_VALUE } from '../../../lib/cpuFilters'
+import { getCpus } from '../../../services/cpu.service'
 import type { CpuFormValues } from '../../../schemas/cpu.schema'
 import type { CpuBenchmark } from '../../../types/cpu'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
-
-const brandOptions = ['AMD', 'Intel'] as const
-const socketOptions = ['AM4', 'AM5', 'sTR5', 'LGA1700', 'LGA1851']
 const statusOptions: { value: CpuFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่าย' },
   { value: 'inactive', label: 'ปิดการขาย' },
@@ -62,6 +61,20 @@ export function CpuFormFields({
   const sellingPrice = watch('sellingPrice') || 0
   const promoPrice = watch('promoPrice') || 0
 
+  // Socket suggestions come from sockets real CPU products already use (same
+  // normalization as the list page's filter panel) — grows on its own as new
+  // sockets get added, instead of a hand-maintained list that goes stale.
+  const [socketOptions, setSocketOptions] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    getCpus().then(
+      (cpus) => alive && setSocketOptions(cpuFacetOptions(cpus, 'socket').filter((value) => value !== UNKNOWN_CPU_VALUE)),
+    )
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const addBenchmark = () => {
     onBenchmarksChange([...benchmarks, { id: crypto.randomUUID(), name: '', score: 0, unit: '' }])
   }
@@ -100,6 +113,7 @@ export function CpuFormFields({
                 <input
                   type="number"
                   disabled={readOnly}
+                  onFocus={(e) => e.target.select()}
                   className={inputClass}
                   {...register('sellingPrice', { valueAsNumber: true })}
                 />
@@ -107,7 +121,7 @@ export function CpuFormFields({
               </div>
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาทุน (Cost Price)</label>
-                <input type="number" disabled={readOnly} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />
+                <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-gray-50 pt-4">
@@ -123,6 +137,7 @@ export function CpuFormFields({
                 <input
                   type="number"
                   disabled={readOnly}
+                  onFocus={(e) => e.target.select()}
                   className={inputClass}
                   {...register('promoPrice', { valueAsNumber: true })}
                 />
@@ -150,6 +165,7 @@ export function CpuFormFields({
                 <input
                   type="number"
                   disabled={readOnly}
+                  onFocus={(e) => e.target.select()}
                   className="w-16 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-center text-sm text-gray-900 outline-none focus:border-rose-400 disabled:cursor-default disabled:text-gray-500"
                   {...register('stock', { valueAsNumber: true })}
                 />
@@ -198,7 +214,7 @@ export function CpuFormFields({
               register={register}
               errors={errors}
               readOnly={readOnly}
-              suggestions={{ brand: brandOptions, socket: socketOptions }}
+              suggestions={{ socket: socketOptions }}
             />
           </div>
         </section>

@@ -28,7 +28,7 @@ export interface Cpu {
   graphics: string
   tdpWatts: number
   maxTdpWatts: number
-  warrantyMonths: number
+  warrantyYears: number
   sellingPrice: number
   costPrice: number | null
   promoPrice: number | null

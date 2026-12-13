@@ -8,7 +8,7 @@ export type PartCategory = 'cpu' | 'gpu' | 'motherboard' | 'ram' | 'storage' | '
 export interface SpecFieldDef {
   key: string
   label: string
-  input?: { fields: string[]; number?: boolean; step?: string; unit?: string }
+  input?: { fields: string[]; number?: boolean; step?: string; unit?: string; options?: string[] }
 }
 
 const cache = new Map<PartCategory, Promise<SpecFieldDef[]>>()

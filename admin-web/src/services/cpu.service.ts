@@ -4,8 +4,9 @@ import type { CpuFormValues } from '../schemas/cpu.schema'
 import type { Cpu, CpuBenchmark } from '../types/cpu'
 
 // Prisma Decimal columns (sellingPrice, costPrice, promoPrice,
-// baseFrequencyGhz, maxTurboFrequencyGhz, CpuBenchmark.score) serialize to
-// JSON as strings, not numbers — normalize them back on every read.
+// baseFrequencyGhz, maxTurboFrequencyGhz, l2CacheMb, l3CacheMb,
+// CpuBenchmark.score) serialize to JSON as strings, not numbers — normalize
+// them back on every read.
 function toNum(value: unknown): number {
   return value == null ? 0 : Number(value)
 }
@@ -18,6 +19,8 @@ function mapCpu(raw: any): Cpu {
     promoPrice: raw.promoPrice == null ? null : toNum(raw.promoPrice),
     baseFrequencyGhz: toNum(raw.baseFrequencyGhz),
     maxTurboFrequencyGhz: toNum(raw.maxTurboFrequencyGhz),
+    l2CacheMb: toNum(raw.l2CacheMb),
+    l3CacheMb: toNum(raw.l3CacheMb),
     benchmarks: (raw.benchmarks ?? []).map((b: any) => ({ ...b, score: toNum(b.score) })),
   }
 }

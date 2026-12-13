@@ -90,11 +90,11 @@ export function GpuFormFields({
             )}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคา (Price ฿)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือ (Stock)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('stock', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('stock', { valueAsNumber: true })} />
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">สถานะ (Status)</label>

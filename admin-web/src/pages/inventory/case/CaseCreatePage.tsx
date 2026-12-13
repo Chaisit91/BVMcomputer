@@ -50,29 +50,9 @@ export function CaseCreatePage() {
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={onSubmit} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">เพิ่มเคสใหม่ (Add New Computer Case)</h1>
-            <p className="text-sm text-gray-400">กรอกข้อมูลเคสคอมพิวเตอร์เพื่อลงทะเบียนสินค้าเข้าสู่ระบบคลัง BVMcomputer</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/case')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              ยกเลิก
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="btn-primary"
-            >
-              <FiSave size={16} />
-              {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกเคสใหม่'}
-            </button>
-          </div>
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">เพิ่มเคสใหม่ (Add New Computer Case)</h1>
+          <p className="text-sm text-gray-400">กรอกข้อมูลเคสคอมพิวเตอร์เพื่อลงทะเบียนสินค้าเข้าสู่ระบบคลัง BVMcomputer</p>
         </div>
 
         <CaseFormFields

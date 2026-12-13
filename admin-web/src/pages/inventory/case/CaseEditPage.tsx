@@ -114,21 +114,40 @@ export function CaseEditPage({ readOnly = false }: { readOnly?: boolean }) {
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={onSubmit} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
-            <p className="text-sm text-gray-400">
-              รหัสระบบ: {detail.sku} • {detail.name}
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
+          <p className="text-sm text-gray-400">
+            รหัสระบบ: {detail.sku} • {detail.name}
+          </p>
+        </div>
+
+        <CaseFormFields
+          readOnly={readOnly}
+          productId={caseId}
+          register={register}
+          errors={errors}
+          watch={watch}
+          setValue={setValue}
+          videoLinks={videoLinks}
+          onVideoLinksChange={setVideoLinks}
+          extraSpecs={extraSpecs}
+          onExtraSpecsChange={setExtraSpecs}
+        />
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6">
+          {!readOnly && (
+            <p className="text-xs text-gray-400">
+              แก้ไขล่าสุดโดย {currentUser?.name ?? 'แอดมิน'} • อัปเดตเมื่อ {formatDateTime(detail.updatedAt)}
             </p>
-          </div>
-          <div className="flex items-center gap-3">
+          )}
+          <div className="ml-auto flex items-center gap-3">
             <button
               type="button"
               onClick={() => navigate('/inventory/case')}
               className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
             >
               <FiX size={16} />
-              {readOnly ? 'ปิด' : 'ยกเลิก'}
+              {readOnly ? 'ปิด' : 'ยกเลิกการเปลี่ยนแปลง'}
             </button>
             {!readOnly && (
               <>
@@ -146,49 +165,12 @@ export function CaseEditPage({ readOnly = false }: { readOnly?: boolean }) {
                   className="btn-primary"
                 >
                   <FiSave size={16} />
-                  {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกข้อมูล'}
+                  {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกการเปลี่ยนแปลงทั้งหมด'}
                 </button>
               </>
             )}
           </div>
         </div>
-
-        <CaseFormFields
-          readOnly={readOnly}
-          productId={caseId}
-          register={register}
-          errors={errors}
-          watch={watch}
-          setValue={setValue}
-          videoLinks={videoLinks}
-          onVideoLinksChange={setVideoLinks}
-          extraSpecs={extraSpecs}
-          onExtraSpecsChange={setExtraSpecs}
-        />
-
-        {!readOnly && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6">
-            <p className="text-xs text-gray-400">
-              แก้ไขล่าสุดโดย {currentUser?.name ?? 'แอดมิน'} • อัปเดตเมื่อ {formatDateTime(detail.updatedAt)}
-            </p>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/inventory/case')}
-                className="btn-secondary"
-              >
-                ยกเลิกการเปลี่ยนแปลง
-              </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary"
-              >
-                บันทึกการเปลี่ยนแปลงทั้งหมด
-              </button>
-            </div>
-          </div>
-        )}
       </form>
     </main>
   )

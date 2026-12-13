@@ -70,7 +70,7 @@ export function CpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
           l3CacheMb: result.l3CacheMb,
           graphics: result.graphics,
           tdpWatts: result.tdpWatts,
-          warrantyMonths: result.warrantyMonths,
+          warrantyYears: result.warrantyYears,
           specs: result.specs ?? {},
           sellingPrice: result.sellingPrice,
           costPrice: result.costPrice ?? 0,
@@ -135,44 +135,12 @@ export function CpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
-              <Badge variant={statusBadge[detail.status].variant}>{statusBadge[detail.status].label}</Badge>
-            </div>
-            <p className="text-sm text-gray-400">{detail.sku}</p>
-          </div>
+        <div>
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/cpu')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              {readOnly ? 'ปิด' : 'ยกเลิก'}
-            </button>
-            {!readOnly && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleDelete}
-                  className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-50"
-                >
-                  <FiTrash2 size={16} />
-                  ลบ
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn-primary"
-                >
-                  <FiSave size={16} />
-                  {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกสินค้า'}
-                </button>
-              </>
-            )}
+            <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
+            <Badge variant={statusBadge[detail.status].variant}>{statusBadge[detail.status].label}</Badge>
           </div>
+          <p className="text-sm text-gray-400">{detail.sku}</p>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -211,6 +179,37 @@ export function CpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
           videoLinks={videoLinks}
           onVideoLinksChange={setVideoLinks}
         />
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/inventory/cpu')}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            <FiX size={16} />
+            {readOnly ? 'ปิด' : 'ยกเลิก'}
+          </button>
+          {!readOnly && (
+            <>
+              <button
+                type="button"
+                onClick={handleDelete}
+                className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-gray-50"
+              >
+                <FiTrash2 size={16} />
+                ลบ
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary"
+              >
+                <FiSave size={16} />
+                {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกสินค้า'}
+              </button>
+            </>
+          )}
+        </div>
       </form>
     </main>
   )

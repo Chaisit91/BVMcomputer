@@ -64,12 +64,12 @@ export function MotherboardFormFields({
           <div className="space-y-4">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาขาย (Selling Price)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
               {errors.sellingPrice && <p className="mt-1 text-xs text-red-500">{errors.sellingPrice.message}</p>}
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาทุน (Cost Price)</label>
-              <input type="number" disabled={readOnly} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />
             </div>
             <div className="flex items-center justify-between">
               <label className="text-sm font-medium text-gray-700">
@@ -88,6 +88,7 @@ export function MotherboardFormFields({
                   </button>
                   <input
                     type="number"
+                    onFocus={(e) => e.target.select()}
                     className="w-16 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-center text-sm text-gray-900 outline-none focus:border-rose-400"
                     {...register('stock', { valueAsNumber: true })}
                   />

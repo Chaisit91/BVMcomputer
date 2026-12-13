@@ -53,7 +53,7 @@ const extraFilterDefs: ExtraFilterDef[] = [
   { key: 'graphics', title: 'โมเดลกราฟิกในตัว (Graphics Models)', getValue: (cpu) => cpu.graphics },
   { key: 'tdp', title: 'อัตราการปล่อยความร้อน (Default TDP)', getValue: (cpu) => `${cpu.tdpWatts}W` },
   { key: 'maxTdp', title: 'TDP สูงสุด (Max TDP)', getValue: (cpu) => `${cpu.maxTdpWatts}W` },
-  { key: 'warranty', title: 'การรับประกัน (Warranty)', getValue: (cpu) => `${cpu.warrantyMonths} เดือน` },
+  { key: 'warranty', title: 'การรับประกัน (Warranty)', getValue: (cpu) => `${cpu.warrantyYears} ปี` },
 ]
 
 function useToggleSet(initial: string[] = []) {
