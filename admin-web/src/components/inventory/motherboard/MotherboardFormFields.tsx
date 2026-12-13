@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { FiPlus } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
@@ -5,12 +6,12 @@ import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import { SpecSheetFields } from '../SpecSheetFields'
+import { facetValues } from '../../../lib/catalogFilters'
+import { getMotherboards } from '../../../services/motherboard.service'
 import type { MotherboardFormValues } from '../../../schemas/motherboard.schema'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
-
-const brandOptions = ['ASROCK', 'ASUS', 'COLORFUL', 'GIGABYTE', 'MSI', 'COLORFIRE']
 
 interface MotherboardFormFieldsProps {
   mode: 'create' | 'edit'
@@ -39,6 +40,17 @@ export function MotherboardFormFields({
   watch,
   setValue,
 }: MotherboardFormFieldsProps) {
+  // Grows on its own from real motherboard products already in the catalog,
+  // instead of a hand-maintained list that goes stale.
+  const [brandOptions, setBrandOptions] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    getMotherboards().then((boards) => alive && setBrandOptions(facetValues(boards, (board) => board.brand)))
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const stock = watch('stock') || 0
   const publishImmediately = watch('publishImmediately')
 

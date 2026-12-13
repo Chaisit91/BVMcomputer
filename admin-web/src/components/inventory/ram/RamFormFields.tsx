@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiPlus, FiTrash2 } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
@@ -6,16 +6,14 @@ import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import { SpecSheetFields } from '../SpecSheetFields'
+import { facetValues } from '../../../lib/catalogFilters'
+import { getRams } from '../../../services/ram.service'
 import type { RamFormValues } from '../../../schemas/ram.schema'
 import type { ExtraSpec } from '../../../types/ram'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
-const brandOptions = ['ADATA', 'APACER', 'CORSAIR', 'HIKSEMI', 'KINGSTON', 'LEXAR', 'KINGBANK', 'COLORFIRE']
-const seriesOptions = [
-  'VENGEANCE RGB', 'VENGEANCE LPX', 'TRIDENT Z', 'FURY BEAST', 'PANTHER RGB', 'THOR', 'SHARP', 'XPG LANCER BLADE', 'MEOW',
-]
 const statusOptions: { value: RamFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -58,6 +56,22 @@ export function RamFormFields({
   onExtraSpecsChange,
   showSku = true,
 }: RamFormFieldsProps) {
+  // Grows on its own from real RAM products already in the catalog, instead
+  // of a hand-maintained list that goes stale.
+  const [brandOptions, setBrandOptions] = useState<string[]>([])
+  const [seriesOptions, setSeriesOptions] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    getRams().then((rams) => {
+      if (!alive) return
+      setBrandOptions(facetValues(rams, (ram) => ram.brand))
+      setSeriesOptions(facetValues(rams, (ram) => ram.series))
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const [videoInput, setVideoInput] = useState('')
   const [showExtraSpecForm, setShowExtraSpecForm] = useState(false)
   const [extraSpecName, setExtraSpecName] = useState('')

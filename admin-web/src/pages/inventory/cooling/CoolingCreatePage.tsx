@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { CoolingFormFields } from '../../../components/inventory/cooling/CoolingFormFields'
 import { coolingFormSchema, type CoolingFormValues } from '../../../schemas/cooling.schema'
@@ -30,10 +29,10 @@ export function CoolingCreatePage() {
       displayCode: '',
       name: '',
       brand: '',
-      sellingPrice: 0,
+      sellingPrice: undefined,
       promoEnabled: false,
       promoPrice: 0,
-      stock: 0,
+      stock: undefined,
       status: 'active',
       specs: {},
       description: '',

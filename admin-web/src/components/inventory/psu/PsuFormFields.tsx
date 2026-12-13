@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiBold, FiItalic, FiList, FiPlus, FiTrash2, FiUnderline } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
@@ -6,13 +6,14 @@ import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import { SpecSheetFields } from '../SpecSheetFields'
+import { facetValues } from '../../../lib/catalogFilters'
+import { getPsus } from '../../../services/psu.service'
 import type { PsuFormValues } from '../../../schemas/psu.schema'
 import type { ExtraSpec } from '../../../types/psu'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
-const brandOptions = ['ASUS', 'CORSAIR', 'COOLER MASTER', 'FSP', 'GIGABYTE', 'MSI', 'THERMALTAKE', 'AEROCOOL']
 const statusOptions: { value: PsuFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่ายปกติ (Active)' },
   { value: 'inactive', label: 'ปิดการขาย (Inactive)' },
@@ -55,6 +56,17 @@ export function PsuFormFields({
   onExtraSpecsChange,
   showSku = true,
 }: PsuFormFieldsProps) {
+  // Grows on its own from real PSU products already in the catalog, instead
+  // of a hand-maintained list that goes stale.
+  const [brandOptions, setBrandOptions] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    getPsus().then((psus) => alive && setBrandOptions(facetValues(psus, (psu) => psu.brand)))
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const [videoInput, setVideoInput] = useState('')
   const [showExtraSpecForm, setShowExtraSpecForm] = useState(false)
   const [extraSpecName, setExtraSpecName] = useState('')

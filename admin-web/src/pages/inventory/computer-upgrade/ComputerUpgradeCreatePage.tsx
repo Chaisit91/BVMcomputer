@@ -61,24 +61,6 @@ export function ComputerUpgradeCreatePage() {
               สร้างรายการเปล่าให้ลูกค้าได้เลย เผื่อกรณีหน้าบ้านขัดข้องหรือแอดมินรับเรื่องเอง
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/computer-upgrade')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              ยกเลิก
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="btn-primary"
-            >
-              <FiSave size={16} />
-              {isSubmitting ? 'กำลังบันทึก...' : 'บันทึก'}
-            </button>
-          </div>
         </div>
 
         <section className="mt-6 card p-5">
@@ -151,6 +133,25 @@ export function ComputerUpgradeCreatePage() {
             ))}
           </div>
         </section>
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/inventory/computer-upgrade')}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            <FiX size={16} />
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn-primary"
+          >
+            <FiSave size={16} />
+            {isSubmitting ? 'กำลังบันทึก...' : 'บันทึก'}
+          </button>
+        </div>
       </form>
     </main>
   )

@@ -169,28 +169,8 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
           <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/computer-upgrade')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              {readOnly ? 'ปิด' : 'ยกเลิก'}
-            </button>
-            {!readOnly && (
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary"
-              >
-                <FiSave size={16} />
-                {isSubmitting ? 'กำลังบันทึก...' : 'บันทึก'}
-              </button>
-            )}
-          </div>
         </div>
 
         <section className="mt-6 card p-5">
@@ -403,18 +383,32 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
           </div>
         </section>
 
-        {!readOnly && (
-          <div className="mt-6 flex justify-end">
-            <button
-              type="button"
-              onClick={handleDelete}
-              className="btn-danger-outline"
-            >
-              <FiTrash2 size={16} />
-              ลบรายการนี้
-            </button>
-          </div>
-        )}
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/inventory/computer-upgrade')}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            <FiX size={16} />
+            {readOnly ? 'ปิด' : 'ยกเลิก'}
+          </button>
+          {!readOnly && (
+            <>
+              <button type="button" onClick={handleDelete} className="btn-danger-outline">
+                <FiTrash2 size={16} />
+                ลบรายการนี้
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-primary"
+              >
+                <FiSave size={16} />
+                {isSubmitting ? 'กำลังบันทึก...' : 'บันทึก'}
+              </button>
+            </>
+          )}
+        </div>
       </form>
     </main>
   )

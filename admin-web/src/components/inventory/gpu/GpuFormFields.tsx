@@ -1,25 +1,16 @@
+import { useEffect, useState } from 'react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { MerchandisingFields } from '../MerchandisingFields'
 import { ProductImageUpload } from '../ProductImageUpload'
 import { ProductModelAssetUpload } from '../ProductModelAssetUpload'
 import { SpecSheetFields } from '../SpecSheetFields'
+import { facetValues } from '../../../lib/catalogFilters'
+import { getGpus } from '../../../services/gpu.service'
 import type { GpuFormValues } from '../../../schemas/gpu.schema'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
 
-const brandOptions = ['ASUS', 'GIGABYTE', 'MSI', 'SAPPHIRE', 'POWERCOLOR', 'GALAX', 'ZOTAC', 'EVGA', 'PALIT', 'INNO3D']
-const seriesOptions = [
-  'NVIDIA GeForce RTX 40 Series',
-  'NVIDIA GeForce RTX 30 Series',
-  'AMD Radeon RX 7000 Series',
-  'AMD Radeon RX 6000 Series',
-]
-const modelOptions = [
-  'RTX 4090', 'RTX 4080', 'RTX 4070 Ti Super', 'RTX 4070 Ti', 'RTX 4070', 'RTX 4060 Ti', 'RTX 4060', 'RTX 3060',
-  'RX 7900 XTX', 'RX 7900 XT', 'RX 7800 XT', 'RX 7600',
-]
-const memorySizeOptions = ['24GB', '16GB', '12GB', '8GB']
 const statusOptions: { value: GpuFormValues['status']; label: string }[] = [
   { value: 'active', label: 'พร้อมจำหน่าย' },
   { value: 'inactive', label: 'ปิดการขาย' },
@@ -50,6 +41,26 @@ export function GpuFormFields({
   errors,
   showSku = true,
 }: GpuFormFieldsProps) {
+  // Suggestions grow on their own from real GPU products already in the
+  // catalog, instead of a hand-maintained list that goes stale.
+  const [brandOptions, setBrandOptions] = useState<string[]>([])
+  const [seriesOptions, setSeriesOptions] = useState<string[]>([])
+  const [modelOptions, setModelOptions] = useState<string[]>([])
+  const [memorySizeOptions, setMemorySizeOptions] = useState<string[]>([])
+  useEffect(() => {
+    let alive = true
+    getGpus().then((gpus) => {
+      if (!alive) return
+      setBrandOptions(facetValues(gpus, (gpu) => gpu.brand))
+      setSeriesOptions(facetValues(gpus, (gpu) => gpu.series))
+      setModelOptions(facetValues(gpus, (gpu) => gpu.model))
+      setMemorySizeOptions(facetValues(gpus, (gpu) => gpu.memorySize))
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
   return (
     <div className="space-y-6">
       <ProductImageUpload

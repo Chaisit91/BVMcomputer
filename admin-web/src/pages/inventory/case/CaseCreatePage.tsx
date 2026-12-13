@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { CaseFormFields } from '../../../components/inventory/case/CaseFormFields'
 import { caseFormSchema, type CaseFormValues } from '../../../schemas/case.schema'
@@ -30,10 +29,10 @@ export function CaseCreatePage() {
       displayCode: '',
       name: '',
       brand: '',
-      sellingPrice: 0,
+      sellingPrice: undefined,
       promoEnabled: false,
       promoPrice: 0,
-      stock: 0,
+      stock: undefined,
       status: 'active',
       specs: {},
       description: '',

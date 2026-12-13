@@ -103,26 +103,8 @@ export function PromoSetCreatePage() {
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
           <h1 className="text-xl font-bold text-gray-900">เพิ่มเซ็ตคอมพิวเตอร์ใหม่</h1>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/inventory/promo-sets')}
-              className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-            >
-              <FiX size={16} />
-              ยกเลิก
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="btn-primary"
-            >
-              <FiSave size={16} />
-              {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกเซ็ต'}
-            </button>
-          </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
@@ -345,6 +327,25 @@ export function PromoSetCreatePage() {
               </div>
             </section>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('/inventory/promo-sets')}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            <FiX size={16} />
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn-primary"
+          >
+            <FiSave size={16} />
+            {isSubmitting ? 'กำลังบันทึก...' : 'บันทึกเซ็ต'}
+          </button>
         </div>
       </form>
     </main>
