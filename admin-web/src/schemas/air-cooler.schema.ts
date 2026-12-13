@@ -1,0 +1,21 @@
+import { z } from 'zod'
+import { productBadgeSchema } from './productBadge.schema'
+
+// Keys are the category's spec sheet (GET /api/spec-fields/:category).
+const specsSchema = z.record(z.string(), z.string())
+
+export const airCoolerFormSchema = z.object({
+  sku: z.string(),
+  name: z.string().min(1, 'กรุณากรอกชื่อสินค้า'),
+  brand: z.string().min(1, 'กรุณาเลือกแบรนด์'),
+  sellingPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
+  costPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
+  stock: z.number().min(0, 'จำนวนต้องไม่ติดลบ'),
+  publishImmediately: z.boolean(),
+  specs: specsSchema,
+  description: z.string(),
+  badge: productBadgeSchema,
+  isRecommended: z.boolean().optional(),
+})
+
+export type AirCoolerFormValues = z.infer<typeof airCoolerFormSchema>

@@ -57,7 +57,7 @@ export function AiRecommendationPanel({
   const [activeTab, setActiveTab] = useState<RecommendationTier>('primary');
   const isLoading = status === 'loading';
   const items = result?.recommendations.filter((r) => r.tier === activeTab) ?? [];
-  const sourceLabel = result?.source === 'ai' ? 'AI แนะนำ' : 'แนะนำ (Demo)';
+  const sourceLabel = result?.source === 'rules' ? 'ระบบแนะนำ' : 'แนะนำ (Demo)';
 
   const picked = Object.values(upgrades).filter((p): p is UpgradeProduct => Boolean(p));
   const total = picked.reduce((sum, p) => sum + p.price, 0);

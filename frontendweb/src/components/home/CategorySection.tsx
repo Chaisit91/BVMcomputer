@@ -15,7 +15,9 @@ const homepageCategories: { id: string; title: string; subtitle: string; icon?: 
   { id: 'storage', title: 'ที่เก็บข้อมูล', subtitle: 'STORAGE' },
   { id: 'psu', title: 'พาวเวอร์ซัพพลาย', subtitle: 'PSU' },
   { id: 'case', title: 'เคส', subtitle: 'CASE' },
-  { id: 'cooling', title: 'ชุดระบายความร้อน', subtitle: 'COOLING', icon: PiFan },
+  { id: 'air-cooler', title: 'ซิงค์ลม', subtitle: 'AIR COOLER' },
+  { id: 'liquid-cooler', title: 'ชุดน้ำ', subtitle: 'LIQUID COOLER' },
+  { id: 'cooling', title: 'พัดลม', subtitle: 'FAN', icon: PiFan },
 ];
 
 const categories: CategoryFeatureItem[] = homepageCategories.flatMap(({ icon, ...category }) => {

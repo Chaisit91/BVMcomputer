@@ -168,7 +168,7 @@ export function CompatibilityScorePanel({ status, error, result, stale, onRetry 
           <div>
             <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
               <FiTrendingUp size={14} className="text-brand" aria-hidden="true" />
-              {result.source === 'ai' ? 'AI Insight' : 'ข้อสังเกตจากระบบ'}
+              ข้อสังเกตจากระบบ
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{result.insight}</p>
           </div>
@@ -192,7 +192,7 @@ export function CompatibilityScorePanel({ status, error, result, stale, onRetry 
 
         {result?.source === 'mock' && !isLoading && !stale && status !== 'failed' && (
           <p className="mt-3 text-center text-[11px] leading-snug text-slate-400">
-            คำนวณจากข้อมูลสเปคสินค้าในระบบ ยังไม่ได้ตรวจสอบโดย AI จริง
+            ประเมินในเบราว์เซอร์จากข้อมูลตัวอย่าง ยังไม่ได้ตรวจกับข้อมูลสเปคในระบบ
           </p>
         )}
       </div>

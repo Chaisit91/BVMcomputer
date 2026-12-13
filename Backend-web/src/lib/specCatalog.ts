@@ -25,6 +25,8 @@ export interface SpecCatalogEntry {
   label: string
   column?: string
   input?: ColumnInput
+  /** Several values, one per line (e.g. every CPU socket a cooler fits). */
+  multiline?: boolean
 }
 
 function col(key: string, label: string, column: string, fields: string[], opts: Omit<ColumnInput, 'fields'> = {}): SpecCatalogEntry {
@@ -159,6 +161,41 @@ export const SPEC_CATALOG: Record<PartCategory, SpecCatalogEntry[]> = {
     { key: 'fanLedColor', label: 'Fan LED Color' },
     { key: 'fanConnector', label: 'Fan Connector' },
     { key: 'fanType', label: 'Fan Type' },
+    warranty,
+  ],
+  air_cooler: [
+    brand('Brands'),
+    { key: 'model', label: 'Model' },
+    { key: 'cpuSocket', label: 'CPU Socket', multiline: true },
+    { key: 'dimensions', label: 'Dimensions' },
+    { key: 'heatpipes', label: 'Heatpipes Quantity and Material' },
+    { key: 'fanDimensions', label: 'Fan Dimensions' },
+    { key: 'fanQuantity', label: 'Fan Quantity' },
+    { key: 'fanSpeed', label: 'Fan Speed' },
+    { key: 'fanAirflow', label: 'Fan Airflow' },
+    { key: 'fanPressure', label: 'Fan Pressure' },
+    { key: 'fanNoise', label: 'Fan Noise Level' },
+    { key: 'fanConnector', label: 'Fan Power Connector' },
+    { key: 'tdp', label: 'TDP' },
+    { key: 'coolerType', label: 'Cooler Type' },
+    warranty,
+  ],
+  liquid_cooler: [
+    brand('Cooler Brand'),
+    { key: 'model', label: 'Cooler Model' },
+    { key: 'cpuSocket', label: 'CPU Socket', multiline: true },
+    { key: 'radiatorDimensions', label: 'Radiator Dimensions' },
+    { key: 'pumpSpeed', label: 'Pump Speed' },
+    { key: 'fanDimensions', label: 'Fan Dimensions' },
+    { key: 'tubeDimension', label: 'Tube Dimension' },
+    { key: 'fanLedType', label: 'Fan LED Type' },
+    { key: 'fanSpeed', label: 'Fan Speed' },
+    { key: 'fanAirflow', label: 'Fan Airflow' },
+    { key: 'fanQuantity', label: 'Fan Quantity' },
+    { key: 'fanNoise', label: 'Fan Noise' },
+    { key: 'coolerOption', label: 'Cooler Option' },
+    { key: 'connector', label: 'Connector' },
+    { key: 'coolerType', label: 'Cooler Type' },
     warranty,
   ],
 }

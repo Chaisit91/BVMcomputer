@@ -37,12 +37,14 @@ export function ProductPicker({
     }
 
     let cancelled = false
-    api
-      .get<CatalogProduct[]>(`/${category}`)
-      .then((res) => {
+    // "a+b" lists the products of several categories together (e.g. the CPU cooler
+    // slot takes air and liquid coolers).
+    Promise.all(category.split('+').map((path) => api.get<CatalogProduct[]>(`/${path}`).then((res) => res.data)))
+      .then((lists) => {
         if (cancelled) return
-        cache.set(category, res.data)
-        setOptions(res.data)
+        const products = lists.flat()
+        cache.set(category, products)
+        setOptions(products)
         setStatus('success')
       })
       .catch(() => {

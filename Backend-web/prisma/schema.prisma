@@ -26,6 +26,8 @@ enum CatalogCategory {
   case
   psu
   cooling
+  air_cooler
+  liquid_cooler
   desktop_pc
   promo_set
 }
@@ -42,6 +44,8 @@ enum PartCategory {
   case
   psu
   cooling
+  air_cooler
+  liquid_cooler
 }
 
 // Only states an admin actually decides live here — in_stock/low_stock/out_of_stock

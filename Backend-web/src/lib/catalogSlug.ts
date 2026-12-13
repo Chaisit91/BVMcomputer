@@ -1,8 +1,8 @@
 import type { CatalogCategory } from '../../generated/prisma'
 
-// Our enum values are already frontendweb's slugs verbatim except these two
-// bundle types, which it spells with a hyphen (see its productCategorySlugs
-// in frontendweb/src/data/catalog.ts: 'desktop-pc', 'pc-sets').
+// Our enum values are already frontendweb's slugs verbatim except the ones with
+// an underscore, which it spells with a hyphen (see its productCategorySlugs in
+// frontendweb/src/data/catalog.ts: 'air-cooler', 'liquid-cooler', 'desktop-pc', 'pc-sets').
 const TO_SLUG: Record<CatalogCategory, string> = {
   cpu: 'cpu',
   gpu: 'gpu',
@@ -12,6 +12,8 @@ const TO_SLUG: Record<CatalogCategory, string> = {
   case: 'case',
   psu: 'psu',
   cooling: 'cooling',
+  air_cooler: 'air-cooler',
+  liquid_cooler: 'liquid-cooler',
   desktop_pc: 'desktop-pc',
   promo_set: 'pc-sets',
 }
@@ -36,6 +38,8 @@ export function slugToCatalogCategory(slug: string): CatalogCategory | undefined
 // (desktop tower, and a generic box for a bundled set) instead.
 const TO_ICON_KEY: Record<CatalogCategory, string> = {
   ...TO_SLUG,
+  air_cooler: 'cooling',
+  liquid_cooler: 'cooling',
   desktop_pc: 'desktop',
   promo_set: 'accessory',
 }

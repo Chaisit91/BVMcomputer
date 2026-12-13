@@ -56,7 +56,9 @@ const categoryMeta: Record<ProductCategorySlug, { label: string; path: string }>
   storage: { label: 'ฮาร์ดดิสก์ และ เอสเอสดี', path: '/category/storage' },
   psu: { label: 'พาวเวอร์ซัพพลาย', path: '/category/psu' },
   case: { label: 'เคส', path: '/category/case' },
-  cooling: { label: 'ชุดระบายความร้อน', path: '/category/cooling' },
+  'air-cooler': { label: 'ซิงค์ลม', path: '/category/air-cooler' },
+  'liquid-cooler': { label: 'ชุดน้ำ', path: '/category/liquid-cooler' },
+  cooling: { label: 'พัดลม', path: '/category/cooling' },
   'desktop-pc': { label: 'คอมพิวเตอร์ตั้งโต๊ะ', path: '/category/desktop-pc' },
   'pc-sets': { label: 'คอมพิวเตอร์เซตโปรโมชั่น', path: '/category/pc-sets' },
 };
@@ -70,7 +72,9 @@ const categoryTagLabel: Record<ProductCategorySlug, string> = {
   storage: 'STORAGE',
   psu: 'PSU',
   case: 'CASE',
-  cooling: 'COOLING',
+  'air-cooler': 'AIR COOLER',
+  'liquid-cooler': 'LIQUID COOLER',
+  cooling: 'FAN',
   'desktop-pc': 'PC',
   'pc-sets': 'PC SET',
 };
@@ -321,10 +325,11 @@ function buildCaseDetail(p: CaseProduct, catalog: CaseProduct[]): ProductDetailD
   };
 }
 
-function buildCoolingDetail(p: CoolingProduct, catalog: CoolingProduct[]): ProductDetailData {
+/** ซิงค์ลม, ชุดน้ำ and พัดลม share the cooling card shape; `slug` says which one. */
+const coolingDetail = (slug: 'air-cooler' | 'liquid-cooler' | 'cooling') => (p: CoolingProduct, catalog: CoolingProduct[]): ProductDetailData => {
   return {
-    ...baseFields('cooling', p),
-    tags: [categoryTagLabel.cooling, categoryMeta.cooling.label, p.brand, p.type, p.fanSize, p.socket],
+    ...baseFields(slug, p),
+    tags: [categoryTagLabel[slug], categoryMeta[slug].label, p.brand, p.type, p.fanSize, p.socket].filter(Boolean),
     specRows: [
       { label: 'Brand', value: p.brand },
       { label: 'Type', value: p.type },
@@ -336,13 +341,13 @@ function buildCoolingDetail(p: CoolingProduct, catalog: CoolingProduct[]): Produ
       .slice(0, 6)
       .map((item) => ({
         id: item.id,
-        categorySlug: 'cooling',
+        categorySlug: slug,
         name: item.name,
         price: item.price,
         shortDetail: `${item.type} · ${item.fanSize}`,
       })),
   };
-}
+};
 
 function buildDesktopPcDetail(p: DesktopPcProduct, catalog: DesktopPcProduct[]): ProductDetailData {
   return {
@@ -397,6 +402,7 @@ function buildPcSetDetail(p: PcSetProduct, catalog: PcSetProduct[]): ProductDeta
  * "pc-sets" into one generic "desktop" bucket — everything else maps 1:1. */
 export function toCartCategoryKey(categorySlug: ProductCategorySlug): CategoryIconKey {
   if (categorySlug === 'desktop-pc' || categorySlug === 'pc-sets') return 'desktop';
+  if (categorySlug === 'air-cooler' || categorySlug === 'liquid-cooler') return 'cooling';
   return categorySlug;
 }
 
@@ -410,7 +416,9 @@ const detailBuilders: {
   storage: buildStorageDetail,
   psu: buildPsuDetail,
   case: buildCaseDetail,
-  cooling: buildCoolingDetail,
+  'air-cooler': coolingDetail('air-cooler'),
+  'liquid-cooler': coolingDetail('liquid-cooler'),
+  cooling: coolingDetail('cooling'),
   'desktop-pc': buildDesktopPcDetail,
   'pc-sets': buildPcSetDetail,
 };

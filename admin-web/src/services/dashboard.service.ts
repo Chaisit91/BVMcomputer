@@ -47,7 +47,9 @@ const CATEGORY_DEFS: { id: string; apiPath: string; name: string; icon: Category
   { id: 'storage', apiPath: 'storages', name: 'ฮาร์ดดิสก์/เอสเอสดี', icon: 'storage' },
   { id: 'psu', apiPath: 'psus', name: 'พาวเวอร์ซัพพลาย', icon: 'psu' },
   { id: 'case', apiPath: 'cases', name: 'เคส (Case)', icon: 'case' },
-  { id: 'cooling', apiPath: 'coolings', name: 'ชุดระบายความร้อน', icon: 'cooling' },
+  { id: 'air-cooler', apiPath: 'air-coolers', name: 'ซิงค์ลม', icon: 'cooling' },
+  { id: 'liquid-cooler', apiPath: 'liquid-coolers', name: 'ชุดน้ำ', icon: 'cooling' },
+  { id: 'cooling', apiPath: 'coolings', name: 'พัดลม', icon: 'cooling' },
 ]
 
 function fetchCategory(apiPath: string): Promise<RawCatalogItem[]> {

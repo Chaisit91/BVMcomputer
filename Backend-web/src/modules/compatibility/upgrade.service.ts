@@ -2,17 +2,16 @@ import { z } from 'zod'
 import { ValidationError } from '../../lib/errors'
 import { prisma } from '../../lib/prisma'
 import type { Prisma } from '../../../generated/prisma'
-import { aiService, type AiCheck, type AiPurpose } from './ai.service'
-import { SHOP_PART_CATEGORIES, shopCategoryOf, type ShopPartCategory } from './aiCategory'
-import { withAiIds } from './aiMapping'
-import { checkAdvice, checkReason, checkTitle, fixCategory } from './checkText'
+import { SHOP_PART_CATEGORIES, categoriesOfSlot, type ShopPartCategory } from './categories'
+import { loadPartFacts, type PartFacts } from './partFacts'
+import { checkBuild, overallStatus, type RuleCheck } from './rules'
 
 // POST /api/public/upgrade/analyze — the storefront's upgrade advisor
 // (frontendweb/src/services/upgrade/aiService.ts). Takes the customer's current
 // parts + chosen upgrades as shop product IDs, checks the resulting build with
-// the PC-builder service, and answers in the storefront's UpgradeAnalysisResult
-// shape (frontendweb/src/types/upgrade.ts). Only product IDs are trusted from
-// the request; names, prices and specs are re-read from the database.
+// the compatibility rules (rules.ts, specs read from the database), and answers
+// in the storefront's UpgradeAnalysisResult shape (frontendweb/src/types/upgrade.ts).
+// Only product IDs are trusted from the request.
 
 const productRef = z.object({ productId: z.string().trim().min(1).max(200) }).passthrough()
 const selection = z.partialRecord(z.enum(SHOP_PART_CATEGORIES), productRef)
@@ -77,55 +76,43 @@ const DEFAULT_PRIMARY: ShopPartCategory[] = ['cpu', 'ram', 'cooling']
 const DEFAULT_SEQUENTIAL: ShopPartCategory[] = ['gpu', 'psu']
 const PRIMARY_LABELS = ['แนะนำที่สุด', 'คุ้มค่า', 'เสริมระบบ']
 const MAX_PRIMARY = 3
-// Each try is one /v1/evaluate call; enough to get past a few incompatible
-// shop items without making the request slow.
-const MAX_CANDIDATE_TRIES = 8
-
-function purposeOf(usage: string): AiPurpose {
-  const text = usage.toLowerCase()
-  if (text.includes('creator') || text.includes('ตัดต่อ')) return 'editing'
-  if (text.includes('gaming') || text.includes('เกม') || text.includes('stream')) return 'gaming'
-  return 'general'
-}
 
 const productSelect = {
   id: true, name: true, brand: true, sku: true, category: true,
   sellingPrice: true, promoPrice: true, stock: true, badge: true,
   images: { orderBy: [{ isPrimary: 'desc' as const }, { sortOrder: 'asc' as const }], take: 1, select: { url: true } },
   specValues: { take: 3, where: { value: { not: '' } }, orderBy: { field: { sortOrder: 'asc' as const } }, select: { value: true } },
-}
-type ShopProduct = Awaited<ReturnType<typeof findProducts>>[number]
+} satisfies Prisma.ProductSelect
+type ShopProduct = Prisma.ProductGetPayload<{ select: typeof productSelect }>
 
-async function findProducts(where: Prisma.ProductWhereInput) {
-  return withAiIds(await prisma.product.findMany({ where, select: productSelect }))
-}
-
+const findProducts = (where: Prisma.ProductWhereInput) => prisma.product.findMany({ where, select: productSelect })
 const priceOf = (p: ShopProduct) => Number(p.promoPrice ?? p.sellingPrice)
 
 function toUpgradeProduct(p: ShopProduct, category: ShopPartCategory): UpgradeProduct {
   return {
     productId: p.id,
-    name: p.name,
-    brand: p.brand ?? '',
+    name: p.name.trim(),
+    brand: (p.brand ?? '').trim(),
     sku: p.sku,
     price: priceOf(p),
     category,
     image: p.images[0]?.url || undefined,
-    specifications: p.specValues.map((v) => v.value).filter(Boolean),
+    specifications: p.specValues.map((v) => v.value.trim()).filter(Boolean),
   }
 }
 
-function toStatus(status: AiCheck['status']): CompatibilityStatus {
-  if (status === 'fail') return 'incompatible'
-  if (status === 'pass') return 'compatible'
-  return 'warning'
+const toStatus = { pass: 'compatible', fail: 'incompatible', unknown: 'warning' } as const
+
+function toCheck(c: RuleCheck): CompatibilityCheck {
+  return { id: c.code, title: c.title, detail: c.detail, status: toStatus[c.status], components: c.parts, fix: c.fix }
 }
+
+type Build = Partial<Record<ShopPartCategory, PartFacts>>
 
 export async function analyzeUpgrade(body: unknown) {
   const parsed = upgradeAnalysisRequestSchema.safeParse(body)
   if (!parsed.success) throw new ValidationError(parsed.error.issues.map((i) => i.message).join(', '))
   const request = parsed.data
-  const purpose = purposeOf(request.usage)
 
   // The build being analysed: each chosen upgrade replaces the current part in its category.
   const finalIds: Partial<Record<ShopPartCategory, string>> = {}
@@ -134,26 +121,19 @@ export async function analyzeUpgrade(body: unknown) {
     if (ref) finalIds[key] = ref.productId
   }
   const currentIds = Object.values(request.currentSpec).map((ref) => ref!.productId)
-  const rows = await findProducts({ id: { in: [...new Set([...Object.values(finalIds), ...currentIds])] } })
+  const ids = [...new Set([...Object.values(finalIds), ...currentIds])]
+  const [rows, facts] = await Promise.all([findProducts({ id: { in: ids } }), loadPartFacts({ id: { in: ids } })])
   const byId = new Map(rows.map((row) => [row.id, row]))
+  const factsById = new Map(facts.map((f) => [f.id, f]))
 
-  const build: Partial<Record<ShopPartCategory, ShopProduct>> = {}
-  const checks: CompatibilityCheck[] = []
+  const build: Build = {}
   for (const key of SHOP_PART_CATEGORIES) {
-    const product = finalIds[key] ? byId.get(finalIds[key]!) : undefined
-    if (!product || product.category !== key) continue
-    build[key] = product
-    if (!product.aiCatalogId) {
-      checks.push({
-        id: `unmapped-${key}`,
-        title: `ยังไม่มีข้อมูลสเปก ${LABELS[key]} ในระบบตรวจสอบ`,
-        detail: `${product.name} ยังไม่ได้เชื่อมกับฐานข้อมูลสเปกของระบบ AI จึงยังตรวจความเข้ากันได้ของชิ้นนี้ไม่ได้`,
-        status: 'warning',
-        components: [key],
-        fix: 'สอบถามแอดมินเพื่อยืนยันความเข้ากันได้',
-      })
-    }
+    const part = finalIds[key] ? factsById.get(finalIds[key]!) : undefined
+    if (part && part.category === key) build[key] = part
   }
+
+  const ruleChecks = checkBuild(build)
+  const checks: CompatibilityCheck[] = ruleChecks.map(toCheck)
   if (request.unknownParts.length) {
     const names = request.unknownParts.map((key) => LABELS[key]).join(', ')
     checks.push({
@@ -166,52 +146,31 @@ export async function analyzeUpgrade(body: unknown) {
     })
   }
 
-  // AI part_id -> shop category, to point each check at the storefront's parts.
-  const aiIdsOf = (parts: Partial<Record<ShopPartCategory, ShopProduct>>) =>
-    [...new Set(Object.values(parts).map((p) => p!.aiCatalogId).filter((id): id is string => Boolean(id)))]
-  const keyOfAiId = new Map(Object.entries(build).filter(([, p]) => p!.aiCatalogId).map(([key, p]) => [p!.aiCatalogId!, key as ShopPartCategory]))
-
-  const selectedAiIds = aiIdsOf(build)
-  const evaluation = selectedAiIds.length ? await aiService.evaluate(selectedAiIds, purpose) : null
-  const aiChecks = evaluation?.selection.assessment.applicable_checks ?? []
-  for (const c of aiChecks) {
-    const components = [...new Set(c.part_ids.map((id) => keyOfAiId.get(id)).filter((k): k is ShopPartCategory => Boolean(k)))]
-    checks.push({
-      id: `${c.code}:${c.part_ids.join(',')}`,
-      title: checkTitle(c),
-      detail: checkReason(c),
-      status: toStatus(c.status),
-      components,
-      fix: checkAdvice(c),
-    })
-  }
-
   const problems = checks.filter((c) => c.status === 'incompatible')
   const warnings = checks.filter((c) => c.status === 'warning')
   const score = Math.max(0, 100 - problems.length * 25 - warnings.length * 5)
 
-  // ---- recommendations: real shop products the AI accepts in this build ----
+  // ---- recommendations: active shop products that pass the rules in this build ----
   const used = new Set<ShopPartCategory>()
   const recommendations: UpgradeRecommendation[] = []
 
   const pick = async (key: ShopPartCategory, mustFix: boolean): Promise<UpgradeProduct | undefined> => {
-    const inBuild = build[key]
+    const inBuild = build[key] ? byId.get(build[key]!.id) : undefined
     const excluded = [inBuild?.id, request.currentSpec[key]?.productId].filter((id): id is string => Boolean(id))
-    const pool = (await findProducts({ category: key, status: 'active', id: { notIn: excluded } }))
-      .filter((p) => p.aiCatalogId)
+    const where = { category: { in: categoriesOfSlot(key) }, status: 'active' as const, id: { notIn: excluded } }
+    const [pool, poolFacts] = await Promise.all([findProducts(where), loadPartFacts(where)])
+    const poolFactsById = new Map(poolFacts.map((f) => [f.id, f]))
+    const ranked = pool
       .filter((p) => mustFix || !inBuild || priceOf(p) > priceOf(inBuild))
       .sort((a, b) => {
         if ((a.stock > 0) !== (b.stock > 0)) return a.stock > 0 ? -1 : 1
         if (Boolean(a.badge) !== Boolean(b.badge)) return a.badge ? -1 : 1
         return priceOf(a) - priceOf(b)
       })
-    const rest = { ...build }
-    delete rest[key]
     let fallback: ShopProduct | undefined
-    for (const candidate of pool.slice(0, MAX_CANDIDATE_TRIES)) {
-      const result = await aiService.evaluate(aiIdsOf({ ...rest, [key]: candidate }), purpose)
-      const status = result.selection.assessment.status
-      if (status === 'pass') return toUpgradeProduct(candidate, key)
+    for (const candidate of ranked) {
+      const status = overallStatus(checkBuild({ ...build, [key]: poolFactsById.get(candidate.id) }))
+      if (status === 'pass' || status === null) return toUpgradeProduct(candidate, key)
       if (status === 'unknown') fallback ??= candidate
     }
     return fallback ? toUpgradeProduct(fallback, key) : undefined
@@ -219,22 +178,13 @@ export async function analyzeUpgrade(body: unknown) {
 
   const primaryCount = () => recommendations.filter((r) => r.tier === 'primary').length
 
-  for (const c of aiChecks.filter((check) => check.status === 'fail')) {
-    const aiCategory = fixCategory(c)
-    const key = aiCategory ? shopCategoryOf(aiCategory) : undefined
+  for (const c of ruleChecks.filter((check) => check.status === 'fail')) {
+    const key = c.replace
     if (!key || used.has(key)) continue
     used.add(key)
     const product = await pick(key, true)
     if (!product) continue
-    recommendations.push({ category: key, tier: 'primary', product, label: 'แก้ปัญหาที่พบ', reasons: [checkAdvice(c) ?? checkReason(c), ...REASONS[key].slice(0, 1)] })
-  }
-
-  const bottleneck = evaluation?.performance.bottleneck
-  if (bottleneck && !used.has(bottleneck.category)) {
-    const key = bottleneck.category
-    used.add(key)
-    const product = await pick(key, false)
-    if (product) recommendations.push({ category: key, tier: 'primary', product, label: 'ลดคอขวด', reasons: [`${LABELS[key]} ปัจจุบันเป็นจุดที่จำกัดประสิทธิภาพของชุดนี้`, ...REASONS[key].slice(0, 1)] })
+    recommendations.push({ category: key, tier: 'primary', product, label: 'แก้ปัญหาที่พบ', reasons: [c.fix ?? c.detail, ...REASONS[key].slice(0, 1)] })
   }
 
   for (const key of DEFAULT_PRIMARY) {
@@ -260,8 +210,6 @@ export async function analyzeUpgrade(body: unknown) {
   let insight: string
   if (problems.length > 0) {
     insight = `พบปัญหาความเข้ากันได้ ${problems.length} จุด — ${problems[0].title}: ${problems[0].fix ?? problems[0].detail} ควรแก้ไขก่อนสั่งซื้อ`
-  } else if (bottleneck) {
-    insight = `${LABELS[bottleneck.category]} อาจเป็นคอขวดของชุดนี้ (CPU ระดับ ${bottleneck.levels.cpu}, GPU ระดับ ${bottleneck.levels.gpu}) ลองพิจารณาอัปเกรด ${LABELS[bottleneck.category]} ควบคู่กัน`
   } else if (warnings.length > 0) {
     insight = `ไม่พบข้อขัดแย้ง แต่มี ${warnings.length} ข้อที่ข้อมูลยังไม่พอจะยืนยัน — ${warnings[0].title}${warnings[0].fix ? ` (${warnings[0].fix})` : ''}`
   } else {
@@ -269,7 +217,7 @@ export async function analyzeUpgrade(body: unknown) {
   }
 
   return {
-    source: 'ai' as const,
+    source: 'rules' as const,
     score,
     maxScore: 100,
     checks,

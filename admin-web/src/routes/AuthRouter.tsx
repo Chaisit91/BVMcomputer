@@ -13,6 +13,12 @@ import { ComputerUpgradeCreatePage } from '../pages/inventory/computer-upgrade/C
 import { ComputerUpgradeEditPage } from '../pages/inventory/computer-upgrade/ComputerUpgradeEditPage'
 import { ComputerUpgradeListPage } from '../pages/inventory/computer-upgrade/ComputerUpgradeListPage'
 import { CoolingCreatePage } from '../pages/inventory/cooling/CoolingCreatePage'
+import { AirCoolerCreatePage } from '../pages/inventory/air-cooler/AirCoolerCreatePage'
+import { AirCoolerEditPage } from '../pages/inventory/air-cooler/AirCoolerEditPage'
+import { AirCoolerListPage } from '../pages/inventory/air-cooler/AirCoolerListPage'
+import { LiquidCoolerCreatePage } from '../pages/inventory/liquid-cooler/LiquidCoolerCreatePage'
+import { LiquidCoolerEditPage } from '../pages/inventory/liquid-cooler/LiquidCoolerEditPage'
+import { LiquidCoolerListPage } from '../pages/inventory/liquid-cooler/LiquidCoolerListPage'
 import { CoolingEditPage } from '../pages/inventory/cooling/CoolingEditPage'
 import { CoolingListPage } from '../pages/inventory/cooling/CoolingListPage'
 import { CpuCreatePage } from '../pages/inventory/cpu/CpuCreatePage'
@@ -59,7 +65,6 @@ import { UserCreatePage } from '../pages/manage/users/UserCreatePage'
 import { UserEditPage } from '../pages/manage/users/UserEditPage'
 import { UserListPage } from '../pages/manage/users/UserListPage'
 import { ProtectedRoute } from './ProtectedRoute'
-import { AiTestPage } from '../pages/ai-test/AiTestPage'
 
 export function AuthRouter() {
   return (
@@ -71,7 +76,6 @@ export function AuthRouter() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/inventory/ai-test" element={<AiTestPage />} />
           <Route path="/inventory/computer-upgrade" element={<ComputerUpgradeListPage />} />
           <Route path="/inventory/computer-upgrade/new" element={<ComputerUpgradeCreatePage />} />
           <Route path="/inventory/computer-upgrade/:upgradeId" element={<ComputerUpgradeEditPage readOnly />} />
@@ -116,6 +120,14 @@ export function AuthRouter() {
           <Route path="/inventory/psu/new" element={<PsuCreatePage />} />
           <Route path="/inventory/psu/:psuId" element={<PsuEditPage readOnly />} />
           <Route path="/inventory/psu/:psuId/edit" element={<PsuEditPage />} />
+          <Route path="/inventory/air-cooler" element={<AirCoolerListPage />} />
+          <Route path="/inventory/air-cooler/new" element={<AirCoolerCreatePage />} />
+          <Route path="/inventory/air-cooler/:airCoolerId" element={<AirCoolerEditPage readOnly />} />
+          <Route path="/inventory/air-cooler/:airCoolerId/edit" element={<AirCoolerEditPage />} />
+          <Route path="/inventory/liquid-cooler" element={<LiquidCoolerListPage />} />
+          <Route path="/inventory/liquid-cooler/new" element={<LiquidCoolerCreatePage />} />
+          <Route path="/inventory/liquid-cooler/:liquidCoolerId" element={<LiquidCoolerEditPage readOnly />} />
+          <Route path="/inventory/liquid-cooler/:liquidCoolerId/edit" element={<LiquidCoolerEditPage />} />
           <Route path="/inventory/cooling" element={<CoolingListPage />} />
           <Route path="/inventory/cooling/new" element={<CoolingCreatePage />} />
           <Route path="/inventory/cooling/:coolingId" element={<CoolingEditPage readOnly />} />

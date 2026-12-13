@@ -142,7 +142,7 @@ export function UpgradeAnalyzePage() {
               upgrades={upgrades}
               upgradeSelections={upgradeSelections}
               recommendedIds={recommendedIds}
-              recommendedLabel={result?.source === 'ai' ? 'AI แนะนำ' : 'แนะนำ (Demo)'}
+              recommendedLabel={result?.source === 'rules' ? 'ระบบแนะนำ' : 'แนะนำ (Demo)'}
               onToggle={handleToggle}
             />
             <UpgradePromoBanner onContinue={handleContinue} />

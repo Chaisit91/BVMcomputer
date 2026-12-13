@@ -19,7 +19,7 @@ export function ProductSpecTable({ rows }: { rows: SpecRow[] }) {
                 >
                   {row.label}
                 </th>
-                <td className={cn('px-4 py-3 text-ink', !isLast && 'border-b border-slate-100')}>{row.value}</td>
+                <td className={cn('whitespace-pre-line px-4 py-3 text-ink', !isLast && 'border-b border-slate-100')}>{row.value}</td>
               </tr>
             );
           })}

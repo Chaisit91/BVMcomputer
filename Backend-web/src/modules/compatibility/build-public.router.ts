@@ -1,9 +1,9 @@
 import { Router } from 'express'
 import { ipRateLimit } from '../../middleware/ipRateLimit'
-import { checkBuildCompatibility } from './buildCompatibility.service'
+import { checkBuildCompatibility } from './build.service'
 
 // No auth — the storefront's PC builder calls this on every pick/step change.
-// Mounted at /api/public/build. Two AI calls per request, so a generous cap.
+// Mounted at /api/public/build.
 export const buildPublicRouter = Router()
 
 const limit = ipRateLimit(60, 60_000, 'มีการตรวจสเปคถี่เกินไป กรุณาลองใหม่ในอีกสักครู่')

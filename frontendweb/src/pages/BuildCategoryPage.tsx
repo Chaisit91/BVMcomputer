@@ -15,6 +15,7 @@ import { addToCart } from '../features/cart/cartSlice';
 import { checkBuildCompatibility, type BuildCompatibility, type OptionCompatibilityStatus } from '../services/build/compatibilityService';
 import type { CategoryIconKey } from '../types';
 import type { StepId } from '../types/build';
+import type { ProductCategorySlug } from '../data/catalog';
 import type { CpuProduct } from '../data/cpuProducts';
 import type { MotherboardProduct } from '../data/motherboardProducts';
 import type { GpuProduct } from '../data/gpuProducts';
@@ -25,11 +26,26 @@ import type { CaseProduct } from '../data/caseProducts';
 import type { CoolingProduct } from '../data/coolingProducts';
 
 // Module-level so useCatalogs gets a stable array and doesn't refetch on every render.
-const BUILD_CATEGORIES = ['cpu', 'motherboard', 'gpu', 'ram', 'storage', 'psu', 'case', 'cooling'] as const satisfies readonly StepId[];
+// The "cooling" step offers CPU coolers only: air coolers + liquid coolers. Case fans
+// (the shop's "cooling" category) are sold on their own listing page, not in a build.
+const BUILD_CATEGORIES = [
+  'cpu', 'motherboard', 'gpu', 'ram', 'storage', 'psu', 'case', 'air-cooler', 'liquid-cooler',
+] as const satisfies readonly ProductCategorySlug[];
 
 const PAGE_SIZE = 12;
 
-// Options the AI accepts first, ones it rejects last; the shop's own order is kept within each group.
+// Offline fallback socket match: spacing/case differences ("LGA 1700" vs "LGA1700") don't count,
+// and a part with no socket on file (e.g. a case fan) isn't filtered out.
+const normSocket = (socket: string) => socket.toUpperCase().replace(/[\s-]/g, '');
+// A cooler lists every socket it fits ("LGA1700, AM5"); it matches when any one of them does.
+const sameSocket = (a: string, b: string) => {
+  const list = (s: string) => s.split(/[,\n]/).map(normSocket).filter(Boolean);
+  const as = list(a);
+  const bs = list(b);
+  return !as.length || !bs.length || as.some((x) => bs.includes(x));
+};
+
+// Options that fit first, ones that don't last; the shop's own order is kept within each group.
 const COMPATIBILITY_ORDER: Record<OptionCompatibilityStatus, number> = {
   compatible: 0, unchecked: 1, warning: 2, unmapped: 3, incompatible: 4,
 };
@@ -56,25 +72,29 @@ export function BuildCategoryPage() {
     setSelectedCpu(product);
     // Picking a new CPU can make the current motherboard/cooler socket-incompatible —
     // drop them right here rather than leaving a stale, invalid pick in the summary.
-    setSelectedMotherboard((prev) => (prev && prev.socket === product.socket ? prev : null));
-    setSelectedCooling((prev) => (prev && prev.socket === product.socket ? prev : null));
+    setSelectedMotherboard((prev) => (prev && sameSocket(prev.socket, product.socket) ? prev : null));
+    setSelectedCooling((prev) => (prev && sameSocket(prev.socket, product.socket) ? prev : null));
   };
 
   // Compatible motherboards/coolers are derived from the chosen CPU's socket — pure
   // derived data, so useMemo (not useEffect) is the right tool.
   const compatibleMotherboards = useMemo(
     () =>
-      selectedCpu ? catalogs.motherboard.filter((m) => m.socket === selectedCpu.socket) : catalogs.motherboard,
+      selectedCpu ? catalogs.motherboard.filter((m) => sameSocket(m.socket, selectedCpu.socket)) : catalogs.motherboard,
     [selectedCpu, catalogs.motherboard],
   );
+  const coolers = useMemo(
+    () => [...catalogs['air-cooler'], ...catalogs['liquid-cooler']],
+    [catalogs],
+  );
   const compatibleCoolers = useMemo(
-    () => (selectedCpu ? catalogs.cooling.filter((c) => c.socket === selectedCpu.socket) : catalogs.cooling),
-    [selectedCpu, catalogs.cooling],
+    () => (selectedCpu ? coolers.filter((c) => sameSocket(c.socket, selectedCpu.socket)) : coolers),
+    [selectedCpu, coolers],
   );
 
-  // ---- AI compatibility (Backend-web -> PC-builder service) ----
+  // ---- compatibility (Backend-web rules over the shop's spec data) ----
   // Re-checked whenever a pick or the browsed step changes. null = check unavailable
-  // (mock mode, backend/AI down): the builder then falls back to the socket filter above.
+  // (mock mode, backend down): the builder then falls back to the socket filter above.
   const selectedIds = useMemo(
     () => ({
       cpu: selectedCpu?.id, motherboard: selectedMotherboard?.id, gpu: selectedGpu?.id, ram: selectedRam?.id,
@@ -108,7 +128,7 @@ export function BuildCategoryPage() {
       (a, b) =>
         COMPATIBILITY_ORDER[aiOptions?.[a.id]?.status ?? 'unmapped'] - COMPATIBILITY_ORDER[aiOptions?.[b.id]?.status ?? 'unmapped'],
     );
-  // With the AI available every option is listed and marked; otherwise the socket filter applies.
+  // With the backend check available every option is listed and marked; otherwise the socket filter applies.
   const optionsFor = <T extends { id: string }>(all: T[], fallback: T[]) => (aiOptions ? aiOrder(all) : fallback);
 
   const totalPrice =
@@ -146,7 +166,7 @@ export function BuildCategoryPage() {
     { id: 'storage', label: 'สตอเรจ', icon: BsHdd, required: true, selectedName: selectedStorage?.name ?? null, price: selectedStorage?.price ?? 0 },
     { id: 'psu', label: 'พาวเวอร์ซัพพลาย', icon: BsPlug, required: true, selectedName: selectedPsu?.name ?? null, price: selectedPsu?.price ?? 0 },
     { id: 'case', label: 'เคส', icon: PiComputerTower, required: true, selectedName: selectedCase?.name ?? null, price: selectedCase?.price ?? 0 },
-    { id: 'cooling', label: 'ชุดระบายความร้อน', icon: BsSnow2, required: false, selectedName: selectedCooling?.name ?? null, price: selectedCooling?.price ?? 0 },
+    { id: 'cooling', label: 'ซิงค์ลม / ชุดน้ำ', icon: BsSnow2, required: false, selectedName: selectedCooling?.name ?? null, price: selectedCooling?.price ?? 0 },
   ];
 
   const handleReset = () => {
@@ -442,7 +462,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'cooling':
-        return optionsFor(catalogs.cooling, compatibleCoolers).map((p) => (
+        return optionsFor(coolers, compatibleCoolers).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsSnow2}
@@ -501,7 +521,7 @@ export function BuildCategoryPage() {
                   hasSelection && (
                     <div className="mb-3 flex justify-end">
                       <span className="text-xs text-slate-400">
-                        {compatibilityLoading ? 'กำลังตรวจความเข้ากันได้...' : 'ตรวจความเข้ากันได้กับชิ้นที่เลือกแล้วด้วย AI'}
+                        {compatibilityLoading ? 'กำลังตรวจความเข้ากันได้...' : 'ตรวจความเข้ากันได้กับชิ้นที่เลือกแล้วจากข้อมูลสเปก'}
                       </span>
                     </div>
                   )

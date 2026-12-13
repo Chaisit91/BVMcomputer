@@ -5,6 +5,7 @@ import {
   FiChevronRight,
   FiCpu,
   FiDatabase,
+  FiDroplet,
   FiGift,
   FiHardDrive,
   FiImage,
@@ -14,7 +15,6 @@ import {
   FiSliders,
   FiWind,
   FiZap,
-  FiActivity,
 } from 'react-icons/fi'
 
 export interface InventoryMenuItem {
@@ -28,7 +28,6 @@ export interface InventoryMenuItem {
 // Exported so Sidebar.tsx (the department-role layout) can render the same
 // list in its own vertical nav instead of keeping a second copy in sync.
 export const inventoryMenuItems: InventoryMenuItem[] = [
-  { id: 'ai-test', name: 'ระบบ AI ตรวจสเปก', description: 'จับคู่สินค้ากับฐานข้อมูล AI และทดลองตรวจชุดอุปกรณ์', icon: <FiActivity />, path: '/inventory/ai-test' },
   { id: 'build', name: 'จัดสเปคคอม', description: 'จัดสเปคอุปกรณ์ครบชุด', icon: <FiSliders />, path: '/inventory/custom-build' },
   { id: 'upgrade', name: 'อัพเกรดคอมพิวเตอร์', description: 'ตรวจสอบเครื่องเดิมและอัพเกรดของลูกค้า', icon: <FiRefreshCw />, path: '/inventory/computer-upgrade' },
   { id: 'promo', name: 'คอมพิวเตอร์เซ็ตโปรโมชั่น', description: 'โปรโมชั่นแบบคอมพร้อมใช้', icon: <FiGift />, path: '/inventory/promo-sets' },
@@ -40,7 +39,9 @@ export const inventoryMenuItems: InventoryMenuItem[] = [
   { id: 'storage', name: 'ฮาร์ดดิสก์ และ เอสเอสดี', description: 'อุปกรณ์จัดเก็บข้อมูล', icon: <FiHardDrive />, path: '/inventory/storage' },
   { id: 'psu', name: 'พาวเวอร์ซัพพลาย', description: 'พาวเวอร์ซัพพลายทุกวัตต์', icon: <FiZap />, path: '/inventory/psu' },
   { id: 'case', name: 'เคส', description: 'เคสคอมพิวเตอร์ทุกขนาด', icon: <FiBox />, path: '/inventory/case' },
-  { id: 'cooling', name: 'ชุดระบายความร้อน', description: 'ระบบระบายความร้อน', icon: <FiWind />, path: '/inventory/cooling' },
+  { id: 'air-cooler', name: 'ซิงค์ลม', description: 'ชุดระบายความร้อน CPU แบบลม', icon: <FiWind />, path: '/inventory/air-cooler' },
+  { id: 'liquid-cooler', name: 'ชุดน้ำ', description: 'ชุดระบายความร้อน CPU แบบน้ำ', icon: <FiDroplet />, path: '/inventory/liquid-cooler' },
+  { id: 'cooling', name: 'พัดลม', description: 'พัดลมระบายความร้อนเคส', icon: <FiWind />, path: '/inventory/cooling' },
 ]
 
 // isOpen retriggers the stagger every time the dropdown opens, not just on

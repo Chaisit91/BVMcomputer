@@ -5,9 +5,8 @@ import express from 'express'
 import { authMiddleware } from './middleware/authMiddleware'
 import { errorMiddleware } from './middleware/errorMiddleware'
 import { requireRole } from './middleware/roleMiddleware'
-import { aiRouter } from './modules/ai/ai.router'
-import { upgradePublicRouter } from './modules/ai/upgrade-public.router'
-import { buildPublicRouter } from './modules/ai/build-public.router'
+import { upgradePublicRouter } from './modules/compatibility/upgrade-public.router'
+import { buildPublicRouter } from './modules/compatibility/build-public.router'
 import { adminPasswordSetupRouter } from './modules/admin/admin-password-setup.router'
 import { adminRouter } from './modules/admin/admin.router'
 import { announcementRouter } from './modules/announcement/announcement.router'
@@ -38,6 +37,8 @@ import { customerLookupRouter } from './modules/customer/customer-lookup.router'
 import { desktopPcRouter } from './modules/desktop-pc/desktop-pc.router'
 import { gpuRouter } from './modules/gpu/gpu.router'
 import { motherboardRouter } from './modules/motherboard/motherboard.router'
+import { airCoolerRouter } from './modules/air-cooler/air-cooler.router'
+import { liquidCoolerRouter } from './modules/liquid-cooler/liquid-cooler.router'
 import { orderRouter } from './modules/order/order.router'
 import { productImageRouter } from './modules/product-image/product-image.router'
 import { categoryRouter } from './modules/product-catalog/category.router'
@@ -86,6 +87,8 @@ const content = [authMiddleware, requireRole('content_moderator')] as const
 app.use('/api/cpus', ...inventory, cpuRouter)
 app.use('/api/gpus', ...inventory, gpuRouter)
 app.use('/api/motherboards', ...inventory, motherboardRouter)
+app.use('/api/air-coolers', ...inventory, airCoolerRouter)
+app.use('/api/liquid-coolers', ...inventory, liquidCoolerRouter)
 app.use('/api/rams', ...inventory, ramRouter)
 app.use('/api/storages', ...inventory, storageRouter)
 app.use('/api/cases', ...inventory, caseRouter)
@@ -98,13 +101,12 @@ app.use('/api/products/:productId/images', ...inventory, productImageRouter)
 app.use('/api/promo-sets', ...inventory, promoSetRouter)
 app.use('/api/custom-builds', ...inventory, customBuildRouter)
 app.use('/api/computer-upgrades', ...inventory, computerUpgradeRouter)
-// The browser only talks to Backend-web; it calls the PC-builder compatibility
-// service (scripts/pc_builder/server.py) server-side — see modules/ai/ai.service.ts.
-app.use('/api/ai', ...inventory, aiRouter)
 // No auth — called by the storefront (frontendweb). Its dev origin is in
 // CORS_ORIGIN (.env.example); add the production origin there too.
 app.use('/api/public/computer-upgrades', computerUpgradePublicRouter)
-// No auth, rate-limited per IP — the storefront's upgrade advisor.
+// No auth, rate-limited per IP — the storefront's upgrade advisor. Both this and
+// the PC builder check parts with the rules in modules/compatibility, reading
+// specs straight from the database.
 app.use('/api/public/upgrade', upgradePublicRouter)
 // No auth, rate-limited per IP — compatibility marks on the storefront's PC builder.
 app.use('/api/public/build', buildPublicRouter)

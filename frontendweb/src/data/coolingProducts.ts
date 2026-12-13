@@ -16,7 +16,8 @@ export type CoolingBrand =
   | 'TRYX'
   | 'OCYPUS'
   | 'COLORFIRE';
-export type CoolingSocket = 'AM4' | 'AM5' | 'LGA 1700' | 'LGA 1851';
+/** Every CPU socket a cooler fits, comma-separated ("AM4, AM5, LGA1700"); empty for case fans. */
+export type CoolingSocket = string;
 export type CoolingBadge = 'แนะนำ' | 'สินค้าขายดี' | 'ใหม่';
 
 export interface CoolingProduct {

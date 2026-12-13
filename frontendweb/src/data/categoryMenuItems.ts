@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons';
-import { BsCpu, BsDisplay, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPcDisplay, BsPlug, BsSnow2, BsTools } from 'react-icons/bs';
-import { PiComputerTower } from 'react-icons/pi';
+import { BsCpu, BsDisplay, BsDropletHalf, BsFan, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPcDisplay, BsPlug, BsTools } from 'react-icons/bs';
+import { PiComputerTower, PiFan } from 'react-icons/pi';
 
 export interface CategoryMenuItem {
   id: string;
@@ -31,5 +31,7 @@ export const categoryMenuItems: CategoryMenuItem[] = [
   { id: 'storage', label: 'ฮาร์ดดิสก์ และ เอสเอสดี', href: '#category-storage', icon: BsHdd, hasSubmenu: true, to: '/category/storage' },
   { id: 'psu', label: 'พาวเวอร์ซัพพลาย', href: '#category-psu', icon: BsPlug, hasSubmenu: true, to: '/category/psu' },
   { id: 'case', label: 'เคส', href: '#category-case', icon: PiComputerTower, hasSubmenu: true, to: '/category/case' },
-  { id: 'cooling', label: 'ชุดระบายความร้อน', href: '#category-cooling', icon: BsSnow2, hasSubmenu: true, to: '/category/cooling' },
+  { id: 'air-cooler', label: 'ซิงค์ลม', href: '#category-air-cooler', icon: BsFan, hasSubmenu: true, to: '/category/air-cooler' },
+  { id: 'liquid-cooler', label: 'ชุดน้ำ', href: '#category-liquid-cooler', icon: BsDropletHalf, hasSubmenu: true, to: '/category/liquid-cooler' },
+  { id: 'cooling', label: 'พัดลม', href: '#category-cooling', icon: PiFan, hasSubmenu: true, to: '/category/cooling' },
 ];

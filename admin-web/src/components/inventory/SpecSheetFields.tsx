@@ -94,7 +94,17 @@ export function SpecSheetFields({
               )}
             </div>
           ) : (
-            <input type="text" disabled={readOnly} className={inputClass} {...register(`specs.${field.key}`)} />
+            field.multiline ? (
+              <textarea
+                rows={4}
+                disabled={readOnly}
+                placeholder="ใส่ทีละบรรทัด"
+                className={inputClass}
+                {...register(`specs.${field.key}`)}
+              />
+            ) : (
+              <input type="text" disabled={readOnly} className={inputClass} {...register(`specs.${field.key}`)} />
+            )
           )}
         </div>
       ))}

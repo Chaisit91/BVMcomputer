@@ -19,7 +19,7 @@ export interface BuildCompatibilityIssue {
 }
 
 export interface BuildCompatibility {
-  source: 'ai';
+  source: 'rules';
   build: {
     /** empty = nothing checkable picked yet. */
     status: 'pass' | 'fail' | 'unknown' | 'empty';
@@ -32,10 +32,11 @@ export interface BuildCompatibility {
 }
 
 /**
- * POST /build/compatibility (Backend-web /api/public/build/compatibility) — the PC-builder AI's
- * verdict on the current picks plus one per option in the step being browsed.
+ * POST /build/compatibility (Backend-web /api/public/build/compatibility) — the compatibility
+ * rules' verdict (from the shop's spec data) on the current picks plus one per option in the
+ * step being browsed.
  *
- * Resolves to null whenever the AI check isn't available (mock mode, backend or AI service down,
+ * Resolves to null whenever the check isn't available (mock mode, backend down,
  * rate limit): the builder then keeps its basic socket filter, so building never blocks on it.
  */
 export async function checkBuildCompatibility(

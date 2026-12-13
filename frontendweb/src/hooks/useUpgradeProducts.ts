@@ -1,7 +1,12 @@
 import { useMemo } from 'react';
 import { useCategoryProducts } from './useCategoryProducts';
+import { useCatalogs } from './useCatalogs';
 import { toUpgradeProducts } from '../services/upgrade/productSearchService';
 import type { UpgradeComponentKey } from '../types/upgrade';
+
+// The upgrade flow's "cooling" slot is the CPU cooler: air + liquid coolers, not case fans.
+const COOLER_SLUGS = ['air-cooler', 'liquid-cooler'] as const;
+const NO_SLUGS = [] as const;
 
 /**
  * One category's products in the upgrade flow's shape. The list itself comes from (and is
@@ -9,7 +14,20 @@ import type { UpgradeComponentKey } from '../types/upgrade';
  * all share a single request per category.
  */
 export function useUpgradeProducts(component: UpgradeComponentKey, options?: { enabled?: boolean }) {
-  const { products, status, error, reload } = useCategoryProducts(component, options);
+  const enabled = options?.enabled ?? true;
+  const isCooling = component === 'cooling';
+  const single = useCategoryProducts(component, { enabled: enabled && !isCooling });
+  const coolers = useCatalogs<(typeof COOLER_SLUGS)[number]>(isCooling && enabled ? COOLER_SLUGS : NO_SLUGS);
+
+  const coolerProducts = useMemo(
+    () => [...(coolers.catalogs['air-cooler'] ?? []), ...(coolers.catalogs['liquid-cooler'] ?? [])],
+    [coolers.catalogs],
+  );
+  const products = isCooling ? coolerProducts : single.products;
   const upgradeProducts = useMemo(() => toUpgradeProducts(component, products), [component, products]);
-  return { products: upgradeProducts, status, error, reload };
+
+  if (isCooling) {
+    return { products: upgradeProducts, status: coolers.status, error: coolers.error, reload: coolers.reload };
+  }
+  return { products: upgradeProducts, status: single.status, error: single.error, reload: single.reload };
 }

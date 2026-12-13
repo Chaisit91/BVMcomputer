@@ -21,7 +21,7 @@ interface BuildSummarySidebarProps {
   onEditStep: (stepId: string) => void;
   onAddAllToCart: () => void;
   onReset: () => void;
-  /** AI verdict on the current picks; null when the check isn't available. */
+  /** The compatibility rules' verdict on the current picks; null when the check isn't available. */
   compatibility?: BuildCompatibility['build'] | null;
   compatibilityLoading?: boolean;
 }
@@ -37,7 +37,7 @@ function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['b
   const verdict = result.status === 'empty' ? verdicts.unknown : verdicts[result.status];
   return (
     <div className={cn('rounded-xl border border-slate-200 bg-white p-4', loading && 'opacity-60')}>
-      <h3 className="text-sm font-bold text-ink">ตรวจความเข้ากันได้ (AI)</h3>
+      <h3 className="text-sm font-bold text-ink">ตรวจความเข้ากันได้</h3>
       <p className={cn('mt-2 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium', verdict.className)}>
         <verdict.icon size={16} aria-hidden="true" className="shrink-0" />
         {verdict.text}

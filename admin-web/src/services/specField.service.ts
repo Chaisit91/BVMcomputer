@@ -4,10 +4,13 @@ import { api } from '../lib/api'
 // src/lib/specCatalog.ts): every field an admin fills in, in the order the
 // storefront shows them. A field with `input` is a real column, edited through
 // the form fields it names; any other is edited as `specs.<key>`.
-export type PartCategory = 'cpu' | 'gpu' | 'motherboard' | 'ram' | 'storage' | 'psu' | 'case' | 'cooling'
+export type PartCategory =
+  | 'cpu' | 'gpu' | 'motherboard' | 'ram' | 'storage' | 'psu' | 'case' | 'cooling' | 'air_cooler' | 'liquid_cooler'
 export interface SpecFieldDef {
   key: string
   label: string
+  /** Several values, one per line (e.g. the CPU sockets a cooler fits). */
+  multiline?: boolean
   input?: { fields: string[]; number?: boolean; step?: string; unit?: string }
 }
 

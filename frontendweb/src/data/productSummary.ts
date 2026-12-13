@@ -11,7 +11,9 @@ const specLineBuilders: { [K in ProductCategorySlug]: (product: CategoryProductM
   storage: (p) => `${p.capacity} · ${p.type} · ${p.readSpeed}`,
   psu: (p) => `${p.wattage} · ${p.certification} · ${p.modular}`,
   case: (p) => `${p.formFactor} · ${p.sidePanel}`,
-  cooling: (p) => `${p.type} · ${p.fanSize} · ${p.socket}`,
+  'air-cooler': (p) => `${p.type} · ${p.fanSize} · ${p.socket}`,
+  'liquid-cooler': (p) => `${p.type} · ${p.fanSize} · ${p.socket}`,
+  cooling: (p) => `${p.type} · ${p.fanSize}`,
   'desktop-pc': (p) => `${p.cpu} · ${p.gpu} · ${p.ram}`,
   'pc-sets': (p) => `${p.cpu} · ${p.gpu} · ${p.ram}`,
 };

@@ -20,7 +20,7 @@ interface BuildOptionCardProps {
   onSelect: () => void;
   /** Called instead of onSelect when clicking an already-selected card, to unpick it. */
   onRemove?: () => void;
-  /** AI verdict for this part with the rest of the build; omitted when the check isn't available. */
+  /** Compatibility verdict for this part with the rest of the build; omitted when the check isn't available. */
   compatibility?: OptionCompatibility;
 }
 

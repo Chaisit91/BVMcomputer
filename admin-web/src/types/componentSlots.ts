@@ -13,7 +13,7 @@ export const COMPONENT_SLOT_LABELS: Record<ComponentSlot, string> = {
   storage: 'Storage',
   psu: 'PSU',
   case: 'Case',
-  cooling: 'Cooling',
+  cooling: 'CPU Cooler',
 }
 
 export const COMPONENT_SLOT_TO_API_CATEGORY: Record<ComponentSlot, string> = {
@@ -24,5 +24,6 @@ export const COMPONENT_SLOT_TO_API_CATEGORY: Record<ComponentSlot, string> = {
   storage: 'storages',
   psu: 'psus',
   case: 'cases',
-  cooling: 'coolings',
+  // CPU cooler slot: air or liquid coolers; ProductPicker fetches both (`+`).
+  cooling: 'air-coolers+liquid-coolers',
 }

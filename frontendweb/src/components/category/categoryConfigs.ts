@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons';
-import { BsCpu, BsDeviceSsd, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPcDisplay, BsPlug, BsShieldCheck, BsSnow2, BsWindow } from 'react-icons/bs';
+import { BsCpu, BsDeviceSsd, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPcDisplay, BsPlug, BsShieldCheck, BsDropletHalf, BsFan, BsSnow2, BsWindow } from 'react-icons/bs';
 import { FiActivity, FiLayout, FiZap } from 'react-icons/fi';
 import { PiComputerTower } from 'react-icons/pi';
 import type { CategoryIconKey } from '../../types';
@@ -81,6 +81,8 @@ export interface CategoryFilterMap {
   storage: StorageFilterState;
   psu: PsuFilterState;
   case: CaseFilterState;
+  'air-cooler': CoolingFilterState;
+  'liquid-cooler': CoolingFilterState;
   cooling: CoolingFilterState;
   'desktop-pc': DesktopPcFilterState;
   'pc-sets': PcSetFilterState;
@@ -363,25 +365,71 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       ],
     },
   },
+  'air-cooler': {
+    title: 'ซิงค์ลม',
+    sectionId: 'air-cooler-products',
+    icon: BsFan,
+    cartCategory: 'cooling',
+    hero: {
+      tag: 'AIR COOLER',
+      title: 'ซิงค์ลม',
+      subtitle: 'Quiet, Simple, Reliable',
+      description: 'ชุดระบายความร้อน CPU แบบลม ติดตั้งง่าย ดูแลง่าย เช็กซ็อกเก็ตที่รองรับได้ในทุกรุ่น ประกันศูนย์ไทย',
+    },
+    cardSpec: (p) => [p.type, p.fanSize].filter(Boolean).join(' | '),
+    cardMeta: (p) => [p.socket, p.brand].filter(Boolean).join(' · '),
+    rowMeta: (p) => [p.brand, p.type].filter(Boolean).join(' | '),
+    rowChips: (p) => [
+      { icon: BsFan, label: p.fanSize },
+      { icon: BsMotherboard, label: p.socket },
+    ],
+    filters: {
+      defaults: defaultCoolingFilters,
+      apply: applyCoolingFilters,
+      priceCeiling: COOLING_PRICE_CEILING,
+      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, options: coolingBrandOptions }],
+    },
+  },
+  'liquid-cooler': {
+    title: 'ชุดน้ำ',
+    sectionId: 'liquid-cooler-products',
+    icon: BsDropletHalf,
+    cartCategory: 'cooling',
+    hero: {
+      tag: 'LIQUID COOLER',
+      title: 'ชุดน้ำ',
+      subtitle: 'Stay Cool Under Pressure',
+      description: 'ชุดระบายความร้อน CPU แบบน้ำ เย็นและเงียบ รองรับการโอเวอร์คล็อก เช็กซ็อกเก็ตและขนาดหม้อน้ำได้ในทุกรุ่น ประกันศูนย์ไทย',
+    },
+    cardSpec: (p) => [p.type, p.fanSize].filter(Boolean).join(' | '),
+    cardMeta: (p) => [p.socket, p.brand].filter(Boolean).join(' · '),
+    rowMeta: (p) => [p.brand, p.type].filter(Boolean).join(' | '),
+    rowChips: (p) => [
+      { icon: BsDropletHalf, label: p.fanSize },
+      { icon: BsMotherboard, label: p.socket },
+    ],
+    filters: {
+      defaults: defaultCoolingFilters,
+      apply: applyCoolingFilters,
+      priceCeiling: COOLING_PRICE_CEILING,
+      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, options: coolingBrandOptions }],
+    },
+  },
   cooling: {
-    title: 'ชุดระบายความร้อน',
+    title: 'พัดลม',
     sectionId: 'cooling-products',
     icon: BsSnow2,
     cartCategory: 'cooling',
     hero: {
-      tag: 'COOLING',
-      title: 'ชุดระบายความร้อน',
-      subtitle: 'Stay Cool Under Pressure',
-      description:
-        'ระบายความร้อนได้เย็นฉ่ำ เงียบ เสถียร รองรับการโอเวอร์คล็อกเต็มที่ เลือกฮีตซิงก์และ AIO ของแท้ ประกันศูนย์ไทย',
+      tag: 'FAN',
+      title: 'พัดลม',
+      subtitle: 'Keep the Air Moving',
+      description: 'พัดลมระบายความร้อนสำหรับเคส เพิ่มการไหลเวียนอากาศ เงียบ และมีไฟ ARGB ให้เลือก ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.type} | ${p.fanSize}`,
-    cardMeta: (p) => `${p.socket} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.type}`,
-    rowChips: (p) => [
-      { icon: BsSnow2, label: p.fanSize },
-      { icon: BsMotherboard, label: p.socket },
-    ],
+    cardSpec: (p) => [p.type, p.fanSize].filter(Boolean).join(' | '),
+    cardMeta: (p) => p.brand,
+    rowMeta: (p) => [p.brand, p.type].filter(Boolean).join(' | '),
+    rowChips: (p) => [{ icon: BsSnow2, label: p.fanSize }],
     filters: {
       defaults: defaultCoolingFilters,
       apply: applyCoolingFilters,

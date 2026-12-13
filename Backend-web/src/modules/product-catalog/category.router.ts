@@ -2,7 +2,7 @@ import { Router } from 'express'
 
 export const categoryRouter = Router()
 
-// Matches frontendweb's Category type (id/name/slug/icon) — our real 10
+// Matches frontendweb's Category type (id/name/slug/icon) — our real 12
 // sellable categories only. frontendweb's homepage mock also lists
 // keyboard/mouse/headset/monitor/accessory, but those are purely decorative
 // nav tiles with no backing catalog data anywhere in our system (confirmed:
@@ -23,7 +23,9 @@ const categories = [
   { id: 'storage', name: 'หน่วยเก็บข้อมูล', slug: 'storage', icon: 'storage' },
   { id: 'psu', name: 'พาวเวอร์ซัพพลาย', slug: 'psu', icon: 'psu' },
   { id: 'case', name: 'เคสคอมพิวเตอร์', slug: 'case', icon: 'case' },
-  { id: 'cooling', name: 'ชุดระบายความร้อน', slug: 'cooling', icon: 'cooling' },
+  { id: 'air-cooler', name: 'ซิงค์ลม', slug: 'air-cooler', icon: 'cooling' },
+  { id: 'liquid-cooler', name: 'ชุดน้ำ', slug: 'liquid-cooler', icon: 'cooling' },
+  { id: 'cooling', name: 'พัดลม', slug: 'cooling', icon: 'cooling' },
   { id: 'desktop-pc', name: 'คอมพิวเตอร์ตั้งโต๊ะ', slug: 'desktop-pc', icon: 'desktop' },
   { id: 'pc-sets', name: 'คอมพิวเตอร์เซ็ตโปรโมชั่น', slug: 'pc-sets', icon: 'accessory' },
 ]

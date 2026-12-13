@@ -52,5 +52,10 @@ export function filterUpgradeProducts(pool: UpgradeProduct[], query: string): Up
  * mock analysis); components read the same lists from the Redux catalog via useUpgradeProducts.
  */
 export async function listUpgradeProducts(component: UpgradeComponentKey): Promise<UpgradeProduct[]> {
+  if (component === 'cooling') {
+    // The cooling slot is the CPU cooler: air + liquid coolers, not case fans.
+    const [air, liquid] = await Promise.all([getCategoryProducts('air-cooler'), getCategoryProducts('liquid-cooler')]);
+    return toUpgradeProducts(component, [...air, ...liquid]);
+  }
   return toUpgradeProducts(component, await getCategoryProducts(component));
 }

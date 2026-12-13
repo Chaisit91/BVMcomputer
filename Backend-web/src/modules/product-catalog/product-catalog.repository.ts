@@ -112,6 +112,23 @@ function bundleComponents(parts: { slot: PartCategory; product: { name: string; 
 
 // One function per category, each returning the exact shape its
 // frontendweb/src/data/<category>Products.ts type expects.
+// Air and liquid CPU coolers share the storefront's cooling card shape. `socket`
+// lists every CPU socket the cooler fits, from its multi-line CPU Socket spec
+// ("Intel® LGA-1700\nAMD AM5" -> "LGA1700, AM5").
+function cpuCooler(row: any) {
+  const specs = specMap(row)
+  const sockets = (specs.cpuSocket ?? '')
+    .split(/[\n,/]+/)
+    .map((line: string) => line.replace(/intel®?|amd|socket/gi, '').replace(/[\s-]/g, '').toUpperCase())
+    .filter(Boolean)
+  return {
+    ...commonFields(row),
+    socket: [...new Set(sockets)].join(', '),
+    type: specs.coolerType ?? '',
+    fanSize: specs.fanDimensions ?? '',
+  }
+}
+
 const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>> = {
   cpu: (row) => ({
     ...commonFields(row),
@@ -205,6 +222,9 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
       fanSize: specs.fanSize ?? '',
     }
   },
+
+  air_cooler: (row) => cpuCooler(row),
+  liquid_cooler: (row) => cpuCooler(row),
 
   desktop_pc: (row) => ({
     ...commonFields(row),

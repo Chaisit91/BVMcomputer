@@ -22,6 +22,9 @@ export interface CategoryProductMap {
   storage: StorageProduct;
   psu: PsuProduct;
   case: CaseProduct;
+  /** ซิงค์ลม / ชุดน้ำ (CPU coolers) and พัดลม (case fans) share one card shape. */
+  'air-cooler': CoolingProduct;
+  'liquid-cooler': CoolingProduct;
   cooling: CoolingProduct;
   'desktop-pc': DesktopPcProduct;
   'pc-sets': PcSetProduct;
@@ -39,6 +42,8 @@ export const productCategorySlugs: ProductCategorySlug[] = [
   'storage',
   'psu',
   'case',
+  'air-cooler',
+  'liquid-cooler',
   'cooling',
   'desktop-pc',
   'pc-sets',
@@ -57,7 +62,9 @@ export const mockCatalog: CatalogLists = {
   storage: storageProducts,
   psu: psuProducts,
   case: caseProducts,
-  cooling: coolingProducts,
+  'air-cooler': coolingProducts.filter((p) => p.type === 'Air Cooler'),
+  'liquid-cooler': coolingProducts.filter((p) => p.type === 'AIO Liquid Cooler'),
+  cooling: [],
   'desktop-pc': desktopPcProducts,
   'pc-sets': pcSetProducts,
 };

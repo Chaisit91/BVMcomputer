@@ -7,7 +7,7 @@ import type { UpgradeAnalysisRequest, UpgradeAnalysisResult } from '../../types/
 /**
  * POST /upgrade/analyze (Backend-web /api/public/upgrade/analyze) — one call covers compatibility
  * checks, score, insight and recommendations for the build (current spec + chosen upgrades). The
- * backend checks the build with the PC-builder compatibility service and answers `source: 'ai'`.
+ * backend checks the build with its compatibility rules (shop spec data) and answers `source: 'rules'`.
  *
  * Falls back to the in-browser rule-based estimate (`source: 'mock'`, shown as "Demo") when the
  * backend can't be reached (API_MODE auto/mock, via withMockFallback) or when the backend is up but

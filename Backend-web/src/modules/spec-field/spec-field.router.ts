@@ -14,5 +14,5 @@ specFieldRouter.get('/:category', (req, res) => {
     res.status(404).json({ message: 'Unknown part category' })
     return
   }
-  res.json(SPEC_CATALOG[category as PartCategory].map(({ key, label, input }) => ({ key, label, ...(input && { input }) })))
+  res.json(SPEC_CATALOG[category as PartCategory].map(({ key, label, input, multiline }) => ({ key, label, ...(input && { input }), ...(multiline && { multiline }) })))
 })

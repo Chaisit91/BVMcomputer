@@ -60,7 +60,8 @@ export interface UpgradeAnalysisRequest {
 
 export interface UpgradeAnalysisResult {
   /** 'mock' = computed in the browser from catalog data because the AI backend isn't connected. */
-  source: 'ai' | 'mock';
+  /** rules = checked by Backend-web against the shop's spec data; mock = in-browser estimate. */
+  source: 'rules' | 'mock';
   score: number;
   maxScore: number;
   checks: CompatibilityCheck[];
