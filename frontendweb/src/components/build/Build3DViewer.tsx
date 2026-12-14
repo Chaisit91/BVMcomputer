@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { FiLoader } from 'react-icons/fi';
+import { getBuildModels, type BuildModelPart } from '../../services/build/buildModelService';
+import { assembleBuild } from './assembleBuild';
+import { createStage, VIEW_DIRECTION } from './buildStage';
+import { getErrorMessage } from '../../api/apiError';
+import type { StepId } from '../../types/build';
+
+// The picked parts assembled into one PC (assembleBuild.ts), shown in 3D: drag to
+// turn, scroll to zoom, turns by itself until touched.
+
+type Status = { state: 'loading' } | { state: 'ready'; parts: BuildModelPart[] } | { state: 'empty' } | { state: 'error'; message: string };
+
+export default function Build3DViewer({ selected }: { selected: Partial<Record<StepId, string>> }) {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<Status>({ state: 'loading' });
+  const selectedKey = JSON.stringify(selected);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+    let disposed = false;
+    const picked = JSON.parse(selectedKey) as Partial<Record<StepId, string>>;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+    const stage = createStage(renderer);
+    const scene = stage.scene;
+
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.6;
+    controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+    const resize = () => {
+      const { clientWidth: w, clientHeight: h } = container;
+      if (!w || !h) return;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    resize();
+    renderer.setAnimationLoop(() => {
+      controls.update();
+      renderer.render(scene, camera);
+    });
+
+    (async () => {
+      const models = await getBuildModels(picked);
+      if (disposed) return;
+      if (!models.parts.length) {
+        setStatus({ state: 'empty' });
+        return;
+      }
+      const loader = new GLTFLoader();
+      const urls = [...new Set([...models.parts.map((p) => p.url), ...Object.values(models.layout)])];
+      const files = await Promise.all(urls.map(async (url) => [url, await loader.loadAsync(url)] as const));
+      if (disposed) return;
+      const build = assembleBuild(models, new Map(files));
+      scene.add(build);
+
+      // Frame the whole build, seen from the glass side.
+      const box = new THREE.Box3().setFromObject(build);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3()).length();
+      controls.target.copy(center);
+      camera.position.copy(center).add(VIEW_DIRECTION.clone().multiplyScalar(size * 1.5));
+      controls.minDistance = size * 0.4;
+      controls.maxDistance = size * 4;
+      controls.update();
+      setStatus({ state: 'ready', parts: models.parts });
+    })().catch((error) => {
+      if (!disposed) setStatus({ state: 'error', message: getErrorMessage(error) });
+    });
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      renderer.setAnimationLoop(null);
+      controls.dispose();
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh) {
+          o.geometry.dispose();
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach((m: THREE.Material) => m.dispose());
+        }
+      });
+      stage.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, [selectedKey]);
+
+  const standIns = status.state === 'ready' ? status.parts.filter((p) => !p.exact) : [];
+
+  return (
+    <div className="flex h-full flex-col gap-2">
+      <div className="relative min-h-[360px] flex-1 overflow-hidden rounded-xl bg-[#111827]">
+        <div ref={mountRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
+        {status.state !== 'ready' && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#111827] text-center">
+            {status.state === 'loading' && (
+              <>
+                <FiLoader size={28} className="animate-spin text-brand" aria-hidden="true" />
+                <p className="text-sm font-semibold text-white">กำลังประกอบเครื่องของคุณ...</p>
+              </>
+            )}
+            {status.state === 'empty' && <p className="text-sm text-slate-300">ยังไม่มีโมเดล 3D ของชิ้นส่วนที่เลือก</p>}
+            {status.state === 'error' && (
+              <p role="alert" className="text-sm text-red-400">
+                แสดงโมเดล 3D ไม่ได้: {status.message}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+      <p className="text-center text-xs text-slate-400">
+        ลากเพื่อหมุนดูรอบเครื่อง · เลื่อนเมาส์เพื่อซูม
+        {standIns.length > 0 && <> · ใช้โมเดลตัวอย่างแทน: {standIns.map((p) => p.name).join(', ')}</>}
+      </p>
+      <p className="text-center text-xs leading-relaxed text-slate-400">
+        ภาพ 3D ใช้ประกอบการตัดสินใจ รูปลักษณ์และขนาดจริงของสินค้าอาจแตกต่างจากโมเดล
+      </p>
+    </div>
+  );
+}

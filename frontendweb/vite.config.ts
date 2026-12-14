@@ -13,6 +13,17 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
+    optimizeDeps: {
+      // three.js is only imported by the lazily loaded 3D build view. Pre-bundle it when the dev
+      // server starts; otherwise Vite discovers it on the first "ดูเครื่องแบบ 3D" click and
+      // reloads the whole page, which drops the customer's picks.
+      include: [
+        'three',
+        'three/examples/jsm/loaders/GLTFLoader.js',
+        'three/examples/jsm/controls/OrbitControls.js',
+        'three/examples/jsm/environments/RoomEnvironment.js',
+      ],
+    },
     define: {
       // A new id every time `npm run dev` starts (empty in production builds). A login saved during
       // an earlier dev run is ignored, so each dev run starts signed out — see src/api/authSession.ts.

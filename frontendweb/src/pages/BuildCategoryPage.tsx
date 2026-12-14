@@ -344,6 +344,7 @@ export function BuildCategoryPage() {
               specLines: [`${p.cores}C/${p.threads}T`, p.clock, p.socket],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -363,6 +364,7 @@ export function BuildCategoryPage() {
               specLines: [p.chipset, p.socket, p.formFactor],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -382,6 +384,7 @@ export function BuildCategoryPage() {
               specLines: [p.memorySize, p.boostClock, p.model],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -401,6 +404,7 @@ export function BuildCategoryPage() {
               specLines: [p.capacity, p.memoryType, p.speed],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -420,6 +424,7 @@ export function BuildCategoryPage() {
               specLines: [p.capacity, p.type, p.readSpeed],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -439,6 +444,7 @@ export function BuildCategoryPage() {
               specLines: [p.wattage, p.certification, p.modular],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -458,6 +464,7 @@ export function BuildCategoryPage() {
               specLines: [p.formFactor, p.sidePanel],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));
@@ -477,6 +484,7 @@ export function BuildCategoryPage() {
               specLines: [p.type, p.fanSize, p.socket],
               badge: p.badge,
               inStock: p.inStock,
+              imageUrl: p.imageUrl,
             }}
           />
         ));

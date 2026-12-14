@@ -6,9 +6,9 @@ import {
   type ProductModelAsset,
 } from '../../services/productModelAsset.service'
 
-// Admin-only: not shown on the storefront. Fed to the AI service later to
-// assemble a full-PC 3D render, so this accepts any file (mesh formats like
-// .glb/.obj/.fbx), not just images.
+// The product's 3D model. Its .glb is what the storefront's PC builder loads for
+// "ดูเครื่องแบบ 3D" (Backend-web src/modules/build-model). Backend-web converts
+// every uploaded model into a web .glb by itself (product-model-asset/modelConversion.ts).
 export function ProductModelAssetUpload({
   productId,
   readOnly = false,
@@ -27,8 +27,8 @@ export function ProductModelAssetUpload({
       stagedFiles={stagedFiles}
       onStagedFilesChange={onStagedFilesChange}
       inputId="product-model-asset-input"
-      title="ไฟล์โมเดลปั้น (สำหรับ AI ประกอบภาพ 3D)"
-      description="ใช้ภายในทีมเท่านั้น ไม่แสดงบนหน้าเว็บที่ลูกค้าเห็น — รองรับไฟล์โมเดล 3D (.glb, .obj, .fbx) หรือรูปภาพ"
+      title="ไฟล์โมเดล 3D (ใช้ประกอบเครื่องในหน้าจัดสเปค)"
+      description="ลูกค้าเห็นโมเดลนี้ในมุมมอง 3D ของหน้าจัดสเปค — อัปโหลดไฟล์ .blend, .glb, .fbx หรือ .obj ได้ ระบบแปลงเป็นไฟล์สำหรับเว็บ (.web.glb) ให้เองภายในไม่กี่นาที"
       emptyLabel="ยังไม่มีไฟล์โมเดลปั้น"
       savePrompt="บันทึกสินค้าก่อน จึงเพิ่มไฟล์โมเดลปั้นได้"
       confirmDeleteLabel={(label) => `ลบไฟล์โมเดล "${label}" นี้?`}

@@ -1,10 +1,9 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { IconType } from 'react-icons';
-import { FiArrowLeft, FiCheck, FiEye, FiList, FiLoader, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiBox, FiCheck, FiList, FiLoader, FiX } from 'react-icons/fi';
 import { formatTHB } from '../../lib/format';
-import { generatePcPreview, type PcPreviewResponse } from '../../services/build/pcPreviewService';
-import { getErrorMessage } from '../../api/apiError';
+import { Build3DErrorBoundary } from './Build3DErrorBoundary';
 import type { StepId } from '../../types/build';
 
 export interface BuildCartPreviewItem {
@@ -27,37 +26,18 @@ interface BuildCartPreviewModalProps {
 
 const VAT_RATE = 0.07;
 
+// three.js is only downloaded when the 3D view is opened.
+const Build3DViewer = lazy(() => import('./Build3DViewer'));
+
 /**
  * Confirmation popup for the Build PC page — opens when "สร้างชุดสเปคคอม" is clicked.
  * Single scroll region for the whole popup body (table header stays sticky within it);
- * read-only review (no remove/quantity editing) + AI preview mock flow. Once confirmed,
+ * read-only review (no remove/quantity editing) + a 3D view of the assembled PC. Once confirmed,
  * this is the only place that actually dispatches the items into the cart.
  */
 export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPreviewModalProps) {
-  const [view, setView] = useState<'review' | 'loading' | 'result'>('review');
-  const [previewResult, setPreviewResult] = useState<PcPreviewResponse | null>(null);
-
-  // The request is a direct result of the "Preview PC" click, so it runs in the handler (not an effect).
-  // If the modal closes mid-request it unmounts, and React ignores the late state updates.
-  const handlePreview = async () => {
-    setView('loading');
-    try {
-      const result = await generatePcPreview({
-        parts: items.map((item) => ({
-          category: item.categoryId,
-          productId: item.productId,
-          name: item.name,
-          brand: item.brand,
-          specLine: item.specLine,
-          image: item.image,
-        })),
-      });
-      setPreviewResult(result);
-    } catch (error) {
-      setPreviewResult({ status: 'error', message: getErrorMessage(error) });
-    }
-    setView('result');
-  };
+  const [view, setView] = useState<'review' | '3d'>('review');
+  const selected = Object.fromEntries(items.map((item) => [item.categoryId, item.productId])) as Partial<Record<StepId, string>>;
 
   const itemsTotal = items.reduce((sum, item) => sum + item.unitPrice, 0);
   // TODO(backend): no real promo/coupon engine yet — shown as ฿0 until one exists, rather
@@ -92,41 +72,27 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPr
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-4">
-              {view === 'loading' && (
-                <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-                  <FiLoader size={32} className="animate-spin text-brand" aria-hidden="true" />
-                  <p className="text-base font-semibold text-ink">กำลังสร้างภาพ PC ของคุณ...</p>
-                  <p className="text-sm text-slate-400">AI กำลังประมวลผลจากชิ้นส่วนที่คุณเลือก</p>
-                </div>
-              )}
-
-              {view === 'result' && (
-                <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-                  {previewResult?.imageUrl ? (
-                    <img
-                      src={previewResult.imageUrl}
-                      alt="ภาพจำลอง PC ที่ AI สร้างขึ้น"
-                      className="h-56 w-auto rounded-lg object-contain"
-                    />
-                  ) : (
-                    <AiPcPreviewArt />
-                  )}
-                  {previewResult?.status === 'error' && (
-                    <p role="alert" className="text-sm text-red-500">
-                      {previewResult.message}
-                    </p>
-                  )}
+              {view === '3d' && (
+                <div className="flex h-[60vh] flex-col gap-2">
                   <button
                     type="button"
                     onClick={() => setView('review')}
-                    className="flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-dark"
+                    className="flex items-center gap-1.5 self-start text-sm font-semibold text-brand hover:text-brand-dark"
                   >
                     <FiArrowLeft size={14} aria-hidden="true" />
                     กลับไปดูรายการ
                   </button>
-                  <p className="max-w-md text-xs leading-relaxed text-slate-400">
-                    ภาพ Preview สร้างโดย AI ใช้เพื่อประกอบการตัดสินใจ รูปลักษณ์จริงของสินค้าอาจแตกต่างจากภาพจำลอง
-                  </p>
+                  <Build3DErrorBoundary>
+                    <Suspense
+                      fallback={
+                        <div className="flex flex-1 items-center justify-center">
+                          <FiLoader size={28} className="animate-spin text-brand" aria-hidden="true" />
+                        </div>
+                      }
+                    >
+                      <Build3DViewer selected={selected} />
+                    </Suspense>
+                  </Build3DErrorBoundary>
                 </div>
               )}
 
@@ -234,12 +200,12 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPr
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => void handlePreview()}
+                  onClick={() => setView(view === '3d' ? 'review' : '3d')}
                   disabled={items.length === 0}
                   className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
                 >
-                  <FiEye size={17} aria-hidden="true" />
-                  Preview PC
+                  <FiBox size={17} aria-hidden="true" />
+                  {view === '3d' ? 'ดูรายการ' : 'ดูเครื่องแบบ 3D'}
                 </button>
 
                 <button
@@ -260,36 +226,3 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPr
   );
 }
 
-/**
- * Mock "AI-generated" PC render — no real image-generation pipeline exists yet
- * (a teammate owns that, see services/build/pcPreviewService.ts), so this is a
- * drawn illustration, not an actual photo of the selected parts.
- */
-function AiPcPreviewArt() {
-  const accent = '#e2001a';
-  return (
-    <div className="flex h-56 w-40 flex-col items-center justify-end">
-      <div
-        className="relative flex h-48 w-32 flex-col items-center justify-end overflow-hidden rounded-lg border bg-gradient-to-b from-[#161b26] to-[#05060a] pb-3"
-        style={{ borderColor: `${accent}4d` }}
-      >
-        <span
-          className="absolute inset-y-2 left-2 w-1 rounded-full"
-          style={{ background: accent, boxShadow: `0 0 8px ${accent}` }}
-          aria-hidden="true"
-        />
-        <div className="flex flex-col items-center gap-2.5">
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="h-6 w-6 rounded-full border-2"
-              style={{ borderColor: accent, boxShadow: `0 0 10px 2px ${accent}` }}
-              aria-hidden="true"
-            />
-          ))}
-        </div>
-      </div>
-      <span className="mt-1.5 h-2 w-24 rounded-full opacity-70 blur-[3px]" style={{ background: accent }} aria-hidden="true" />
-    </div>
-  );
-}

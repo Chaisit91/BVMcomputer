@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { IconType } from 'react-icons';
 import { FiAlertCircle, FiCheckCircle, FiMinus, FiPlus, FiXCircle } from 'react-icons/fi';
 import { cn } from '../../lib/cn';
@@ -9,6 +10,8 @@ export interface BuildOptionItem {
   name: string;
   price: number;
   specLines: string[];
+  /** Product photo; the category icon shows when it's missing or fails to load. */
+  imageUrl?: string;
   badge?: string;
   inStock: boolean;
 }
@@ -36,6 +39,8 @@ export function BuildOptionCard({ item, icon: Icon, selected, onSelect, onRemove
     ? compatibilityLabel[compatibility.status as keyof typeof compatibilityLabel]
     : null;
   const incompatible = compatibility?.status === 'incompatible';
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(item.imageUrl) && !imageFailed;
 
   return (
     <button
@@ -55,8 +60,18 @@ export function BuildOptionCard({ item, icon: Icon, selected, onSelect, onRemove
         </span>
       )}
 
-      <div className="flex aspect-square items-center justify-center rounded-lg bg-slate-50">
-        <Icon size={44} className="text-slate-300" aria-hidden="true" />
+      <div className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-slate-50">
+        {showImage ? (
+          <img
+            src={item.imageUrl}
+            alt={item.name}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-contain p-2"
+          />
+        ) : (
+          <Icon size={44} className="text-slate-300" aria-hidden="true" />
+        )}
       </div>
 
       <div className="mt-2 flex flex-1 flex-col gap-1">

@@ -45,6 +45,7 @@ import { categoryRouter } from './modules/product-catalog/category.router'
 import { dealsRouter } from './modules/product-catalog/deals.router'
 import { productCatalogRouter } from './modules/product-catalog/product-catalog.router'
 import { productModelAssetRouter } from './modules/product-model-asset/product-model-asset.router'
+import { queuePendingConversions } from './modules/product-model-asset/modelConversion'
 import { promoSetRouter } from './modules/promo-set/promo-set.router'
 import { psuRouter } from './modules/psu/psu.router'
 import { ramRouter } from './modules/ram/ram.router'
@@ -152,4 +153,7 @@ app.use('/api/auth', authRouter)
 app.use(errorMiddleware)
 
 const PORT = process.env.PORT ?? 8080
-app.listen(PORT, () => console.log(`Backend-web listening on port ${PORT}`))
+app.listen(PORT, () => {
+  console.log(`Backend-web listening on port ${PORT}`)
+  queuePendingConversions().catch((error) => console.error('[models] start-up check failed', error))
+})
