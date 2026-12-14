@@ -36,7 +36,7 @@ test.describe('Customer chat — UI', () => {
       const conversationId = await startCustomerConversation(request, customer.id)
       await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
         headers: customerAuthHeader(customer.id),
-        data: { content: 'มีการ์ดจอรุ่นนี้ในสต็อกไหมครับ' },
+        data: { text: 'มีการ์ดจอรุ่นนี้ในสต็อกไหมครับ' },
       })
 
       await loginAs(context, admin.id, admin.role)
@@ -69,7 +69,7 @@ test.describe('Customer chat — UI', () => {
       const conversationId = await startCustomerConversation(request, customer.id)
       await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
         headers: customerAuthHeader(customer.id),
-        data: { content: 'สอบถามเรื่องการจัดส่งครับ' },
+        data: { text: 'สอบถามเรื่องการจัดส่งครับ' },
       })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
 
@@ -131,14 +131,17 @@ test.describe('Customer chat — UI', () => {
       const conversationId = await startCustomerConversation(request, customer.id)
       await request.post(`${SUPPORT_BASE}/conversations/${conversationId}/messages`, {
         headers: customerAuthHeader(customer.id),
-        data: { content: 'ดูสเปกที่นี่ครับ https://example.com/product/123 ขอบคุณครับ' },
+        data: { text: 'ดูสเปกที่นี่ครับ https://example.com/product/123 ขอบคุณครับ' },
       })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
 
       await loginAs(context, admin.id, admin.role)
       await page.goto(`/manage/chats/${conversation.id}`)
 
-      const link = page.getByRole('link', { name: 'https://example.com/product/123' })
+      // exact: true — the redesigned chat page keeps the conversation list (whose preview
+      // text also contains this URL) visible alongside the thread, so a substring match
+      // would ambiguously hit both.
+      const link = page.getByRole('link', { name: 'https://example.com/product/123', exact: true })
       await expect(link).toBeVisible()
       await expect(link).toHaveAttribute('href', 'https://example.com/product/123')
       await expect(link).toHaveAttribute('target', '_blank')
@@ -150,7 +153,7 @@ test.describe('Customer chat — UI', () => {
 
   test('sending a message without a logged-in customer session is rejected with 401', async ({ request }) => {
     const res = await request.post(`${SUPPORT_BASE}/conversations/anything/messages`, {
-      data: { content: 'ไม่ได้ login' },
+      data: { text: 'ไม่ได้ login' },
     })
     expect(res.status()).toBe(401)
   })

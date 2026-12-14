@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { useState } from 'react';
 import { FiLogOut, FiPackage, FiUser } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { logoutUser } from '../../features/auth/authSlice';
 import { getInitials } from '../../lib/format';
@@ -16,9 +16,17 @@ const itemClassName =
 
 export function AccountMenu() {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const { isAuthenticated, email, user } = useAppSelector((state) => state.auth);
+
+  const handleLogout = () => {
+    void dispatch(logoutUser());
+    navigate('/');
+    setMode('login');
+    setOpen(true);
+  };
 
   if (isAuthenticated) {
     return (
@@ -55,7 +63,7 @@ export function AccountMenu() {
             <DropdownMenu.Item asChild>
               <button
                 type="button"
-                onClick={() => void dispatch(logoutUser())}
+                onClick={handleLogout}
                 className={`${itemClassName} w-full text-[#E60012] hover:bg-red-50 focus:bg-red-50`}
               >
                 <FiLogOut size={19} strokeWidth={1.8} className="shrink-0 text-[#E60012]" aria-hidden="true" />
