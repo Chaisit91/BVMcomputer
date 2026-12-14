@@ -26,7 +26,6 @@ export function PsuCreatePage() {
     resolver: zodResolver(psuFormSchema),
     defaultValues: {
       sku: '',
-      displayCode: '',
       name: '',
       brand: '',
       sellingPrice: undefined,

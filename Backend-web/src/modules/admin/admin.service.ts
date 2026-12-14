@@ -27,15 +27,19 @@ export const adminService = {
       passwordSetupExpiresAt: expiresAt,
     })
 
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173'
+    const setupLink = `${frontendUrl}/set-password?token=${rawToken}`
+
     if (rest.personalEmail) {
-      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173'
-      const setupLink = `${frontendUrl}/set-password?token=${rawToken}`
       // Fire-and-forget: a slow/failed email provider shouldn't make account
       // creation hang or fail — sendPasswordSetupEmail logs its own errors.
-      void sendPasswordSetupEmail(rest.personalEmail, setupLink, `${rest.firstName} ${rest.lastName}`)
+      void sendPasswordSetupEmail(rest.personalEmail, setupLink, `${rest.firstName} ${rest.lastName}`, rest.email)
     }
 
-    return adminRepository.findById(created.id)
+    // Returned once, only from create — lets the admin-web UI show/copy the
+    // link as a manual fallback while email delivery isn't reliable yet.
+    const full = await adminRepository.findById(created.id)
+    return { ...full, passwordSetupLink: setupLink }
   },
 
   update: async (id: string, data: any) => {

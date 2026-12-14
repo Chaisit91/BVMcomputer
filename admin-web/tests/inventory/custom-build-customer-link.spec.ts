@@ -28,9 +28,9 @@ async function seedComponentProducts(suffix: string) {
     prisma.product.create({ data: { ...common, category: 'motherboard', sku: `PW-MB-${suffix}`, name: `PW Mainboard ${suffix}` } }),
     prisma.product.create({ data: { ...common, category: 'ram', sku: `PW-RAM-${suffix}`, name: `PW RAM ${suffix}`, ram: { create: { series: 'x' } } } }),
     prisma.product.create({ data: { ...common, category: 'storage', sku: `PW-STO-${suffix}`, name: `PW Storage ${suffix}` } }),
-    prisma.product.create({ data: { ...common, category: 'psu', sku: `PW-PSU-${suffix}`, name: `PW PSU ${suffix}`, psu: { create: { displayCode: `PW-PSU-CODE-${suffix}` } } } }),
-    prisma.product.create({ data: { ...common, category: 'case', sku: `PW-CASE-${suffix}`, name: `PW Case ${suffix}`, case: { create: { displayCode: `PW-CASE-CODE-${suffix}` } } } }),
-    prisma.product.create({ data: { ...common, category: 'cooling', sku: `PW-COOL-${suffix}`, name: `PW Cooling ${suffix}`, cooling: { create: { displayCode: `PW-COOL-CODE-${suffix}` } } } }),
+    prisma.product.create({ data: { ...common, category: 'psu', sku: `PW-PSU-${suffix}`, name: `PW PSU ${suffix}`, psu: { create: {} } } }),
+    prisma.product.create({ data: { ...common, category: 'case', sku: `PW-CASE-${suffix}`, name: `PW Case ${suffix}`, case: { create: {} } } }),
+    prisma.product.create({ data: { ...common, category: 'cooling', sku: `PW-COOL-${suffix}`, name: `PW Cooling ${suffix}`, cooling: { create: {} } } }),
   ])
   return { cpu, gpu, motherboard, ram, storage, psu, case: pcCase, cooling }
 }

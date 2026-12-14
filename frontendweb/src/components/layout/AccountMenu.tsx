@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { logoutUser } from '../../features/auth/authSlice';
 import { getInitials } from '../../lib/format';
 import { LoginModal } from './LoginModal';
+import { RegisterModal } from './RegisterModal';
 
 const triggerClassName =
   'flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F5F8] text-ink transition-colors hover:bg-slate-200';
@@ -16,6 +17,7 @@ const itemClassName =
 export function AccountMenu() {
   const dispatch = useAppDispatch();
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<'login' | 'register'>('login');
   const { isAuthenticated, email, user } = useAppSelector((state) => state.auth);
 
   if (isAuthenticated) {
@@ -67,7 +69,14 @@ export function AccountMenu() {
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (!next) setMode('login');
+      }}
+      modal={false}
+    >
       <Dialog.Trigger asChild>
         <button type="button" aria-label="เข้าสู่ระบบ" className={triggerClassName}>
           <FiUser size={20} aria-hidden="true" />
@@ -76,7 +85,12 @@ export function AccountMenu() {
       {/* Mounted only while open, so it's a fresh component (fresh react-hook-form
           state) every time — closing and reopening never carries over stale
           validation errors from the last attempt. */}
-      {open && <LoginModal onLoggedIn={() => setOpen(false)} />}
+      {open && mode === 'login' && (
+        <LoginModal onLoggedIn={() => setOpen(false)} onSwitchToRegister={() => setMode('register')} />
+      )}
+      {open && mode === 'register' && (
+        <RegisterModal onRegistered={() => setOpen(false)} onSwitchToLogin={() => setMode('login')} />
+      )}
     </Dialog.Root>
   );
 }

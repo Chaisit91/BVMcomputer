@@ -49,7 +49,6 @@ export function CoolingEditPage({ readOnly = false }: { readOnly?: boolean }) {
         setExtraSpecs(result.extraSpecs)
         reset({
           sku: result.sku,
-          displayCode: result.displayCode,
           name: result.name,
           brand: result.brand,
           sellingPrice: result.sellingPrice,

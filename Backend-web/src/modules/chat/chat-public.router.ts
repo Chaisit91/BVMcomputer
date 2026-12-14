@@ -24,8 +24,12 @@ const sharedSpecItemSchema = z.object({
 })
 
 // Either plain text or a shared spec, same as frontendweb's SendChatMessageBody union.
+// Field is `text` (not `content`) to match that union exactly — frontendweb
+// sends { text } for a plain message, so a `content` field here silently
+// dropped every text message (accepted by zod as an unknown key, but never
+// read), which always failed the "something was sent" check below.
 const incomingMessageSchema = z.object({
-  content: z.string().trim().max(2000).optional(),
+  text: z.string().trim().max(2000).optional(),
   spec: z.array(sharedSpecItemSchema).min(1).optional(),
 })
 
@@ -51,12 +55,22 @@ function rateLimitByCustomerId(req: CustomerAuthenticatedRequest, res: Response,
   next()
 }
 
-function toWireMessage(message: { id: string; sender: string; createdAt: Date; content: string; spec: unknown }) {
+function toWireMessage(message: {
+  id: string
+  sender: string
+  createdAt: Date
+  content: string
+  spec: unknown
+  attachments?: { url: string; fileName: string; contentType: string; fileSizeBytes: number }[]
+}) {
   return {
     id: message.id,
     sender: message.sender,
     createdAt: message.createdAt.toISOString(),
     ...(message.spec ? { spec: message.spec } : { text: message.content }),
+    ...(message.attachments?.length
+      ? { attachments: message.attachments.map(({ url, fileName, contentType, fileSizeBytes }) => ({ url, fileName, contentType, fileSizeBytes })) }
+      : {}),
   }
 }
 
@@ -100,7 +114,7 @@ chatPublicRouter.post(
 
     const result = incomingMessageSchema.safeParse(req.body)
     if (!result.success) throw new ValidationError(result.error.issues.map((issue) => issue.message).join(', '))
-    const content = result.data.content?.trim() ?? ''
+    const content = result.data.text?.trim() ?? ''
     const spec = result.data.spec
     const files = (req.files as Express.Multer.File[] | undefined) ?? []
     if (!content && !spec && files.length === 0) throw new ValidationError('text, spec, or at least one file is required')

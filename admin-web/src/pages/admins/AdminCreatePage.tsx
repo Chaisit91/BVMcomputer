@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
-import { FiShield, FiUser } from 'react-icons/fi'
+import { FiCheck, FiCopy, FiShield, FiUser } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { adminCreateSchema, type AdminCreateFormValues } from '../../schemas/admin.schema'
 import { createAdmin } from '../../services/admin.service'
@@ -17,12 +18,16 @@ const roleOptions = (Object.keys(adminRoleMeta) as AdminRole[]).map((value) => (
 
 export function AdminCreatePage() {
   const navigate = useNavigate()
+  const [setupLink, setSetupLink] = useState<string | null>(null)
+  const [loginEmail, setLoginEmail] = useState('')
+  const [copied, setCopied] = useState(false)
 
   const {
     register,
     handleSubmit,
     watch,
     setValue,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<AdminCreateFormValues>({
     resolver: zodResolver(adminCreateSchema),
@@ -53,9 +58,63 @@ export function AdminCreatePage() {
   }, [showTeamLeadOption, isTeamLead, setValue])
 
   const onSubmit = handleSubmit(async (values) => {
-    await createAdmin(values)
-    navigate('/admins', { state: { toast: { type: 'success', message: 'เพิ่มผู้ดูแลใหม่สำเร็จ' } } })
+    try {
+      const result = await createAdmin(values)
+      if (result.passwordSetupLink) {
+        setLoginEmail(values.email)
+        setSetupLink(result.passwordSetupLink)
+        return
+      }
+      navigate('/admins', { state: { toast: { type: 'success', message: 'เพิ่มผู้ดูแลใหม่สำเร็จ' } } })
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'สร้างบัญชีไม่สำเร็จ กรุณาลองใหม่' })
+    }
   })
+
+  const handleCopyLink = async () => {
+    if (!setupLink) return
+    await navigator.clipboard.writeText(setupLink)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  if (setupLink) {
+    return (
+      <main className="mx-auto max-w-2xl space-y-6 px-6 py-6">
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">สร้างบัญชีผู้ดูแลสำเร็จ</h1>
+          <p className="text-sm text-gray-400">
+            ระบบพยายามส่งลิงก์ตั้งรหัสผ่านไปที่อีเมลส่วนตัวให้แล้ว แต่ถ้าการส่งอีเมลยังไม่เสถียร
+            ให้คัดลอกลิงก์ด้านล่างไปส่งให้เจ้าของบัญชีเองได้เลย (ลิงก์หมดอายุใน 24 ชั่วโมง)
+          </p>
+        </div>
+        <div className="card space-y-4 p-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700">อีเมลสำหรับเข้าสู่ระบบ (ส่งให้เจ้าของบัญชีด้วย)</label>
+            <input type="text" readOnly value={loginEmail} className={`${inputClass} mt-1.5`} />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700">ลิงก์ตั้งรหัสผ่าน</label>
+            <div className="mt-1.5 flex items-center gap-2">
+              <input type="text" readOnly value={setupLink} className={`${inputClass} font-mono text-xs`} />
+              <button type="button" onClick={handleCopyLink} className="btn-secondary shrink-0">
+                {copied ? <FiCheck size={16} /> : <FiCopy size={16} />}
+                {copied ? 'คัดลอกแล้ว' : 'คัดลอก'}
+              </button>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate('/admins', { state: { toast: { type: 'success', message: 'เพิ่มผู้ดูแลใหม่สำเร็จ' } } })}
+          className="btn-primary"
+        >
+          เสร็จสิ้น
+        </button>
+      </main>
+    )
+  }
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-6 py-6">
@@ -211,6 +270,8 @@ export function AdminCreatePage() {
           />
         </div>
 
+        {errors.root && <p className="text-sm text-red-500">{errors.root.message}</p>}
+
         <div className="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-6">
           <button
             type="submit"
@@ -218,13 +279,6 @@ export function AdminCreatePage() {
             className="btn-primary"
           >
             {isSubmitting ? 'กำลังบันทึก...' : 'สร้างบัญชีผู้ดูแล'}
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="btn-danger-outline"
-          >
-            เพิ่มและส่งคำเชิญ
           </button>
           <button
             type="button"

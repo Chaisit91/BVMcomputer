@@ -26,11 +26,14 @@ export function saveAdmin(id: string, data: AdminEditFormValues): Promise<void> 
     .then(() => undefined)
 }
 
-export function createAdmin(data: AdminCreateFormValues): Promise<{ id: string }> {
+// passwordSetupLink is only ever present on this create response — a manual
+// fallback the admin can copy/send while automatic email delivery isn't
+// reliable yet (see email.ts).
+export function createAdmin(data: AdminCreateFormValues): Promise<{ id: string; passwordSetupLink?: string }> {
   const { active, confirmPassword, ...rest } = data
   return api
-    .post<AdminAccount>('/admins', { ...rest, status: active ? 'active' : 'inactive' })
-    .then((res) => ({ id: res.data.id }))
+    .post<AdminAccount & { passwordSetupLink?: string }>('/admins', { ...rest, status: active ? 'active' : 'inactive' })
+    .then((res) => ({ id: res.data.id, passwordSetupLink: res.data.passwordSetupLink }))
 }
 
 export function updateAdminStatus(id: string, status: AdminStatus): Promise<void> {
@@ -39,6 +42,10 @@ export function updateAdminStatus(id: string, status: AdminStatus): Promise<void
 
 export function forceLogoutAdmin(id: string): Promise<void> {
   return api.post(`/admins/${id}/force-logout`).then(() => undefined)
+}
+
+export function deleteAdmin(id: string): Promise<void> {
+  return api.delete(`/admins/${id}`).then(() => undefined)
 }
 
 export function uploadAdminAvatar(id: string, file: File): Promise<AdminAccount> {
@@ -51,6 +58,12 @@ export function uploadAdminAvatar(id: string, file: File): Promise<AdminAccount>
 // click the emailed "set your password" link.
 export function setPasswordWithToken(token: string, newPassword: string): Promise<void> {
   return api.post('/public/admin-password-setup', { token, newPassword }).then(() => undefined)
+}
+
+// Public endpoint (no auth) — lets the set-password page show which login
+// email the token belongs to, before the admin sets their password.
+export function getPasswordSetupAccount(token: string): Promise<{ email: string }> {
+  return api.get<{ email: string }>(`/public/admin-password-setup/${token}`).then((res) => res.data)
 }
 
 // Public endpoint (no auth) — "forgot password" self-service. Always

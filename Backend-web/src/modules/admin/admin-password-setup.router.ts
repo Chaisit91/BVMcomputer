@@ -29,9 +29,20 @@ adminPasswordSetupRouter.post('/request', async (req, res) => {
   const { rawToken, tokenHash, expiresAt } = createPasswordSetupToken()
   await adminRepository.update(account.id, { passwordSetupTokenHash: tokenHash, passwordSetupExpiresAt: expiresAt })
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173'
-  void sendPasswordSetupEmail(personalEmail, `${frontendUrl}/set-password?token=${rawToken}`, account.firstName)
+  void sendPasswordSetupEmail(personalEmail, `${frontendUrl}/set-password?token=${rawToken}`, account.firstName, account.email)
 
   res.json({ message: 'ส่งลิงก์สำหรับตั้งรหัสผ่านไปที่อีเมลนี้แล้ว กรุณาตรวจสอบกล่องข้อความ' })
+})
+
+// No auth — lets the set-password page show which login email the token
+// belongs to, so the admin knows what to log in with after setting a password.
+adminPasswordSetupRouter.get('/:token', async (req, res) => {
+  const account = await adminRepository.findByPasswordSetupTokenHash(hashPasswordSetupToken(req.params.token))
+  if (!account || !account.passwordSetupExpiresAt || account.passwordSetupExpiresAt < new Date()) {
+    res.status(400).json({ message: 'ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาติดต่อผู้ดูแลระบบสูงสุด' })
+    return
+  }
+  res.json({ email: account.email })
 })
 
 // No auth — the whole point is letting a brand-new admin who has never

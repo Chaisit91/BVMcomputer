@@ -1,3 +1,4 @@
+import { api } from '../../api/axiosClient';
 import { apiGet, apiPost, withMockFallback } from '../../api/request';
 import type { ChatMessage, ChatSession, SendChatMessageBody, SupportStatus } from '../../types/chat';
 
@@ -59,7 +60,15 @@ export function connectSupportChat(): Promise<ChatSession> {
 // Live-session calls below deliberately skip the mock fallback: once a real conversation is
 // open, a failed send must show as failed (with retry), never quietly turn into a fake success.
 
-export function sendSupportMessage(conversationId: string, body: SendChatMessageBody): Promise<ChatMessage> {
+export function sendSupportMessage(conversationId: string, body: SendChatMessageBody, files?: File[]): Promise<ChatMessage> {
+  if (files && files.length > 0) {
+    const form = new FormData();
+    if ('text' in body && body.text) form.append('text', body.text);
+    files.forEach((file) => form.append('files', file));
+    return api
+      .post<ChatMessage>(messagesUrl(conversationId), form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((res) => res.data);
+  }
   return apiPost<ChatMessage>(messagesUrl(conversationId), body);
 }
 

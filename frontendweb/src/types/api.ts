@@ -15,6 +15,13 @@ export interface LoginRequest {
   remember: boolean;
 }
 
+export interface RegisterRequest {
+  email: string;
+  password: string;
+  name: string;
+  phone: string;
+}
+
 /** `token` is optional — cookie-session backends can omit it and rely on withCredentials. */
 export interface LoginResponse {
   user: AuthUser;

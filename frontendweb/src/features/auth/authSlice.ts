@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import * as authApi from '../../api/authApi';
 import { clearSession, loadSession, saveSession } from '../../api/authSession';
 import { getErrorMessage } from '../../api/apiError';
-import type { AuthUser, LoginRequest, RequestStatus } from '../../types/api';
+import type { AuthUser, LoginRequest, RegisterRequest, RequestStatus } from '../../types/api';
 
 interface AuthState {
   user: AuthUser | null;
@@ -33,6 +33,33 @@ export const loginUser = createAsyncThunk<AuthUser, LoginRequest, { rejectValue:
     try {
       const { user, token } = await authApi.login(request);
       saveSession({ token: token ?? null, user }, request.remember);
+      return user;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
+    }
+  },
+);
+
+export const registerUser = createAsyncThunk<AuthUser, RegisterRequest, { rejectValue: string }>(
+  'auth/register',
+  async (request, { rejectWithValue }) => {
+    try {
+      const { user, token } = await authApi.register(request);
+      saveSession({ token: token ?? null, user }, false);
+      return user;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
+    }
+  },
+);
+
+/** `credential` is the ID token Google Identity Services hands back after the person picks an account. */
+export const loginWithGoogle = createAsyncThunk<AuthUser, string, { rejectValue: string }>(
+  'auth/loginWithGoogle',
+  async (credential, { rejectWithValue }) => {
+    try {
+      const { user, token } = await authApi.loginWithGoogle(credential);
+      saveSession({ token: token ?? null, user }, true);
       return user;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));
@@ -102,6 +129,30 @@ const authSlice = createSlice({
       .addCase(loginUser.rejected, (state, action) => {
         state.loginStatus = 'failed';
         state.loginError = action.payload ?? 'เข้าสู่ระบบไม่สำเร็จ';
+      })
+      .addCase(registerUser.pending, (state) => {
+        state.loginStatus = 'loading';
+        state.loginError = null;
+      })
+      .addCase(registerUser.fulfilled, (state, action) => {
+        state.loginStatus = 'succeeded';
+        setUser(state, action.payload);
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.loginStatus = 'failed';
+        state.loginError = action.payload ?? 'สมัครสมาชิกไม่สำเร็จ';
+      })
+      .addCase(loginWithGoogle.pending, (state) => {
+        state.loginStatus = 'loading';
+        state.loginError = null;
+      })
+      .addCase(loginWithGoogle.fulfilled, (state, action) => {
+        state.loginStatus = 'succeeded';
+        setUser(state, action.payload);
+      })
+      .addCase(loginWithGoogle.rejected, (state, action) => {
+        state.loginStatus = 'failed';
+        state.loginError = action.payload ?? 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ';
       })
       .addCase(logoutUser.fulfilled, (state) => {
         setUser(state, null);

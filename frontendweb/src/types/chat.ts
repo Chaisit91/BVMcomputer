@@ -19,6 +19,13 @@ export interface SharedSpecItem {
   sku?: string;
 }
 
+export interface ChatAttachment {
+  url: string;
+  fileName: string;
+  contentType: string;
+  fileSizeBytes: number;
+}
+
 /** A message as stored by the backend. */
 export interface ChatMessage {
   id: string;
@@ -26,6 +33,7 @@ export interface ChatMessage {
   createdAt: string;
   text?: string;
   spec?: SharedSpecItem[];
+  attachments?: ChatAttachment[];
 }
 
 export type SendChatMessageBody = { text: string } | { spec: SharedSpecItem[] };

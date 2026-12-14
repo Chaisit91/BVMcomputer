@@ -1,13 +1,12 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { FaFacebookF } from 'react-icons/fa';
-import { FcGoogle } from 'react-icons/fc';
 import { FiAlertCircle, FiEye, FiEyeOff, FiLock, FiMail, FiX } from 'react-icons/fi';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
-import { clearLoginError, loginUser } from '../../features/auth/authSlice';
+import { clearLoginError, loginUser, loginWithGoogle } from '../../features/auth/authSlice';
 import { Spinner } from '../ui/Spinner';
 import { cn } from '../../lib/cn';
+import { GoogleSignInButton } from './GoogleSignInButton';
 
 interface LoginFormValues {
   email: string;
@@ -21,10 +20,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 interface LoginModalProps {
   /** Called right after a successful login — used to close the dialog. */
   onLoggedIn: () => void;
+  /** Switches the open dialog over to the register form. */
+  onSwitchToRegister: () => void;
 }
 
 /** Login dialog rendered inside the AccountMenu's Dialog.Root. */
-export function LoginModal({ onLoggedIn }: LoginModalProps) {
+export function LoginModal({ onLoggedIn, onSwitchToRegister }: LoginModalProps) {
   const dispatch = useAppDispatch();
   const loginError = useAppSelector((state) => state.auth.loginError);
   const [showPassword, setShowPassword] = useState(false);
@@ -51,6 +52,11 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
     const result = await dispatch(loginUser(data));
     if (loginUser.fulfilled.match(result)) onLoggedIn();
   });
+
+  const handleGoogleCredential = async (credential: string) => {
+    const result = await dispatch(loginWithGoogle(credential));
+    if (loginWithGoogle.fulfilled.match(result)) onLoggedIn();
+  };
 
   return (
     <Dialog.Portal>
@@ -139,31 +145,14 @@ export function LoginModal({ onLoggedIn }: LoginModalProps) {
           <p className="mt-3 text-center text-xs text-slate-400">หรือเข้าสู่ระบบด้วย</p>
 
           <div className="mt-3 flex flex-col gap-3">
-            <button
-              type="button"
-              className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#3B5998] text-sm font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
-                <FaFacebookF size={11} className="text-[#1877F2]" aria-hidden="true" />
-              </span>
-              เข้าสู่ระบบด้วย Facebook
-            </button>
-            <button
-              type="button"
-              className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#4285F4] text-sm font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white">
-                <FcGoogle size={14} aria-hidden="true" />
-              </span>
-              เข้าสู่ระบบด้วย Google
-            </button>
+            <GoogleSignInButton onCredential={handleGoogleCredential} />
           </div>
 
           <p className="mt-3 text-center text-xs text-slate-500">
             ไม่ใช่สมาชิก?{' '}
-            <a href="#register" className="font-medium text-brand hover:text-brand-dark">
+            <button type="button" onClick={onSwitchToRegister} className="font-medium text-brand hover:text-brand-dark">
               สมัครสมาชิก
-            </a>
+            </button>
           </p>
         </div>
 

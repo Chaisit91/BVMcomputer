@@ -7,7 +7,17 @@ import {
   sendSupportMessage,
 } from '../../services/chat/chatService';
 import type { RequestStatus } from '../../types/api';
-import type { ChatMessage, ChatMode, ChatSession, SendChatMessageBody, SupportStatus } from '../../types/chat';
+import type { ChatAttachment, ChatMessage, ChatMode, ChatSession, SendChatMessageBody, SupportStatus } from '../../types/chat';
+
+/** Local-only preview while a file upload is in flight — swapped for the real URL on success. */
+function filesToLocalAttachments(files: File[]): ChatAttachment[] {
+  return files.map((file) => ({
+    url: URL.createObjectURL(file),
+    fileName: file.name,
+    contentType: file.type,
+    fileSizeBytes: file.size,
+  }));
+}
 
 /**
  * - sending/failed: a customer message on its way to (or rejected by) the backend.
@@ -79,9 +89,9 @@ export const connectChat = createAsyncThunk<ChatSession, void, { state: ChatRoot
 /** Send a new message (`body`) or retry a failed one (`retryClientId`). */
 export const sendChatMessage = createAsyncThunk<
   ChatMessage | null,
-  { body?: SendChatMessageBody; retryClientId?: string },
+  { body?: SendChatMessageBody; files?: File[]; retryClientId?: string },
   { state: ChatRootState; rejectValue: string }
->('chat/send', async ({ body, retryClientId }, { getState, rejectWithValue }) => {
+>('chat/send', async ({ body, files, retryClientId }, { getState, rejectWithValue }) => {
   const { mode, conversationId, messages } = getState().chat;
   // Demo: nothing leaves the browser, and no reply is fabricated.
   if (mode !== 'live' || !conversationId) return null;
@@ -89,10 +99,13 @@ export const sendChatMessage = createAsyncThunk<
   const retried = retryClientId ? messages.find((m) => m.clientId === retryClientId) : undefined;
   const payload: SendChatMessageBody | undefined =
     body ?? (retried?.spec ? { spec: retried.spec } : retried?.text ? { text: retried.text } : undefined);
+  // ponytail: a failed upload can't be retried with its original files (File objects don't
+  // survive a rejected thunk) — retrying a files-only message just resends the empty text,
+  // which the backend rejects with the same "nothing to send" error. Fine at this scale.
   if (!payload) return rejectWithValue('ไม่พบข้อความที่จะส่ง');
 
   try {
-    return await sendSupportMessage(conversationId, payload);
+    return await sendSupportMessage(conversationId, payload, files);
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
@@ -165,7 +178,7 @@ const chatSlice = createSlice({
         state.connectError = action.payload ?? 'เชื่อมต่อระบบแชทไม่สำเร็จ';
       })
       .addCase(sendChatMessage.pending, (state, action) => {
-        const { body, retryClientId } = action.meta.arg;
+        const { body, files, retryClientId } = action.meta.arg;
         if (retryClientId) {
           const message = state.messages.find((m) => m.clientId === retryClientId);
           if (message) {
@@ -181,6 +194,7 @@ const chatSlice = createSlice({
           sender: 'customer',
           createdAt: new Date().toISOString(),
           ...body,
+          ...(files && files.length > 0 ? { attachments: filesToLocalAttachments(files) } : {}),
           delivery: 'sending',
         });
       })
@@ -192,6 +206,8 @@ const chatSlice = createSlice({
           state.messages[index].delivery = 'demo';
           return;
         }
+        // Local blob: preview URLs are replaced by the server's real URLs below — release them.
+        state.messages[index].attachments?.forEach((a) => a.url.startsWith('blob:') && URL.revokeObjectURL(a.url));
         // A poll may already have delivered the server copy — drop the duplicate.
         const duplicate = state.messages.findIndex((m, i) => i !== index && m.id === action.payload!.id);
         if (duplicate !== -1) state.messages.splice(duplicate, 1);

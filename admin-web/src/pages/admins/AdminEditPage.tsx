@@ -56,6 +56,7 @@ export function AdminEditPage() {
     handleSubmit,
     watch,
     setValue,
+    setError,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<AdminEditFormValues>({
@@ -152,17 +153,22 @@ export function AdminEditPage() {
   }
 
   const onSubmit = handleSubmit(async (values) => {
-    await saveAdmin(adminId, values)
-    syncSelfIfNeeded({
-      id: adminId,
-      firstName: values.firstName,
-      lastName: values.lastName,
-      email: values.email,
-      role: values.role,
-      isTeamLead: values.isTeamLead,
-      avatarUrl: detail?.avatarUrl ?? null,
-    })
-    navigate('/admins', { state: { toast: { type: 'success', message: 'บันทึกการเปลี่ยนแปลงสำเร็จ' } } })
+    try {
+      await saveAdmin(adminId, values)
+      syncSelfIfNeeded({
+        id: adminId,
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+        role: values.role,
+        isTeamLead: values.isTeamLead,
+        avatarUrl: detail?.avatarUrl ?? null,
+      })
+      navigate('/admins', { state: { toast: { type: 'success', message: 'บันทึกการเปลี่ยนแปลงสำเร็จ' } } })
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'บันทึกไม่สำเร็จ กรุณาลองใหม่' })
+    }
   })
 
   const confirm = useConfirm()
@@ -493,6 +499,8 @@ export function AdminEditPage() {
             </div>
           </div>
         </div>
+
+        {errors.root && <p className="text-sm text-red-500">{errors.root.message}</p>}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6">
           <div className="flex flex-wrap items-center gap-3">

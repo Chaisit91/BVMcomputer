@@ -14,7 +14,6 @@ export interface ExtraSpec {
 
 export interface Cooling {
   id: string
-  displayCode: string
   sku: string
   name: string
   brand: string

@@ -21,7 +21,7 @@ interface ChatPanelProps {
   openKey: number;
   draft: string;
   onDraftChange: (value: string) => void;
-  onSend: (text: string) => void;
+  onSend: (text: string, files: File[]) => void;
   onRetryMessage: (clientId: string) => void;
   onReconnect: () => void;
   onMinimize: () => void;

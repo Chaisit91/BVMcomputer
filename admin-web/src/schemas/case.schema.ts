@@ -7,7 +7,6 @@ const specsSchema = z.record(z.string(), z.string())
 export const caseFormSchema = z
   .object({
     sku: z.string(),
-    displayCode: z.string().min(1, 'กรุณากรอกรหัสแสดงผล'),
     name: z.string().min(1, 'กรุณากรอกชื่อสินค้า'),
     brand: z.string().min(1, 'กรุณาเลือกแบรนด์'),
     sellingPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),

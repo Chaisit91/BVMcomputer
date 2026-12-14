@@ -24,3 +24,7 @@ export const API_MODE: ApiMode = resolveMode(import.meta.env.VITE_API_MODE);
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api/public';
 
 export const API_TIMEOUT_MS = 8000;
+
+// console.cloud.google.com → APIs & Services → Credentials → OAuth client ID →
+// Web application. Must match Backend-web's GOOGLE_CLIENT_ID.
+export const GOOGLE_CLIENT_ID: string | undefined = import.meta.env.VITE_GOOGLE_CLIENT_ID;

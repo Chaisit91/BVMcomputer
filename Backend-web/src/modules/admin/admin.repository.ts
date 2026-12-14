@@ -29,6 +29,9 @@ export const adminRepository = {
   // the "" default) — findFirst is fine here since only accounts with a real,
   // distinct personalEmail can ever receive a reset link in the first place.
   findByPersonalEmail: (personalEmail: string) => AdminAccount.findFirst({ where: { personalEmail } }),
+  // Same reasoning as personalEmail above — phone has no DB-level unique
+  // constraint, so duplicate checks go through findFirst at the call site.
+  findByPhone: (phone: string) => AdminAccount.findFirst({ where: { phone } }),
   create: (data: any) => AdminAccount.create({ data }),
   update: (id: string, data: any) => AdminAccount.update({ where: { id }, data }),
   remove: (id: string) => AdminAccount.delete({ where: { id } }),

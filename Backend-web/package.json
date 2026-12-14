@@ -29,10 +29,10 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "file-type": "^16.5.4",
+    "google-auth-library": "^11.4.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.3.0",
     "pg": "^8.23.0",
-    "resend": "^6.34.1",
     "zod": "^4.5.4"
   },
   "devDependencies": {

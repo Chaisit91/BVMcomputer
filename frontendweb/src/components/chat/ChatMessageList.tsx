@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { FiAlertCircle, FiArrowDown, FiCheck, FiClipboard, FiRefreshCw } from 'react-icons/fi';
+import { FiAlertCircle, FiArrowDown, FiCheck, FiClipboard, FiFile, FiRefreshCw } from 'react-icons/fi';
 import { Spinner } from '../ui/Spinner';
 import { cn } from '../../lib/cn';
 import type { LocalChatMessage } from '../../features/chat/chatSlice';
+import type { ChatAttachment } from '../../types/chat';
 
 // Fixed greeting shown in the UI — not a message from the backend, and not an admin reply.
 const WELCOME_TEXT = 'สวัสดีครับ ยินดีให้คำปรึกษาเรื่องอัปเกรดคอมพิวเตอร์ ต้องการสอบถามเรื่องอะไรครับ?';
@@ -181,22 +182,88 @@ function CustomerBubble({ message, onRetry }: { message: LocalChatMessage; onRet
   );
 }
 
+// Only http(s) can ever match, so javascript:/data:/etc. links a customer or
+// admin types never become clickable — they just stay as plain inert text.
+const URL_PATTERN = /(https?:\/\/[^\s<>"']+)/g;
+
+function linkifyText(text: string): ReactNode[] {
+  return text.split(URL_PATTERN).map((part, index) => {
+    if (index % 2 === 0) return part;
+    try {
+      const url = new URL(part);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return part;
+    } catch {
+      return part;
+    }
+    return (
+      <a
+        key={index}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all text-sky-600 underline underline-offset-2"
+      >
+        {part}
+      </a>
+    );
+  });
+}
+
 function MessageBody({ message }: { message: LocalChatMessage }) {
-  if (!message.spec) return <>{message.text}</>;
+  const attachments = message.attachments;
+  if (message.spec) {
+    return (
+      <div className="flex flex-col gap-1.5">
+        <p className="flex items-center gap-1.5 font-semibold">
+          <FiClipboard size={14} className="shrink-0 text-brand" aria-hidden="true" />
+          ข้อมูลสเปคคอมของฉัน
+        </p>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-xs">
+          {message.spec.map((item) => (
+            <div key={item.field} className="contents">
+              <dt className="text-slate-500">{item.label}</dt>
+              <dd className="font-medium">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="flex items-center gap-1.5 font-semibold">
-        <FiClipboard size={14} className="shrink-0 text-brand" aria-hidden="true" />
-        ข้อมูลสเปคคอมของฉัน
-      </p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-xs">
-        {message.spec.map((item) => (
-          <div key={item.field} className="contents">
-            <dt className="text-slate-500">{item.label}</dt>
-            <dd className="font-medium">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
+      {message.text && <p>{linkifyText(message.text)}</p>}
+      {attachments && attachments.length > 0 && <AttachmentGrid attachments={attachments} />}
+    </div>
+  );
+}
+
+function AttachmentGrid({ attachments }: { attachments: ChatAttachment[] }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {attachments.map((attachment, index) =>
+        attachment.contentType.startsWith('image/') ? (
+          <a
+            key={`${attachment.url}-${index}`}
+            href={attachment.url}
+            target="_blank"
+            rel="noreferrer"
+            className="block h-24 w-24 overflow-hidden rounded-lg border border-black/5"
+          >
+            <img src={attachment.url} alt={attachment.fileName} className="h-full w-full object-cover" />
+          </a>
+        ) : (
+          <a
+            key={`${attachment.url}-${index}`}
+            href={attachment.url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex max-w-[160px] items-center gap-1.5 rounded-lg border border-black/5 bg-white/60 px-2.5 py-2 text-xs font-medium"
+          >
+            <FiFile size={14} className="shrink-0" aria-hidden="true" />
+            <span className="truncate">{attachment.fileName}</span>
+          </a>
+        ),
+      )}
     </div>
   );
 }

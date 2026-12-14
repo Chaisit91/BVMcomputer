@@ -81,8 +81,8 @@ export function SupportChat() {
     return () => clearInterval(timer);
   }, [chat.mode, isOpen, dispatch]);
 
-  const handleSend = (text: string) => {
-    void dispatch(sendChatMessage({ body: { text } }));
+  const handleSend = (text: string, files: File[]) => {
+    void dispatch(sendChatMessage({ body: { text }, files }));
     dispatch(setChatDraft(''));
   };
 

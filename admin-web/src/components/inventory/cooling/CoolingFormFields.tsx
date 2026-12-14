@@ -128,11 +128,6 @@ export function CoolingFormFields({
               </div>
             )}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสแสดงผล (Display Code)</label>
-              <input type="text" disabled={readOnly} placeholder="เช่น CL-001" className={inputClass} {...register('displayCode')} />
-              {errors.displayCode && <p className="mt-1 text-xs text-red-500">{errors.displayCode.message}</p>}
-            </div>
-            <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาปกติ (Selling Price)</label>
               <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
               {errors.sellingPrice && <p className="mt-1 text-xs text-red-500">{errors.sellingPrice.message}</p>}

@@ -325,7 +325,6 @@ export function CoolingListPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">รหัส</th>
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     <th className="pb-3 pr-4 font-medium">ประเภทชุดระบาย</th>
@@ -340,7 +339,6 @@ export function CoolingListPage() {
                 <tbody className="divide-y divide-gray-50">
                   {visibleItems.map((item) => (
                     <tr key={item.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="py-3 pr-4 text-gray-500">{item.displayCode}</td>
                       <td className="max-w-xs py-3 pr-4">
                         <Link to={`/inventory/cooling/${item.id}`} className="flex items-center gap-2 font-medium text-gray-800 hover:text-rose-500">
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-400">

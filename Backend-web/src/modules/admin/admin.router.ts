@@ -53,6 +53,27 @@ async function isPeerTeamLead(req: AuthenticatedRequest, targetId: string): Prom
   return !!target && target.isTeamLead
 }
 
+// Shared by create/update — email, personalEmail, and phone must each be
+// unique across admin accounts (excludeId skips the record being edited).
+async function findDuplicateField(
+  body: { email?: string; personalEmail?: string; phone?: string },
+  excludeId?: string,
+): Promise<string | null> {
+  if (body.email) {
+    const match = await adminRepository.findByEmail(body.email)
+    if (match && match.id !== excludeId) return 'อีเมลสำหรับเข้าสู่ระบบนี้ถูกใช้งานแล้ว'
+  }
+  if (body.personalEmail) {
+    const match = await adminRepository.findByPersonalEmail(body.personalEmail)
+    if (match && match.id !== excludeId) return 'อีเมลส่วนตัวนี้ถูกใช้งานแล้วโดยบัญชีอื่น'
+  }
+  if (body.phone) {
+    const match = await adminRepository.findByPhone(body.phone)
+    if (match && match.id !== excludeId) return 'เบอร์โทรศัพท์นี้ถูกใช้งานแล้วโดยบัญชีอื่น'
+  }
+  return null
+}
+
 // Any authenticated admin can see their own department's roster — used for
 // the Topbar's "my team" link that replaces "ผู้ดูแลระบบ" for non-super_admin roles.
 adminRouter.get('/team', async (req: AuthenticatedRequest, res) => {
@@ -73,6 +94,11 @@ adminRouter.get('/:id', requireCanManage, async (req, res) => {
 })
 
 adminRouter.post('/', requireRole('super_admin'), async (req: AuthenticatedRequest, res) => {
+  const conflict = await findDuplicateField(req.body ?? {})
+  if (conflict) {
+    res.status(409).json({ message: conflict })
+    return
+  }
   const created = await adminService.create({ ...req.body, createdById: req.user!.id })
   res.status(201).json(withoutPasswordHash(created))
 })
@@ -107,6 +133,13 @@ adminRouter.put('/:id', requireCanManage, async (req: AuthenticatedRequest, res)
       delete body.password
     }
   }
+
+  const conflict = await findDuplicateField(body, String(req.params.id))
+  if (conflict) {
+    res.status(409).json({ message: conflict })
+    return
+  }
+
   res.json(withoutPasswordHash(await adminService.update(String(req.params.id), body)))
 })
 

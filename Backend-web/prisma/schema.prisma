@@ -341,21 +341,18 @@ model Ram {
 }
 
 model Case {
-  productId   String  @id
-  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-  displayCode String  @unique
+  productId String  @id
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
 
 model Psu {
-  productId   String  @id
-  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-  displayCode String  @unique
+  productId String  @id
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
 
 model Cooling {
-  productId   String  @id
-  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-  displayCode String  @unique
+  productId String  @id
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
 
 // ---------- Bundles ----------
@@ -483,6 +480,11 @@ model Customer {
   birthDate       DateTime?
   gender          String?
   avatarUrl       String?
+  // Google "sub" claim — set the first time this person signs in with Google.
+  // Nullable/unique: most rows will never have one (email/password accounts),
+  // and this is also how an existing email/password account gets linked the
+  // first time its owner uses "Sign in with Google" instead.
+  googleId        String?        @unique
 
   orders           Order[]
   customBuilds     CustomBuild[]

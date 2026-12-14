@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../hooks/useConfirmDialog'
-import { FiEdit2, FiPlus, FiRefreshCw, FiSlash } from 'react-icons/fi'
+import { FiEdit2, FiPlus, FiRefreshCw, FiSlash, FiTrash2 } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Avatar } from '../../components/ui/Avatar'
 import { StatChip } from '../../components/ui/SummaryCard'
 import { formatDateTime } from '../../lib/formatDate'
 import { isOnline } from '../../lib/onlineStatus'
-import { getAdmins, getTeam, updateAdminStatus } from '../../services/admin.service'
+import { deleteAdmin, getAdmins, getTeam, updateAdminStatus } from '../../services/admin.service'
 import { useAppSelector } from '../../store/hooks'
 import { adminRoleMeta, type AdminAccount, type AdminRole, type AdminStatus, type AdminSummary } from '../../types/admin'
 
@@ -77,6 +77,12 @@ export function AdminListPage() {
     if (!(await confirm(confirmMessage))) return
     await updateAdminStatus(admin.id, nextStatus)
     setAdmins((prev) => prev.map((item) => (item.id === admin.id ? { ...item, status: nextStatus } : item)))
+  }
+
+  const handleDelete = async (admin: AdminAccount) => {
+    if (!(await confirm(`ลบบัญชีของ ${admin.firstName} ${admin.lastName} ถาวร? การลบนี้ย้อนกลับไม่ได้`))) return
+    await deleteAdmin(admin.id)
+    setAdmins((prev) => prev.filter((item) => item.id !== admin.id))
   }
 
   const canEdit = (admin: AdminAccount) => canManageTeam || admin.id === currentUser?.id
@@ -263,6 +269,16 @@ export function AdminListPage() {
                             aria-label={admin.status === 'inactive' ? 'เปิดใช้งาน' : 'ระงับการใช้งาน'}
                           >
                             <FiSlash size={16} />
+                          </button>
+                        )}
+                        {isSuperAdmin && admin.id !== currentUser?.id && (
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(admin)}
+                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-500 hover:bg-rose-100"
+                            aria-label="ลบบัญชี"
+                          >
+                            <FiTrash2 size={16} />
                           </button>
                         )}
                       </div>

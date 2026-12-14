@@ -26,7 +26,6 @@ export function CoolingCreatePage() {
     resolver: zodResolver(coolingFormSchema),
     defaultValues: {
       sku: '',
-      displayCode: '',
       name: '',
       brand: '',
       sellingPrice: undefined,

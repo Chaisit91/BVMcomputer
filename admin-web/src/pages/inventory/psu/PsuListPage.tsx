@@ -376,7 +376,6 @@ export function PsuListPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">รหัส</th>
                     <th className="pb-3 pr-4 font-medium">รูปภาพ</th>
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
@@ -392,7 +391,6 @@ export function PsuListPage() {
                 <tbody className="divide-y divide-gray-50">
                   {visibleItems.map((item) => (
                     <tr key={item.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="py-3 pr-4 text-gray-500">{item.displayCode}</td>
                       <td className="py-3 pr-4">
                         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-400">
                           <FiBox size={18} />
