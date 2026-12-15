@@ -35,6 +35,7 @@ import { HelpPage } from './pages/HelpPage';
 import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 import { RegisterPage } from './pages/RegisterPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { AccountAddressesPage } from './pages/AccountAddressesPage';
 import { AccountTaxAddressesPage } from './pages/AccountTaxAddressesPage';
 import { AccountPaymentMethodsPage } from './pages/AccountPaymentMethodsPage';
@@ -68,6 +69,7 @@ function App() {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/account" element={<Navigate to="/account/profile" replace />} />

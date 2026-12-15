@@ -8,8 +8,10 @@ import {
   customerAuthMiddleware,
   type CustomerAuthenticatedRequest,
 } from '../../middleware/customerAuthMiddleware'
+import { sendCustomerPasswordResetEmail } from '../../utils/email'
 import { signToken } from '../../utils/jwt'
 import { comparePassword, hashPassword } from '../../utils/password'
+import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/passwordSetupToken'
 
 export const customerAuthRouter = Router()
 
@@ -142,6 +144,56 @@ customerAuthRouter.post('/login', async (req, res) => {
   const token = signToken({ id: customer.id, role: 'customer' }, remember ? '30d' : '1d')
   setSessionCookie(res, token, Boolean(remember))
   res.json({ user: toAuthUser(customer) })
+})
+
+// No auth — "forgot password" self-service. Always answers with the same generic message
+// whether or not the email matched an account: unlike the admin panel's own version of this,
+// this endpoint is reachable by anyone on the public internet, so it must not reveal which
+// emails are registered.
+customerAuthRouter.post('/forgot-password', async (req, res) => {
+  const { email } = req.body ?? {}
+  if (typeof email !== 'string' || !email.trim()) throw new ValidationError('email is required')
+
+  const customer = await prisma.customer.findUnique({ where: { email: email.trim() } })
+  if (customer) {
+    const { rawToken, tokenHash, expiresAt } = createPasswordSetupToken()
+    await prisma.customer.update({
+      where: { id: customer.id },
+      data: { passwordResetTokenHash: tokenHash, passwordResetExpiresAt: expiresAt },
+    })
+    const storefrontUrl = process.env.STOREFRONT_URL || 'http://localhost:5174'
+    const resetLink = `${storefrontUrl}/reset-password?token=${rawToken}`
+    void sendCustomerPasswordResetEmail(customer.email, resetLink, customer.fullName)
+  }
+
+  res.json({ message: 'หากอีเมลนี้มีอยู่ในระบบ เราได้ส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้แล้ว กรุณาตรวจสอบกล่องข้อความ' })
+})
+
+// No auth — the whole point is letting someone who's locked out set a new password from the
+// emailed link, with no session of their own yet.
+customerAuthRouter.post('/reset-password', async (req, res) => {
+  const { token, newPassword } = req.body ?? {}
+  if (typeof token !== 'string' || typeof newPassword !== 'string' || newPassword.length < 8) {
+    throw new ValidationError('token and a password of at least 8 characters are required')
+  }
+
+  const customer = await prisma.customer.findUnique({ where: { passwordResetTokenHash: hashPasswordSetupToken(token) } })
+  if (!customer || !customer.passwordResetExpiresAt || customer.passwordResetExpiresAt < new Date()) {
+    res.status(400).json({ message: 'ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่อีกครั้ง' })
+    return
+  }
+
+  await prisma.customer.update({
+    where: { id: customer.id },
+    data: {
+      passwordHash: await hashPassword(newPassword),
+      // One-time use: clear the token so the same link can't be replayed.
+      passwordResetTokenHash: null,
+      passwordResetExpiresAt: null,
+    },
+  })
+
+  res.status(204).send()
 })
 
 customerAuthRouter.get('/me', customerAuthMiddleware, async (req: CustomerAuthenticatedRequest, res) => {

@@ -485,6 +485,10 @@ model Customer {
   // and this is also how an existing email/password account gets linked the
   // first time its owner uses "Sign in with Google" instead.
   googleId        String?        @unique
+  // "Forgot password" self-service — same reasoning as AdminAccount's own pair:
+  // only the sha256 hash is stored, never the raw token (see passwordSetupToken.ts).
+  passwordResetTokenHash   String?   @unique
+  passwordResetExpiresAt   DateTime?
 
   orders           Order[]
   customBuilds     CustomBuild[]

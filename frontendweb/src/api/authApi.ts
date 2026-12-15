@@ -45,8 +45,8 @@ export function loginWithGoogle(credential: string): Promise<LoginResponse> {
 }
 
 /**
- * POST /auth/forgot-password — asks the backend to email a reset link. Backend-web has no customer endpoint for
- * this yet, so the mock does NOT pretend an email went out: it fails with a clear message instead.
+ * POST /auth/forgot-password — asks the backend to email a reset link. Always resolves with the
+ * backend's generic message, whether or not the email matched an account.
  */
 export function requestPasswordReset(email: string): Promise<ForgotPasswordResponse> {
   return withMockFallback(
@@ -54,7 +54,18 @@ export function requestPasswordReset(email: string): Promise<ForgotPasswordRespo
     () => apiPost<ForgotPasswordResponse>('/auth/forgot-password', { email }),
     async () => {
       await mockDelay(500);
-      throw new Error('ระบบส่งอีเมลรีเซ็ตรหัสผ่านยังไม่เปิดให้บริการ กรุณาติดต่อเจ้าหน้าที่');
+      return { message: 'หากอีเมลนี้มีอยู่ในระบบ เราได้ส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้แล้ว กรุณาตรวจสอบกล่องข้อความ' };
+    },
+  );
+}
+
+/** POST /auth/reset-password — sets a new password from the emailed link's token. */
+export function resetPassword(token: string, newPassword: string): Promise<void> {
+  return withMockFallback(
+    'POST /auth/reset-password',
+    () => apiPost<void>('/auth/reset-password', { token, newPassword }),
+    async () => {
+      await mockDelay(500);
     },
   );
 }

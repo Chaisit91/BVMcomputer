@@ -2,12 +2,12 @@
 // (just a single verified sender address), can send to any recipient.
 const BREVO_SEND_URL = 'https://api.brevo.com/v3/smtp/email'
 
-export async function sendPasswordSetupEmail(to: string, setupLink: string, recipientName: string, loginEmail: string) {
+async function sendBrevoEmail(to: string, recipientName: string, subject: string, htmlContent: string, logLabel: string) {
   const apiKey = process.env.BREVO_API_KEY
   const senderEmail = process.env.BREVO_SENDER_EMAIL
 
   if (!apiKey || !senderEmail) {
-    console.warn(`[email] BREVO_API_KEY/BREVO_SENDER_EMAIL not set — would have sent password setup link to ${to}: ${setupLink}`)
+    console.warn(`[email] BREVO_API_KEY/BREVO_SENDER_EMAIL not set — would have sent ${logLabel} to ${to}`)
     return
   }
 
@@ -18,23 +18,47 @@ export async function sendPasswordSetupEmail(to: string, setupLink: string, reci
       body: JSON.stringify({
         sender: { email: senderEmail, name: 'BVMcomputer' },
         to: [{ email: to, name: recipientName }],
-        subject: 'ตั้งรหัสผ่านบัญชีผู้ดูแลระบบ BVMcomputer',
-        htmlContent: `
-          <p>สวัสดีคุณ ${recipientName},</p>
-          <p>บัญชีผู้ดูแลระบบของคุณถูกสร้างขึ้นแล้ว</p>
-          <p>อีเมลสำหรับเข้าสู่ระบบ (ใช้ล็อกอิน ไม่ใช่อีเมลนี้): <b>${loginEmail}</b></p>
-          <p>กรุณากดลิงก์ด้านล่างเพื่อตั้งรหัสผ่านของคุณเอง (ลิงก์หมดอายุใน 24 ชั่วโมง):</p>
-          <p><a href="${setupLink}">${setupLink}</a></p>
-          <p>หากไม่ได้ร้องขอการสร้างบัญชีนี้ สามารถเพิกเฉยต่ออีเมลนี้ได้</p>
-        `,
+        subject,
+        htmlContent,
       }),
     })
 
-    // Account creation already succeeded by the time this runs — a failed
-    // send shouldn't fail the whole request, just get logged so someone can
-    // resend the link manually.
-    if (!res.ok) console.error('[email] failed to send password setup email:', res.status, await res.text())
+    // The caller's own action (account creation, reset request) already succeeded by the
+    // time this runs — a failed send shouldn't fail the whole request, just get logged.
+    if (!res.ok) console.error(`[email] failed to send ${logLabel}:`, res.status, await res.text())
   } catch (error) {
-    console.error('[email] failed to send password setup email:', error)
+    console.error(`[email] failed to send ${logLabel}:`, error)
   }
+}
+
+export function sendPasswordSetupEmail(to: string, setupLink: string, recipientName: string, loginEmail: string) {
+  return sendBrevoEmail(
+    to,
+    recipientName,
+    'ตั้งรหัสผ่านบัญชีผู้ดูแลระบบ BVMcomputer',
+    `
+      <p>สวัสดีคุณ ${recipientName},</p>
+      <p>บัญชีผู้ดูแลระบบของคุณถูกสร้างขึ้นแล้ว</p>
+      <p>อีเมลสำหรับเข้าสู่ระบบ (ใช้ล็อกอิน ไม่ใช่อีเมลนี้): <b>${loginEmail}</b></p>
+      <p>กรุณากดลิงก์ด้านล่างเพื่อตั้งรหัสผ่านของคุณเอง (ลิงก์หมดอายุใน 24 ชั่วโมง):</p>
+      <p><a href="${setupLink}">${setupLink}</a></p>
+      <p>หากไม่ได้ร้องขอการสร้างบัญชีนี้ สามารถเพิกเฉยต่ออีเมลนี้ได้</p>
+    `,
+    'password setup email',
+  )
+}
+
+export function sendCustomerPasswordResetEmail(to: string, resetLink: string, recipientName: string) {
+  return sendBrevoEmail(
+    to,
+    recipientName,
+    'ตั้งรหัสผ่านใหม่ บัญชี BVMcomputer',
+    `
+      <p>สวัสดีคุณ ${recipientName},</p>
+      <p>กรุณากดลิงก์ด้านล่างเพื่อตั้งรหัสผ่านใหม่ (ลิงก์หมดอายุใน 24 ชั่วโมง):</p>
+      <p><a href="${resetLink}">${resetLink}</a></p>
+      <p>หากไม่ได้ร้องขอการเปลี่ยนรหัสผ่านนี้ สามารถเพิกเฉยต่ออีเมลนี้ได้ รหัสผ่านเดิมจะยังใช้งานได้ตามปกติ</p>
+    `,
+    'customer password reset email',
+  )
 }
