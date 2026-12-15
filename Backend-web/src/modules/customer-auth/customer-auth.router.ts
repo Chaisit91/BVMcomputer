@@ -8,7 +8,7 @@ import {
   customerAuthMiddleware,
   type CustomerAuthenticatedRequest,
 } from '../../middleware/customerAuthMiddleware'
-import { sendCustomerPasswordResetEmail } from '../../utils/email'
+import { sendCustomerPasswordResetEmail, sendGoogleOnlyAccountNoticeEmail } from '../../utils/email'
 import { signToken } from '../../utils/jwt'
 import { comparePassword, hashPassword } from '../../utils/password'
 import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/passwordSetupToken'
@@ -156,17 +156,24 @@ customerAuthRouter.post('/forgot-password', async (req, res) => {
 
   const customer = await prisma.customer.findUnique({ where: { email: email.trim() } })
   if (customer) {
-    const { rawToken, tokenHash, expiresAt } = createPasswordSetupToken()
-    await prisma.customer.update({
-      where: { id: customer.id },
-      data: { passwordResetTokenHash: tokenHash, passwordResetExpiresAt: expiresAt },
-    })
-    const storefrontUrl = process.env.STOREFRONT_URL || 'http://localhost:5174'
-    const resetLink = `${storefrontUrl}/reset-password?token=${rawToken}`
-    void sendCustomerPasswordResetEmail(customer.email, resetLink, customer.fullName)
+    if (customer.passwordHash) {
+      const { rawToken, tokenHash, expiresAt } = createPasswordSetupToken()
+      await prisma.customer.update({
+        where: { id: customer.id },
+        data: { passwordResetTokenHash: tokenHash, passwordResetExpiresAt: expiresAt },
+      })
+      const storefrontUrl = process.env.STOREFRONT_URL || 'http://localhost:5174'
+      const resetLink = `${storefrontUrl}/reset-password?token=${rawToken}`
+      void sendCustomerPasswordResetEmail(customer.email, resetLink, customer.fullName)
+    } else {
+      // Google-only account — nothing of ours to reset. Same outward response either way
+      // (see below); the email itself tells them to use Google instead of handing out a
+      // link that would silently bolt a password login onto a Google-only account.
+      void sendGoogleOnlyAccountNoticeEmail(customer.email, customer.fullName)
+    }
   }
 
-  res.json({ message: 'หากอีเมลนี้มีอยู่ในระบบ เราได้ส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้แล้ว กรุณาตรวจสอบกล่องข้อความ' })
+  res.json({ message: 'หากอีเมลนี้มีอยู่ในระบบ เราได้ส่งคำแนะนำในการเข้าสู่ระบบไปให้แล้ว กรุณาตรวจสอบกล่องข้อความ' })
 })
 
 // No auth — the whole point is letting someone who's locked out set a new password from the

@@ -54,7 +54,7 @@ export function requestPasswordReset(email: string): Promise<ForgotPasswordRespo
     () => apiPost<ForgotPasswordResponse>('/auth/forgot-password', { email }),
     async () => {
       await mockDelay(500);
-      return { message: 'หากอีเมลนี้มีอยู่ในระบบ เราได้ส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ไปให้แล้ว กรุณาตรวจสอบกล่องข้อความ' };
+      return { message: 'หากอีเมลนี้มีอยู่ในระบบ เราได้ส่งคำแนะนำในการเข้าสู่ระบบไปให้แล้ว กรุณาตรวจสอบกล่องข้อความ' };
     },
   );
 }

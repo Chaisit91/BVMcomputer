@@ -62,3 +62,22 @@ export function sendCustomerPasswordResetEmail(to: string, resetLink: string, re
     'customer password reset email',
   )
 }
+
+// Sent instead of a reset link when the account has no local password at all (it only ever
+// signed in with Google) — there is nothing of ours to "reset", so this points them at the
+// right place instead of handing out a link that would silently bolt on a password login.
+export function sendGoogleOnlyAccountNoticeEmail(to: string, recipientName: string) {
+  return sendBrevoEmail(
+    to,
+    recipientName,
+    'เกี่ยวกับบัญชี BVMcomputer ของคุณ',
+    `
+      <p>สวัสดีคุณ ${recipientName},</p>
+      <p>มีการขอตั้งรหัสผ่านใหม่สำหรับอีเมลนี้ แต่บัญชี BVMcomputer ของคุณเข้าสู่ระบบด้วย <b>Google</b> เท่านั้น ไม่มีรหัสผ่านของ BVMcomputer ให้ตั้งใหม่</p>
+      <p>กรุณากดปุ่ม "เข้าสู่ระบบด้วย Google" ที่หน้าเว็บของเราเพื่อเข้าใช้งานตามปกติ</p>
+      <p>หากลืมรหัสผ่านของบัญชี Google เอง สามารถตั้งรหัสผ่านใหม่ได้ที่ <a href="https://myaccount.google.com/security">myaccount.google.com/security</a></p>
+      <p>หากไม่ได้ร้องขอนี้ สามารถเพิกเฉยต่ออีเมลนี้ได้</p>
+    `,
+    'Google-only account notice email',
+  )
+}
