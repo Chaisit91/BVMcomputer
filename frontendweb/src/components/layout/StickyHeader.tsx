@@ -67,7 +67,8 @@ export function StickyHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <WishlistButton />
           <CartButton />
-          <AccountMenu />
+          {/* The main header's menu answers "open the login dialog" requests; answering here too would open it twice. */}
+          <AccountMenu answersSignInRequests={false} />
         </div>
       </Container>
     </div>

@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { loginUser, logoutUser, sessionExpired } from '../auth/authSlice';
-import type { PaymentMethodId, ShippingMethodId } from '../../types/api';
+import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
+import type { CartItem } from '../cart/cartSlice';
+import type { PaymentBankId, PaymentMethodId, ShippingMethodId } from '../../types/api';
 
 /**
  * What the customer had picked on the checkout page, kept while they hop over to the account
@@ -9,8 +10,9 @@ import type { PaymentMethodId, ShippingMethodId } from '../../types/api';
  * It is a one-shot snapshot: the checkout page reads it once when it mounts, then clears it.
  */
 export interface CheckoutDraft {
-  shippingMethod: ShippingMethodId;
-  paymentMethod: PaymentMethodId;
+  /** null = the customer hasn't picked one yet — checkout never chooses a shipping / payment method for them. */
+  shippingMethod: ShippingMethodId | null;
+  paymentMethod: PaymentMethodId | null;
   couponCode: string;
   coupon: { code: string; discount: number } | null;
   taxRequested: boolean;
@@ -19,13 +21,15 @@ export interface CheckoutDraft {
   selectedTaxAddressId: string | null;
   /** Saved account card chosen for "บัตรเครดิต / เดบิต". */
   selectedCardId: string | null;
+  /** Bank chosen under "โอนผ่านธนาคาร". */
+  selectedBankId?: PaymentBankId | null;
   /** Checkout stage to come back to ('review' = step 1, 'payment' = step 2). */
   stage?: 'review' | 'payment';
 }
 
 const emptyDraft: CheckoutDraft = {
-  shippingMethod: 'standard',
-  paymentMethod: 'bank',
+  shippingMethod: null,
+  paymentMethod: null,
   couponCode: '',
   coupon: null,
   taxRequested: false,
@@ -36,9 +40,15 @@ const emptyDraft: CheckoutDraft = {
 
 interface CheckoutState {
   draft: CheckoutDraft | null;
+  /**
+   * "ซื้อเลย" from a product page: the item(s) checkout should sell instead of the cart. Kept apart
+   * from the cart on purpose — buying now never adds to, changes or empties the cart. null = checkout
+   * uses the cart as usual.
+   */
+  buyNow: CartItem[] | null;
 }
 
-const initialState: CheckoutState = { draft: null };
+const initialState: CheckoutState = { draft: null, buyNow: null };
 
 const checkoutSlice = createSlice({
   name: 'checkout',
@@ -65,15 +75,25 @@ const checkoutSlice = createSlice({
       }
       state.draft = draft;
     },
+    /** "ซื้อเลย": checkout this one product (at the chosen quantity) on its own, leaving the cart untouched. */
+    startBuyNow: (state, action: PayloadAction<CartItem>) => {
+      state.buyNow = [action.payload];
+    },
+    /** Back to checking out the cart — entering checkout from the cart, or after a buy-now order is placed. */
+    clearBuyNow: (state) => {
+      state.buyNow = null;
+    },
   },
   extraReducers: (builder) => {
-    // Picks refer to one customer's saved addresses — drop them when who's signed in changes.
+    // Picks refer to one customer's saved addresses — drop them when who's signed in changes. A pending
+    // buy-now item isn't tied to an account, so it survives (e.g. a guest who signs in during checkout).
+    const resetKeepingBuyNow = (state: CheckoutState): CheckoutState => ({ ...initialState, buyNow: state.buyNow });
     builder
-      .addCase(loginUser.fulfilled, () => initialState)
-      .addCase(logoutUser.fulfilled, () => initialState)
-      .addCase(sessionExpired, () => initialState);
+      .addCase(logoutUser.fulfilled, resetKeepingBuyNow)
+      .addCase(sessionExpired, resetKeepingBuyNow)
+      .addMatcher(signedIn, resetKeepingBuyNow);
   },
 });
 
-export const { saveCheckoutDraft, clearCheckoutDraft, selectAddressForCheckout } = checkoutSlice.actions;
+export const { saveCheckoutDraft, clearCheckoutDraft, selectAddressForCheckout, startBuyNow, clearBuyNow } = checkoutSlice.actions;
 export default checkoutSlice.reducer;

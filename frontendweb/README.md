@@ -72,6 +72,8 @@ Backend ส่ง JSON ของ resource ตรง ๆ เป็น body (ไ�
 | Method | Path | Body | Response |
 |---|---|---|---|
 | POST | `/auth/login` | `{ email, password, remember }` | `{ user: { id, email, name? }, token? }` |
+| POST | `/auth/register` | `{ name, email, phone, password, birthDate? }` (รหัสผ่านอย่างน้อย 8 ตัว; `birthDate` เป็น `YYYY-MM-DD` ไม่บังคับ — backend ยังไม่เก็บค่านี้) | `{ user: { id, email, name? }, token? }` — สมัครแล้วถือว่า login ให้เลย (หน้า `/register`) ถ้าอีเมลซ้ำตอบ 409 + `{ message }` |
+| POST | `/auth/forgot-password` | `{ email }` | `{ message? }` — ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมล (หน้า `/forgot-password`) ถ้าไม่พบอีเมลตอบ 404 + `{ message }` หน้าเว็บแสดงข้อความ "ส่งแล้ว" เฉพาะเมื่อ backend ตอบ 2xx จริง — ตอนนี้ Backend-web ยังไม่มี endpoint นี้สำหรับลูกค้า (มีแต่ของ admin) |
 | POST | `/auth/logout` | — | — |
 | GET | `/auth/me` | — | `{ id, email, name? }` หรือ 401 |
 
@@ -97,6 +99,10 @@ Backend ส่ง JSON ของ resource ตรง ๆ เป็น body (ไ�
 | POST | `/coupons/validate` | `{ code, subtotal }` | `{ valid, discount, message? }` |
 
 ถ้าส่ง `paymentUrl` กลับมา (บัตรเครดิต / QR) หน้าเว็บจะพาผู้ใช้ไปหน้าชำระเงินนั้นต่อ
+
+**โอนผ่านธนาคารใน Checkout:** เลือก "โอนผ่านธนาคาร" แล้วระบบเลือกธนาคารแรกในรายการให้อัตโนมัติ (ตอนนี้มีแค่ SCB) หน้าเว็บส่ง `bank: 'scb'`
+มากับ `CreateOrderRequest` เมื่อ `paymentMethod = 'bank'` — `Backend-web` ยังไม่อ่านฟิลด์นี้ ต้องเพิ่มฝั่ง backend ถ้าอยากเก็บว่าลูกค้าเลือกธนาคารไหน
+(เพิ่มธนาคารใหม่ที่ [paymentBanks.ts](src/components/checkout/paymentBanks.ts) และ `PaymentBankId` ใน [types/api.ts](src/types/api.ts))
 
 **บัตรเครดิตใน Checkout:** เลือก "บัตรเครดิต / เดบิต" แล้วจะแสดงบัตรที่บันทึกไว้จาก `GET /account/payment-methods` (ระบบเดียวกับหน้า Account)
 และส่ง `savedCardId` (id ของบัตรที่เลือก) มากับ `CreateOrderRequest` — ไม่มีเลขบัตรหรือ CVV ใน request

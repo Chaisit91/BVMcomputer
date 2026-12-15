@@ -32,7 +32,7 @@ export function SearchPage() {
     if (query.length < MIN_QUERY_LENGTH) {
       return <EmptyState icon={FiSearch} title="พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหาสินค้า" />;
     }
-    if (!isCurrent || status === 'loading' || status === 'idle') return <ProductGridSkeleton />;
+    if (!isCurrent || status === 'loading' || status === 'idle') return <ProductGridSkeleton initialLoad />;
     if (status === 'failed') return <ErrorState message={error} onRetry={search} />;
     if (results.length === 0) {
       return (

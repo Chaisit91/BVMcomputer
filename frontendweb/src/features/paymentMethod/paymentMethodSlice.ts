@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import * as paymentMethodApi from '../../api/paymentMethodApi';
 import { getErrorMessage } from '../../api/apiError';
-import { loginUser, logoutUser, sessionExpired } from '../auth/authSlice';
+import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
 import type { CardToken } from '../../services/payment/cardTokenizer';
 import type { AccountDataSource, PaymentMethod, RequestStatus } from '../../types/api';
 
@@ -118,9 +118,9 @@ const paymentMethodSlice = createSlice({
 
     // Cards belong to one customer — drop them whenever who's signed in changes.
     builder
-      .addCase(loginUser.fulfilled, () => initialState)
       .addCase(logoutUser.fulfilled, () => initialState)
-      .addCase(sessionExpired, () => initialState);
+      .addCase(sessionExpired, () => initialState)
+      .addMatcher(signedIn, () => initialState);
   },
 });
 

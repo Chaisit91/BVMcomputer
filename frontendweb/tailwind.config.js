@@ -28,12 +28,41 @@ export default {
         'fade-out': { from: { opacity: '1' }, to: { opacity: '0' } },
         'slide-in-right': { from: { transform: 'translateX(100%)' }, to: { transform: 'translateX(0)' } },
         'slide-out-right': { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(100%)' } },
+        // Route change (see PageTransition): the new page fades in sliding up 8px while the old one fades out (they overlap).
+        'page-in': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        // Category menu dropdown (see CategoryMenuDropdown): the panel is revealed from its top edge downwards (the
+        // clip's bottom edge travels from the top to the bottom of the panel) while it slides down 12px; opacity only
+        // does a quick fade over the first part so the reveal, not a fade, is what you see. The clip stays 24px
+        // outside the panel on the other three sides so its shadow isn't cut. Applied to the menu itself, never to
+        // Radix's outer positioning wrapper (that one carries the menu's position as a transform).
+        'menu-in': {
+          '0%': { opacity: '0', transform: 'translateY(-12px)', clipPath: 'inset(-24px -24px 100% -24px)' },
+          '35%': { opacity: '1' },
+          '100%': { opacity: '1', transform: 'translateY(0)', clipPath: 'inset(-24px -24px -24px -24px)' },
+        },
+        'menu-out': {
+          '0%': { opacity: '1', transform: 'translateY(0)', clipPath: 'inset(-24px -24px -24px -24px)' },
+          '65%': { opacity: '1' },
+          '100%': { opacity: '0', transform: 'translateY(-12px)', clipPath: 'inset(-24px -24px 100% -24px)' },
+        },
+        // Tab panel swap on the product page (see TabPanelTransition).
+        'tab-in': { from: { opacity: '0', transform: 'translateY(6px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
       },
       animation: {
         'fade-in': 'fade-in 300ms ease-out',
         'fade-out': 'fade-out 300ms ease-out forwards',
         'slide-in-right': 'slide-in-right 300ms ease-out',
         'slide-out-right': 'slide-out-right 300ms ease-out forwards',
+        // `backwards` (not `both`): once it ends no transform is left on the page, so position:fixed/sticky
+        // elements inside pages behave exactly as before.
+        'page-in': 'page-in 240ms ease-out backwards',
+        'tab-in': 'tab-in 220ms ease-out backwards',
+        // A gentle ease-out: the reveal starts softly and keeps travelling (≈40% open after a quarter of the time,
+        // 80% after 40%) instead of showing most of the panel in the first frames.
+        'menu-in': 'menu-in 480ms cubic-bezier(0.35, 0.3, 0.25, 1) backwards',
+        // Ease-in-out so the panel visibly folds up the whole way (a pure ease-in barely moved for the first half and
+        // then snapped shut). `forwards` holds the folded-up state until Radix removes the menu when it ends.
+        'menu-out': 'menu-out 420ms cubic-bezier(0.4, 0, 0.4, 1) forwards',
       },
     },
   },

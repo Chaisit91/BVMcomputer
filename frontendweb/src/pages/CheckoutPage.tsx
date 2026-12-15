@@ -9,12 +9,17 @@ import {
   BsQrCode,
   BsShieldCheck,
 } from 'react-icons/bs';
-import { FiAlertCircle, FiCheck, FiLock, FiShoppingCart, FiTag } from 'react-icons/fi';
+import { FiAlertCircle, FiChevronDown, FiLock, FiShoppingCart, FiTag } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import { TbCalendar, TbTruck } from 'react-icons/tb';
 import { FastDeliveryVanIcon } from '../components/checkout/FastDeliveryVanIcon';
 import { RequireLogin } from '../components/account/RequireLogin';
 import { CardPaymentPanel } from '../components/checkout/CardPaymentPanel';
+import { BankPaymentPanel } from '../components/checkout/BankPaymentPanel';
+import { ChosenPaymentRow } from '../components/checkout/ChosenPaymentRow';
+import { CheckoutStepper, type CheckoutStep } from '../components/checkout/CheckoutStepper';
+import { defaultPaymentBankId } from '../components/checkout/paymentBanks';
+import { RadioDot } from '../components/ui/RadioDot';
 import { AddCardModal } from '../components/account/AddCardModal';
 import { fetchPaymentMethods } from '../features/paymentMethod/paymentMethodSlice';
 import { Container } from '../components/ui/Container';
@@ -36,6 +41,7 @@ import { cn } from '../lib/cn';
 import type {
   CheckoutTaxInvoice,
   CreateOrderResponse,
+  PaymentBankId,
   PaymentMethodId,
   SavedAddress,
   ShippingAddress,
@@ -44,28 +50,40 @@ import type {
 } from '../types/api';
 
 /**
- * Checkout has two stages on the same page: 'review' (check the order, then "ยืนยันการสั่งซื้อ") and
- * 'payment' (accept the terms, then "ชำระเงิน"). Step 2's label follows the stage.
+ * Checkout has two stages on the same page: 'review' (fill in the details, then "ยืนยันการสั่งซื้อ") and
+ * 'payment' (check the order, accept the terms, then "ชำระเงิน"). They are steps 1 and 2 of the stepper
+ * (รายละเอียด → ตรวจสอบคำสั่งซื้อ → ชำระเงิน); step 3 is the payment itself, once "ชำระเงิน" is pressed.
  */
 type CheckoutStage = 'review' | 'payment';
-
-const stepsFor = (stage: CheckoutStage) => [
-  { id: 1, label: 'ตรวจสอบคำสั่งซื้อ' },
-  { id: 2, label: stage === 'payment' ? 'ชำระเงิน' : 'ข้อมูลการจัดส่ง' },
-  { id: 3, label: 'ชำระเงิน' },
-];
 
 const shippingMethods: { id: ShippingMethodId; icon: IconType; label: string; subtitle: string; fee: number; recommended?: boolean }[] = [
   { id: 'standard', icon: TbTruck, label: 'จัดส่งมาตรฐาน', subtitle: '1 - 3 วันทำการ', fee: 0, recommended: true },
   { id: 'express', icon: FastDeliveryVanIcon, label: 'จัดส่งด่วน', subtitle: 'ภายใน 1 วัน', fee: 50 },
 ];
 
-const paymentMethods: { id: PaymentMethodId; icon: typeof BsBank; label: string; subtitle: string; feeNote?: string }[] = [
-  { id: 'bank', icon: BsBank, label: 'โอนผ่านธนาคาร', subtitle: 'ชำระผ่านแอปธนาคาร / Internet Banking' },
-  { id: 'card', icon: BsCreditCard2Front, label: 'บัตรเครดิต / เดบิต', subtitle: 'Visa, Mastercard, JCB' },
-  { id: 'qr', icon: BsQrCode, label: 'QR Payment', subtitle: 'สแกน QR ผ่านแอปธนาคาร' },
-  { id: 'cod', icon: BsCashCoin, label: 'เก็บเงินปลายทาง (COD)', subtitle: 'ชำระเงินเมื่อได้รับสินค้า', feeNote: '+ ฿50' },
+/**
+ * Payment options. `enabled: false` hides an option from checkout WITHOUT removing anything behind it:
+ * - card: the expanding saved-card list (CardPaymentPanel), the add-card modal, card selection in the
+ *   order (`savedCardId`) and the saved-cards fetch — all still wired up, just never reached.
+ * - cod: the +฿50 fee (COD_FEE) in the totals.
+ * To bring an option back, set its `enabled` to true — nothing else needs to change.
+ */
+const paymentMethods: {
+  id: PaymentMethodId;
+  icon: typeof BsBank;
+  label: string;
+  subtitle: string;
+  feeNote?: string;
+  enabled: boolean;
+}[] = [
+  { id: 'bank', icon: BsBank, label: 'โอนผ่านธนาคาร', subtitle: 'ชำระผ่านแอปธนาคาร / Internet Banking', enabled: true },
+  { id: 'card', icon: BsCreditCard2Front, label: 'บัตรเครดิต / เดบิต', subtitle: 'Visa, Mastercard, JCB', enabled: false },
+  { id: 'qr', icon: BsQrCode, label: 'QR Payment', subtitle: 'สแกน QR ผ่านแอปธนาคาร', enabled: true },
+  { id: 'cod', icon: BsCashCoin, label: 'เก็บเงินปลายทาง (COD)', subtitle: 'ชำระเงินเมื่อได้รับสินค้า', feeNote: '+ ฿50', enabled: false },
 ];
+
+const availablePaymentMethods = paymentMethods.filter((method) => method.enabled);
+const isPaymentEnabled = (id: PaymentMethodId) => availablePaymentMethods.some((method) => method.id === id);
 
 const trustNotes = [
   'จัดส่งทั่วประเทศไทย',
@@ -106,10 +124,13 @@ function pickSaved<T extends { id: string; isDefault: boolean }>(items: T[], sel
   return items.find((item) => item.id === selectedId) ?? items.find((item) => item.isDefault) ?? items[0] ?? null;
 }
 
-/** The address and tax details come from ShippingInfoSection's modals; the form itself holds the two method picks. */
+/**
+ * The address and tax details come from ShippingInfoSection's modals; the form itself holds the two method picks.
+ * Both start as null: nothing is chosen for the customer — they pick a shipping method and a payment method themselves.
+ */
 interface CheckoutFormValues {
-  shippingMethod: ShippingMethodId;
-  paymentMethod: PaymentMethodId;
+  shippingMethod: ShippingMethodId | null;
+  paymentMethod: PaymentMethodId | null;
 }
 
 /** Checkout now always requires a signed-in customer — same gate every account page uses. */
@@ -124,7 +145,10 @@ export function CheckoutPage() {
 function CheckoutContent() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const items = useAppSelector(selectCartItems);
+  // "ซื้อเลย" from a product page checks out just that item; otherwise checkout sells the cart.
+  const cartItems = useAppSelector(selectCartItems);
+  const buyNowItems = useAppSelector((state) => state.checkout.buyNow);
+  const items = buyNowItems ?? cartItems;
   const { status: orderStatus, error: orderError, lastOrder } = useAppSelector((state) => state.order);
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const addressState = useAppSelector((state) => state.address);
@@ -135,8 +159,8 @@ function CheckoutContent() {
   const [draft] = useState(storedDraft);
   const { register, handleSubmit, control, setValue } = useForm<CheckoutFormValues>({
     defaultValues: {
-      shippingMethod: draft?.shippingMethod ?? 'standard',
-      paymentMethod: draft?.paymentMethod ?? 'bank',
+      shippingMethod: draft?.shippingMethod ?? null,
+      paymentMethod: draft?.paymentMethod ?? null,
     },
   });
 
@@ -158,6 +182,10 @@ function CheckoutContent() {
   const selectedCard = isAuthenticated ? pickSaved(cardState.methods, selectedCardId) : null;
   const [addingCard, setAddingCard] = useState(false);
 
+  // "โอนผ่านธนาคาร" — the bank in the expanded list. SCB is chosen for real (it is the state, not just a
+  // coloured radio) from the start, and again whenever "โอนผ่านธนาคาร" is picked, so there's always one.
+  const [selectedBankId, setSelectedBankId] = useState<PaymentBankId>(draft?.selectedBankId ?? defaultPaymentBankId);
+
   const shippingAddress = isAuthenticated ? (selectedAddress && toShippingAddress(selectedAddress)) : guestAddress;
   const taxInvoice = isAuthenticated ? (selectedTaxAddress && toCheckoutTaxInvoice(selectedTaxAddress)) : guestTaxInvoice;
   // Only point at missing details after the customer has tried to place the order.
@@ -175,6 +203,10 @@ function CheckoutContent() {
   // Both drive the live fee/total in the summary column.
   const shippingMethod = useWatch({ control, name: 'shippingMethod' });
   const paymentMethod = useWatch({ control, name: 'paymentMethod' });
+  // The option chosen in step 1, for step 2's summary (undefined until one is chosen — there is no default).
+  const chosenPayment = availablePaymentMethods.find((method) => method.id === paymentMethod);
+  // Both are required before the order can move on (step 1's button) or be placed (step 2's button).
+  const methodsChosen = shippingMethod !== null && paymentMethod !== null;
 
   const [couponCode, setCouponCode] = useState(draft?.couponCode ?? '');
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(draft?.coupon ?? null);
@@ -199,7 +231,8 @@ function CheckoutContent() {
     if (!isAuthenticated) return;
     void dispatch(fetchAddresses({ force: true }));
     void dispatch(fetchTaxAddresses({ force: true }));
-    void dispatch(fetchPaymentMethods({ force: true }));
+    // Saved cards are only needed while card payment is offered.
+    if (isPaymentEnabled('card')) void dispatch(fetchPaymentMethods({ force: true }));
   }, [isAuthenticated, dispatch]);
 
   /** "+ เพิ่ม…" for a signed-in customer: keep this page's picks, then add it on the account page. */
@@ -214,6 +247,7 @@ function CheckoutContent() {
         selectedAddressId: selectedAddress?.id ?? null,
         selectedTaxAddressId: selectedTaxAddress?.id ?? null,
         selectedCardId: selectedCard?.id ?? null,
+        selectedBankId,
         stage,
       }),
     );
@@ -254,6 +288,8 @@ function CheckoutContent() {
   const total = subtotal + shippingFee + codFee - discount;
   const vatIncluded = subtotal - subtotal / (1 + VAT_RATE);
   const isPlacingOrder = orderStatus === 'loading';
+  // Which stepper step is current: 1 รายละเอียด, 2 ตรวจสอบคำสั่งซื้อ, 3 ชำระเงิน (while "ชำระเงิน" is being processed).
+  const currentStep: CheckoutStep = isPlacingOrder ? 3 : stage === 'payment' ? 2 : 1;
 
   const handleApplyCoupon = async () => {
     const code = couponCode.trim();
@@ -276,6 +312,8 @@ function CheckoutContent() {
   };
 
   const onSubmit = handleSubmit(async ({ shippingMethod: shipping, paymentMethod: payment }) => {
+    // Nothing is chosen for the customer: without both picks no order goes anywhere (the buttons are disabled too).
+    if (!shipping || !payment) return;
     if (!shippingAddress || (taxRequested && !taxInvoice)) {
       setSubmitAttempted(true);
       document.getElementById('checkout-shipping-info')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -301,6 +339,8 @@ function CheckoutContent() {
     if (!termsAccepted) return;
     const result = await dispatch(
       placeOrder({
+        source: buyNowItems ? 'buy-now' : 'cart',
+        request: {
         items: items.map(({ product, quantity }) => ({
           productId: product.id,
           category: product.category,
@@ -313,9 +353,12 @@ function CheckoutContent() {
         couponCode: coupon?.code,
         // Only the saved card's id — never any card data. The backend charges it via the gateway token it holds.
         savedCardId: payment === 'card' ? selectedCard?.id : undefined,
+        // Which bank, for a bank transfer.
+        bank: payment === 'bank' ? selectedBankId : undefined,
         // A signed-in customer's address already lives in their account.
         saveAddress: isAuthenticated ? false : saveAddress,
         taxInvoice: taxRequested && taxInvoice ? taxInvoice : undefined,
+        },
       }),
     );
     // Card / QR payments continue on the payment gateway's own page when the backend provides one —
@@ -354,63 +397,9 @@ function CheckoutContent() {
   return (
     <section className="bg-slate-50 py-6">
       <Container>
-        {/* Step indicator — each step sits in a fixed-width column so differing label
-            lengths never throw off the spacing between circles; connectors get a fixed
-            width and are nudged to the circle's own vertical center (half its height). */}
-        <ol className="mb-6 flex items-start justify-center" aria-label="ขั้นตอนการสั่งซื้อ">
-          {stepsFor(stage).map((step, index, steps) => {
-            const current = stage === 'payment' ? 2 : 1;
-            const done = step.id < current;
-            const active = step.id === current;
-            const circle = (
-              <span
-                className={cn(
-                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold',
-                  done || active ? 'bg-brand text-white' : 'bg-slate-200 text-slate-500',
-                )}
-              >
-                {done ? <FiCheck size={16} strokeWidth={3} aria-hidden="true" /> : step.id}
-              </span>
-            );
-            const label = (
-              <span
-                className={cn(
-                  'hidden text-center text-xs font-medium sm:block',
-                  active ? 'text-brand' : done ? 'text-ink' : 'text-slate-400',
-                )}
-              >
-                {step.label}
-              </span>
-            );
-            return (
-              <li key={step.id} className="flex items-start" aria-current={active ? 'step' : undefined}>
-                {done ? (
-                  // A finished step can be reopened (e.g. to change the coupon, which step 2 hides).
-                  <button
-                    type="button"
-                    onClick={() => setStage('review')}
-                    aria-label={`${step.label} (เสร็จสิ้น) — กลับไปแก้ไข`}
-                    className="flex w-16 flex-col items-center gap-1.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:w-28"
-                  >
-                    {circle}
-                    {label}
-                  </button>
-                ) : (
-                  <div className="flex w-16 flex-col items-center gap-1.5 sm:w-28">
-                    {circle}
-                    {label}
-                  </div>
-                )}
-                {index < steps.length - 1 && (
-                  <span
-                    className={cn('mt-4 h-px w-6 shrink-0 sm:w-12', done ? 'bg-brand' : 'bg-slate-200')}
-                    aria-hidden="true"
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ol>
+        {/* Going back is only offered from the payment stage: the finished step 1 reopens it (to change the
+            address, the methods or the coupon, which step 2 hides). While the order is being placed nothing is clickable. */}
+        <CheckoutStepper current={currentStep} onStepSelect={isPlacingOrder ? undefined : () => setStage('review')} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
           {/* Left column — the form; the submit button lives in the summary column and targets it by id. */}
@@ -502,89 +491,123 @@ function CheckoutContent() {
             {/* 3. Payment method */}
             <div id="checkout-payment" className="scroll-mt-24 rounded-2xl border border-slate-100 bg-white p-5 sm:p-6">
               <SectionTitle number={3} title="ช่องทางการชำระเงิน" />
-              <div className="flex flex-col gap-2.5">
-                {/* Step 2 shows only the method chosen in step 1, read-only: the other options are hidden and
-                    the row can't be clicked. (The radio isn't `disabled` — react-hook-form drops disabled
-                    fields from the submitted values, which would lose the payment method.) */}
-                {paymentMethods
-                  .filter((method) => stage === 'review' || method.id === paymentMethod)
-                  .map((method) => {
-                  const selected = paymentMethod === method.id;
-                  const interactive = stage === 'review';
-                  // Only "บัตรเครดิต / เดบิต" has details; they open while it's selected and close when another is picked.
-                  const expandable = method.id === 'card';
-                  const expanded = expandable && selected;
-                  return (
-                    <div
-                      key={method.id}
-                      // Hover = the row grows slightly (transform only, so nothing around it moves) and, when not
-                      // selected, its border turns dark grey on a still-white background. A selected row keeps its
-                      // red border + light-red bg on hover. Hovering never selects — only a click does.
-                      // The opened card option doesn't grow: zooming the whole card list would be jarring.
-                      className={cn(
-                        'rounded-xl border transition duration-200 ease-out',
-                        interactive && !expanded && 'hover:scale-[1.05] motion-reduce:hover:scale-100',
-                        // Step 2 (read-only): plain white row with a light-grey border, like the address cards.
-                        !interactive
-                          ? 'border-slate-200 bg-white'
-                          : selected
-                            ? 'border-brand bg-red-50'
-                            : 'border-slate-200 bg-white hover:border-slate-500',
-                      )}
-                    >
-                      <label
-                        className={cn('flex items-center gap-3 p-3.5', interactive ? 'cursor-pointer' : 'pointer-events-none')}
-                        aria-disabled={interactive ? undefined : true}
+              {/* Step 2: a plain summary of the option chosen in step 1 (no radios — they're not rendered at all;
+                  react-hook-form keeps the chosen value, so the order still gets paymentMethod). */}
+              {stage === 'payment' ? (
+                paymentMethod === 'bank' ? (
+                  // Bank transfer: just the chosen bank's card — no heading, no grey box, no radio.
+                  <BankPaymentPanel selectedBankId={selectedBankId} onSelectBank={setSelectedBankId} readOnly />
+                ) : chosenPayment && (
+                  // Any other option: its row as in step 1, without the radio (plus its detail, if it has one).
+                  <ChosenPaymentRow method={chosenPayment}>
+                    {paymentMethod === 'card' && (
+                      <CardPaymentPanel
+                        isAuthenticated={isAuthenticated}
+                        cards={cardState.methods}
+                        status={cardState.status}
+                        error={cardState.error}
+                        source={cardState.source}
+                        onRetry={() => void dispatch(fetchPaymentMethods({ force: true }))}
+                        selectedCardId={selectedCard?.id ?? null}
+                        onSelectCard={setSelectedCardId}
+                        onAddCard={() => setAddingCard(true)}
+                        missing={false}
+                        readOnly
+                      />
+                    )}
+                  </ChosenPaymentRow>
+                )
+              ) : (
+                <div className="flex flex-col gap-2.5">
+                  {availablePaymentMethods.map((method) => {
+                    const selected = paymentMethod === method.id;
+                    // "บัตรเครดิต / เดบิต" and "โอนผ่านธนาคาร" have details; they open while the option is selected
+                    // and close when another is picked.
+                    const expandable = method.id === 'card' || method.id === 'bank';
+                    const expanded = expandable && selected;
+                    return (
+                      <div
+                        key={method.id}
+                        // Every row is white with a light-grey border, selected or not — the chosen one is shown
+                        // by its red radio alone. Hover darkens the border and grows the row slightly (transform
+                        // only, so nothing around it moves); hovering never selects, only a click does.
+                        // The opened bank / card option doesn't grow: zooming its whole list would be jarring.
+                        className={cn(
+                          'rounded-xl border border-slate-200 bg-white transition duration-200 ease-out hover:border-slate-500',
+                          // The bank list's grey panel is clipped to the row's rounded corners.
+                          method.id === 'bank' && 'overflow-hidden',
+                          !expanded && 'hover:scale-[1.05] motion-reduce:hover:scale-100',
+                        )}
                       >
-                        {/* No radio in step 2. Unmounting it is safe: react-hook-form keeps the chosen value
-                            (shouldUnregister is off), so the order still gets paymentMethod. */}
-                        {interactive && (
+                        <label
+                          // min-h keeps every row's header the same height whatever it contains.
+                          className="flex min-h-[68px] cursor-pointer items-center gap-3 p-3.5"
+                        >
+                          {/* The real input is visually hidden (still focusable / keyboard-operable); RadioDot is
+                              what you see. */}
                           <input
                             type="radio"
                             value={method.id}
-                            className="h-4 w-4 shrink-0 border-slate-300 text-brand focus:ring-brand"
-                            {...register('paymentMethod')}
+                            className="peer sr-only"
+                            {...register('paymentMethod', {
+                              // Choosing "โอนผ่านธนาคาร" chooses the default bank right away (kept in state, so it
+                              // is what the order and step 2 use).
+                              onChange: (e: { target: HTMLInputElement }) => {
+                                if (e.target.value === 'bank') setSelectedBankId(defaultPaymentBankId);
+                              },
+                            })}
                           />
-                        )}
-                        <method.icon size={20} className={selected ? 'text-brand' : 'text-slate-400'} aria-hidden="true" />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-ink">{method.label}</p>
-                          <p className="truncate text-xs text-slate-400">{method.subtitle}</p>
-                        </div>
-                        {method.feeNote && <span className="shrink-0 text-xs font-semibold text-brand">{method.feeNote}</span>}
-                      </label>
-
-                      {expandable && (
-                        // 0fr → 1fr grid rows animates the height to the content's real size (no fixed max-height).
-                        // Collapsed content stays mounted for the closing animation but is inert (not focusable).
-                        <div
-                          className={cn(
-                            'grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none',
-                            expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-                          )}
-                          inert={!expanded}
-                        >
-                          <div className="min-h-0 overflow-hidden">
-                            <CardPaymentPanel
-                              isAuthenticated={isAuthenticated}
-                              cards={cardState.methods}
-                              status={cardState.status}
-                              error={cardState.error}
-                              source={cardState.source}
-                              onRetry={() => void dispatch(fetchPaymentMethods({ force: true }))}
-                              selectedCardId={selectedCard?.id ?? null}
-                              onSelectCard={setSelectedCardId}
-                              onAddCard={() => setAddingCard(true)}
-                              missing={submitAttempted && expanded && !selectedCard}
-                              readOnly={!interactive}
-                            />
+                          <RadioDot checked={selected} className="peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40" />
+                          <method.icon size={20} className={selected ? 'text-brand' : 'text-slate-400'} aria-hidden="true" />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold text-ink">{method.label}</p>
+                            <p className="truncate text-xs text-slate-400">{method.subtitle}</p>
                           </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                          {method.feeNote && <span className="shrink-0 text-xs font-semibold text-brand">{method.feeNote}</span>}
+                          {method.id === 'bank' && (
+                            <FiChevronDown
+                              size={20}
+                              aria-hidden="true"
+                              className={cn('shrink-0 transition-transform duration-300', expanded ? 'rotate-180 text-brand' : 'text-slate-400')}
+                            />
+                          )}
+                        </label>
+
+                        {expandable && (
+                          // 0fr → 1fr grid rows animates the height to the content's real size (no fixed max-height).
+                          // Collapsed content stays mounted for the closing animation but is inert (not focusable).
+                          <div
+                            className={cn(
+                              'grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none',
+                              expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+                            )}
+                            inert={!expanded}
+                          >
+                            <div className={cn('min-h-0 overflow-hidden', method.id === 'bank' && 'bg-slate-50')}>
+                              {method.id === 'bank' ? (
+                                <BankPaymentPanel selectedBankId={selectedBankId} onSelectBank={setSelectedBankId} />
+                              ) : (
+                                <CardPaymentPanel
+                                  isAuthenticated={isAuthenticated}
+                                  cards={cardState.methods}
+                                  status={cardState.status}
+                                  error={cardState.error}
+                                  source={cardState.source}
+                                  onRetry={() => void dispatch(fetchPaymentMethods({ force: true }))}
+                                  selectedCardId={selectedCard?.id ?? null}
+                                  onSelectCard={setSelectedCardId}
+                                  onAddCard={() => setAddingCard(true)}
+                                  missing={submitAttempted && expanded && !selectedCard}
+                                />
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </form>
 
@@ -637,7 +660,10 @@ function CheckoutContent() {
                 </div>
                 <div className="flex items-center justify-between text-slate-500">
                   <span>ค่าจัดส่ง</span>
-                  <span className="font-medium text-ink">{shippingFee + codFee === 0 ? 'ฟรี' : formatTHB(shippingFee + codFee)}</span>
+                  {/* No fee is shown as "ฟรี" until a shipping method has actually been picked. */}
+                  <span className="font-medium text-ink">
+                    {shippingMethod === null ? '-' : shippingFee + codFee === 0 ? 'ฟรี' : formatTHB(shippingFee + codFee)}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between text-slate-500">
                   <span>ส่วนลด</span>
@@ -711,7 +737,12 @@ function CheckoutContent() {
                 <button
                   type="submit"
                   form="checkout-form"
-                  className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                  // Grey and unclickable until a shipping method and a payment method have both been picked.
+                  disabled={!methodsChosen}
+                  className={cn(
+                    'mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors',
+                    methodsChosen ? 'bg-brand text-white hover:bg-brand-dark' : 'cursor-not-allowed bg-slate-200 text-slate-400',
+                  )}
                 >
                   {/* Measured from screenshots: centred by flexbox, the icon sat 1.5px below the centre of the
                       Thai letters (Noto Sans Thai's line box isn't centred on them) — lift it to line up. */}
@@ -749,10 +780,10 @@ function CheckoutContent() {
                   <button
                     type="submit"
                     form="checkout-form"
-                    disabled={!termsAccepted || isPlacingOrder}
+                    disabled={!methodsChosen || !termsAccepted || isPlacingOrder}
                     className={cn(
                       'mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors',
-                      !termsAccepted
+                      !methodsChosen || !termsAccepted
                         ? 'cursor-not-allowed bg-slate-200 text-slate-400'
                         : 'bg-brand text-white hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70',
                     )}
@@ -789,6 +820,8 @@ function OrderSuccess({ order }: { order: CreateOrderResponse }) {
   return (
     <section className="bg-slate-50 py-16">
       <Container>
+        {/* Same stepper as the other checkout screens: the order has been placed, so payment (step 3) is where it is. */}
+        <CheckoutStepper current={3} />
         <EmptyState
           icon={BsCheckCircleFill}
           title="สั่งซื้อสำเร็จ ขอบคุณที่ใช้บริการ"

@@ -6,6 +6,7 @@ import { serviceBadges } from '../data/serviceBadges';
 import { categoryIcons } from '../components/home/categoryIcons';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { clearCart, removeFromCart, setQuantity } from '../features/cart/cartSlice';
+import { clearBuyNow } from '../features/checkout/checkoutSlice';
 import { selectCartItems } from '../features/cart/cartSelectors';
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
@@ -309,7 +310,11 @@ export function CartPage() {
                 <button
                   type="button"
                   disabled={selectedItems.length === 0}
-                  onClick={() => navigate('/checkout')}
+                  onClick={() => {
+                    // Checking out the cart — drop any earlier "ซื้อเลย" item so checkout uses the cart.
+                    dispatch(clearBuyNow());
+                    navigate('/checkout');
+                  }}
                   className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   ดำเนินการสั่งซื้อ →
