@@ -16,10 +16,19 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-  email: string;
-  password: string;
   name: string;
+  email: string;
   phone: string;
+  /** At least 8 characters (the backend enforces it). */
+  password: string;
+  /** Optional, `YYYY-MM-DD`. Sent only when filled in — the backend does not store it yet. */
+  birthDate?: string;
+}
+
+/** POST /auth/forgot-password — the backend emails a set-new-password link to this address. */
+export interface ForgotPasswordResponse {
+  /** Backend's own confirmation text, shown to the customer when present. */
+  message?: string;
 }
 
 /** `token` is optional — cookie-session backends can omit it and rely on withCredentials. */

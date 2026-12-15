@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { FiAlertCircle, FiCalendar, FiLock, FiMail, FiPhone, FiUser } from 'react-icons/fi';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { clearRegisterError, registerUser, requestLogin } from '../features/auth/authSlice';
+import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
 import { AuthInputField, AuthPasswordField } from '../components/auth/AuthInputField';
 import { SocialAuthButtons } from '../components/auth/SocialAuthButtons';
 import { Container } from '../components/ui/Container';
 import { Spinner } from '../components/ui/Spinner';
-import { Toast } from '../components/ui/Toast';
 import { EMAIL_PATTERN, isValidThaiPhone, MIN_PASSWORD_LENGTH } from '../lib/validation';
 
 interface RegisterFormValues {
@@ -34,9 +34,9 @@ const linkClass = 'font-semibold text-brand transition-colors hover:text-brand-d
  */
 export function RegisterPage() {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { isAuthenticated, registerError } = useAppSelector((state) => state.auth);
-  const [notice, setNotice] = useState<{ id: number; message: string } | null>(null);
-  const dismissNotice = useCallback(() => setNotice(null), []);
+  const triggerGoogleSignIn = useGoogleSignIn(() => navigate('/'));
 
   const {
     register,
@@ -223,12 +223,7 @@ export function RegisterPage() {
                 <span className="h-px flex-1 bg-slate-200" />
               </div>
 
-              <SocialAuthButtons
-                labelPrefix="สมัครสมาชิกด้วย"
-                onSelect={(provider) =>
-                  setNotice({ id: Date.now(), message: `การสมัครด้วย ${provider} ยังไม่เปิดให้บริการ กรุณาสมัครด้วยอีเมล` })
-                }
-              />
+              <SocialAuthButtons labelPrefix="สมัครสมาชิกด้วย" onSelect={() => void triggerGoogleSignIn()} />
 
               <p className="mt-5 text-center text-sm text-ink">
                 มีบัญชีอยู่แล้ว?{' '}
@@ -241,8 +236,6 @@ export function RegisterPage() {
           </div>
         </div>
       </Container>
-
-      {notice && <Toast key={notice.id} tone="info" message={notice.message} onDismiss={dismissNotice} />}
     </section>
   );
 }

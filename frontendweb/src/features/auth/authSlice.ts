@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit';
 import * as authApi from '../../api/authApi';
 import { clearSession, loadSession, saveSession } from '../../api/authSession';
 import { getErrorMessage } from '../../api/apiError';
@@ -11,6 +11,13 @@ interface AuthState {
   email: string | null;
   loginStatus: RequestStatus;
   loginError: string | null;
+  registerStatus: RequestStatus;
+  registerError: string | null;
+  /**
+   * A page asked for the login dialog to be open (e.g. "เข้าสู่ระบบ" on the sign-up page). The header's account
+   * menu reads this while rendering and opens the dialog; closing the dialog clears it. Not persisted.
+   */
+  loginRequested: boolean;
   /** Startup check of the stored session against GET /auth/me. */
   sessionStatus: RequestStatus;
 }
@@ -24,6 +31,9 @@ const initialState: AuthState = {
   email: storedUser?.email ?? null,
   loginStatus: 'idle',
   loginError: null,
+  registerStatus: 'idle',
+  registerError: null,
+  loginRequested: false,
   sessionStatus: 'idle',
 };
 
@@ -40,6 +50,10 @@ export const loginUser = createAsyncThunk<AuthUser, LoginRequest, { rejectValue:
   },
 );
 
+/**
+ * Create an account. The backend signs the new customer in (session cookie + user), so on success this
+ * behaves exactly like a login: the session is stored for this tab and the user becomes the signed-in one.
+ */
 export const registerUser = createAsyncThunk<AuthUser, RegisterRequest, { rejectValue: string }>(
   'auth/register',
   async (request, { rejectWithValue }) => {
@@ -66,6 +80,12 @@ export const loginWithGoogle = createAsyncThunk<AuthUser, string, { rejectValue:
     }
   },
 );
+
+/**
+ * Matches every way of becoming the signed-in customer (login, registration, Google). Slices that hold
+ * one customer's data reset on this, so a newly signed-in customer never sees the previous one's.
+ */
+export const signedIn = isAnyOf(loginUser.fulfilled, registerUser.fulfilled, loginWithGoogle.fulfilled);
 
 export const logoutUser = createAsyncThunk('auth/logout', async () => {
   try {
@@ -111,6 +131,16 @@ const authSlice = createSlice({
       state.loginStatus = 'idle';
       state.loginError = null;
     },
+    requestLogin: (state) => {
+      state.loginRequested = true;
+    },
+    clearLoginRequest: (state) => {
+      state.loginRequested = false;
+    },
+    clearRegisterError: (state) => {
+      state.registerStatus = 'idle';
+      state.registerError = null;
+    },
     /** After the customer edits their profile, keep the signed-in user's display details current. */
     updateAuthUser: (state, action: PayloadAction<Partial<Omit<AuthUser, 'id'>>>) => {
       if (state.user) setUser(state, { ...state.user, ...action.payload });
@@ -124,6 +154,7 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loginStatus = 'succeeded';
+        state.loginRequested = false;
         setUser(state, action.payload);
       })
       .addCase(loginUser.rejected, (state, action) => {
@@ -131,16 +162,16 @@ const authSlice = createSlice({
         state.loginError = action.payload ?? 'เข้าสู่ระบบไม่สำเร็จ';
       })
       .addCase(registerUser.pending, (state) => {
-        state.loginStatus = 'loading';
-        state.loginError = null;
+        state.registerStatus = 'loading';
+        state.registerError = null;
       })
       .addCase(registerUser.fulfilled, (state, action) => {
-        state.loginStatus = 'succeeded';
+        state.registerStatus = 'succeeded';
         setUser(state, action.payload);
       })
       .addCase(registerUser.rejected, (state, action) => {
-        state.loginStatus = 'failed';
-        state.loginError = action.payload ?? 'สมัครสมาชิกไม่สำเร็จ';
+        state.registerStatus = 'failed';
+        state.registerError = action.payload ?? 'สมัครสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
       })
       .addCase(loginWithGoogle.pending, (state) => {
         state.loginStatus = 'loading';
@@ -148,6 +179,7 @@ const authSlice = createSlice({
       })
       .addCase(loginWithGoogle.fulfilled, (state, action) => {
         state.loginStatus = 'succeeded';
+        state.loginRequested = false;
         setUser(state, action.payload);
       })
       .addCase(loginWithGoogle.rejected, (state, action) => {
@@ -163,11 +195,12 @@ const authSlice = createSlice({
       })
       .addCase(restoreSession.fulfilled, (state, action) => {
         state.sessionStatus = 'succeeded';
-        // A login that finished while the check was in flight wins over a stale "no session".
-        if (action.payload || state.loginStatus !== 'succeeded') setUser(state, action.payload);
+        // A sign-in that finished while the check was in flight wins over a stale "no session".
+        const signedInMeanwhile = state.loginStatus === 'succeeded' || state.registerStatus === 'succeeded';
+        if (action.payload || !signedInMeanwhile) setUser(state, action.payload);
       });
   },
 });
 
-export const { sessionExpired, clearLoginError, updateAuthUser } = authSlice.actions;
+export const { sessionExpired, clearLoginError, clearRegisterError, requestLogin, clearLoginRequest, updateAuthUser } = authSlice.actions;
 export default authSlice.reducer;

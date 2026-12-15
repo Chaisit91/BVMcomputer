@@ -43,7 +43,7 @@ function toAuthUser(customer: { id: string; email: string; fullName: string }) {
 }
 
 customerAuthRouter.post('/register', async (req, res) => {
-  const { email, password, name, phone } = req.body
+  const { email, password, name, phone, birthDate } = req.body
   if (typeof email !== 'string' || !email.trim()) throw new ValidationError('email is required')
   if (typeof password !== 'string' || password.length < 8) throw new ValidationError('password must be at least 8 characters')
   if (typeof name !== 'string' || !name.trim()) throw new ValidationError('name is required')
@@ -64,6 +64,7 @@ customerAuthRouter.post('/register', async (req, res) => {
       username: email,
       customerCode: `CUS-${Date.now()}`,
       passwordHash,
+      ...(typeof birthDate === 'string' && birthDate ? { birthDate: new Date(birthDate) } : {}),
     },
   })
 
