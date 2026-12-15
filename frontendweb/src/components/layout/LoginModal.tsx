@@ -78,7 +78,7 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
 
           <Dialog.Title className="text-center text-xl font-bold text-ink">เข้าสู่ระบบ</Dialog.Title>
 
-          <form onSubmit={onSubmit} className="mt-7 flex flex-col gap-3.5" noValidate>
+          <form onSubmit={onSubmit} className="mt-7 flex flex-col gap-3.5" noValidate autoComplete="off">
             <div
               className={cn(
                 'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-[25px] border px-4',
@@ -89,7 +89,7 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
               <input
                 type="email"
                 placeholder="อีเมล"
-                autoComplete="email"
+                autoComplete="off"
                 className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
                 {...register('email', { required: true, pattern: EMAIL_PATTERN })}
               />
@@ -105,7 +105,7 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="รหัสผ่าน"
-                autoComplete="current-password"
+                autoComplete="new-password"
                 className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
                 {...register('password', { required: true })}
               />
