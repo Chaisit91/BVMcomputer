@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FiArrowLeft, FiChevronRight, FiMinus, FiPlus, FiShoppingCart, FiTag, FiTrash2 } from 'react-icons/fi';
+import { FiMinus, FiPlus, FiShoppingCart, FiTrash2 } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
-import { serviceBadges } from '../data/serviceBadges';
+import { CartServiceHighlights } from '../components/cart/CartServiceHighlights';
 import { categoryIcons } from '../components/home/categoryIcons';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
-import { clearCart, removeFromCart, setQuantity } from '../features/cart/cartSlice';
+import { removeFromCart, setQuantity } from '../features/cart/cartSlice';
 import { clearBuyNow } from '../features/checkout/checkoutSlice';
 import { selectCartItems } from '../features/cart/cartSelectors';
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
+import { useRequireLogin } from '../hooks/useRequireLogin';
 
 // Mock checkout-side numbers — no backend yet, so free shipping mirrors the
 // threshold already promised elsewhere on the site (product FAQ, service badges).
@@ -22,12 +23,10 @@ const VAT_RATE = 0.07;
 export function CartPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const requireLogin = useRequireLogin();
   const items = useAppSelector(selectCartItems);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set(items.map((item) => item.product.id)));
-  const [couponOpen, setCouponOpen] = useState(false);
-  const [couponCode, setCouponCode] = useState('');
-  const [couponMessage, setCouponMessage] = useState<string | null>(null);
   const selectAllRef = useRef<HTMLInputElement>(null);
 
   // Keep the selection set in sync when items are added/removed elsewhere (e.g. the header
@@ -75,11 +74,6 @@ export function CartPage() {
   const preVatSubtotal = subtotal / (1 + VAT_RATE);
   const vatAmount = subtotal - preVatSubtotal;
 
-  const handleApplyCoupon = () => {
-    if (!couponCode.trim()) return;
-    setCouponMessage('ระบบโค้ดส่วนลดยังไม่เปิดให้ใช้งานในขณะนี้');
-  };
-
   return (
     <section className="bg-slate-50 py-6">
       <Container>
@@ -92,16 +86,6 @@ export function CartPage() {
               {items.reduce((sum, item) => sum + item.quantity, 0)} รายการ
             </span>
           </div>
-          {items.length > 0 && (
-            <button
-              type="button"
-              onClick={() => dispatch(clearCart())}
-              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-brand hover:text-brand"
-            >
-              <FiTrash2 size={13} aria-hidden="true" />
-              ล้างตะกร้าทั้งหมด
-            </button>
-          )}
         </div>
 
         {items.length === 0 ? (
@@ -154,12 +138,12 @@ export function CartPage() {
                           aria-label={`เลือก ${product.name}`}
                         />
 
-                        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-50 p-1.5">
+                        <div className="flex h-20 w-20 shrink-0 items-center justify-center">
                           {product.imageUrl ? (
                             <img
                               src={product.imageUrl}
                               alt={product.name}
-                              className="h-full w-full rounded-lg object-contain"
+                              className="h-full w-full object-contain object-center"
                             />
                           ) : (
                             <Icon size={52} className="text-slate-300" aria-hidden="true" />
@@ -219,16 +203,6 @@ export function CartPage() {
                   })}
                 </div>
               </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  to="/"
-                  className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-                >
-                  <FiArrowLeft size={15} aria-hidden="true" />
-                  เลือกซื้อสินค้าต่อ
-                </Link>
-              </div>
             </div>
 
             {/* Right: order summary */}
@@ -264,42 +238,6 @@ export function CartPage() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setCouponOpen((open) => !open)}
-                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold text-ink transition-colors hover:bg-slate-100"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <FiTag size={13} className="text-brand" aria-hidden="true" />
-                      เพิ่มโค้ดส่วนลด
-                    </span>
-                    <FiChevronRight
-                      size={13}
-                      className={cn('transition-transform', couponOpen && 'rotate-90')}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {couponOpen && (
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={couponCode}
-                          onChange={(e) => setCouponCode(e.target.value)}
-                          placeholder="กรอกโค้ดส่วนลด"
-                          className="h-9 flex-1 rounded-lg border border-slate-200 px-3 text-xs text-ink outline-none focus:border-brand"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleApplyCoupon}
-                          className="rounded-lg bg-ink px-3 text-xs font-semibold text-white transition-colors hover:bg-ink-light"
-                        >
-                          ใช้โค้ด
-                        </button>
-                      </div>
-                      {couponMessage && <p className="text-[11px] text-slate-400">{couponMessage}</p>}
-                    </div>
-                  )}
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
@@ -311,6 +249,7 @@ export function CartPage() {
                   type="button"
                   disabled={selectedItems.length === 0}
                   onClick={() => {
+                    if (!requireLogin()) return;
                     // Checking out the cart — drop any earlier "ซื้อเลย" item so checkout uses the cart.
                     dispatch(clearBuyNow());
                     navigate('/checkout');
@@ -321,18 +260,7 @@ export function CartPage() {
                 </button>
               </div>
 
-              <div className="rounded-2xl border border-slate-100 bg-white p-5">
-                <h3 className="mb-3 text-sm font-bold text-ink">บริการของเรา</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {serviceBadges.map((badge) => (
-                    <div key={badge.id} className="flex flex-col items-center gap-1.5 rounded-xl bg-slate-50 px-2 py-3 text-center">
-                      <badge.icon size={24} className="text-[#8FA4C0]" aria-hidden="true" />
-                      <p className="text-[11px] font-semibold leading-snug text-ink">{badge.title}</p>
-                      <p className="text-[10px] leading-snug text-slate-400">{badge.subtitle}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <CartServiceHighlights />
             </div>
           </div>
         )}

@@ -1,20 +1,29 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useStore } from 'react-redux';
 import { BsCpu, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPlug, BsSnow2 } from 'react-icons/bs';
 import { PiComputerTower } from 'react-icons/pi';
 import { Container } from '../components/ui/Container';
 import { BuildHeroBanner } from '../components/build/BuildHeroBanner';
 import { BuildOptionCard } from '../components/build/BuildOptionCard';
+import { BuildSearchFilter } from '../components/build/BuildSearchFilter';
 import { BuildSummarySidebar, type BuildSummaryRow } from '../components/build/BuildSummarySidebar';
 import { BuildCartPreviewModal, type BuildCartPreviewItem } from '../components/build/BuildCartPreviewModal';
 import { ErrorState } from '../components/ui/ErrorState';
+import { Toast } from '../components/ui/Toast';
+import { LoadingOverlay } from '../components/ui/LoadingOverlay';
+import { atLeast } from '../lib/minDuration';
+import { useRequireLogin } from '../hooks/useRequireLogin';
 import { ProductGridSkeleton } from '../components/category/ProductGridSkeleton';
 import { ProductPagination } from '../components/category/ProductPagination';
 import { useAppDispatch } from '../app/hooks';
+import type { RootState } from '../app/store';
 import { useCatalogs } from '../hooks/useCatalogs';
 import { addToCart } from '../features/cart/cartSlice';
 import { checkBuildCompatibility, type BuildCompatibility, type OptionCompatibilityStatus } from '../services/build/compatibilityService';
 import type { CategoryIconKey } from '../types';
 import type { StepId } from '../types/build';
+import { browseStep, buildStepTitles, emptyBrowseState, filterOptionsFor, hasActiveBrowse, type BrowseState, type BuildSort } from '../data/buildFilters';
 import type { ProductCategorySlug } from '../data/catalog';
 import type { CpuProduct } from '../data/cpuProducts';
 import type { MotherboardProduct } from '../data/motherboardProducts';
@@ -56,8 +65,29 @@ export function BuildCategoryPage() {
   const { catalogs, status: catalogStatus, error: catalogError, reload: reloadCatalogs } = useCatalogs(BUILD_CATEGORIES);
   const [activeStep, setActiveStep] = useState<StepId>('cpu');
   const [showCartPreview, setShowCartPreview] = useState(false);
+  // "ยืนยันการสั่งซื้อ" in the popup: adding to the cart → loading overlay; failure → message in the popup.
+  // idle → loading (overlay up, at least 1.5s and until the cart has the parts) → leaving (overlay fades out,
+  // then we go to the cart). The popup stays locked in both loading and leaving.
+  const [cartPhase, setCartPhase] = useState<'idle' | 'loading' | 'leaving'>('idle');
+  const [addToCartError, setAddToCartError] = useState<string | null>(null);
+  const addingToCartRef = useRef(false); // blocks a second click before the re-render lands
+  const navigate = useNavigate();
+  const store = useStore<RootState>();
+  const requireLogin = useRequireLogin();
   const [pageState, setPageState] = useState<{ step: StepId; page: number }>({ step: 'cpu', page: 1 });
   const sectionRef = useRef<HTMLElement>(null);
+  // "Added to / removed from <category>" notice. Only the category is shown; a new id restarts it, replacing the old one.
+  const [toast, setToast] = useState<{ id: number; kind: 'added' | 'removed'; step: StepId } | null>(null);
+  const dismissToast = useCallback(() => setToast(null), []);
+  const toastCount = useRef(0);
+  const notify = (kind: 'added' | 'removed', step: StepId) => {
+    toastCount.current += 1;
+    setToast({ id: toastCount.current, kind, step });
+  };
+  // Search / dropdown filters / sort of the step being browsed. Tagged with its step, so moving to another
+  // category starts clean (empty search, no filters) without needing an effect to reset it.
+  const [browseState, setBrowseState] = useState<{ step: StepId; state: BrowseState }>({ step: 'cpu', state: emptyBrowseState });
+  const browse = browseState.step === activeStep ? browseState.state : emptyBrowseState;
 
   const [selectedCpu, setSelectedCpu] = useState<CpuProduct | null>(null);
   const [selectedMotherboard, setSelectedMotherboard] = useState<MotherboardProduct | null>(null);
@@ -87,6 +117,8 @@ export function BuildCategoryPage() {
     () => [...catalogs['air-cooler'], ...catalogs['liquid-cooler']],
     [catalogs],
   );
+  const airCoolerIds = useMemo(() => new Set(catalogs['air-cooler'].map((c) => c.id)), [catalogs]);
+  const coolerSlug = (id: string) => (airCoolerIds.has(id) ? 'air-cooler' : 'liquid-cooler');
   const compatibleCoolers = useMemo(
     () => (selectedCpu ? coolers.filter((c) => sameSocket(c.socket, selectedCpu.socket)) : coolers),
     [selectedCpu, coolers],
@@ -131,6 +163,25 @@ export function BuildCategoryPage() {
   // With the backend check available every option is listed and marked; otherwise the socket filter applies.
   const optionsFor = <T extends { id: string }>(all: T[], fallback: T[]) => (aiOptions ? aiOrder(all) : fallback);
 
+  // No verdict yet for the step being browsed (a pick just changed, or the check is still running): nothing can be
+  // added until it's known, rather than letting a part through by default.
+  const compatibilityPending = compatibilityLoading || (compatibility !== null && compatibility.category !== activeStep);
+  // The one gate for adding a part — used by the "+" button AND re-checked in the handler, so an "ใช้ร่วมกันไม่ได้"
+  // part can't get in any other way. Reuses the existing verdicts; no rules of its own.
+  const canPick = (step: StepId, id: string) => {
+    if (compatibilityPending) return false;
+    if (aiOptions) return aiOptions[id]?.status !== 'incompatible';
+    // Check unavailable (mock mode / backend down): the same socket filter the lists already fall back to.
+    if (step === 'motherboard') return compatibleMotherboards.some((m) => m.id === id);
+    if (step === 'cooling') return compatibleCoolers.some((c) => c.id === id);
+    return true;
+  };
+  const pick = (step: StepId, id: string, apply: () => void) => {
+    if (!canPick(step, id)) return;
+    apply();
+    notify('added', step);
+  };
+
   const totalPrice =
     (selectedCpu?.price ?? 0) +
     (selectedMotherboard?.price ?? 0) +
@@ -158,16 +209,18 @@ export function BuildCategoryPage() {
 
   const hasSelection = filledSteps.size > 0;
 
-  const summaryRows: BuildSummaryRow[] = [
-    { id: 'cpu', label: 'ซีพียู', icon: BsCpu, required: true, selectedName: selectedCpu?.name ?? null, price: selectedCpu?.price ?? 0 },
-    { id: 'motherboard', label: 'เมนบอร์ด', icon: BsMotherboard, required: true, selectedName: selectedMotherboard?.name ?? null, price: selectedMotherboard?.price ?? 0 },
-    { id: 'gpu', label: 'การ์ดจอ', icon: BsGpuCard, required: false, selectedName: selectedGpu?.name ?? null, price: selectedGpu?.price ?? 0 },
-    { id: 'ram', label: 'แรม', icon: BsMemory, required: true, selectedName: selectedRam?.name ?? null, price: selectedRam?.price ?? 0 },
-    { id: 'storage', label: 'สตอเรจ', icon: BsHdd, required: true, selectedName: selectedStorage?.name ?? null, price: selectedStorage?.price ?? 0 },
-    { id: 'psu', label: 'พาวเวอร์ซัพพลาย', icon: BsPlug, required: true, selectedName: selectedPsu?.name ?? null, price: selectedPsu?.price ?? 0 },
-    { id: 'case', label: 'เคส', icon: PiComputerTower, required: true, selectedName: selectedCase?.name ?? null, price: selectedCase?.price ?? 0 },
-    { id: 'cooling', label: 'ซิงค์ลม / ชุดน้ำ', icon: BsSnow2, required: false, selectedName: selectedCooling?.name ?? null, price: selectedCooling?.price ?? 0 },
+  const summaryRowsBase: BuildSummaryRow[] = [
+    { id: 'cpu', label: 'ซีพียู', icon: BsCpu, required: true, selectedName: selectedCpu?.name ?? null, imageUrl: selectedCpu?.imageUrl, href: selectedCpu ? '/product/' + 'cpu' + '/' + selectedCpu.id : undefined, price: selectedCpu?.price ?? 0 },
+    { id: 'motherboard', label: 'เมนบอร์ด', icon: BsMotherboard, required: true, selectedName: selectedMotherboard?.name ?? null, imageUrl: selectedMotherboard?.imageUrl, href: selectedMotherboard ? '/product/' + 'motherboard' + '/' + selectedMotherboard.id : undefined, price: selectedMotherboard?.price ?? 0 },
+    { id: 'gpu', label: 'การ์ดจอ', icon: BsGpuCard, required: false, selectedName: selectedGpu?.name ?? null, imageUrl: selectedGpu?.imageUrl, href: selectedGpu ? '/product/' + 'gpu' + '/' + selectedGpu.id : undefined, price: selectedGpu?.price ?? 0 },
+    { id: 'ram', label: 'แรม', icon: BsMemory, required: true, selectedName: selectedRam?.name ?? null, imageUrl: selectedRam?.imageUrl, href: selectedRam ? '/product/' + 'ram' + '/' + selectedRam.id : undefined, price: selectedRam?.price ?? 0 },
+    { id: 'storage', label: 'สตอเรจ', icon: BsHdd, required: true, selectedName: selectedStorage?.name ?? null, imageUrl: selectedStorage?.imageUrl, href: selectedStorage ? '/product/' + 'storage' + '/' + selectedStorage.id : undefined, price: selectedStorage?.price ?? 0 },
+    { id: 'psu', label: 'พาวเวอร์ซัพพลาย', icon: BsPlug, required: true, selectedName: selectedPsu?.name ?? null, imageUrl: selectedPsu?.imageUrl, href: selectedPsu ? '/product/' + 'psu' + '/' + selectedPsu.id : undefined, price: selectedPsu?.price ?? 0 },
+    { id: 'case', label: 'เคส', icon: PiComputerTower, required: true, selectedName: selectedCase?.name ?? null, imageUrl: selectedCase?.imageUrl, href: selectedCase ? '/product/' + 'case' + '/' + selectedCase.id : undefined, price: selectedCase?.price ?? 0 },
+    { id: 'cooling', label: 'ซิงค์ลม / ชุดน้ำ', icon: BsSnow2, required: false, selectedName: selectedCooling?.name ?? null, imageUrl: selectedCooling?.imageUrl, href: selectedCooling ? '/product/' + coolerSlug(selectedCooling.id) + '/' + selectedCooling.id : undefined, price: selectedCooling?.price ?? 0 },
   ];
+
+  const summaryRows = summaryRowsBase.map((row) => ({ ...row, active: row.id === activeStep }));
 
   const handleReset = () => {
     setSelectedCpu(null);
@@ -178,6 +231,21 @@ export function BuildCategoryPage() {
     setSelectedPsu(null);
     setSelectedCase(null);
     setSelectedCooling(null);
+  };
+
+  const handleRemoveStep = (id: string) => {
+    const clear: Record<string, () => void> = {
+      cpu: () => setSelectedCpu(null),
+      motherboard: () => setSelectedMotherboard(null),
+      gpu: () => setSelectedGpu(null),
+      ram: () => setSelectedRam(null),
+      storage: () => setSelectedStorage(null),
+      psu: () => setSelectedPsu(null),
+      case: () => setSelectedCase(null),
+      cooling: () => setSelectedCooling(null),
+    };
+    clear[id]?.();
+    notify('removed', id as StepId);
   };
 
   const cartPreviewItems: BuildCartPreviewItem[] = useMemo(() => {
@@ -298,7 +366,18 @@ export function BuildCategoryPage() {
     selectedCooling,
   ]);
 
-  const handleConfirmCartPreview = () => {
+  const handleConfirmCartPreview = async () => {
+    if (addingToCartRef.current) return;
+    // Signed out: nothing is added and no loading starts. The popup closes so the login dialog can be used
+    // (the popup is modal); the picks stay, so after signing in "สร้างชุดสเปคคอม" opens it again as it was.
+    if (!requireLogin()) {
+      setShowCartPreview(false);
+      return;
+    }
+    addingToCartRef.current = true;
+    dismissToast(); // the add/remove notice (z-60) would otherwise sit on top of the overlay
+    setAddToCartError(null);
+    setCartPhase('loading');
     const categoryMap: Record<StepId, CategoryIconKey> = {
       cpu: 'cpu',
       motherboard: 'motherboard',
@@ -309,39 +388,59 @@ export function BuildCategoryPage() {
       case: 'case',
       cooling: 'cooling',
     };
-    cartPreviewItems.forEach((item) => {
-      dispatch(
-        addToCart({
-          id: item.productId,
-          name: item.name,
-          slug: item.productId,
-          price: item.unitPrice,
-          category: categoryMap[item.categoryId],
-          brand: item.brand,
-          imageUrl: item.image,
-          shortSpec: item.specLine,
-        }),
-      );
-    });
-    setShowCartPreview(false);
+    const addPartsToCart = async () => {
+      // Let the overlay paint before the work starts (waits for the browser's next frames, not a fixed delay).
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      if (cartPreviewItems.length === 0) throw new Error('no items');
+      const quantityOf = (id: string) => store.getState().cart.items.find((line) => line.product.id === id)?.quantity ?? 0;
+      const before = new Map(cartPreviewItems.map((item) => [item.productId, quantityOf(item.productId)]));
+      // TODO(backend): the cart only lives in Redux today. When a server cart API exists, await it here
+      // (Promise.all over the items) and only continue once it has answered.
+      cartPreviewItems.forEach((item) => {
+        dispatch(
+          addToCart({
+            id: item.productId,
+            name: item.name,
+            slug: item.productId,
+            price: item.unitPrice,
+            category: categoryMap[item.categoryId],
+            brand: item.brand,
+            imageUrl: item.image,
+            shortSpec: item.specLine,
+          }),
+        );
+      });
+      // Go to the cart only if every part really is in it (exactly one more of each than before).
+      const allAdded = cartPreviewItems.every((item) => quantityOf(item.productId) === (before.get(item.productId) ?? 0) + 1);
+      if (!allAdded) throw new Error('cart not updated');
+    };
+    try {
+      await atLeast(addPartsToCart(), 1500);
+      setCartPhase('leaving'); // the overlay fades out; onHidden then opens the cart
+    } catch {
+      addingToCartRef.current = false;
+      setCartPhase('idle');
+      setAddToCartError('เพิ่มสินค้าลงตะกร้าไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+    }
   };
 
   const renderStepOptions = () => {
     switch (activeStep) {
       case 'cpu':
-        return optionsFor(catalogs.cpu, catalogs.cpu).map((p) => (
+        return browseStep('cpu', optionsFor(catalogs.cpu, catalogs.cpu), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsCpu}
+            href={`/product/${'cpu'}/${p.id}`}
             selected={selectedCpu?.id === p.id}
-            onSelect={() => handleSelectCpu(p)}
+            onSelect={() => pick('cpu', p.id, () => handleSelectCpu(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedCpu(null)}
+            onRemove={() => { setSelectedCpu(null); notify('removed', 'cpu'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [`${p.cores}C/${p.threads}T`, p.clock, p.socket],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -349,19 +448,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'motherboard':
-        return optionsFor(catalogs.motherboard, compatibleMotherboards).map((p) => (
+        return browseStep('motherboard', optionsFor(catalogs.motherboard, compatibleMotherboards), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsMotherboard}
+            href={`/product/${'motherboard'}/${p.id}`}
             selected={selectedMotherboard?.id === p.id}
-            onSelect={() => setSelectedMotherboard(p)}
+            onSelect={() => pick('motherboard', p.id, () => setSelectedMotherboard(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedMotherboard(null)}
+            onRemove={() => { setSelectedMotherboard(null); notify('removed', 'motherboard'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.chipset, p.socket, p.formFactor],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -369,19 +469,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'gpu':
-        return optionsFor(catalogs.gpu, catalogs.gpu).map((p) => (
+        return browseStep('gpu', optionsFor(catalogs.gpu, catalogs.gpu), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsGpuCard}
+            href={`/product/${'gpu'}/${p.id}`}
             selected={selectedGpu?.id === p.id}
-            onSelect={() => setSelectedGpu(p)}
+            onSelect={() => pick('gpu', p.id, () => setSelectedGpu(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedGpu(null)}
+            onRemove={() => { setSelectedGpu(null); notify('removed', 'gpu'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.memorySize, p.boostClock, p.model],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -389,19 +490,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'ram':
-        return optionsFor(catalogs.ram, catalogs.ram).map((p) => (
+        return browseStep('ram', optionsFor(catalogs.ram, catalogs.ram), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsMemory}
+            href={`/product/${'ram'}/${p.id}`}
             selected={selectedRam?.id === p.id}
-            onSelect={() => setSelectedRam(p)}
+            onSelect={() => pick('ram', p.id, () => setSelectedRam(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedRam(null)}
+            onRemove={() => { setSelectedRam(null); notify('removed', 'ram'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.capacity, p.memoryType, p.speed],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -409,19 +511,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'storage':
-        return optionsFor(catalogs.storage, catalogs.storage).map((p) => (
+        return browseStep('storage', optionsFor(catalogs.storage, catalogs.storage), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsHdd}
+            href={`/product/${'storage'}/${p.id}`}
             selected={selectedStorage?.id === p.id}
-            onSelect={() => setSelectedStorage(p)}
+            onSelect={() => pick('storage', p.id, () => setSelectedStorage(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedStorage(null)}
+            onRemove={() => { setSelectedStorage(null); notify('removed', 'storage'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.capacity, p.type, p.readSpeed],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -429,19 +532,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'psu':
-        return optionsFor(catalogs.psu, catalogs.psu).map((p) => (
+        return browseStep('psu', optionsFor(catalogs.psu, catalogs.psu), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsPlug}
+            href={`/product/${'psu'}/${p.id}`}
             selected={selectedPsu?.id === p.id}
-            onSelect={() => setSelectedPsu(p)}
+            onSelect={() => pick('psu', p.id, () => setSelectedPsu(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedPsu(null)}
+            onRemove={() => { setSelectedPsu(null); notify('removed', 'psu'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.wattage, p.certification, p.modular],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -449,19 +553,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'case':
-        return optionsFor(catalogs.case, catalogs.case).map((p) => (
+        return browseStep('case', optionsFor(catalogs.case, catalogs.case), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={PiComputerTower}
+            href={`/product/${'case'}/${p.id}`}
             selected={selectedCase?.id === p.id}
-            onSelect={() => setSelectedCase(p)}
+            onSelect={() => pick('case', p.id, () => setSelectedCase(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedCase(null)}
+            onRemove={() => { setSelectedCase(null); notify('removed', 'case'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.formFactor, p.sidePanel],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -469,19 +574,20 @@ export function BuildCategoryPage() {
           />
         ));
       case 'cooling':
-        return optionsFor(coolers, compatibleCoolers).map((p) => (
+        return browseStep('cooling', optionsFor(coolers, compatibleCoolers), browse).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsSnow2}
+            href={`/product/${coolerSlug(p.id)}/${p.id}`}
             selected={selectedCooling?.id === p.id}
-            onSelect={() => setSelectedCooling(p)}
+            onSelect={() => pick('cooling', p.id, () => setSelectedCooling(p))}
+            checking={compatibilityPending}
             compatibility={aiOptions?.[p.id]}
-            onRemove={() => setSelectedCooling(null)}
+            onRemove={() => { setSelectedCooling(null); notify('removed', 'cooling'); }}
             item={{
               id: p.id,
               name: p.name,
               price: p.price,
-              specLines: [p.type, p.fanSize, p.socket],
               badge: p.badge,
               inStock: p.inStock,
               imageUrl: p.imageUrl,
@@ -500,6 +606,20 @@ export function BuildCategoryPage() {
   const currentPage = Math.min(pageState.step === activeStep ? pageState.page : 1, totalPages);
   const pageOptions = stepOptions.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
+  const sourceByStep = {
+    cpu: catalogs.cpu, motherboard: catalogs.motherboard, gpu: catalogs.gpu, ram: catalogs.ram,
+    storage: catalogs.storage, psu: catalogs.psu, case: catalogs.case, cooling: coolers,
+  };
+  // Dropdown choices come from the whole category (not just what survived the other filters), so they stay stable.
+  const filterFields = filterOptionsFor(activeStep, sourceByStep[activeStep] as never[]).map((field) => ({
+    ...field,
+    value: browse.filters[field.key] ?? '',
+  }));
+  const updateBrowse = (next: BrowseState) => {
+    setBrowseState({ step: activeStep, state: next });
+    setPageState({ step: activeStep, page: 1 });
+  };
+
   const handlePageChange = (next: number) => {
     setPageState({ step: activeStep, page: next });
     sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -517,6 +637,7 @@ export function BuildCategoryPage() {
               totalPrice={totalPrice}
               hasSelection={hasSelection}
               onEditStep={(id) => setActiveStep(id as StepId)}
+              onRemoveStep={handleRemoveStep}
               onAddAllToCart={() => setShowCartPreview(true)}
               onReset={handleReset}
               compatibility={compatibility?.build ?? null}
@@ -524,6 +645,23 @@ export function BuildCategoryPage() {
             />
 
             <div className="min-w-0 flex-1">
+              {catalogStatus === 'succeeded' && (
+                <div className="mb-5">
+                  <BuildSearchFilter
+                    title={buildStepTitles[activeStep]}
+                    count={stepOptions.length}
+                    query={browse.query}
+                    onQueryChange={(query) => updateBrowse({ ...browse, query })}
+                    filters={filterFields}
+                    onFilterChange={(key, value) => updateBrowse({ ...browse, filters: { ...browse.filters, [key]: value } })}
+                    sort={browse.sort}
+                    onSortChange={(sort: BuildSort) => updateBrowse({ ...browse, sort })}
+                    canClear={hasActiveBrowse(browse)}
+                    onClear={() => updateBrowse({ ...emptyBrowseState, sort: browse.sort })}
+                  />
+                </div>
+              )}
+
               <div>
                 {aiOptions ? (
                   hasSelection && (
@@ -546,7 +684,7 @@ export function BuildCategoryPage() {
                 ) : catalogStatus !== 'succeeded' ? (
                   <ProductGridSkeleton />
                 ) : (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{pageOptions}</div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">{pageOptions}</div>
                 )}
 
                 {catalogStatus === 'succeeded' && (
@@ -565,13 +703,35 @@ export function BuildCategoryPage() {
       </section>
 
 
+      {toast && (
+        <Toast
+          key={toast.id}
+          variant="dark"
+          tone={toast.kind === 'added' ? 'success' : 'danger'}
+          message={
+            <>
+              {toast.kind === 'added' ? 'เพิ่มสินค้าในหมวดหมู่ ' : 'ลบสินค้าในหมวดหมู่ '}
+              <strong className="font-bold">{buildStepTitles[toast.step]}</strong> แล้ว
+            </>
+          }
+          onDismiss={dismissToast}
+        />
+      )}
+
       {showCartPreview && (
         <BuildCartPreviewModal
           items={cartPreviewItems}
-          onClose={() => setShowCartPreview(false)}
+          onClose={() => { setShowCartPreview(false); setAddToCartError(null); }}
           onConfirm={handleConfirmCartPreview}
+          busy={cartPhase !== 'idle'}
+          error={addToCartError}
         />
       )}
+      <LoadingOverlay
+        open={cartPhase === 'loading'}
+        label="กำลังโหลดสเปค..."
+        onHidden={() => { if (cartPhase === 'leaving') navigate('/cart'); }}
+      />
     </>
   );
 }

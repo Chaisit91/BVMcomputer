@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { fetchHomeData } from '../features/home/homeSlice';
 import { HeroBanner } from '../components/home/HeroBanner';
-import { FeatureLinks } from '../components/home/FeatureLinks';
 import { CategorySection } from '../components/home/CategorySection';
 import { ChoosePathSection } from '../components/home/ChoosePathSection';
 import { ProductSection } from '../components/home/ProductSection';
@@ -24,7 +23,6 @@ export function HomePage() {
   return (
     <>
       <HeroBanner />
-      <FeatureLinks />
       <CategorySection />
       <ChoosePathSection />
       <ProductSection />

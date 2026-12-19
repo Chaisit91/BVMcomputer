@@ -1,5 +1,6 @@
 import type { IconType } from 'react-icons';
 import { BsCpu, BsDisplay, BsDropletHalf, BsFan, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPcDisplay, BsPlug, BsTools } from 'react-icons/bs';
+import { LuMonitorUp } from 'react-icons/lu';
 import { PiComputerTower, PiFan } from 'react-icons/pi';
 
 export interface CategoryMenuItem {
@@ -22,6 +23,7 @@ export interface CategoryMenuItem {
 // Shared between the full CategoryNav trigger and the compact sticky-header trigger.
 export const categoryMenuItems: CategoryMenuItem[] = [
   { id: 'build', label: 'จัดสเปคคอม', href: '#build', icon: BsTools, hasSubmenu: false, to: '/build' },
+  { id: 'upgrade-pc', label: 'อัปเกรดคอม', href: '#upgrade-pc', icon: LuMonitorUp, hasSubmenu: true, to: '/upgrade-pc' },
   { id: 'pc-sets', label: 'คอมพิวเตอร์เซตโปรโมชั่น', href: '#category-pc-sets', icon: BsPcDisplay, hasSubmenu: true, to: '/category/pc-sets' },
   { id: 'desktop-pc', label: 'คอมพิวเตอร์ตั้งโต๊ะ', href: '#category-desktop-pc', icon: BsDisplay, hasSubmenu: true, to: '/category/desktop-pc' },
   { id: 'cpu', label: 'ซีพียู', href: '#category-cpu', icon: BsCpu, hasSubmenu: true, to: '/category/cpu' },

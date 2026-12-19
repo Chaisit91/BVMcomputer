@@ -55,7 +55,6 @@ export interface UpgradeAnalysisRequest {
   unknownParts: UpgradeComponentKey[];
   budget: string;
   usage: string;
-  games: string;
 }
 
 export interface UpgradeAnalysisResult {

@@ -32,7 +32,7 @@ export function isUnknownAnswer(value: string): boolean {
   return UNKNOWN_ANSWERS.has(normalized) || UNKNOWN_ANSWERS.has(normalized.replace(/[.\s]/g, ''));
 }
 
-export type UpgradeSpecFieldId = UpgradeComponentKey | 'budget' | 'usage' | 'games';
+export type UpgradeSpecFieldId = UpgradeComponentKey | 'budget' | 'usage';
 
 export type UpgradeSpecErrors = Partial<Record<UpgradeSpecFieldId, string>>;
 
@@ -40,27 +40,21 @@ export interface UpgradeSpecValues {
   selection: UpgradeSelection;
   budget: string;
   usage: string;
-  games: string;
 }
 
 /** Every validated field, in on-screen order — used to find the first error to scroll to. */
-export const specFieldOrder: UpgradeSpecFieldId[] = [...specFields.map((field) => field.key), 'budget', 'usage', 'games'];
+export const specFieldOrder: UpgradeSpecFieldId[] = [...specFields.map((field) => field.key), 'budget', 'usage'];
 
 /** DOM id of a field's focusable control, so validation can scroll to it. */
 export const specFieldDomId = (id: UpgradeSpecFieldId) => `upgrade-spec-${id}`;
 
-export function validateUpgradeSpec({ selection, budget, usage, games }: UpgradeSpecValues): UpgradeSpecErrors {
+export function validateUpgradeSpec({ selection, budget, usage }: UpgradeSpecValues): UpgradeSpecErrors {
   const errors: UpgradeSpecErrors = {};
   for (const field of specFields) {
     if (field.required && !selection[field.key]) errors[field.key] = 'กรุณาค้นหาและเลือกรุ่นจากรายการ';
   }
   if (!budget) errors.budget = 'กรุณาเลือกงบประมาณ';
   if (!usage) errors.usage = 'กรุณาเลือกจุดประสงค์การใช้งาน';
-  if (isUnknownAnswer(games)) {
-    errors.games = games.trim()
-      ? 'กรุณาระบุชื่อเกมหรือโปรแกรม หากไม่แน่ใจสามารถสอบถามแอดมินได้'
-      : 'กรุณาระบุเกมหรือโปรแกรมที่ใช้งาน';
-  }
   return errors;
 }
 

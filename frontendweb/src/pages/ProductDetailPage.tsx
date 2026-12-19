@@ -20,6 +20,7 @@ import { fetchProductDetail, productDetailKey } from '../features/productDetail/
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
 import { toCartCategoryKey } from '../data/productLookup';
+import { useRequireLogin } from '../hooks/useRequireLogin';
 
 const badgeStyle: Record<string, string> = {
   แนะนำ: 'bg-ink text-white',
@@ -54,6 +55,7 @@ const tabs: { id: TabId; label: string }[] = [
 export function ProductDetailPage() {
   const { category, id } = useParams<{ category: string; id: string }>();
   const navigate = useNavigate();
+  const requireLogin = useRequireLogin();
   const dispatch = useAppDispatch();
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<TabId>('specs');
@@ -126,6 +128,7 @@ export function ProductDetailPage() {
   // "เพิ่มลงตะกร้า": into the cart (existing cart logic adds to a line already there), badge updates,
   // a toast confirms. Stays on this page — no checkout, no cart drawer.
   const handleAddToCart = () => {
+    if (!requireLogin()) return;
     for (let i = 0; i < quantity; i += 1) {
       dispatch(addToCart(lineProduct));
     }
@@ -135,6 +138,7 @@ export function ProductDetailPage() {
   // "ซื้อเลย": straight to checkout with only this product at the chosen quantity. The cart (and its
   // badge) isn't touched. Stock is checked again by the backend when the order is placed.
   const handleBuyNow = () => {
+    if (!requireLogin()) return;
     dispatch(startBuyNow({ product: lineProduct, quantity }));
     navigate('/checkout');
   };

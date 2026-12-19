@@ -63,9 +63,12 @@ test.describe('Checkout — placing the order (mock)', () => {
     await expect(page.getByPlaceholder('กรอกโค้ดส่วนลด')).toHaveCount(0)
   })
 
-  test('a guest is asked to sign in before checkout', async ({ page }) => {
+  test('a guest opening /checkout directly gets the login dialog, not the checkout', async ({ page }) => {
     await page.goto('/checkout')
-    await expect(page.getByText('กรุณาเข้าสู่ระบบเพื่อดูข้อมูลบัญชี')).toBeVisible()
+    await expect(page.getByText('กรุณาเข้าสู่ระบบก่อนดำเนินการสั่งซื้อ')).toBeVisible()
+    await expect(page.getByRole('dialog')).toBeVisible() // the existing login dialog opened by itself
+    await expect(page.getByRole('button', { name: 'ยืนยันการสั่งซื้อ' })).toHaveCount(0) // no part of checkout is rendered
+    await expect(page.getByRole('radio')).toHaveCount(0)
   })
 
   test('a signed-in customer with nothing to buy sees the empty state with a way back', async ({ page }) => {

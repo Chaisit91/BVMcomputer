@@ -45,6 +45,14 @@ export default {
           '65%': { opacity: '1' },
           '100%': { opacity: '0', transform: 'translateY(-12px)', clipPath: 'inset(-24px -24px 100% -24px)' },
         },
+        // Dark confirmation toast (see Toast variant="dark"): rises 16px while fading in, sinks 16px while fading out.
+        'toast-in': { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        'toast-out': { from: { opacity: '1', transform: 'translateY(0)' }, to: { opacity: '0', transform: 'translateY(16px)' } },
+        // Loading overlay (see LoadingOverlay): the red core grows and glows, then settles back.
+        'core-pulse': {
+          '0%, 100%': { transform: 'scale(0.85)', boxShadow: '0 0 0 0 rgba(220, 38, 38, 0)' },
+          '50%': { transform: 'scale(1.2)', boxShadow: '0 0 10px 2px rgba(220, 38, 38, 0.45)' },
+        },
         // Tab panel swap on the product page (see TabPanelTransition).
         'tab-in': { from: { opacity: '0', transform: 'translateY(6px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
       },
@@ -57,6 +65,8 @@ export default {
         // elements inside pages behave exactly as before.
         'page-in': 'page-in 240ms ease-out backwards',
         'tab-in': 'tab-in 220ms ease-out backwards',
+        'toast-in': 'toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards',
+        'toast-out': 'toast-out 200ms ease-in forwards',
         // A gentle ease-out: the reveal starts softly and keeps travelling (≈40% open after a quarter of the time,
         // 80% after 40%) instead of showing most of the panel in the first frames.
         'menu-in': 'menu-in 480ms cubic-bezier(0.35, 0.3, 0.25, 1) backwards',

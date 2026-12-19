@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test'
-import { PRODUCT_URL } from '../support/app'
+import { PRODUCT_URL, signIn } from '../support/app'
 
 test.describe('Product detail — buy now vs add to cart', () => {
   test('"เพิ่มลงตะกร้า" adds to the cart, updates the badge and stays on the page', async ({ page }) => {
     await page.goto(PRODUCT_URL)
+    await signIn(page) // buying needs an account
     await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 0 ชิ้น' })).toBeVisible()
     await page.getByRole('button', { name: 'เพิ่มลงตะกร้า' }).click()
 
@@ -13,6 +14,7 @@ test.describe('Product detail — buy now vs add to cart', () => {
 
   test('"ซื้อเลย" goes straight to checkout without touching the cart', async ({ page }) => {
     await page.goto(PRODUCT_URL)
+    await signIn(page) // buying needs an account
     await page.getByRole('button', { name: 'ซื้อเลย' }).click()
     await expect(page).toHaveURL(/\/checkout$/)
     // Nothing was added: the badge still shows an empty cart.
@@ -21,6 +23,7 @@ test.describe('Product detail — buy now vs add to cart', () => {
 
   test('"ซื้อเลย" leaves items already in the cart alone', async ({ page }) => {
     await page.goto(PRODUCT_URL)
+    await signIn(page) // buying needs an account
     await page.getByRole('button', { name: 'เพิ่มลงตะกร้า' }).click()
     await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 1 ชิ้น' })).toBeVisible()
 
@@ -38,6 +41,7 @@ test.describe('Product detail — buy now vs add to cart', () => {
 test.describe('Product detail — tabs', () => {
   test('each tab shows only its own panel, and quick switching ends on the last tab', async ({ page }) => {
     await page.goto(PRODUCT_URL)
+    await signIn(page) // buying needs an account
     const tabs = ['สเปคสินค้า', 'รีวิวจากลูกค้า', 'คำถามที่พบบ่อย']
     for (const name of tabs) {
       const tab = page.getByRole('button', { name }).or(page.getByRole('tab', { name }))

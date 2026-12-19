@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { signIn } from '../support/app'
 
 const CATEGORIES = ['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'cooling', 'desktop-pc', 'pc-sets']
 
@@ -57,6 +58,7 @@ test.describe('Category listing pages', () => {
 
   test('"เพิ่ม … ลงตะกร้า" on a card adds it to the cart without leaving the list', async ({ page }) => {
     await page.goto('/category/case')
+    await signIn(page) // buying needs an account
     await page.getByRole('button', { name: /เพิ่ม CORSAIR 4000D Airflow ลงตะกร้า/ }).first().click()
     await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 1 ชิ้น' }).first()).toBeVisible()
     await expect(page).toHaveURL(/\/category\/case$/)

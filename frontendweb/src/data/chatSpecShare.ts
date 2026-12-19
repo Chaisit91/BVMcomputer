@@ -13,17 +13,15 @@ interface UpgradeSpecSource {
   currentSpec: UpgradeSelection;
   budget: string;
   usage: string;
-  games: string;
 }
 
-const detailFields: { field: 'budget' | 'usage' | 'games'; label: string }[] = [
+const detailFields: { field: 'budget' | 'usage'; label: string }[] = [
   { field: 'budget', label: 'งบประมาณ' },
   { field: 'usage', label: 'จุดประสงค์การใช้งาน' },
-  { field: 'games', label: 'เกม / โปรแกรมที่ใช้งาน' },
 ];
 
 /** Everything the "send my spec" dialog can offer, built only from what the customer actually entered. */
-export function buildSpecShareOptions({ currentSpec, budget, usage, games }: UpgradeSpecSource): SpecShareOption[] {
+export function buildSpecShareOptions({ currentSpec, budget, usage }: UpgradeSpecSource): SpecShareOption[] {
   const parts = specFields.map(({ key, label }): SpecShareOption => {
     const product = currentSpec[key];
     return {
@@ -33,7 +31,7 @@ export function buildSpecShareOptions({ currentSpec, budget, usage, games }: Upg
     };
   });
 
-  const values = { budget, usage, games: games.trim() };
+  const values = { budget, usage };
   const details = detailFields.map(({ field, label }): SpecShareOption => ({
     field,
     label,

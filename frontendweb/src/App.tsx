@@ -18,6 +18,7 @@ import { BuildCategoryPage } from './pages/BuildCategoryPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { RequireLogin } from './components/auth/RequireLogin';
 import { UpgradePcPage } from './pages/UpgradePcPage';
 import { UpgradeSelectPartsPage } from './pages/UpgradeSelectPartsPage';
 import { UpgradeAnalyzePage } from './pages/UpgradeAnalyzePage';
@@ -71,7 +72,7 @@ function App() {
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/cart" element={<CartPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/checkout" element={<RequireLogin><CheckoutPage /></RequireLogin>} />
             <Route path="/account" element={<Navigate to="/account/profile" replace />} />
             <Route path="/account/profile" element={<AccountProfilePage />} />
             <Route path="/account/profile/edit" element={<AccountProfileEditPage />} />

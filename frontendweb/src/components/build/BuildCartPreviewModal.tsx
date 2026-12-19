@@ -22,6 +22,10 @@ interface BuildCartPreviewModalProps {
   items: BuildCartPreviewItem[];
   onClose: () => void;
   onConfirm: () => void;
+  /** Adding to the cart is in progress: the popup can't be closed and the buttons are locked. */
+  busy?: boolean;
+  /** Shown above the buttons when adding to the cart failed (selections are kept). */
+  error?: string | null;
 }
 
 const VAT_RATE = 0.07;
@@ -35,7 +39,7 @@ const Build3DViewer = lazy(() => import('./Build3DViewer'));
  * read-only review (no remove/quantity editing) + a 3D view of the assembled PC. Once confirmed,
  * this is the only place that actually dispatches the items into the cart.
  */
-export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPreviewModalProps) {
+export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false, error = null }: BuildCartPreviewModalProps) {
   const [view, setView] = useState<'review' | '3d'>('review');
   const selected = Object.fromEntries(items.map((item) => [item.categoryId, item.productId])) as Partial<Record<StepId, string>>;
 
@@ -50,7 +54,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPr
   return (
     // Rendered only while open (the page mounts it conditionally), so the Root is always open here.
     // Radix handles Esc / outside click (→ onClose), scroll lock and focus trapping.
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root open onOpenChange={(open) => !open && !busy && onClose()}>
       <Dialog.Portal>
         {/* Content sits inside the Overlay so the flex centering + p-4 gutter stay the same as before. */}
         <Dialog.Overlay className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
@@ -197,11 +201,16 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPr
             </div>
 
             <div className="shrink-0 border-t border-slate-100 px-5 py-4">
+              {error && (
+                <p role="alert" className="mb-2.5 text-sm font-medium text-brand">
+                  {error}
+                </p>
+              )}
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => setView(view === '3d' ? 'review' : '3d')}
-                  disabled={items.length === 0}
+                  disabled={items.length === 0 || busy}
                   className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
                 >
                   <FiBox size={17} aria-hidden="true" />
@@ -211,7 +220,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm }: BuildCartPr
                 <button
                   type="button"
                   onClick={onConfirm}
-                  disabled={items.length === 0}
+                  disabled={items.length === 0 || busy}
                   className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
                 >
                   <FiCheck size={18} aria-hidden="true" />

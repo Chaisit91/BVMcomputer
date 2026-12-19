@@ -8,7 +8,6 @@ interface UpgradeState {
   unknownParts: UpgradeComponentKey[];
   budget: string;
   usage: string;
-  games: string;
   /**
    * Step 2 — the products they picked to replace those parts (max one per category). These are the
    * customer's original selected products: step 3 never overwrites or removes them.
@@ -27,7 +26,6 @@ const initialState: UpgradeState = {
   unknownParts: [],
   budget: '',
   usage: '',
-  games: '',
   upgrades: {},
   upgradeSelections: {},
 };
@@ -44,7 +42,7 @@ const upgradeSlice = createSlice({
     clearCurrentPart: (state, action: PayloadAction<UpgradeComponentKey>) => {
       delete state.currentSpec[action.payload];
     },
-    setUpgradeDetails: (state, action: PayloadAction<Partial<Pick<UpgradeState, 'budget' | 'usage' | 'games'>>>) => {
+    setUpgradeDetails: (state, action: PayloadAction<Partial<Pick<UpgradeState, 'budget' | 'usage'>>>) => {
       Object.assign(state, action.payload);
     },
     /** Called when leaving step 1 (after validation) — finalises the spec for step 2 onwards. */
@@ -55,14 +53,12 @@ const upgradeSlice = createSlice({
         unknownParts: UpgradeComponentKey[];
         budget: string;
         usage: string;
-        games: string;
       }>,
     ) => {
       state.currentSpec = action.payload.currentSpec;
       state.unknownParts = action.payload.unknownParts;
       state.budget = action.payload.budget;
       state.usage = action.payload.usage;
-      state.games = action.payload.games;
     },
     /**
      * Step 2: picking a product makes it the category's upgrade (replacing any earlier pick —

@@ -19,6 +19,7 @@ import wishlistReducer from '../features/wishlist/wishlistSlice';
 import taxAddressReducer from '../features/taxAddress/taxAddressSlice';
 import paymentMethodReducer from '../features/paymentMethod/paymentMethodSlice';
 import orderHistoryReducer from '../features/orderHistory/orderHistorySlice';
+import { purchaseGuard } from './purchaseGuard';
 
 export const store = configureStore({
   reducer: {
@@ -42,6 +43,8 @@ export const store = configureStore({
     paymentMethod: paymentMethodReducer,
     orderHistory: orderHistoryReducer,
   },
+  // Signed-out visitors can browse but not buy: "add to cart" / "buy now" open the login dialog instead.
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(purchaseGuard),
 });
 
 // Any 401 from an authenticated request logs the user out of the UI too.

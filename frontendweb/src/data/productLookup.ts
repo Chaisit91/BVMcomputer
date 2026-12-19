@@ -24,6 +24,8 @@ export interface RelatedProductSummary {
   name: string;
   price: number;
   shortDetail: string;
+  /** Product photo; the card falls back to the category icon when it's missing or fails to load. */
+  imageUrl?: string;
 }
 
 export interface ProductDetailData {
@@ -167,6 +169,7 @@ function buildCpuDetail(p: CpuProduct, catalog: CpuProduct[]): ProductDetailData
         categorySlug: 'cpu',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.cores}C/${item.threads}T · ${item.clock}`,
       })),
   };
@@ -192,6 +195,7 @@ function buildGpuDetail(p: GpuProduct, catalog: GpuProduct[]): ProductDetailData
         categorySlug: 'gpu',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.memorySize} · ${item.boostClock}`,
       })),
   };
@@ -227,6 +231,7 @@ function buildMotherboardDetail(p: MotherboardProduct, catalog: MotherboardProdu
         categorySlug: 'motherboard',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.chipset} · ${item.socket}`,
       })),
   };
@@ -251,6 +256,7 @@ function buildRamDetail(p: RamProduct, catalog: RamProduct[]): ProductDetailData
         categorySlug: 'ram',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.capacity} · ${item.speed}`,
       })),
   };
@@ -274,6 +280,7 @@ function buildStorageDetail(p: StorageProduct, catalog: StorageProduct[]): Produ
         categorySlug: 'storage',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.capacity} · ${item.type}`,
       })),
   };
@@ -297,6 +304,7 @@ function buildPsuDetail(p: PsuProduct, catalog: PsuProduct[]): ProductDetailData
         categorySlug: 'psu',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.wattage} · ${item.certification}`,
       })),
   };
@@ -320,6 +328,7 @@ function buildCaseDetail(p: CaseProduct, catalog: CaseProduct[]): ProductDetailD
         categorySlug: 'case',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.caseType} · ${item.formFactor}`,
       })),
   };
@@ -344,6 +353,7 @@ const coolingDetail = (slug: 'air-cooler' | 'liquid-cooler' | 'cooling') => (p: 
         categorySlug: slug,
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.type} · ${item.fanSize}`,
       })),
   };
@@ -368,6 +378,7 @@ function buildDesktopPcDetail(p: DesktopPcProduct, catalog: DesktopPcProduct[]):
         categorySlug: 'desktop-pc',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.cpu} · ${item.gpu}`,
       })),
   };
@@ -393,6 +404,7 @@ function buildPcSetDetail(p: PcSetProduct, catalog: PcSetProduct[]): ProductDeta
         categorySlug: 'pc-sets',
         name: item.name,
         price: item.price,
+        imageUrl: item.imageUrl,
         shortDetail: `${item.cpu} · ${item.gpu}`,
       })),
   };

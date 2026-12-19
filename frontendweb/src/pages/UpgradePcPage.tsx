@@ -21,7 +21,7 @@ export function UpgradePcPage() {
   const dispatch = useAppDispatch();
   // The form reads/writes the `upgrade` slice directly, so nothing typed is lost on navigation
   // and the support chat can offer to send it to an admin.
-  const { currentSpec: selection, budget, usage, games } = useAppSelector((state) => state.upgrade);
+  const { currentSpec: selection, budget, usage } = useAppSelector((state) => state.upgrade);
 
   const [currentStep] = useState(1);
 
@@ -41,7 +41,6 @@ export function UpgradePcPage() {
         unknownParts: getUnknownParts(selection),
         budget,
         usage,
-        games: games.trim(),
       }),
     );
     navigate('/upgrade-pc/select');
@@ -65,8 +64,6 @@ export function UpgradePcPage() {
               onBudgetChange={(value) => dispatch(setUpgradeDetails({ budget: value }))}
               usage={usage}
               onUsageChange={(value) => dispatch(setUpgradeDetails({ usage: value }))}
-              games={games}
-              onGamesChange={(value) => dispatch(setUpgradeDetails({ games: value }))}
               onSelectParts={handleSelectUpgradeParts}
             />
 

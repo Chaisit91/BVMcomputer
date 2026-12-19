@@ -38,8 +38,6 @@ interface UpgradeSpecFormProps {
   onBudgetChange: (value: string) => void;
   usage: string;
   onUsageChange: (value: string) => void;
-  games: string;
-  onGamesChange: (value: string) => void;
   /** Continues to step 2 — only called once every required field is filled. */
   onSelectParts: () => void;
 }
@@ -52,21 +50,19 @@ export function UpgradeSpecForm({
   onBudgetChange,
   usage,
   onUsageChange,
-  games,
-  onGamesChange,
   onSelectParts,
 }: UpgradeSpecFormProps) {
   // Errors only show after the first submit attempt, then update live as fields get filled.
   const [submitted, setSubmitted] = useState(false);
   const [showIncompleteModal, setShowIncompleteModal] = useState(false);
-  const errors = submitted ? validateUpgradeSpec({ selection, budget, usage, games }) : {};
+  const errors = submitted ? validateUpgradeSpec({ selection, budget, usage }) : {};
 
   // Handles both the button click and pressing Enter inside a field. Re-validates on every attempt.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitted(true);
 
-    const nextErrors = validateUpgradeSpec({ selection, budget, usage, games });
+    const nextErrors = validateUpgradeSpec({ selection, budget, usage });
     if (specFieldOrder.some((id) => nextErrors[id])) {
       // Stay on this page: no navigation, no analysis, nothing cleared.
       setShowIncompleteModal(true);
@@ -77,7 +73,7 @@ export function UpgradeSpecForm({
 
   // After the modal closes, bring the first field that still needs attention into view.
   const focusFirstInvalid = () => {
-    const current = validateUpgradeSpec({ selection, budget, usage, games });
+    const current = validateUpgradeSpec({ selection, budget, usage });
     const firstInvalid = specFieldOrder.find((id) => current[id]);
     if (!firstInvalid) return;
     const element = document.getElementById(specFieldDomId(firstInvalid));
@@ -119,7 +115,7 @@ export function UpgradeSpecForm({
 
       <div className="mt-5 border-t border-slate-100 pt-4">
         <h3 className="text-sm font-semibold text-ink">ข้อมูลเพิ่มเติม</h3>
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <ExtraField id="budget" label="งบประมาณที่ต้องการอัปเกรด" error={errors.budget}>
             <select
               id={specFieldDomId('budget')}
@@ -153,18 +149,6 @@ export function UpgradeSpecForm({
                 </option>
               ))}
             </select>
-          </ExtraField>
-          <ExtraField id="games" label="เกมหรือโปรแกรมที่ใช้งานเป็นหลัก" error={errors.games}>
-            <input
-              id={specFieldDomId('games')}
-              type="text"
-              value={games}
-              onChange={(e) => onGamesChange(e.target.value)}
-              placeholder="เช่น FiveM, Valorant, PUBG"
-              aria-required="true"
-              aria-invalid={errors.games ? true : undefined}
-              className={controlClass(errors.games)}
-            />
           </ExtraField>
         </div>
       </div>

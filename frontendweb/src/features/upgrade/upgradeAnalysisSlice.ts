@@ -28,7 +28,6 @@ interface UpgradeSlices {
     unknownParts: UpgradeComponentKey[];
     budget: string;
     usage: string;
-    games: string;
   };
   upgradeAnalysis: UpgradeAnalysisState;
 }
@@ -50,14 +49,14 @@ export const runUpgradeAnalysis = createAsyncThunk<
 >(
   'upgradeAnalysis/run',
   async (_, { getState, rejectWithValue }) => {
-    const { currentSpec, unknownParts, budget, usage, games } = getState().upgrade;
+    const { currentSpec, unknownParts, budget, usage } = getState().upgrade;
     // Analyse the build as shown: step-3 choices over the step-2 products.
     const upgrades = selectEffectiveUpgrades(getState());
     // Captured before the request: if parts change while it's in flight, the result is
     // tagged with the *old* build and is correctly reported as stale when it lands.
     const signature = buildSignature(currentSpec, upgrades);
     try {
-      const result = await analyzeUpgrade({ currentSpec, upgrades, unknownParts, budget, usage, games });
+      const result = await analyzeUpgrade({ currentSpec, upgrades, unknownParts, budget, usage });
       return { result, signature };
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));

@@ -7,6 +7,8 @@ interface CartableProduct {
   id: string;
   name: string;
   price: number;
+  brand?: string;
+  imageUrl?: string;
 }
 
 /**
@@ -19,6 +21,16 @@ export function useAddCategoryProductToCart(product: CartableProduct, category: 
   return (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    dispatch(addToCart({ id: product.id, name: product.name, slug: product.id, price: product.price, category }));
+    dispatch(
+      addToCart({
+        id: product.id,
+        name: product.name,
+        slug: product.id,
+        price: product.price,
+        category,
+        brand: product.brand,
+        imageUrl: product.imageUrl,
+      }),
+    );
   };
 }

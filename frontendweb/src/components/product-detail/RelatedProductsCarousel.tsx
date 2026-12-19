@@ -12,6 +12,26 @@ interface RelatedProductsCarouselProps {
   fallbackIcon: IconType;
 }
 
+/** The card's square photo; the category icon stands in when there's no photo or it fails to load. */
+function RelatedProductPhoto({ imageUrl, name, icon: Icon }: { imageUrl?: string; name: string; icon: IconType }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="flex aspect-square items-center justify-center bg-slate-50">
+      {imageUrl && !failed ? (
+        <img
+          src={imageUrl}
+          alt={name}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain p-3 mix-blend-multiply"
+        />
+      ) : (
+        <Icon size={48} className="text-slate-300" aria-hidden="true" />
+      )}
+    </div>
+  );
+}
+
 // Must match the card's own w-56 and the row's gap-4 below.
 const CARD_WIDTH = 224;
 const GAP = 16;
@@ -85,9 +105,7 @@ export function RelatedProductsCarousel({ items, fallbackIcon: Icon }: RelatedPr
               to={`/product/${item.categorySlug}/${item.id}`}
               className="flex w-56 shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-card"
             >
-              <div className="flex aspect-square items-center justify-center bg-slate-50">
-                <Icon size={48} className="text-slate-300" aria-hidden="true" />
-              </div>
+              <RelatedProductPhoto imageUrl={item.imageUrl} name={item.name} icon={Icon} />
               <div className="flex flex-1 flex-col gap-1 p-3">
                 <h3 className="line-clamp-2 min-h-[2.25rem] text-sm font-medium text-ink">{item.name}</h3>
                 <p className="line-clamp-1 text-xs text-slate-400">{item.shortDetail}</p>
