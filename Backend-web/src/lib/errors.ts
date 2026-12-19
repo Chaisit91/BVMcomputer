@@ -8,9 +8,9 @@ export class ValidationError extends Error {
   }
 }
 
-// The compatibility engine runs as a separate local service. Keep its
-// availability failures distinct from application errors so callers receive a
-// useful 503 instead of a misleading internal-server-error response.
+// An AI service the backend depends on (the build advisor's Claude API calls)
+// is unavailable. Kept distinct from application errors so callers receive a
+// useful 503 (or 429) with a Thai message instead of an internal-server-error.
 export class AiServiceError extends Error {
   constructor(
     message: string,

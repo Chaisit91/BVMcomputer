@@ -3,6 +3,7 @@ import type { IconType } from 'react-icons';
 import { FiSearch, FiX } from 'react-icons/fi';
 import { filterUpgradeProducts } from '../../services/upgrade/productSearchService';
 import { useUpgradeProducts } from '../../hooks/useUpgradeProducts';
+import { checkBuildCompatibility, type BuildCompatibility } from '../../services/build/compatibilityService';
 import { cn } from '../../lib/cn';
 import type { UpgradeComponentKey, UpgradeProduct } from '../../types/upgrade';
 
@@ -20,12 +21,17 @@ interface SpecSearchFieldProps {
   error?: string;
   /** id for the search input, so form validation can scroll to and focus it. */
   inputId?: string;
+  /** Product IDs already filled in the other fields: suggestions that can't go with them are hidden. */
+  otherPicks?: Partial<Record<UpgradeComponentKey, string>>;
 }
 
 /**
  * Search + autocomplete field for one spec category — not a plain dropdown.
  * Typing filters the real product catalog for that category; picking a result
  * swaps the field into a "selected product" card (thumbnail, brand, SKU, key specs).
+ * Products the compatibility rules say can't go with the parts already filled in (the PC
+ * builder's check, POST /build/compatibility) aren't suggested: e.g. only AM5 boards for an AM5
+ * CPU. If the check isn't available, every product is suggested.
  */
 export function SpecSearchField({
   component,
@@ -38,6 +44,7 @@ export function SpecSearchField({
   required,
   error,
   inputId,
+  otherPicks,
 }: SpecSearchFieldProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -47,7 +54,30 @@ export function SpecSearchField({
   // suggestions are then just a local filter of it — derived data, so useMemo, not an effect.
   // A failed load simply shows no suggestions.
   const { products: pool } = useUpgradeProducts(component, { enabled: open });
-  const results = useMemo(() => filterUpgradeProducts(pool, query), [pool, query]);
+
+  // Checked once per set of other picks, when the field is opened.
+  const picksKey = JSON.stringify(otherPicks ?? {});
+  const hasPicks = picksKey !== '{}';
+  const [check, setCheck] = useState<{ key: string; result: BuildCompatibility | null } | null>(null);
+  useEffect(() => {
+    if (!open || !hasPicks || check?.key === picksKey) return;
+    let cancelled = false;
+    checkBuildCompatibility(JSON.parse(picksKey), component).then((result) => {
+      if (!cancelled) setCheck({ key: picksKey, result });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, hasPicks, picksKey, component, check?.key]);
+  const verdicts = hasPicks && check?.key === picksKey ? check.result?.options : undefined;
+  const checking = open && hasPicks && check?.key !== picksKey;
+
+  const fitting = useMemo(
+    () => (verdicts ? pool.filter((p) => verdicts[p.productId]?.status !== 'incompatible') : pool),
+    [pool, verdicts],
+  );
+  const hiddenCount = pool.length - fitting.length;
+  const results = useMemo(() => filterUpgradeProducts(fitting, query), [fitting, query]);
 
   useEffect(() => {
     if (!open) return;
@@ -114,11 +144,16 @@ export function SpecSearchField({
             />
           </div>
 
-          {open && results.length > 0 && (
+          {open && !checking && results.length > 0 && (
             <div
               role="listbox"
               className="absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-y-auto no-scrollbar rounded-lg border border-slate-200 bg-white p-1.5 shadow-card"
             >
+              {hiddenCount > 0 && (
+                <p className="px-2.5 pb-1.5 pt-1 text-[11px] text-slate-400">
+                  แสดงเฉพาะรุ่นที่ใช้ร่วมกับสเปคที่กรอกไว้ได้ (ซ่อน {hiddenCount} รุ่น)
+                </p>
+              )}
               {results.map((item) => (
                 <button
                   key={item.productId}
@@ -139,9 +174,17 @@ export function SpecSearchField({
             </div>
           )}
 
-          {open && query.trim() && results.length === 0 && (
+          {open && checking && (
             <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-lg border border-slate-200 bg-white p-3 text-center text-xs text-slate-400 shadow-card">
-              ไม่พบสินค้าที่ตรงกับ "{query}"
+              กำลังตรวจรุ่นที่ใช้ร่วมกับสเปคที่กรอกไว้...
+            </div>
+          )}
+
+          {open && !checking && results.length === 0 && (query.trim() || hiddenCount > 0) && (
+            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-lg border border-slate-200 bg-white p-3 text-center text-xs text-slate-400 shadow-card">
+              {query.trim()
+                ? `ไม่พบสินค้าที่ตรงกับ "${query}"${hiddenCount > 0 ? ' ที่ใช้ร่วมกับสเปคที่กรอกไว้ได้' : ''}`
+                : 'ไม่มีรุ่นในร้านที่ใช้ร่วมกับสเปคที่กรอกไว้ได้'}
             </div>
           )}
         </div>

@@ -7,6 +7,7 @@ import { Container } from '../components/ui/Container';
 import { BuildHeroBanner } from '../components/build/BuildHeroBanner';
 import { BuildOptionCard } from '../components/build/BuildOptionCard';
 import { BuildSearchFilter } from '../components/build/BuildSearchFilter';
+import { BuildAdvisorChat } from '../components/build/BuildAdvisorChat';
 import { BuildSummarySidebar, type BuildSummaryRow } from '../components/build/BuildSummarySidebar';
 import { BuildCartPreviewModal, type BuildCartPreviewItem } from '../components/build/BuildCartPreviewModal';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -21,6 +22,7 @@ import type { RootState } from '../app/store';
 import { useCatalogs } from '../hooks/useCatalogs';
 import { addToCart } from '../features/cart/cartSlice';
 import { checkBuildCompatibility, type BuildCompatibility, type OptionCompatibilityStatus } from '../services/build/compatibilityService';
+import type { AdvisorProposal } from '../services/build/advisorService';
 import type { CategoryIconKey } from '../types';
 import type { StepId } from '../types/build';
 import { browseStep, buildStepTitles, emptyBrowseState, filterOptionsFor, hasActiveBrowse, type BrowseState, type BuildSort } from '../data/buildFilters';
@@ -160,8 +162,18 @@ export function BuildCategoryPage() {
       (a, b) =>
         COMPATIBILITY_ORDER[aiOptions?.[a.id]?.status ?? 'unmapped'] - COMPATIBILITY_ORDER[aiOptions?.[b.id]?.status ?? 'unmapped'],
     );
+  // ---- "ปรึกษา AI" (BuildAdvisorChat) ----
+  // Once the customer accepts the advisor's picks, each step shows only the picked parts that also
+  // fit what is already selected (the rule verdicts above). A step with no picks isn't narrowed.
+  const [advisorFilter, setAdvisorFilter] = useState<AdvisorProposal | null>(null);
+  const advisorIds = advisorFilter?.picks[activeStep] ?? [];
+  const advisorNarrows = advisorIds.length > 0;
+  const narrowToAdvisor = <T extends { id: string }>(list: T[]) =>
+    advisorNarrows ? list.filter((p) => advisorIds.includes(p.id) && aiOptions?.[p.id]?.status !== 'incompatible') : list;
+  const pickedIds = Object.fromEntries(Object.entries(selectedIds).filter(([, id]) => id)) as Partial<Record<StepId, string>>;
+
   // With the backend check available every option is listed and marked; otherwise the socket filter applies.
-  const optionsFor = <T extends { id: string }>(all: T[], fallback: T[]) => (aiOptions ? aiOrder(all) : fallback);
+  const optionsFor = <T extends { id: string }>(all: T[], fallback: T[]) => narrowToAdvisor(aiOptions ? aiOrder(all) : fallback);
 
   // No verdict yet for the step being browsed (a pick just changed, or the check is still running): nothing can be
   // added until it's known, rather than letting a part through by default.
@@ -645,6 +657,17 @@ export function BuildCategoryPage() {
             />
 
             <div className="min-w-0 flex-1">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                <p className="text-sm text-slate-600">ไม่แน่ใจว่าควรเลือกอะไร? บอก AI ว่าจะใช้คอมทำอะไร แล้วให้ช่วยคัดชิ้นส่วนที่เหมาะให้</p>
+                <BuildAdvisorChat
+                  selected={pickedIds}
+                  onApply={(proposal) => {
+                    setAdvisorFilter(proposal);
+                    setPageState({ step: activeStep, page: 1 });
+                  }}
+                />
+              </div>
+
               {catalogStatus === 'succeeded' && (
                 <div className="mb-5">
                   <BuildSearchFilter
@@ -663,6 +686,29 @@ export function BuildCategoryPage() {
               )}
 
               <div>
+                {advisorFilter && (
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand/30 bg-brand/5 px-3.5 py-2.5 text-sm">
+                    <span className="text-ink">
+                      {advisorNarrows ? (
+                        stepOptions.length > 0 ? (
+                          <>แสดงเฉพาะรุ่นที่ AI คัดสำหรับ <strong>{advisorFilter.usage}</strong>{hasSelection && ' และใช้ร่วมกับชิ้นที่เลือกได้'}</>
+                        ) : (
+                          <>ไม่มีรุ่นที่ AI คัดสำหรับ <strong>{advisorFilter.usage}</strong> ที่ตรงกับตัวกรองหรือใช้ร่วมกับชิ้นที่เลือกได้</>
+                        )
+                      ) : (
+                        <>AI ไม่ได้คัดหมวดนี้สำหรับ <strong>{advisorFilter.usage}</strong> แสดงทุกรุ่น</>
+                      )}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setAdvisorFilter(null)}
+                      className="text-xs font-semibold text-brand hover:underline"
+                    >
+                      แสดงสินค้าทั้งหมด
+                    </button>
+                  </div>
+                )}
+
                 {aiOptions ? (
                   hasSelection && (
                     <div className="mb-3 flex justify-end">

@@ -15,6 +15,8 @@ import type { CoolingProduct } from './coolingProducts';
  *   ช่วงราคา (every category)  ← the product's price, grouped into fixed ranges
  *   GPU "VRAM" / "Memory Type" ← the memory size text ("16GB GDDR7" → "16GB" / "GDDR7")
  * A product the value can't be read from simply doesn't match that filter.
+ * Values that differ only in spacing or letter case ("LGA 1700" / "LGA1700") are one choice: the
+ * spec data is typed in by hand, so the same value isn't always written the same way.
  */
 
 export type BuildSort = 'default' | 'price-asc' | 'price-desc';
@@ -175,12 +177,25 @@ export const emptyBrowseState: BrowseState = { query: '', filters: {}, sort: 'de
 /** Anything narrowing the list (search text or a chosen filter) — the sort order alone doesn't count. */
 export const hasActiveBrowse = (state: BrowseState) => state.query.trim() !== '' || Object.values(state.filters).some(Boolean);
 
-/** Distinct values of one filter across the whole category, in natural order ("8GB" before "16GB"). */
+/** One value however it was typed: "LGA 1700", "lga1700" and "LGA1700" are the same. */
+const sameValue = (value: string) => value.replace(/\s+/g, '').toUpperCase();
+
+/**
+ * Distinct values of one filter across the whole category, in natural order ("8GB" before "16GB").
+ * Spellings of the same value are merged, shown as the one most products use.
+ */
 export function collectFilterOptions<T>(def: ProductFilterDef<T>, items: T[]): string[] {
-  const seen = new Set<string>();
-  for (const item of items) for (const value of def.values(item)) seen.add(value);
-  if (def.optionOrder) return def.optionOrder.filter((value) => seen.has(value));
-  return [...seen].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
+  const spellings = new Map<string, Map<string, number>>();
+  for (const item of items) {
+    for (const value of def.values(item)) {
+      const counts = spellings.get(sameValue(value)) ?? new Map<string, number>();
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+      spellings.set(sameValue(value), counts);
+    }
+  }
+  const shown = [...spellings.values()].map((counts) => [...counts].sort((a, b) => b[1] - a[1])[0][0]);
+  if (def.optionOrder) return def.optionOrder.filter((value) => spellings.has(sameValue(value)));
+  return shown.sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
 }
 
 /** Search → dropdown filters → sort. "default" sort keeps the incoming order (compatibility / the shop's own). */
@@ -189,7 +204,7 @@ export function applyBrowse<T extends BrowseItem>(items: T[], defs: ProductFilte
   let result = items.filter((item) => {
     for (const def of defs) {
       const wanted = state.filters[def.key];
-      if (wanted && !def.values(item).includes(wanted)) return false;
+      if (wanted && !def.values(item).some((value) => sameValue(value) === sameValue(wanted))) return false;
     }
     if (!needle) return true;
     const haystack = [item.name, ...defs.flatMap((def) => def.values(item))].join(' ').toLowerCase();

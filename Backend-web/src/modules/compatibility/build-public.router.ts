@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { checkBuildCompatibility } from './build.service'
 import { getBuildModels } from '../build-model/build-model.service'
+import { askBuildAdvisor } from '../build-advisor/advisor.service'
 
 // No auth — the storefront's PC builder calls this on every pick/step change.
 // Mounted at /api/public/build.
@@ -16,4 +17,12 @@ buildPublicRouter.post('/compatibility', limit, async (req, res) => {
 // The 3D model files for the picked parts (src/modules/build-model).
 buildPublicRouter.post('/models', limit, async (req, res) => {
   res.json(await getBuildModels(req.body))
+})
+
+// The "ปรึกษา AI" chat (src/modules/build-advisor). Each message is one Claude
+// call, so its limit is far lower than the rule checks'.
+const advisorLimit = ipRateLimit(10, 60_000, 'ส่งข้อความถี่เกินไป กรุณารอสักครู่แล้วลองใหม่')
+
+buildPublicRouter.post('/advisor', advisorLimit, async (req, res) => {
+  res.json(await askBuildAdvisor(req.body))
 })

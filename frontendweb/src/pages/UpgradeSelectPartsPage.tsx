@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiCheck, FiFilter } from 'react-icons/fi';
+import { FiCheck } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
 import { ErrorState } from '../components/ui/ErrorState';
 import { ProductPagination } from '../components/category/ProductPagination';
 import { UpgradeStepIndicator } from '../components/upgrade/UpgradeStepIndicator';
 import { UpgradeProductCard } from '../components/upgrade/UpgradeProductCard';
 import { UpgradeCurrentSpecSidebar } from '../components/upgrade/UpgradeCurrentSpecSidebar';
+import { BuildSearchFilter } from '../components/build/BuildSearchFilter';
+import { browseStep, buildStepTitles, emptyBrowseState, filterOptionsFor, hasActiveBrowse, type BrowseState } from '../data/buildFilters';
 import { categoryIcons } from '../components/home/categoryIcons';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { addToCart } from '../features/cart/cartSlice';
@@ -27,24 +29,13 @@ const tabs: { key: UpgradeComponentKey; label: string }[] = [
   { key: 'case', label: 'Case' },
 ];
 
-type SortKey = 'recommended' | 'price-asc' | 'price-desc';
-
-const priceCaps = [
-  { value: 5000, label: 'ไม่เกิน ฿5,000' },
-  { value: 10000, label: 'ไม่เกิน ฿10,000' },
-  { value: 20000, label: 'ไม่เกิน ฿20,000' },
-  { value: 50000, label: 'ไม่เกิน ฿50,000' },
-];
-
-// The mock catalog only has a handful of items per category, but the real one is much bigger —
-// same decorative pagination approach the category listing pages use until the backend has it.
 const PAGE_SIZE = 12;
-const MOCK_TOTAL_ITEMS = 96;
 
 /**
  * Step 2 of the upgrade flow — pick the actual products that should replace the customer's
  * current parts. Picks live in the shared `upgrade` slice (max one per category, click again
- * to un-pick), and the sidebar shows the resulting old → new spec in real time.
+ * to un-pick), and the sidebar shows the resulting old → new spec in real time. Search, spec
+ * filters and sort are the PC builder's (BuildSearchFilter + data/buildFilters.ts).
  */
 export function UpgradeSelectPartsPage() {
   const navigate = useNavigate();
@@ -52,14 +43,11 @@ export function UpgradeSelectPartsPage() {
   const { currentSpec, upgrades } = useAppSelector((state) => state.upgrade);
 
   const [activeKey, setActiveKey] = useState<UpgradeComponentKey>('cpu');
-  const [sort, setSort] = useState<SortKey>('recommended');
   const [page, setPage] = useState(1);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
+  const [browse, setBrowse] = useState<BrowseState>(emptyBrowseState);
 
   // The active tab's list comes from the Redux catalog (fetched once per category, then cached).
-  const { products: loadedProducts, status, error, reload: retryLoad } = useUpgradeProducts(activeKey);
+  const { products: loadedProducts, catalogProducts, status, error, reload: retryLoad } = useUpgradeProducts(activeKey);
   // null = still loading; a failed load shows the error state instead of an empty grid.
   const products = useMemo(
     () => (status === 'succeeded' ? loadedProducts : status === 'failed' ? [] : null),
@@ -67,29 +55,32 @@ export function UpgradeSelectPartsPage() {
   );
   const loadError = status === 'failed' ? (error ?? 'โหลดข้อมูลสินค้าไม่สำเร็จ') : null;
 
-  const brandOptions = useMemo(() => Array.from(new Set((products ?? []).map((p) => p.brand))).sort(), [products]);
+  // Filtered on the catalog's own fields (socket, chipset, VRAM ...), shown as upgrade products.
+  const matchingProducts = useMemo(() => {
+    if (!products) return [];
+    const byId = new Map(products.map((p) => [p.productId, p]));
+    return browseStep(activeKey, catalogProducts as never[], browse).flatMap((p: { id: string }) => byId.get(p.id) ?? []);
+  }, [products, catalogProducts, activeKey, browse]);
+  // Dropdown choices come from the whole category, so they stay put while filtering.
+  const filterFields = useMemo(
+    () =>
+      filterOptionsFor(activeKey, catalogProducts as never[]).map((field) => ({ ...field, value: browse.filters[field.key] ?? '' })),
+    [activeKey, catalogProducts, browse.filters],
+  );
 
-  const visibleProducts = useMemo(() => {
-    let list = products ?? [];
-    if (brands.length > 0) list = list.filter((p) => brands.includes(p.brand));
-    if (maxPrice !== null) list = list.filter((p) => p.price <= maxPrice);
-    if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-    if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-    return list.slice(0, PAGE_SIZE);
-  }, [products, brands, maxPrice, sort]);
-
-  const activeFilterCount = brands.length + (maxPrice !== null ? 1 : 0);
+  const totalPages = Math.max(1, Math.ceil(matchingProducts.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const visibleProducts = matchingProducts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const Icon = categoryIcons[activeKey];
 
   const handleTabChange = (key: UpgradeComponentKey) => {
     setActiveKey(key);
     setPage(1);
-    setBrands([]);
-    setMaxPrice(null);
+    setBrowse(emptyBrowseState);
   };
 
-  const toggleBrand = (brand: string) => {
-    setBrands((prev) => (prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]));
+  const updateBrowse = (next: BrowseState) => {
+    setBrowse(next);
     setPage(1);
   };
 
@@ -160,97 +151,20 @@ export function UpgradeSelectPartsPage() {
             </div>
 
             {/* No outer card here on purpose — product cards sit directly on the page background. */}
-            <div className="mt-4">
-              <div className="flex flex-wrap items-center justify-end gap-3">
-                <div className="flex items-center gap-2">
-                  <label className="flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-500">
-                    เรียงตาม:
-                    <select
-                      value={sort}
-                      onChange={(e) => setSort(e.target.value as SortKey)}
-                      className="bg-transparent font-medium text-ink outline-none"
-                    >
-                      <option value="recommended">แนะนำ</option>
-                      <option value="price-asc">ราคาต่ำ → สูง</option>
-                      <option value="price-desc">ราคาสูง → ต่ำ</option>
-                    </select>
-                  </label>
-                  <button
-                    type="button"
-                    aria-expanded={filterOpen}
-                    onClick={() => setFilterOpen((open) => !open)}
-                    className={cn(
-                      'flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors',
-                      filterOpen || activeFilterCount > 0
-                        ? 'border-brand text-brand'
-                        : 'border-slate-200 text-ink hover:border-brand hover:text-brand',
-                    )}
-                  >
-                    ตัวกรอง
-                    {activeFilterCount > 0 && (
-                      <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">
-                        {activeFilterCount}
-                      </span>
-                    )}
-                    <FiFilter size={14} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-
-              {filterOpen && (
-                <div className="mt-4 flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
-                  <div>
-                    <p className="mb-2 text-xs font-semibold text-slate-500">แบรนด์</p>
-                    <div className="flex flex-wrap gap-2">
-                      {brandOptions.map((brand) => (
-                        <button
-                          key={brand}
-                          type="button"
-                          aria-pressed={brands.includes(brand)}
-                          onClick={() => toggleBrand(brand)}
-                          className={cn(
-                            'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
-                            brands.includes(brand)
-                              ? 'border-brand bg-brand text-white'
-                              : 'border-slate-200 bg-white text-ink hover:border-brand',
-                          )}
-                        >
-                          {brand}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <label className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                      ราคา
-                      <select
-                        value={maxPrice ?? ''}
-                        onChange={(e) => setMaxPrice(e.target.value === '' ? null : Number(e.target.value))}
-                        className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm font-medium text-ink outline-none focus:border-brand"
-                      >
-                        <option value="">ไม่จำกัด</option>
-                        {priceCaps.map((cap) => (
-                          <option key={cap.value} value={cap.value}>
-                            {cap.label}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    {activeFilterCount > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setBrands([]);
-                          setMaxPrice(null);
-                        }}
-                        className="text-xs font-medium text-brand hover:text-brand-dark"
-                      >
-                        ล้างตัวกรอง
-                      </button>
-                    )}
-                  </div>
-                </div>
+            <div className="mt-6">
+              {status === 'succeeded' && (
+                <BuildSearchFilter
+                  title={buildStepTitles[activeKey]}
+                  count={matchingProducts.length}
+                  query={browse.query}
+                  onQueryChange={(query) => updateBrowse({ ...browse, query })}
+                  filters={filterFields}
+                  onFilterChange={(key, value) => updateBrowse({ ...browse, filters: { ...browse.filters, [key]: value } })}
+                  sort={browse.sort}
+                  onSortChange={(sort) => updateBrowse({ ...browse, sort })}
+                  canClear={hasActiveBrowse(browse)}
+                  onClear={() => updateBrowse({ ...emptyBrowseState, sort: browse.sort })}
+                />
               )}
 
               <div className="mt-4">
@@ -279,13 +193,15 @@ export function UpgradeSelectPartsPage() {
               </div>
             </div>
 
-            <ProductPagination
-              currentPage={page}
-              totalPages={Math.ceil(MOCK_TOTAL_ITEMS / PAGE_SIZE)}
-              pageSize={PAGE_SIZE}
-              totalItems={MOCK_TOTAL_ITEMS}
-              onPageChange={setPage}
-            />
+            {totalPages > 1 && (
+              <ProductPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                pageSize={PAGE_SIZE}
+                totalItems={matchingProducts.length}
+                onPageChange={setPage}
+              />
+            )}
           </div>
 
           <UpgradeCurrentSpecSidebar

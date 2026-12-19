@@ -57,6 +57,12 @@ export function UpgradeSpecForm({
   const [showIncompleteModal, setShowIncompleteModal] = useState(false);
   const errors = submitted ? validateUpgradeSpec({ selection, budget, usage }) : {};
 
+  // What's filled in the other fields, so each field only suggests parts that go with them.
+  const otherPicksFor = (key: UpgradeComponentKey) =>
+    Object.fromEntries(
+      Object.entries(selection).flatMap(([k, product]) => (k !== key && product ? [[k, product.productId]] : [])),
+    ) as Partial<Record<UpgradeComponentKey, string>>;
+
   // Handles both the button click and pressing Enter inside a field. Re-validates on every attempt.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -109,6 +115,7 @@ export function UpgradeSpecForm({
             value={selection[field.key] ?? null}
             onSelect={(product) => onSelectComponent(field.key, product)}
             onClear={() => onClearComponent(field.key)}
+            otherPicks={otherPicksFor(field.key)}
           />
         ))}
       </div>
