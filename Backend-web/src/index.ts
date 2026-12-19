@@ -45,6 +45,7 @@ import { categoryRouter } from './modules/product-catalog/category.router'
 import { dealsRouter } from './modules/product-catalog/deals.router'
 import { productCatalogRouter } from './modules/product-catalog/product-catalog.router'
 import { productModelAssetRouter } from './modules/product-model-asset/product-model-asset.router'
+import { modelLookRouter } from './modules/model-look/model-look.router'
 import { queuePendingConversions } from './modules/product-model-asset/modelConversion'
 import { promoSetRouter } from './modules/promo-set/promo-set.router'
 import { psuRouter } from './modules/psu/psu.router'
@@ -98,6 +99,7 @@ app.use('/api/coolings', ...inventory, coolingRouter)
 app.use('/api/spec-fields', ...inventory, specFieldRouter)
 app.use('/api/desktop-pcs', ...inventory, desktopPcRouter)
 app.use('/api/products/:productId/model-assets', ...inventory, productModelAssetRouter)
+app.use('/api/products/:productId/model-look', ...inventory, modelLookRouter)
 app.use('/api/products/:productId/images', ...inventory, productImageRouter)
 app.use('/api/promo-sets', ...inventory, promoSetRouter)
 app.use('/api/custom-builds', ...inventory, customBuildRouter)

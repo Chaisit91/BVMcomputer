@@ -4,6 +4,7 @@ import { ValidationError } from '../../lib/errors'
 import { SHOP_PART_CATEGORIES, categoriesOfSlot, type ShopPartCategory } from '../compatibility/categories'
 import type { CatalogCategory } from '../../../generated/prisma'
 import { isConverted } from '../product-model-asset/modelConversion'
+import { lookMaterials, type LookMaterials } from '../model-look/modelLook'
 
 // The 3D models for the storefront's "ดูเครื่องแบบ 3D" viewer. Each picked part
 // gets its own .glb when it has one; otherwise the newest .glb of its category
@@ -27,12 +28,30 @@ export interface BuildModelPart {
   url: string
   /** false when the product has no model of its own and a same-category model stands in. */
   exact: boolean
+  /**
+   * The product's own colours/finishes read from its photo (modules/model-look), by material
+   * name; the viewer applies the ones its model has. Null when none were made.
+   */
+  materials: LookMaterials | null
 }
 
 const glbOnly = { fileName: { endsWith: '.glb', mode: 'insensitive' as const } }
 
 /** The converted web .glb if there is one, otherwise the newest uploaded .glb. */
 const pickModel = <T extends { url: string }>(assets: T[]) => assets.find(isConverted) ?? assets[0]
+
+/**
+ * The 3D model a product is shown with: its own .glb, else the newest .glb of its category
+ * (exact: false). Null when neither exists.
+ */
+export async function productModel(product: { category: CatalogCategory; modelAssets: { url: string }[] }) {
+  const own = pickModel(product.modelAssets)?.url
+  const url = own ?? (await newestCategoryModel([product.category]))?.url
+  return url ? { url, exact: Boolean(own) } : null
+}
+
+/** The same per-product model query getBuildModels uses, for callers that load one product. */
+export const productModelAssetsSelect = { where: glbOnly, orderBy: { createdAt: 'desc' as const }, select: { url: true } }
 
 async function newestCategoryModel(categories: CatalogCategory[]) {
   const assets = await prisma.productModelAsset.findMany({
@@ -52,8 +71,8 @@ export async function getBuildModels(body: unknown) {
   const products = await prisma.product.findMany({
     where: { id: { in: Object.values(selected) as string[] } },
     select: {
-      id: true, name: true, category: true,
-      modelAssets: { where: glbOnly, orderBy: { createdAt: 'desc' }, select: { url: true } },
+      id: true, name: true, category: true, modelLook: true,
+      modelAssets: productModelAssetsSelect,
     },
   })
 
@@ -61,10 +80,14 @@ export async function getBuildModels(body: unknown) {
   for (const slot of SHOP_PART_CATEGORIES) {
     const product = products.find((p) => p.id === selected[slot])
     if (!product || !categoriesOfSlot(slot).includes(product.category)) continue
-    const own = pickModel(product.modelAssets)?.url
     // A stand-in from the product's own category (an air cooler never stands in for a liquid one).
-    const url = own ?? (await newestCategoryModel([product.category]))?.url
-    if (url) parts.push({ slot, productId: product.id, name: product.name, category: product.category, url, exact: Boolean(own) })
+    const model = await productModel(product)
+    if (model) {
+      parts.push({
+        slot, productId: product.id, name: product.name, category: product.category, ...model,
+        materials: lookMaterials(product.modelLook),
+      })
+    }
   }
 
   const layout: Partial<Record<'case' | 'motherboard', string>> = {}

@@ -164,10 +164,12 @@ export function BuildCategoryPage() {
     );
   // ---- "ปรึกษา AI" (BuildAdvisorChat) ----
   // Once the customer accepts the advisor's picks, each step shows only the picked parts that also
-  // fit what is already selected (the rule verdicts above). A step with no picks isn't narrowed.
+  // fit what is already selected (the rule verdicts above). A step the advisor skipped (not needed for
+  // that use) shows nothing; a step with no picks at all isn't narrowed.
   const [advisorFilter, setAdvisorFilter] = useState<AdvisorProposal | null>(null);
   const advisorIds = advisorFilter?.picks[activeStep] ?? [];
-  const advisorNarrows = advisorIds.length > 0;
+  const advisorSkips = advisorFilter?.skip?.includes(activeStep) ?? false;
+  const advisorNarrows = advisorSkips || advisorIds.length > 0;
   const narrowToAdvisor = <T extends { id: string }>(list: T[]) =>
     advisorNarrows ? list.filter((p) => advisorIds.includes(p.id) && aiOptions?.[p.id]?.status !== 'incompatible') : list;
   const pickedIds = Object.fromEntries(Object.entries(selectedIds).filter(([, id]) => id)) as Partial<Record<StepId, string>>;
@@ -689,9 +691,15 @@ export function BuildCategoryPage() {
                 {advisorFilter && (
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand/30 bg-brand/5 px-3.5 py-2.5 text-sm">
                     <span className="text-ink">
-                      {advisorNarrows ? (
+                      {advisorSkips ? (
+                        <>งาน <strong>{advisorFilter.usage}</strong> ไม่จำเป็นต้องใช้{buildStepTitles[activeStep]} ข้ามขั้นนี้ได้เลย</>
+                      ) : advisorNarrows ? (
                         stepOptions.length > 0 ? (
-                          <>แสดงเฉพาะรุ่นที่ AI คัดสำหรับ <strong>{advisorFilter.usage}</strong>{hasSelection && ' และใช้ร่วมกับชิ้นที่เลือกได้'}</>
+                          <>
+                            แสดงเฉพาะรุ่นที่ AI คัดสำหรับ <strong>{advisorFilter.usage}</strong>
+                            {advisorFilter.budget ? <> งบ {advisorFilter.budget.toLocaleString('th-TH')} บาท</> : null}
+                            {hasSelection && ' และใช้ร่วมกับชิ้นที่เลือกได้'}
+                          </>
                         ) : (
                           <>ไม่มีรุ่นที่ AI คัดสำหรับ <strong>{advisorFilter.usage}</strong> ที่ตรงกับตัวกรองหรือใช้ร่วมกับชิ้นที่เลือกได้</>
                         )

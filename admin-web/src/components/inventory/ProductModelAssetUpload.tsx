@@ -1,4 +1,5 @@
 import { ProductFileSection } from './ProductFileSection'
+import { ProductModelLook } from './ProductModelLook'
 import {
   deleteModelAsset,
   listModelAssets,
@@ -9,6 +10,7 @@ import {
 // The product's 3D model. Its .glb is what the storefront's PC builder loads for
 // "ดูเครื่องแบบ 3D" (Backend-web src/modules/build-model). Backend-web converts
 // every uploaded model into a web .glb by itself (product-model-asset/modelConversion.ts).
+// Below it, the model's colours read from the product photo (ProductModelLook).
 export function ProductModelAssetUpload({
   productId,
   readOnly = false,
@@ -21,6 +23,7 @@ export function ProductModelAssetUpload({
   onStagedFilesChange?: (files: File[]) => void
 }) {
   return (
+    <>
     <ProductFileSection<ProductModelAsset>
       productId={productId}
       readOnly={readOnly}
@@ -37,5 +40,7 @@ export function ProductModelAssetUpload({
       remove={deleteModelAsset}
       toItem={(asset) => ({ id: asset.id, url: asset.url, label: asset.fileName })}
     />
+    <ProductModelLook productId={productId} readOnly={readOnly} />
+    </>
   )
 }

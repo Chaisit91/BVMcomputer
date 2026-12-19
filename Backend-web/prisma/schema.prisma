@@ -179,6 +179,9 @@ model Product {
   videoLinks  ProductVideoLink[]
   images      ProductImage[]
   modelAssets ProductModelAsset[]
+  // Colours/finishes for its 3D model, read from the product photo (modules/model-look):
+  // { modelUrl, imageUrl, palette, materials: { <material name>: { color, metalness, roughness } }, summary, generatedAt }
+  modelLook   Json?
 
   cpu     Cpu?
   gpu     Gpu?

@@ -10,7 +10,8 @@
     "seed": "ts-node prisma/seed.ts",
     "specs:sync": "ts-node prisma/scripts/specCatalog.ts",
     "test": "playwright test",
-    "models:convert": "ts-node scripts/models/convertModels.ts"
+    "models:convert": "ts-node scripts/models/convertModels.ts",
+    "models:looks": "ts-node scripts/models/generateLooks.ts"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
@@ -20,7 +21,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
     "@prisma/adapter-pg": "^6.19.3",
     "@prisma/client": "^6.19.3",
     "@supabase/supabase-js": "^2.113.0",
@@ -33,7 +33,9 @@
     "google-auth-library": "^11.4.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.3.0",
+    "openai": "^7.79.0",
     "pg": "^8.23.0",
+    "sharp": "^0.35.6",
     "zod": "^4.5.4"
   },
   "devDependencies": {

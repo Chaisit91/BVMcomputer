@@ -8,7 +8,7 @@ export class ValidationError extends Error {
   }
 }
 
-// An AI service the backend depends on (the build advisor's Claude API calls)
+// An AI service the backend depends on (the OpenAI API calls in lib/openai.ts)
 // is unavailable. Kept distinct from application errors so callers receive a
 // useful 503 (or 429) with a Thai message instead of an internal-server-error.
 export class AiServiceError extends Error {

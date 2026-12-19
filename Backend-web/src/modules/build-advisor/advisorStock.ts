@@ -37,6 +37,8 @@ export interface AdvisorStock {
   text: string
   /** Product ids by slot — what a proposal may contain. */
   idsBySlot: Record<ShopPartCategory, Set<string>>
+  /** Price (baht, promo price when set) and units in stock of every listed product, by id. */
+  products: Map<string, { price: number; stock: number }>
 }
 
 const CACHE_MS = 60_000
@@ -55,6 +57,7 @@ export async function loadAdvisorStock(): Promise<AdvisorStock> {
   const idsBySlot: Record<ShopPartCategory, Set<string>> = Object.fromEntries(
     SHOP_PART_CATEGORIES.map((s) => [s, new Set<string>()]),
   ) as never
+  const products = new Map<string, { price: number; stock: number }>()
 
   for (const row of rows) {
     const slot = slotOf(row.category)
@@ -80,13 +83,14 @@ export async function loadAdvisorStock(): Promise<AdvisorStock> {
     const name = row.name.replace(/\s+/g, ' ').trim()
     lines[slot].push(`- id=${row.id} | ${name} | ${price.toLocaleString('en-US')} บาท | สต็อก ${row.stock} | ${[...new Set(facts)].join('; ')}`)
     idsBySlot[slot].add(row.id)
+    products.set(row.id, { price, stock: row.stock })
   }
 
   const text = SHOP_PART_CATEGORIES.map((slot) =>
     `## ${slot}\n${lines[slot].length ? lines[slot].join('\n') : '(ไม่มีสินค้า)'}`,
   ).join('\n\n')
 
-  const stock = { text, idsBySlot }
+  const stock = { text, idsBySlot, products }
   cached = { at: Date.now(), stock }
   return stock
 }

@@ -19,7 +19,7 @@ buildPublicRouter.post('/models', limit, async (req, res) => {
   res.json(await getBuildModels(req.body))
 })
 
-// The "ปรึกษา AI" chat (src/modules/build-advisor). Each message is one Claude
+// The "ปรึกษา AI" chat (src/modules/build-advisor). Each message is one OpenAI
 // call, so its limit is far lower than the rule checks'.
 const advisorLimit = ipRateLimit(10, 60_000, 'ส่งข้อความถี่เกินไป กรุณารอสักครู่แล้วลองใหม่')
 

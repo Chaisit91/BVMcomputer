@@ -11,6 +11,11 @@ export interface BuildModelPart {
   url: string;
   /** false when the product has no model of its own and a same-category look-alike stands in. */
   exact: boolean;
+  /**
+   * This product's colours/finishes, read from its photo (Backend-web modules/model-look), by the
+   * model's material name — so a stand-in model takes on the real product's colours. Null when none.
+   */
+  materials: Record<string, { color?: string; metalness?: number; roughness?: number }> | null;
 }
 
 export interface BuildModels {

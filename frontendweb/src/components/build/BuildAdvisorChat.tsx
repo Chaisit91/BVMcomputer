@@ -223,6 +223,9 @@ function ProposalCard({ entry, onDecide }: { entry: ChatEntry; onDecide: (decisi
   return (
     <div className="ml-0 max-w-[85%] rounded-2xl border border-brand/30 bg-white p-3 text-sm shadow-sm">
       <p className="font-semibold text-ink">คัดชิ้นส่วนสำหรับ: {proposal.usage}</p>
+      {proposal.budget ? (
+        <p className="mt-0.5 text-xs text-slate-500">งบทั้งเครื่องไม่เกิน {proposal.budget.toLocaleString('th-TH')} บาท</p>
+      ) : null}
       <p className="mt-0.5 text-xs text-slate-500">
         {products} รุ่น ใน {steps} หมวด · แสดงในหน้าจัดสเปค ไม่แสดงในแชท
       </p>

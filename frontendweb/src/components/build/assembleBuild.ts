@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { BuildModels } from '../../services/build/buildModelService';
+import type { BuildModelPart, BuildModels } from '../../services/build/buildModelService';
 import type { StepId } from '../../types/build';
 
 // Puts the picked parts' 3D models together into one PC (used by Build3DViewer).
@@ -13,6 +13,8 @@ import type { StepId } from '../../types/build';
 // in their own slots; a liquid cooler's pump on the CPU, its screen on the pump and
 // its radiator on the case, with tubes drawn between Tube_Pump_n and Tube_Rad_n.
 // A model without those pieces is placed whole on the slot's mount.
+// Each part takes on its product's own colours and finishes (part.materials, read
+// from the product photo), matched to the model's materials by name.
 
 type Host = 'case' | 'board';
 const SLOT_MOUNT: Partial<Record<StepId, [Host, string]>> = {
@@ -49,6 +51,29 @@ function placeNode(node: THREE.Object3D, mount: THREE.Matrix4, into: THREE.Objec
   place(holder, new THREE.Matrix4().multiplyMatrices(mount, inFile), into);
 }
 
+/** Recolours a part's model to its product (materials of other names are left as they are). */
+function applyLook(scene: THREE.Object3D, look: BuildModelPart['materials']) {
+  if (!look) return;
+  // A model file is loaded once and cloned per use, sharing its materials: recolour copies.
+  const copies = new Map<THREE.Material, THREE.Material>();
+  const recolour = (m: THREE.Material) => {
+    const wanted = look[m.name];
+    if (!wanted || !(m instanceof THREE.MeshStandardMaterial)) return m;
+    let copy = copies.get(m);
+    if (!copy) {
+      const c = m.clone();
+      if (wanted.color) c.color.set(wanted.color);
+      if (wanted.metalness !== undefined) c.metalness = wanted.metalness;
+      if (wanted.roughness !== undefined) c.roughness = wanted.roughness;
+      copies.set(m, (copy = c));
+    }
+    return copy;
+  };
+  scene.traverse((o) => {
+    if (o instanceof THREE.Mesh) o.material = Array.isArray(o.material) ? o.material.map(recolour) : recolour(o.material);
+  });
+}
+
 function seeThroughGlass(scene: THREE.Object3D) {
   scene.traverse((o) => {
     let named: THREE.Object3D | null = o;
@@ -73,6 +98,7 @@ export function assembleBuild(models: BuildModels, loaded: Map<string, GLTF>): T
   // Case: drawn when picked, otherwise only its mount points are used.
   const casePart = bySlot.get('case');
   const caseScene = sceneOf(casePart?.url ?? models.layout.case);
+  if (caseScene && casePart) applyLook(caseScene, casePart.materials);
   const caseMount = (name: string) => (caseScene && fileMatrix(caseScene, name)) || new THREE.Matrix4();
   if (caseScene && casePart) {
     seeThroughGlass(caseScene);
@@ -82,6 +108,7 @@ export function assembleBuild(models: BuildModels, loaded: Map<string, GLTF>): T
   // Motherboard on the case tray.
   const boardPart = bySlot.get('motherboard');
   const boardScene = sceneOf(boardPart?.url ?? models.layout.motherboard);
+  if (boardScene && boardPart) applyLook(boardScene, boardPart.materials);
   const boardAt = caseMount('Mount_Motherboard');
   const boardMount = (name: string) => {
     const local = boardScene && fileMatrix(boardScene, name);
@@ -96,6 +123,7 @@ export function assembleBuild(models: BuildModels, loaded: Map<string, GLTF>): T
     const slotMount = SLOT_MOUNT[part.slot];
     const scene = sceneOf(part.url);
     if (!slotMount || !scene) continue;
+    applyLook(scene, part.materials);
     const at = mountOf(...slotMount) ?? (slotMount[0] === 'board' ? boardAt.clone() : new THREE.Matrix4());
     scene.updateMatrixWorld(true);
     const pieces = (PIECES[part.slot] ?? []).flatMap(([node, host, mount]) => {

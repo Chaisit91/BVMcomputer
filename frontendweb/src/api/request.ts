@@ -1,3 +1,4 @@
+import type { AxiosRequestConfig } from 'axios';
 import { api } from './axiosClient';
 import { API_MODE } from './config';
 import { toApiError } from './apiError';
@@ -9,8 +10,8 @@ export async function apiGet<T>(url: string, params?: Record<string, unknown>): 
   return data;
 }
 
-export async function apiPost<T>(url: string, body?: unknown): Promise<T> {
-  const { data } = await api.post<T>(url, body);
+export async function apiPost<T>(url: string, body?: unknown, config?: AxiosRequestConfig): Promise<T> {
+  const { data } = await api.post<T>(url, body, config);
   return data;
 }
 
