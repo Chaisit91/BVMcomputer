@@ -29,7 +29,7 @@ interface UpgradeHeroBannerProps {
 
 /**
  * Hero for the upgrade-advisor page, sized to the site's actual banner area:
- * 1216×304px, `py-10 px-12` (40/48px) padding, border-box. `min-h` (not a hard
+ * full content width × 304px, `py-10 px-12` (40/48px) padding, border-box. `min-h` (not a hard
  * `h-`) so it never clips text if content ends up slightly taller.
  */
 export function UpgradeHeroBanner({
@@ -43,7 +43,7 @@ export function UpgradeHeroBanner({
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <div className="relative mb-5 box-border flex w-full max-w-[1216px] flex-col justify-center overflow-hidden rounded-2xl border border-red-100 bg-gradient-to-br from-white via-white to-red-50 px-6 py-6 sm:min-h-[304px] sm:px-12 sm:py-10">
+    <div className="relative mb-5 box-border flex w-full flex-col justify-center overflow-hidden rounded-2xl border border-red-100 bg-gradient-to-br from-white via-white to-red-50 px-6 py-6 sm:min-h-[304px] sm:px-12 sm:py-10">
       {/* Background only — soft pink glow + a thin abstract reflection, no text baked in. */}
       <span
         className="pointer-events-none absolute -right-10 -top-24 h-72 w-72 rounded-full bg-brand/10 blur-[90px]"

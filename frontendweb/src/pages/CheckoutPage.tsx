@@ -88,11 +88,20 @@ const isPaymentEnabled = (id: PaymentMethodId) => availablePaymentMethods.some((
 const trustNotes = [
   'จัดส่งทั่วประเทศไทย',
   'สินค้าของแท้ 100%',
-  'ชำระเงินปลอดภัย ข้อมูลถูกเข้ารหัส',
+  'ชำระเงินปลอดภัย ข้อมูลลูกค้าปลอดภัย',
   'ตรวจสอบสถานะคำสั่งซื้อได้ทุกขั้นตอน',
 ];
 
 const VAT_RATE = 0.07;
+
+/** Display-only: "GIGABYTE" → "Gigabyte", "cooler master" → "Cooler Master". The stored brand is untouched. */
+function brandLabel(brand: string) {
+  return brand
+    .trim()
+    .toLowerCase()
+    .replace(/(^|[\s-])(\S)/g, (_, sep: string, first: string) => sep + first.toUpperCase());
+}
+
 const COD_FEE = 50;
 
 /** The order's shipping address, from a saved account address. */
@@ -282,6 +291,7 @@ function CheckoutContent() {
     : undefined;
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const shippingFee = shippingMethods.find((m) => m.id === shippingMethod)?.fee ?? 0;
   const codFee = paymentMethod === 'cod' ? COD_FEE : 0;
   const discount = coupon ? Math.min(coupon.discount, subtotal) : 0;
@@ -628,65 +638,56 @@ function CheckoutContent() {
 
           {/* Right: order summary */}
           <div className="flex flex-col gap-4 lg:sticky lg:top-4 lg:self-start">
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-card">
-              <h2 className="text-base font-bold text-ink">สรุปคำสั่งซื้อ</h2>
+            <div className="rounded-2xl border border-[#F1F5F9] bg-white p-5 shadow-sm">
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-[#18181B]">สรุปคำสั่งซื้อ</h2>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">
+                  {itemCount} รายการ
+                </span>
+              </div>
 
-              <div className="mt-4 flex flex-col gap-3 border-b border-slate-100 pb-4">
+              <ul className="mt-3 divide-y divide-slate-100 border-b border-slate-100">
                 {items.map(({ product, quantity }) => {
                   const Icon = categoryIcons[product.category];
                   return (
-                    <div key={product.id} className="flex items-center gap-4">
-                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-50 p-1.5">
-                        {product.imageUrl ? (
-                          <img src={product.imageUrl} alt={product.name} className="h-full w-full rounded-lg object-contain" />
-                        ) : (
-                          <Icon size={40} className="text-slate-300" aria-hidden="true" />
-                        )}
+                    <li key={product.id} className="flex items-center gap-3 py-3">
+                      <div className="relative h-16 w-16 shrink-0">
+                        <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-1.5">
+                          {product.imageUrl ? (
+                            // multiply lets the photo's own white background take on the frame's light grey.
+                            <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain mix-blend-multiply" />
+                          ) : (
+                            <Icon size={30} className="text-slate-300" aria-hidden="true" />
+                          )}
+                        </div>
+                        <span
+                          aria-label={`จำนวน ${quantity} ชิ้น`}
+                          className="absolute -right-2 -top-2 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#374151] px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white"
+                        >
+                          {quantity}
+                        </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="line-clamp-1 text-xs font-semibold text-ink">{product.name}</p>
-                        <p className="text-[11px] text-slate-400">x{quantity}</p>
+                        <p className="truncate text-sm font-semibold text-[#18181B]" title={product.name}>
+                          {product.name}
+                        </p>
+                        {product.brand?.trim() && <p className="mt-0.5 truncate text-xs text-[#9CA3AF]">{brandLabel(product.brand)}</p>}
                       </div>
-                      <span className="shrink-0 text-xs font-bold text-ink">{formatTHB(product.price * quantity)}</span>
-                    </div>
+                      <span className="shrink-0 text-sm font-bold text-[#18181B]">{formatTHB(product.price * quantity)}</span>
+                    </li>
                   );
                 })}
-              </div>
-
-              <div className="flex flex-col gap-2.5 py-4 text-sm">
-                <div className="flex items-center justify-between text-slate-500">
-                  <span>ราคาสินค้า ({items.length} ชิ้น)</span>
-                  <span className="font-medium text-ink">{formatTHB(subtotal)}</span>
-                </div>
-                <div className="flex items-center justify-between text-slate-500">
-                  <span>ค่าจัดส่ง</span>
-                  {/* No fee is shown as "ฟรี" until a shipping method has actually been picked. */}
-                  <span className="font-medium text-ink">
-                    {shippingMethod === null ? '-' : shippingFee + codFee === 0 ? 'ฟรี' : formatTHB(shippingFee + codFee)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-slate-500">
-                  <span>ส่วนลด</span>
-                  <span className={cn('font-medium', discount > 0 ? 'text-emerald-600' : 'text-ink')}>
-                    {discount > 0 ? `- ${formatTHB(discount)}` : formatTHB(0)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3 text-slate-400">
-                  <span>ภาษีมูลค่าเพิ่ม (VAT 7%)</span>
-                  <span className="text-right font-medium">{formatTHB(vatIncluded)} (รวมในราคาแล้ว)</span>
-                </div>
-              </div>
+              </ul>
 
               {/* Coupon entry is part of step 1 only — step 2 shows no coupon UI at all (an applied
                   coupon still counts in the totals; step 1 can be reopened from the step indicator). */}
               {stage === 'review' && (
-              <div className="border-t border-slate-100 pt-4">
-                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-ink">
-                  <FiTag size={12} className="text-brand" aria-hidden="true" />
-                  มีโค้ดส่วนลด?
-                </p>
-                <div className="flex gap-2">
+              <div className="pt-4">
+                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1 pl-3 pr-1.5 transition-colors focus-within:border-brand">
+                  <FiTag size={15} className="shrink-0 text-brand" aria-hidden="true" />
                   <input
+                    id="checkout-coupon"
+                    aria-label="โค้ดส่วนลด"
                     type="text"
                     value={couponCode}
                     onChange={(e) => {
@@ -694,17 +695,24 @@ function CheckoutContent() {
                       setCoupon(null);
                       setCouponError(null);
                     }}
+                    onKeyDown={(e) => {
+                      // Enter applies the code instead of submitting the whole checkout form.
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (!couponChecking && couponCode.trim()) void handleApplyCoupon();
+                      }
+                    }}
                     placeholder="กรอกโค้ดส่วนลด"
-                    className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm text-ink outline-none focus:border-brand"
+                    className="h-8 min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-slate-400"
                   />
                   <button
                     type="button"
                     onClick={() => void handleApplyCoupon()}
                     disabled={couponChecking || !couponCode.trim()}
-                    className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-ink-light disabled:opacity-60"
+                    className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-[#18181B] px-2.5 text-xs font-semibold text-white transition-colors enabled:hover:bg-black disabled:cursor-not-allowed"
                   >
-                    {couponChecking && <Spinner size={14} />}
-                    ใช้โค้ดส่วนลด
+                    {couponChecking && <Spinner size={12} />}
+                    ใช้โค้ด
                   </button>
                 </div>
                 {coupon && (
@@ -721,8 +729,37 @@ function CheckoutContent() {
               </div>
               )}
 
-              <div className="mt-4 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3.5">
-                <span className="text-sm font-semibold text-ink">ยอดรวมทั้งหมด</span>
+              <dl className="flex flex-col gap-2 pt-4 text-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-slate-500">ราคาสินค้า</dt>
+                  <dd className="font-semibold text-[#18181B]">{formatTHB(subtotal)}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-slate-500">ค่าจัดส่ง</dt>
+                  {/* No fee is shown as "ฟรี" until a shipping method has actually been picked. */}
+                  <dd
+                    className={cn(
+                      'font-semibold',
+                      shippingMethod !== null && shippingFee + codFee === 0 ? 'text-emerald-600' : 'text-[#18181B]',
+                    )}
+                  >
+                    {shippingMethod === null ? '-' : shippingFee + codFee === 0 ? 'ฟรี' : formatTHB(shippingFee + codFee)}
+                  </dd>
+                </div>
+                {discount > 0 && (
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-slate-500">ส่วนลด{coupon ? ` (${coupon.code})` : ''}</dt>
+                    <dd className="font-semibold text-emerald-600">- {formatTHB(discount)}</dd>
+                  </div>
+                )}
+                <div className="flex items-center justify-between gap-3 text-xs text-slate-400">
+                  <dt>ภาษีมูลค่าเพิ่ม (VAT 7%)</dt>
+                  <dd className="text-right">{formatTHB(vatIncluded)} (รวมในราคาแล้ว)</dd>
+                </div>
+              </dl>
+
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                <span className="text-base font-bold text-[#18181B]">ยอดรวมทั้งหมด</span>
                 <span className="text-2xl font-bold text-brand">{formatTHB(total)}</span>
               </div>
 
@@ -740,7 +777,7 @@ function CheckoutContent() {
                   // Grey and unclickable until a shipping method and a payment method have both been picked.
                   disabled={!methodsChosen}
                   className={cn(
-                    'mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors',
+                    'mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors',
                     methodsChosen ? 'bg-brand text-white hover:bg-brand-dark' : 'cursor-not-allowed bg-slate-200 text-slate-400',
                   )}
                 >
@@ -799,10 +836,10 @@ function CheckoutContent() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
+            <div className="rounded-xl border border-[#F1F5F9] bg-white p-4">
               <ul className="flex flex-col gap-2.5">
                 {trustNotes.map((note) => (
-                  <li key={note} className="flex items-center gap-2 text-xs text-slate-500">
+                  <li key={note} className="flex items-center gap-2 text-xs text-slate-600">
                     <BsShieldCheck size={14} className="shrink-0 text-brand" aria-hidden="true" />
                     {note}
                   </li>

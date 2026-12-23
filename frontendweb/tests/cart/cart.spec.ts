@@ -31,9 +31,10 @@ test.describe('Cart page', () => {
     await addCase1(page)
     await page.getByRole('button', { name: 'เพิ่มจำนวน' }).click()
     await expect(page.getByText('฿6,580').first()).toBeVisible()
-    await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 2 ชิ้น' })).toBeVisible()
+    // The sticky header (shown once the page scrolls) has its own cart button with the same label.
+    await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 2 ชิ้น' }).first()).toBeVisible()
     await page.getByRole('button', { name: 'ลดจำนวน' }).click()
-    await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 1 ชิ้น' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'ตะกร้าสินค้า 1 ชิ้น' }).first()).toBeVisible()
   })
 
   test('removing the only item empties the cart', async ({ page }) => {
