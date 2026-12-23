@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { AiServiceError, ValidationError } from '../../lib/errors'
 import { AI_MODEL, openai, toAiServiceError } from '../../lib/openai'
 import { SHOP_PART_CATEGORIES, PART_LABELS, type ShopPartCategory } from '../compatibility/categories'
+import { loadPartFacts, type PartFacts } from '../compatibility/partFacts'
 import { loadAdvisorStock, type AdvisorStock } from './advisorStock'
 
 // POST /api/public/build/advisor — the storefront PC builder's "ปรึกษา AI" chat.
@@ -80,6 +81,8 @@ const INSTRUCTIONS = `คุณคือผู้ช่วยจัดสเป�
 - คัดให้ครบทุกหมวด ทั้ง cpu, motherboard, gpu, ram, storage, psu, case, cooling ไม่ใช่แค่ CPU ในแต่ละหมวดใส่หลายรุ่นที่เหมาะ (ไม่ใช่แค่รุ่นเดียว) เพื่อให้ลูกค้ายังเลือกได้ ตัดรุ่นที่แรงไม่พอสำหรับงานนั้น และรุ่นที่แรงเกินความจำเป็นหรือแพงเกินงบ
 - proposal.budget = งบทั้งเครื่องเป็นตัวเลขบาท (เช่น ลูกค้าบอก "2 หมื่น" ใส่ 20000) ถ้าลูกค้าไม่ได้บอกงบ ใส่ null
 - งบ: แบ่งงบให้เหมาะกับงาน (เช่น เล่นเกมให้การ์ดจอได้ส่วนแบ่งมากที่สุด งานเอกสารเน้นซีพียูมีกราฟิกในตัวและ SSD) ทุกรุ่นที่ใส่ต้องประกอบกับรุ่นที่ถูกที่สุดของหมวดอื่นแล้วรวมไม่เกินงบ และควรมีชุดที่รวมแล้วใกล้งบ ไม่ใช่ถูกเกินไปจนเสียประสิทธิภาพ
+- ให้ตัวเลือกกว้างพอ ไม่ใช่แค่ 2 รุ่นที่ถูกที่สุด: CPU ใส่ 4–6 รุ่นที่เหมาะกับงานและงบ และต้องมีทั้ง AMD และ Intel ถ้าในสต็อกมีของทั้งสองค่ายที่เหมาะ (เช่น เล่นเกมงบกลาง: Ryzen 5 5600 / 7500F และ Core i5-12400F / 14400F) ห้ามคัดค่ายเดียว เว้นแต่ลูกค้าขอค่ายนั้นเอง หรืออีกค่ายไม่มีรุ่นที่เหมาะจริง (ถ้าเป็นแบบนั้นให้บอกเหตุผลใน reply) หมวดอื่นใส่ 3–6 รุ่น และถ้ามีหลายค่าย เช่น การ์ดจอ NVIDIA และ AMD ให้มีทั้งสองค่ายเมื่อเหมาะ
+- เมนบอร์ดต้องมีครบทุก socket ของ CPU ที่คัด (เช่น คัด CPU ทั้ง AM4 และ LGA1700 ก็ต้องมีเมนบอร์ดทั้ง AM4 และ LGA1700 อย่างน้อย socket ละ 2 รุ่น) และแรมต้องมีครบทุกชนิด DDR ของเมนบอร์ดที่คัด
 - ต้องให้ชิ้นส่วนที่คัดประกอบเป็นเครื่องได้จริง: socket ของ CPU กับเมนบอร์ด, DDR ของเมนบอร์ดกับแรม, ขนาดเมนบอร์ดกับเคส, กำลังไฟ PSU พอสำหรับการ์ดจอและ CPU, ชุดระบายความร้อนรองรับ socket
 - proposal.skip = หมวดที่งานนี้ไม่ต้องซื้อ เลือกได้แค่ gpu และ cooling: งานที่ไม่ต้องใช้การ์ดจอแยก (เช่น เอกสาร เรียนออนไลน์ ดูหนัง) ให้คัดเฉพาะ CPU ที่มีกราฟิกในตัว แล้วใส่ "gpu" ใน skip; ถ้า CPU ที่คัดทุกตัวมีชุดระบายความร้อนแถมและพอสำหรับงาน ใส่ "cooling" ใน skip ได้ หมวดที่อยู่ใน skip ให้ picks เป็นลิสต์ว่าง หมวดอื่นทุกหมวดห้ามว่าง
 - ถ้าลูกค้าเลือกชิ้นส่วนไว้แล้ว (ระบุในข้อความล่าสุด) ให้คัดหมวดที่เหลือให้เข้ากันได้และสมดุลกับชิ้นที่เลือก
@@ -141,7 +144,8 @@ export async function askBuildAdvisor(body: unknown): Promise<AdvisorAnswer> {
     throw new AiServiceError('ระบบปรึกษา AI ขัดข้องชั่วคราว กรุณาลองใหม่อีกครั้ง')
   }
 
-  const proposal = output.proposal ? finalizeProposal(output.proposal, stock, selected) : null
+  const facts = output.proposal ? await loadPartFacts({ id: { in: [...stock.products.keys()] } }) : []
+  const proposal = output.proposal ? finalizeProposal(output.proposal, stock, selected, facts) : null
   return { reply: output.reply.trim(), proposal }
 }
 
@@ -157,6 +161,7 @@ function finalizeProposal(
   raw: NonNullable<z.infer<typeof outputSchema>['proposal']>,
   stock: AdvisorStock,
   selected: Partial<Record<ShopPartCategory, string>>,
+  facts: PartFacts[],
 ): AdvisorProposal | null {
   const priceOf = (id: string) => stock.products.get(id)?.price ?? 0
   const inStock = (id: string) => (stock.products.get(id)?.stock ?? 0) > 0
@@ -174,6 +179,8 @@ function finalizeProposal(
       return [slot, proposed.length ? proposed : [...stock.idsBySlot[slot]].filter(inStock)]
     }),
   ) as Record<ShopPartCategory, string[]>
+
+  completeMatchingParts(picks, stock, selected, facts)
 
   const budget = raw.budget && raw.budget > 0 ? Math.round(raw.budget) : null
   if (budget) {
@@ -200,4 +207,50 @@ function finalizeProposal(
 
   if (!SHOP_PART_CATEGORIES.some((slot) => picks[slot].length)) return null
   return { usage: raw.usage.trim().slice(0, 80), budget, skip, picks }
+}
+
+/** How many parts to add for a socket or memory type the model's picks left without a match. */
+const FILL_PER_GAP = 3
+
+/**
+ * Every CPU picked needs a motherboard picked for its socket, and every motherboard picked needs RAM
+ * of its memory type — otherwise the builder, which only shows proposed parts that fit, would leave
+ * that CPU (or board) with nothing to pair it with. The model is asked to do this itself; when it
+ * misses a socket or DDR type, the cheapest in-stock matches that cost at least as much as its
+ * cheapest pick in that slot are added (so an 8 GB stick doesn't join a list of 16 GB kits). A part
+ * the customer already chose counts as covered and decides the match.
+ */
+function completeMatchingParts(
+  picks: Record<ShopPartCategory, string[]>,
+  stock: AdvisorStock,
+  selected: Partial<Record<ShopPartCategory, string>>,
+  facts: PartFacts[],
+) {
+  const byId = new Map(facts.map((f) => [f.id, f]))
+  const priceOf = (id: string) => stock.products.get(id)?.price ?? 0
+  const inStock = (id: string) => (stock.products.get(id)?.stock ?? 0) > 0
+  const chosen = (slot: ShopPartCategory) => {
+    const id = selected[slot]
+    return id && stock.idsBySlot[slot].has(id) ? id : null
+  }
+  const current = (slot: ShopPartCategory) => (chosen(slot) ? [chosen(slot)!] : picks[slot])
+
+  const fill = (slot: ShopPartCategory, needed: Set<string>, key: 'socket' | 'memoryType') => {
+    if (chosen(slot)) return
+    const have = new Set(picks[slot].map((id) => byId.get(id)?.[key]).filter(Boolean))
+    const floor = picks[slot].length ? Math.min(...picks[slot].map(priceOf)) : 0
+    for (const value of needed) {
+      if (have.has(value)) continue
+      const matches = [...stock.idsBySlot[slot]]
+        .filter((id) => inStock(id) && byId.get(id)?.[key] === value)
+        .sort((a, b) => priceOf(a) - priceOf(b))
+      const atLevel = matches.filter((id) => priceOf(id) >= floor)
+      picks[slot].push(...(atLevel.length ? atLevel : matches).slice(0, FILL_PER_GAP))
+    }
+  }
+
+  const sockets = new Set(current('cpu').map((id) => byId.get(id)?.socket).filter((v): v is string => Boolean(v)))
+  fill('motherboard', sockets, 'socket')
+  const memoryTypes = new Set(current('motherboard').map((id) => byId.get(id)?.memoryType).filter((v): v is string => Boolean(v)))
+  fill('ram', memoryTypes, 'memoryType')
 }
