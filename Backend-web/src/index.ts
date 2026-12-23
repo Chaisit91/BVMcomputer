@@ -58,11 +58,18 @@ const app = express()
 
 const allowedOrigins = (process.env.CORS_ORIGIN ?? '').split(',').map((origin) => origin.trim()).filter(Boolean)
 
+// Outside production, any page served from this machine may call the API too —
+// e.g. the mobile app's web preview (`npx expo start --web`, port 8081 or the
+// next free one), whose port changes from run to run. Production stays limited
+// to CORS_ORIGIN.
+const isLocalDevOrigin = (origin: string) =>
+  process.env.NODE_ENV !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+
 app.use(
   cors({
     origin: (origin, callback) => {
       // no Origin header (curl, server-to-server) -> allow; browser requests always send one
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin) || isLocalDevOrigin(origin)) {
         callback(null, true)
         return
       }

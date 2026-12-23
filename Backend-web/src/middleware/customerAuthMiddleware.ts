@@ -12,7 +12,10 @@ export interface CustomerAuthenticatedRequest extends Request {
 export const CUSTOMER_SESSION_COOKIE = 'bvm_customer_session'
 
 export async function customerAuthMiddleware(req: CustomerAuthenticatedRequest, res: Response, next: NextFunction) {
-  const token = req.cookies?.[CUSTOMER_SESSION_COOKIE]
+  // The storefront sends the httpOnly cookie; the mobile app (mobile-app/) has
+  // no cookie jar it can rely on, so it sends the same JWT as a Bearer token.
+  const bearer = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1]
+  const token = req.cookies?.[CUSTOMER_SESSION_COOKIE] ?? bearer
   if (!token) {
     res.status(401).json({ message: 'Unauthorized' })
     return

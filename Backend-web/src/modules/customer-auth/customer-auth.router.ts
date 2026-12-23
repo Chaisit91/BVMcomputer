@@ -44,6 +44,14 @@ function toAuthUser(customer: { id: string; email: string; fullName: string }) {
   return { id: customer.id, email: customer.email, name: customer.fullName }
 }
 
+// The mobile app (header "X-Client: mobile") keeps the session token itself in
+// the phone's secure storage and sends it back as "Authorization: Bearer",
+// so only it gets the token in the response body; browsers keep relying on
+// the httpOnly cookie, out of reach of page scripts.
+function mobileToken(req: { headers: Record<string, unknown> }, token: string) {
+  return req.headers['x-client'] === 'mobile' ? { token } : {}
+}
+
 customerAuthRouter.post('/register', async (req, res) => {
   const { email, password, name, phone, birthDate } = req.body
   if (typeof email !== 'string' || !email.trim()) throw new ValidationError('email is required')
@@ -72,7 +80,7 @@ customerAuthRouter.post('/register', async (req, res) => {
 
   const token = signToken({ id: customer.id, role: 'customer' }, '1d')
   setSessionCookie(res, token, false)
-  res.status(201).json({ user: toAuthUser(customer) })
+  res.status(201).json({ user: toAuthUser(customer), ...mobileToken(req, token) })
 })
 
 // No password involved — "credential" is the ID token Google Identity Services
@@ -143,7 +151,7 @@ customerAuthRouter.post('/login', async (req, res) => {
 
   const token = signToken({ id: customer.id, role: 'customer' }, remember ? '30d' : '1d')
   setSessionCookie(res, token, Boolean(remember))
-  res.json({ user: toAuthUser(customer) })
+  res.json({ user: toAuthUser(customer), ...mobileToken(req, token) })
 })
 
 // No auth — "forgot password" self-service. Always answers with the same generic message
