@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import multer from 'multer'
 import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
 import { customerOrderRepository } from './customer-order.repository'
 
@@ -20,6 +21,39 @@ customerOrderHistoryRouter.use(customerAuthMiddleware)
 
 customerOrderHistoryRouter.get('/', async (req: CustomerAuthenticatedRequest, res) => {
   res.json(await customerOrderRepository.listForCustomer(req.customer!.id))
+})
+
+// A transfer slip is a photo or screenshot: images only, 10 MB at most (the
+// storefront shrinks it first; this is the ceiling for anything that wasn't).
+// Some phones send HEIC photos with no image/* type — judged by extension too.
+const slipUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    cb(null, file.mimetype.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.originalname))
+  },
+})
+
+customerOrderHistoryRouter.get('/:id/payment', async (req: CustomerAuthenticatedRequest, res) => {
+  const info = await customerOrderRepository.paymentInfo(req.customer!.id, req.params.id as string)
+  if (!info) {
+    res.status(404).json({ message: 'Not found' })
+    return
+  }
+  res.json(info)
+})
+
+customerOrderHistoryRouter.post('/:id/slip', slipUpload.single('slip'), async (req: CustomerAuthenticatedRequest, res) => {
+  if (!req.file) {
+    res.status(400).json({ message: 'กรุณาแนบรูปสลิป (ไฟล์รูปภาพ ไม่เกิน 10 MB)' })
+    return
+  }
+  const slip = await customerOrderRepository.attachSlip(req.customer!.id, req.params.id as string, req.file)
+  if (!slip) {
+    res.status(404).json({ message: 'Not found' })
+    return
+  }
+  res.json(slip)
 })
 
 customerOrderHistoryRouter.get('/:id', async (req: CustomerAuthenticatedRequest, res) => {

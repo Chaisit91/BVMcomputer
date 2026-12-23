@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BsTruck } from 'react-icons/bs';
+import { BsQrCode, BsTruck } from 'react-icons/bs';
 import { FiArrowLeft, FiPackage } from 'react-icons/fi';
 import { AccountLayout } from '../components/account/AccountLayout';
 import { OrderTrackingView } from '../components/account/OrderTrackingView';
@@ -10,6 +10,7 @@ import { ErrorState } from '../components/ui/ErrorState';
 import { Skeleton } from '../components/ui/Skeleton';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { fetchOrderDetail } from '../features/orderHistory/orderHistorySlice';
+import type { OrderDetail } from '../types/api';
 
 /**
  * One order's tracking page — the same page for every status ("ติดตามพัสดุ" and "ดูรายละเอียด"
@@ -61,12 +62,40 @@ function OrderDetailContent() {
         </div>
       );
     }
-    return <OrderTrackingView order={order} />;
+    return (
+      <>
+        <PaymentDueBanner order={order} />
+        <OrderTrackingView order={order} />
+      </>
+    );
   };
 
   return (
     <AccountLayout title="ติดตามสถานะการจัดส่ง" icon={BsTruck} description="ตรวจสอบสถานะและรายละเอียดการจัดส่งสินค้า" actions={backLink}>
       {renderBody()}
     </AccountLayout>
+  );
+}
+
+/** An order paid by QR that isn't paid yet: a way back to its QR page (opened in its own tab, like at checkout). */
+function PaymentDueBanner({ order }: { order: OrderDetail }) {
+  if (order.paymentMethod !== 'qr' || order.paymentStatus !== 'pending' || (order.status as string) === 'cancelled') return null;
+  return (
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
+      <div className="text-sm text-amber-900">
+        <p className="font-semibold">คำสั่งซื้อนี้ยังรอการชำระเงิน</p>
+        <p className="text-xs text-amber-800">สแกน QR พร้อมเพย์เพื่อชำระ แล้วแนบสลิป ร้านจะตรวจสอบและยืนยันให้</p>
+      </div>
+      {/* rel="opener" keeps a session-only sign-in (sessionStorage) in the new tab. */}
+      <a
+        href={`/payment/qr/${encodeURIComponent(order.id)}`}
+        target="_blank"
+        rel="opener"
+        className="flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+      >
+        <BsQrCode aria-hidden="true" />
+        ชำระเงิน / แนบสลิป
+      </a>
+    </div>
   );
 }

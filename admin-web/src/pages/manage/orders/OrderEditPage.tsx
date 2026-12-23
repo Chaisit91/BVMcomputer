@@ -21,6 +21,12 @@ const paymentMethodOptions = [
   { value: 'โอนเงิน', label: 'โอนเงินผ่านบัญชีธนาคาร (Bank Transfer)' },
   { value: 'บัตรเครดิต', label: 'บัตรเครดิต/เดบิต (Credit/Debit Card)' },
   { value: 'พร้อมเพย์', label: 'พร้อมเพย์ (PromptPay)' },
+  // Values the storefront's checkout stores — without them, saving an online order here would silently
+  // switch its payment method to the first option above.
+  { value: 'qr', label: 'QR พร้อมเพย์ — หน้าร้านออนไลน์ (QR Payment)' },
+  { value: 'bank', label: 'โอนผ่านธนาคาร — หน้าร้านออนไลน์ (Bank Transfer)' },
+  { value: 'card', label: 'บัตรเครดิต/เดบิต — หน้าร้านออนไลน์ (Card)' },
+  { value: 'cod', label: 'เก็บเงินปลายทาง — หน้าร้านออนไลน์ (COD)' },
 ]
 
 const paymentStatusOptions = (Object.keys(paymentStatusMeta) as PaymentStatus[]).map((value) => ({
@@ -299,27 +305,43 @@ export function OrderEditPage() {
                   </h3>
                   {detail.paymentSlipFilename ? (
                     <>
-                      <div className="flex h-32 flex-col items-center justify-center gap-1 rounded-xl border border-gray-200 bg-gray-50 text-gray-400">
-                        <FiImage size={22} />
-                        <span className="text-sm font-medium text-gray-600">สลิปการโอนเงิน</span>
-                        <span className="text-xs">{detail.paymentSlipFilename}</span>
-                      </div>
+                      {/* Slips sent from the storefront's QR payment page are stored as a full image URL. */}
+                      {/^https?:\/\//.test(detail.paymentSlipFilename) ? (
+                        <a href={detail.paymentSlipFilename} target="_blank" rel="noreferrer" className="block">
+                          <img
+                            src={detail.paymentSlipFilename}
+                            alt="สลิปการโอนเงิน"
+                            className="h-64 w-full rounded-xl border border-gray-200 bg-gray-50 object-contain"
+                          />
+                        </a>
+                      ) : (
+                        <div className="flex h-32 flex-col items-center justify-center gap-1 rounded-xl border border-gray-200 bg-gray-50 text-gray-400">
+                          <FiImage size={22} />
+                          <span className="text-sm font-medium text-gray-600">สลิปการโอนเงิน</span>
+                          <span className="text-xs">{detail.paymentSlipFilename}</span>
+                        </div>
+                      )}
                       <p className="mt-1.5 text-xs text-gray-400">อัปโหลดเมื่อ {formatDateTime(detail.paymentSlipUploadedAt)}</p>
                       <div className="mt-3 grid grid-cols-3 gap-2">
-                        <button
-                          type="button"
+                        <a
+                          href={detail.paymentSlipFilename}
+                          target="_blank"
+                          rel="noreferrer"
                           className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50"
                         >
                           <FiEye size={14} />
                           ดูสลิป
-                        </button>
-                        <button
-                          type="button"
+                        </a>
+                        <a
+                          href={detail.paymentSlipFilename}
+                          download
+                          target="_blank"
+                          rel="noreferrer"
                           className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50"
                         >
                           <FiDownload size={14} />
                           ดาวน์โหลด
-                        </button>
+                        </a>
                         <button
                           type="button"
                           onClick={() => setValue('paymentStatus', 'paid')}

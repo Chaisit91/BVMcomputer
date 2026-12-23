@@ -2,6 +2,12 @@ import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
 import { couponService } from '../coupon/coupon.service'
 import { generateSku } from '../product/product.model'
+import { maskPromptpayId, promptpayPayload, shopPromptpay } from '../../lib/promptpay'
+import { uploadImage } from '../../utils/uploadImage'
+
+// Payment methods the customer settles by transferring money themselves and
+// then sending a slip as proof — an admin checks it and marks the order paid.
+const SLIP_PAYMENT_METHODS = new Set(['qr', 'bank'])
 
 // Mirrors frontendweb's mock numbers exactly (orderApi.ts's MOCK_SHIPPING_FEE
 // / MOCK_COD_FEE) — there's no admin-configurable shipping-rate system yet,
@@ -54,6 +60,8 @@ function toDetail(order: any) {
       .sort((a: any, b: any) => b.at.getTime() - a.at.getTime())
       .map((u: any) => ({ at: u.at.toISOString(), description: u.description, location: u.location })),
     estimatedDeliveryBy: order.estimatedDeliveryBy?.toISOString() ?? null,
+    paymentMethod: order.paymentMethod,
+    paymentStatus: order.paymentStatus,
     shippingAddress: {
       recipientName: order.customerName,
       phone: order.customerPhone,
@@ -179,6 +187,46 @@ export const customerOrderRepository = {
     }
 
     const total = withTotal(order).total
-    return { orderId: order.id, status: 'pending', total }
+    return { orderId: order.id, orderNumber: order.orderCode, status: 'pending', total, paymentMethod: order.paymentMethod }
+  },
+
+  // What the QR payment page needs: the amount, a PromptPay payload for exactly
+  // that amount, and where the slip stands. Null when the order isn't theirs.
+  paymentInfo: async (customerId: string, id: string) => {
+    const order = await prisma.order.findFirst({ where: { id, customerId }, include: { items: true } })
+    if (!order) return null
+    const total = withTotal(order).total
+    const shop = shopPromptpay()
+    return {
+      orderId: order.id,
+      orderNumber: order.orderCode,
+      amount: total,
+      paymentMethod: order.paymentMethod,
+      paymentStatus: order.paymentStatus,
+      cancelled: order.status === 'cancelled',
+      promptpay: shop
+        ? { payload: promptpayPayload(shop.id, total), accountName: shop.name, accountId: maskPromptpayId(shop.id) }
+        : null,
+      slip: order.paymentSlipFilename
+        ? { url: order.paymentSlipFilename, uploadedAt: order.paymentSlipUploadedAt?.toISOString() ?? null }
+        : null,
+    }
+  },
+
+  // Stores the customer's transfer slip. The order stays `pending` payment
+  // until an admin has checked the slip against the bank statement.
+  attachSlip: async (customerId: string, id: string, file: { buffer: Buffer; mimetype: string; originalname: string }) => {
+    const order = await prisma.order.findFirst({ where: { id, customerId } })
+    if (!order) return null
+    if (!SLIP_PAYMENT_METHODS.has(order.paymentMethod)) throw new ValidationError('คำสั่งซื้อนี้ไม่ได้ชำระด้วยการโอนเงิน')
+    if (order.status === 'cancelled') throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกแล้ว')
+    if (order.paymentStatus === 'paid') throw new ValidationError('คำสั่งซื้อนี้ชำระเงินเรียบร้อยแล้ว')
+
+    const ext = (file.originalname.match(/\.(jpe?g|png|webp|heic)$/i)?.[1] ?? file.mimetype.split('/')[1] ?? 'jpg').toLowerCase()
+    const contentType = file.mimetype.startsWith('image/') ? file.mimetype : `image/${ext === 'jpg' ? 'jpeg' : ext}`
+    const url = await uploadImage(`payment-slips/${order.id}/${Date.now()}.${ext}`, file.buffer, contentType)
+    const uploadedAt = new Date()
+    await prisma.order.update({ where: { id: order.id }, data: { paymentSlipFilename: url, paymentSlipUploadedAt: uploadedAt } })
+    return { url, uploadedAt: uploadedAt.toISOString() }
   },
 }

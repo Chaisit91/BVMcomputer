@@ -347,6 +347,10 @@ function CheckoutContent() {
     // Step 2: "ชำระเงิน" — only with the terms accepted. Double clicks are dropped by placeOrder's own
     // condition (one order in flight at a time), and the button is disabled while it runs.
     if (!termsAccepted) return;
+    // QR Payment continues in its own tab. The tab is opened now, while the click still counts as the
+    // customer's own action (a tab opened after the order request returns would be popup-blocked), and
+    // is pointed at the QR page once the order exists.
+    const payTab = payment === 'qr' ? openPendingTab() : null;
     const result = await dispatch(
       placeOrder({
         source: buyNowItems ? 'buy-now' : 'cart',
@@ -373,7 +377,16 @@ function CheckoutContent() {
     );
     // Card / QR payments continue on the payment gateway's own page when the backend provides one —
     // the payment itself is never completed or faked here.
-    if (placeOrder.fulfilled.match(result) && result.payload.paymentUrl) {
+    if (!placeOrder.fulfilled.match(result)) {
+      payTab?.close();
+      return;
+    }
+    if (payment === 'qr') {
+      // If the browser blocked the tab, OrderSuccess offers a button that opens it instead.
+      if (payTab) payTab.location.href = qrPaymentPath(result.payload.orderId);
+      return;
+    }
+    if (result.payload.paymentUrl) {
       window.location.assign(result.payload.paymentUrl);
     }
   });
@@ -853,7 +866,24 @@ function CheckoutContent() {
   );
 }
 
+/** The QR payment page of one order (QrPaymentPage). */
+function qrPaymentPath(orderId: string) {
+  return `/payment/qr/${encodeURIComponent(orderId)}`;
+}
+
+/** A blank tab with a short "please wait", for the QR page to load into once the order is created. */
+function openPendingTab(): Window | null {
+  const tab = window.open('', '_blank');
+  if (tab) {
+    tab.document.title = 'กำลังสร้างคำสั่งซื้อ…';
+    tab.document.body.innerHTML =
+      '<p style="font-family:sans-serif;color:#475569;text-align:center;margin-top:30vh">กำลังสร้างคำสั่งซื้อและ QR สำหรับชำระเงิน…</p>';
+  }
+  return tab;
+}
+
 function OrderSuccess({ order }: { order: CreateOrderResponse }) {
+  const isQr = order.paymentMethod === 'qr';
   return (
     <section className="bg-slate-50 py-16">
       <Container>
@@ -861,22 +891,46 @@ function OrderSuccess({ order }: { order: CreateOrderResponse }) {
         <CheckoutStepper current={3} />
         <EmptyState
           icon={BsCheckCircleFill}
-          title="สั่งซื้อสำเร็จ ขอบคุณที่ใช้บริการ"
+          title={isQr ? 'สั่งซื้อสำเร็จ รอชำระเงิน' : 'สั่งซื้อสำเร็จ ขอบคุณที่ใช้บริการ'}
           iconClassName="bg-emerald-50 text-emerald-500"
           description={
             <>
-              หมายเลขคำสั่งซื้อ <span className="font-semibold text-ink">{order.orderId}</span>
+              หมายเลขคำสั่งซื้อ <span className="font-semibold text-ink">{order.orderNumber ?? order.orderId}</span>
               <br />
               ยอดชำระ <span className="font-semibold text-brand">{formatTHB(order.total)}</span>
+              {isQr && (
+                <>
+                  <br />
+                  หน้า QR สำหรับชำระเงินเปิดในแท็บใหม่แล้ว ถ้าไม่เห็น กดปุ่มด้านล่าง
+                </>
+              )}
             </>
           }
           action={
-            <Link
-              to="/"
-              className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              กลับไปเลือกซื้อสินค้า
-            </Link>
+            <div className="flex flex-wrap justify-center gap-2">
+              {isQr && (
+                // rel="opener": a sign-in kept only for this browser session (no "remember me") lives in
+                // sessionStorage, which a tab opened with noopener doesn't get — the QR page would ask to log in.
+                <a
+                  href={qrPaymentPath(order.orderId)}
+                  target="_blank"
+                  rel="opener"
+                  className="flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                >
+                  <BsQrCode aria-hidden="true" />
+                  เปิดหน้าชำระเงิน QR
+                </a>
+              )}
+              <Link
+                to="/"
+                className={cn(
+                  'rounded-full px-5 py-2.5 text-sm font-semibold transition-colors',
+                  isQr ? 'border border-slate-200 bg-white text-ink hover:bg-slate-50' : 'bg-brand text-white hover:bg-brand-dark',
+                )}
+              >
+                กลับไปเลือกซื้อสินค้า
+              </Link>
+            </div>
           }
         />
       </Container>

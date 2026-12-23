@@ -73,6 +73,30 @@ export interface CreateOrderResponse {
   total: number;
   /** Payment-gateway page to send the customer to (card / QR), when the backend returns one. */
   paymentUrl?: string;
+  /** Shown to the customer, e.g. "ORD-20261114-089". */
+  orderNumber?: string;
+  paymentMethod?: PaymentMethodId;
+}
+
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded';
+
+/** GET /account/orders/:id/payment — what the QR payment page shows. */
+export interface OrderPaymentInfo {
+  orderId: string;
+  orderNumber: string;
+  /** Exact amount the QR asks for — computed by the backend. */
+  amount: number;
+  paymentMethod: string;
+  paymentStatus: PaymentStatus;
+  cancelled: boolean;
+  /** Null while the shop hasn't set up its PromptPay account. */
+  promptpay: { payload: string; accountName: string; accountId: string } | null;
+  slip: OrderPaymentSlip | null;
+}
+
+export interface OrderPaymentSlip {
+  url: string;
+  uploadedAt: string | null;
 }
 
 export interface CouponValidationResponse {
@@ -262,4 +286,6 @@ export interface OrderDetail extends OrderSummary {
   estimatedDeliveryBy: string | null;
   /** Delivery address as printed on the parcel, when the backend includes it. */
   shippingAddress: { recipientName: string; phone: string; address: string } | null;
+  paymentMethod?: string;
+  paymentStatus?: PaymentStatus;
 }
