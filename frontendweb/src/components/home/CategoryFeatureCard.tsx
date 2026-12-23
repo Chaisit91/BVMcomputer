@@ -1,42 +1,30 @@
-import type { IconType } from 'react-icons';
-import { FiChevronRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
+import type { CategoryIcon } from './homeCategoryIcons';
 
 export interface CategoryFeatureItem {
   id: string;
   title: string;
-  subtitle: string;
   /** Real category route, e.g. "/category/cpu". */
   to: string;
-  icon: IconType;
+  icon: CategoryIcon;
 }
 
 /**
- * One homepage category card — horizontal: icon, Thai name + English label, arrow, all vertically
- * centered. The whole card is the link; every card shares the same height, padding and alignment.
+ * One homepage category card: icon + Thai name in a row, the whole card is the link. On hover the
+ * card lifts a little, its border and shadow warm up, and the icon and name turn red. The lift is a
+ * transform, so neighbouring cards never move.
  */
 export function CategoryFeatureCard({ item }: { item: CategoryFeatureItem }) {
+  const Icon = item.icon;
   return (
     <Link
       to={item.to}
-      className="group flex min-h-[76px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-3 transition-colors duration-200 hover:border-brand/40 hover:bg-red-50/40 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 sm:gap-3 sm:px-4"
+      className="group flex h-[62px] w-[calc((100%-16px)/2)] shrink-0 items-center gap-3 rounded-xl border border-[#F1F5F9] bg-white px-3.5 sm:w-[190px] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#FECACA] hover:shadow-[0_10px_24px_-8px_rgba(220,38,38,0.22)] focus-visible:border-[#FECACA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/25 sm:px-4"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-red-50 text-brand sm:h-11 sm:w-11">
-        <item.icon className="h-[22px] w-[22px]" aria-hidden="true" />
+      <Icon className="h-[27px] w-[27px] shrink-0 text-[#3F3F46] transition-all duration-200 ease-out group-hover:scale-105 group-hover:text-[#DC2626] group-focus-visible:text-[#DC2626]" />
+      <span className="min-w-0 text-sm font-semibold leading-tight text-[#27272A] transition-colors duration-200 ease-out group-hover:text-[#DC2626] group-focus-visible:text-[#DC2626] sm:text-[15px]">
+        {item.title}
       </span>
-
-      <span className="flex min-w-0 flex-1 flex-col gap-1 text-left">
-        <span className="text-sm font-semibold leading-snug text-ink sm:text-[15px]">{item.title}</span>
-        <span className="truncate text-[11px] font-medium uppercase leading-none tracking-wide text-slate-400 sm:text-xs">
-          {item.subtitle}
-        </span>
-      </span>
-
-      <FiChevronRight
-        size={18}
-        className="shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand"
-        aria-hidden="true"
-      />
     </Link>
   );
 }

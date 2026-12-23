@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { fetchHomeData } from '../features/home/homeSlice';
 import { HeroBanner } from '../components/home/HeroBanner';
+import { PromoCardsSection } from '../components/home/PromoCardsSection';
 import { CategorySection } from '../components/home/CategorySection';
 import { ChoosePathSection } from '../components/home/ChoosePathSection';
 import { ProductSection } from '../components/home/ProductSection';
+import { DualPromoSection } from '../components/home/DualPromoSection';
 import { SpecialDealsSection } from '../components/home/SpecialDealsSection';
-import { PcSetBudgetBanner } from '../components/home/PcSetBudgetBanner';
+import { RecommendedPcSetsSection } from '../components/home/RecommendedPcSetsSection';
+import { NewArrivalsSection } from '../components/home/NewArrivalsSection';
 import { ServiceBadges } from '../components/shared/ServiceBadges';
 
 export function HomePage() {
@@ -23,11 +26,14 @@ export function HomePage() {
   return (
     <>
       <HeroBanner />
+      <PromoCardsSection />
       <CategorySection />
       <ChoosePathSection />
       <ProductSection />
+      <DualPromoSection />
       <SpecialDealsSection />
-      <PcSetBudgetBanner />
+      <RecommendedPcSetsSection />
+      <NewArrivalsSection />
       <ServiceBadges />
     </>
   );

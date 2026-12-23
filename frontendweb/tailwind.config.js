@@ -55,6 +55,8 @@ export default {
         },
         // Tab panel swap on the product page (see TabPanelTransition).
         'tab-in': { from: { opacity: '0', transform: 'translateY(6px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        // Special deals heading bolt (see SpecialDealsSection): a slow, gentle 1 -> 1.1 swell.
+        'bolt-pulse': { '0%, 100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.1)' } },
       },
       animation: {
         'fade-in': 'fade-in 300ms ease-out',
@@ -65,6 +67,7 @@ export default {
         // elements inside pages behave exactly as before.
         'page-in': 'page-in 240ms ease-out backwards',
         'tab-in': 'tab-in 220ms ease-out backwards',
+        'bolt-pulse': 'bolt-pulse 2.4s ease-in-out infinite',
         'toast-in': 'toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards',
         'toast-out': 'toast-out 200ms ease-in forwards',
         // A gentle ease-out: the reveal starts softly and keeps travelling (≈40% open after a quarter of the time,

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { FiChevronRight, FiZap } from 'react-icons/fi';
+import { FiChevronRight } from 'react-icons/fi';
 import { useAppSelector } from '../../app/hooks';
 import { Container } from '../ui/Container';
 import { Skeleton } from '../ui/Skeleton';
+import { BoltGradientIcon } from '../ui/SectionIcons';
 import { SpecialDealCard } from './SpecialDealCard';
 
 export function SpecialDealsSection() {
@@ -19,10 +20,14 @@ export function SpecialDealsSection() {
     <section id="special-deals" className="bg-slate-50 pb-10">
       <Container>
         <div className="mb-5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <FiZap className="text-brand" size={22} aria-hidden="true" />
-            <h2 className="text-xl font-bold text-ink">
-              Special <span className="text-brand">deals</span>
+          <div className="flex items-center gap-3">
+            <BoltGradientIcon className="h-[27px] w-[27px] shrink-0 animate-bolt-pulse drop-shadow-[0_3px_8px_rgba(220,38,38,0.35)] motion-reduce:animate-none" />
+            <h2 className="flex items-center gap-1.5 text-[23px] font-extrabold tracking-tight text-[#18181B]">
+              Special
+              <span className="bg-gradient-to-r from-[#DC2626] to-[#F97316] bg-clip-text text-transparent">deals</span>
+              <span className="ml-1.5 rounded-md bg-[#DC2626] px-2 py-0.5 text-[10.5px] font-bold leading-4 tracking-normal text-white">
+                HOT
+              </span>
             </h2>
           </div>
           <a
