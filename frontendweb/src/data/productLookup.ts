@@ -41,6 +41,8 @@ export interface ProductDetailData {
   badge?: string;
   inStock: boolean;
   imageUrl?: string;
+  /** Every photo, primary first (the backend's product page response); absent in mock data. */
+  imageUrls?: string[];
   tags: string[];
   specRows: SpecRow[];
   related: RelatedProductSummary[];
@@ -447,9 +449,9 @@ export function buildProductDetail<K extends ProductCategorySlug>(
   const detail = detailBuilders[categorySlug](product, catalog);
   // The backend sends the category's whole spec sheet, in order (Backend-web
   // src/lib/specCatalog.ts); the hand-built rows above remain for mock data.
-  const { specSheet } = product as { specSheet?: SpecRow[] };
+  const { specSheet, imageUrls } = product as { specSheet?: SpecRow[]; imageUrls?: string[] };
   const specRows = specSheet?.length ? specSheet : detail.specRows;
   // A field like brand/usageType can be blank on real admin-entered data —
   // drop it here instead of rendering a bare "#" pill for an empty tag.
-  return { ...detail, specRows, tags: detail.tags.filter(Boolean) };
+  return { ...detail, specRows, imageUrls: imageUrls?.length ? imageUrls : undefined, tags: detail.tags.filter(Boolean) };
 }

@@ -150,7 +150,11 @@ export function ProductDetailPage() {
 
           {/* Hero: gallery + info */}
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <ProductGallery imageUrl={product.imageUrl} fallbackIcon={Icon} productName={product.name} />
+            <ProductGallery
+              imageUrls={product.imageUrls ?? (product.imageUrl ? [product.imageUrl] : [])}
+              fallbackIcon={Icon}
+              productName={product.name}
+            />
 
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">

@@ -266,7 +266,13 @@ export const productCatalogRepository = {
       },
     })
     if (!row) return null
-    return { ...transforms[category](row), specSheet: specSheet(row) }
+    // Every photo, for the product page's gallery (lists carry only the primary one).
+    const images = await prisma.productImage.findMany({
+      where: { productId: id },
+      orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }],
+      select: { url: true },
+    })
+    return { ...transforms[category](row), specSheet: specSheet(row), imageUrls: images.map((image) => image.url) }
   },
 
   search: async (query: string) => {
