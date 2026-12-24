@@ -23,7 +23,7 @@ export interface TaxAddressListResult {
 }
 
 function demoStorageKey(): string {
-  return `maxcom.tax-addresses.${loadSession()?.user.id ?? 'guest'}`;
+  return `bvmcomputer.tax-addresses.${loadSession()?.user.id ?? 'guest'}`;
 }
 
 function readDemoList(): TaxAddress[] {

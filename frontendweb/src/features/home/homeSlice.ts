@@ -4,8 +4,10 @@ import {
   getHeroBanners,
   getMiniPromoLeft,
   getMiniPromoRight,
+  getNewArrivals,
   getProducts,
   getPromoBanners,
+  getRecommendedPcSets,
   getSpecialDeals,
 } from '../../api/homeApi';
 import type { Category, MiniPromoBanner, Product, PromoBanner, SpecialDeal } from '../../types';
@@ -18,6 +20,8 @@ interface HomeState {
   specialDeals: SpecialDeal[];
   miniPromoLeft: MiniPromoBanner[];
   miniPromoRight: MiniPromoBanner[];
+  recommendedPcSets: Product[];
+  newArrivals: Product[];
   status: 'idle' | 'loading' | 'succeeded' | 'failed';
 }
 
@@ -29,13 +33,25 @@ const initialState: HomeState = {
   specialDeals: [],
   miniPromoLeft: [],
   miniPromoRight: [],
+  recommendedPcSets: [],
+  newArrivals: [],
   status: 'idle',
 };
 
 // The sections are independent of each other, so fetch them all in parallel
 // with Promise.all instead of chaining sequential requests.
 export const fetchHomeData = createAsyncThunk('home/fetchHomeData', async () => {
-  const [categories, products, heroBanners, promoBanners, specialDeals, miniPromoLeft, miniPromoRight] = await Promise.all([
+  const [
+    categories,
+    products,
+    heroBanners,
+    promoBanners,
+    specialDeals,
+    miniPromoLeft,
+    miniPromoRight,
+    recommendedPcSets,
+    newArrivals,
+  ] = await Promise.all([
     getCategories(),
     getProducts(),
     getHeroBanners(),
@@ -43,8 +59,20 @@ export const fetchHomeData = createAsyncThunk('home/fetchHomeData', async () => 
     getSpecialDeals(),
     getMiniPromoLeft(),
     getMiniPromoRight(),
+    getRecommendedPcSets(),
+    getNewArrivals(),
   ]);
-  return { categories, products, heroBanners, promoBanners, specialDeals, miniPromoLeft, miniPromoRight };
+  return {
+    categories,
+    products,
+    heroBanners,
+    promoBanners,
+    specialDeals,
+    miniPromoLeft,
+    miniPromoRight,
+    recommendedPcSets,
+    newArrivals,
+  };
 });
 
 const homeSlice = createSlice({
@@ -65,6 +93,8 @@ const homeSlice = createSlice({
         state.specialDeals = action.payload.specialDeals;
         state.miniPromoLeft = action.payload.miniPromoLeft;
         state.miniPromoRight = action.payload.miniPromoRight;
+        state.recommendedPcSets = action.payload.recommendedPcSets;
+        state.newArrivals = action.payload.newArrivals;
       })
       .addCase(fetchHomeData.rejected, (state) => {
         state.status = 'failed';

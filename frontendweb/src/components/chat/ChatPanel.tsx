@@ -89,7 +89,7 @@ export const ChatPanel = forwardRef<HTMLTextAreaElement, ChatPanelProps>(
       <div
         role="dialog"
         aria-modal="false"
-        aria-label="แชทปรึกษาแอดมิน MAXCOM"
+        aria-label="แชทปรึกษาแอดมิน BVM COMPUTER"
         style={viewportStyle}
         className={cn(
           // Phones: (almost) full screen. sm+: a floating window in the bottom-right corner, capped to the viewport.
@@ -105,7 +105,7 @@ export const ChatPanel = forwardRef<HTMLTextAreaElement, ChatPanelProps>(
             M
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold">MAXCOM Support</p>
+            <p className="truncate text-sm font-bold">BVM COMPUTER Support</p>
             <p className="truncate text-xs text-white/85">สอบถามเรื่องอัปเกรดคอมพิวเตอร์</p>
             <StatusBadge connectStatus={connectStatus} mode={mode} supportStatus={supportStatus} />
           </div>

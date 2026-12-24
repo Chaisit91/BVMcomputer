@@ -12,3 +12,9 @@ export function signSessionToken(adminId: string, role: string): string {
 export function sessionCookieHeader(adminId: string, role: string): string {
   return `bvm_session=${signSessionToken(adminId, role)}`
 }
+
+// Customer sessions use a separate cookie name (bvm_customer_session) from admin's (bvm_session) —
+// same JWT_SECRET and { id, role } shape, just a different cookie so the two never clash in one browser.
+export function customerSessionCookieHeader(customerId: string): string {
+  return `bvm_customer_session=${signSessionToken(customerId, 'customer')}`
+}

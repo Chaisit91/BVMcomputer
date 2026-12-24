@@ -44,8 +44,12 @@ export function AccountMenu({ answersSignInRequests = true }: AccountMenuProps) 
     return (
       <DropdownMenu.Root modal={false}>
         <DropdownMenu.Trigger asChild>
-          <button type="button" aria-label={email ?? 'บัญชีของฉัน'} className={triggerClassName}>
-            <span className="text-lg font-semibold leading-none text-[#253047]">{getInitials(email ?? '')}</span>
+          <button type="button" aria-label={email ?? 'บัญชีของฉัน'} className={`${triggerClassName} overflow-hidden`}>
+            {user?.avatarUrl ? (
+              <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <span className="text-lg font-semibold leading-none text-[#253047]">{getInitials(email ?? '')}</span>
+            )}
           </button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>

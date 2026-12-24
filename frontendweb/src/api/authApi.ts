@@ -83,7 +83,9 @@ export function logout(): Promise<void> {
 export function getCurrentUser(): Promise<AuthUser> {
   return withMockFallback(
     'GET /auth/me',
-    () => apiGet<AuthUser>('/auth/me'),
+    // The backend wraps this one in { user: ... } just like login/register/google — unwrap it here
+    // so restoreSession() gets the same flat AuthUser shape as every other auth thunk.
+    () => apiGet<{ user: AuthUser }>('/auth/me').then((response) => response.user),
     () => {
       const session = loadSession();
       if (!session) throw new Error('No mock session');

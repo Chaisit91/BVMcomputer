@@ -52,7 +52,7 @@ export function passesLuhn(digits: string): boolean {
  * - demo (no backend): builds a local demo token from the safe fields only — nothing is charged or stored.
  *   There's no BIN/IIN database to ask, so the issuing bank is reported as unknown rather than guessed.
  * - live: must call the payment gateway's client SDK (e.g. Omise.js / Stripe.js) so card data goes straight
- *   from the browser to the gateway, never through MAXCOM's servers; the gateway's token response also
+ *   from the browser to the gateway, never through BVM COMPUTER's servers; the gateway's token response also
  *   carries the issuer from its BIN lookup. Not wired up yet, so it refuses rather than sending card data anywhere.
  */
 export async function tokenizeCard(card: CardDetails, { demo }: { demo: boolean }): Promise<CardToken> {

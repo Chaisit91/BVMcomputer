@@ -110,7 +110,7 @@ export function BuildSummarySidebar({
   // No share-by-link backend exists yet, so "share" copies a plain-text summary of the picks.
   const handleShare = async () => {
     const lines = rows.filter((row) => row.selectedName).map((row) => row.label + ': ' + row.selectedName + ' (' + formatTHB(row.price) + ')');
-    const text = ['สเปคคอมจาก MAXCOM', ...lines, 'ราคารวมสุทธิ ' + formatTHB(totalPrice), window.location.href].join('\n');
+    const text = ['สเปคคอมจาก BVM COMPUTER', ...lines, 'ราคารวมสุทธิ ' + formatTHB(totalPrice), window.location.href].join('\n');
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);

@@ -1,7 +1,7 @@
 import { cn } from '../../lib/cn';
 
 /**
- * The visual of a radio button — a ring that turns MAXCOM red with a red dot when chosen, light grey
+ * The visual of a radio button — a ring that turns BVM COMPUTER red with a red dot when chosen, light grey
  * otherwise. Drawn by hand because a native radio takes the browser's accent colour (blue). Purely
  * decorative: pair it with a real (visually hidden) radio input or `role="radio"` for the behaviour.
  */

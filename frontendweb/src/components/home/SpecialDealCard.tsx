@@ -1,4 +1,5 @@
 import { FiShoppingCart } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { formatTHB } from '../../lib/format';
 import { categoryIcons } from './categoryIcons';
 import type { SpecialDeal } from '../../types';
@@ -19,9 +20,10 @@ interface SpecialDealCardProps {
 
 export function SpecialDealCard({ deal, remainingSeconds }: SpecialDealCardProps) {
   const Icon = categoryIcons[deal.category];
+  const cardClass = 'flex flex-col rounded-xl border border-slate-200 bg-white p-3 transition-shadow hover:shadow-card';
 
-  return (
-    <a href={`#deal-${deal.slug}`} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3">
+  const body = (
+    <>
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-slate-50">
         <span className="absolute left-2 top-2 z-10 rounded-md bg-brand px-2 py-1 text-xs font-bold text-white">
           -{deal.discountPercent}%
@@ -58,6 +60,16 @@ export function SpecialDealCard({ deal, remainingSeconds }: SpecialDealCardProps
         <FiShoppingCart size={14} aria-hidden="true" />
         <span>เหลือ {formatCountdown(remainingSeconds)}</span>
       </div>
-    </a>
+    </>
+  );
+
+  if (!deal.categorySlug) {
+    return <div className={cardClass}>{body}</div>;
+  }
+
+  return (
+    <Link to={`/product/${deal.categorySlug}/${deal.id}`} className={cardClass}>
+      {body}
+    </Link>
   );
 }

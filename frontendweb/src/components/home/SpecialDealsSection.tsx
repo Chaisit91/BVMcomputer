@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FiChevronRight } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { useAppSelector } from '../../app/hooks';
 import { Container } from '../ui/Container';
 import { Skeleton } from '../ui/Skeleton';
@@ -30,13 +31,13 @@ export function SpecialDealsSection() {
               </span>
             </h2>
           </div>
-          <a
-            href="#special-deals"
+          <Link
+            to="/deals"
             className="flex shrink-0 items-center gap-1 text-sm font-medium text-brand hover:text-brand-dark"
           >
             ดูทั้งหมด
             <FiChevronRight aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

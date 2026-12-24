@@ -21,7 +21,7 @@ export interface WishlistResult<T> {
 }
 
 function demoStorageKey(): string {
-  return `maxcom.wishlist.${loadSession()?.user.id ?? 'guest'}`;
+  return `bvmcomputer.wishlist.${loadSession()?.user.id ?? 'guest'}`;
 }
 
 function readDemoList(): WishlistEntry[] {

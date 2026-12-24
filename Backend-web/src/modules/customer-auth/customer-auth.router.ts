@@ -43,12 +43,12 @@ function setSessionCookie(res: Response, token: string, remember: boolean) {
   })
 }
 
-// Matches frontendweb's AuthUser shape exactly (id/email/name) — `token` is
+// Matches frontendweb's AuthUser shape exactly (id/email/name/avatarUrl) — `token` is
 // deliberately omitted from every response here: frontendweb's own type treats
 // it as optional for "cookie-session backends", and withCredentials already
 // carries CUSTOMER_SESSION_COOKIE on every request.
-function toAuthUser(customer: { id: string; email: string; fullName: string }) {
-  return { id: customer.id, email: customer.email, name: customer.fullName }
+function toAuthUser(customer: { id: string; email: string; fullName: string; avatarUrl?: string | null }) {
+  return { id: customer.id, email: customer.email, name: customer.fullName, avatarUrl: customer.avatarUrl ?? undefined }
 }
 
 // The mobile app (header "X-Client: mobile") keeps the session token itself in

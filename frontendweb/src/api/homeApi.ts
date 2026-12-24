@@ -24,3 +24,9 @@ export const getMiniPromoLeft = (): Promise<MiniPromoBanner[]> =>
 
 export const getMiniPromoRight = (): Promise<MiniPromoBanner[]> =>
   withMockFallback('GET /banners?type=mini_promo_right', () => apiGet<MiniPromoBanner[]>('/banners', { type: 'mini_promo_right' }), () => []);
+
+export const getRecommendedPcSets = (): Promise<Product[]> =>
+  withMockFallback('GET /products/recommended-pc-sets', () => apiGet<Product[]>('/products/recommended-pc-sets'), () => mockProducts);
+
+export const getNewArrivals = (): Promise<Product[]> =>
+  withMockFallback('GET /products/new-arrivals', () => apiGet<Product[]>('/products/new-arrivals'), () => mockProducts);

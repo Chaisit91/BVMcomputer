@@ -13,6 +13,9 @@ import type { Gpu, GpuStatus } from '../../../types/gpu'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
+const inputClass =
+  'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
+
 const statusBadge: Record<GpuStatus, { label: string; variant: 'success' | 'warning' | 'danger' | 'neutral' }> = {
   active: { label: 'พร้อมจำหน่าย', variant: 'success' },
   inactive: { label: 'ปิดการขาย', variant: 'neutral' },
@@ -113,13 +116,31 @@ export function GpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
   const pageTitle = readOnly ? 'ดูการ์ดจอ' : 'แก้ไขการ์ดจอ'
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-6 py-6">
-      <div className="flex items-center gap-3">
-        <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
-        <Badge variant={statusBadge[detail.status].variant}>{statusBadge[detail.status].label}</Badge>
-      </div>
-
+    <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div className="flex items-center gap-3">
+          <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
+          <Badge variant={statusBadge[detail.status].variant}>{statusBadge[detail.status].label}</Badge>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">ชื่อสินค้า (Product Name)</label>
+            <input
+              type="text"
+              disabled={readOnly}
+              className={inputClass}
+              {...register('name')}
+            />
+            {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสสินค้า (SKU)</label>
+            <input type="text" disabled className={inputClass} {...register('sku')} />
+            <p className="mt-1 text-xs text-gray-400">รหัสสินค้าถูกกำหนดโดยระบบ ไม่สามารถแก้ไขได้</p>
+          </div>
+        </div>
+
         <GpuFormFields readOnly={readOnly} productId={gpuId} register={register} errors={errors} />
 
         <div className="mt-6 flex flex-wrap justify-end gap-3">

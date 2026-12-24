@@ -15,7 +15,7 @@ export function ProductSection() {
   return (
     <section id="popular" className="bg-slate-50 pb-10">
       <Container>
-        <SectionHeading icon={FlameSolidIcon} title="สินค้ายอดนิยม" viewAllHref="#products" />
+        <SectionHeading icon={FlameSolidIcon} title="สินค้ายอดนิยม" viewAllTo="/popular" />
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           {status === 'loading' && products.length === 0
             ? Array.from({ length: VISIBLE_COUNT }).map((_, i) => <Skeleton key={i} className="h-40" />)

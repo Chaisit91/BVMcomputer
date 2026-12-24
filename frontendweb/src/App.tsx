@@ -26,13 +26,15 @@ import { UpgradeSelectPartsPage } from './pages/UpgradeSelectPartsPage';
 import { UpgradeAnalyzePage } from './pages/UpgradeAnalyzePage';
 import { UpgradeSummaryPage } from './pages/UpgradeSummaryPage';
 import { SearchPage } from './pages/SearchPage';
-import { UpgradeFlowLayout } from './components/upgrade/UpgradeFlowLayout';
 import { AccountProfilePage } from './pages/AccountProfilePage';
 import { AccountProfileEditPage } from './pages/AccountProfileEditPage';
 import { AccountWishlistPage } from './pages/AccountWishlistPage';
 import { AccountOrdersPage } from './pages/AccountOrdersPage';
 import { AccountOrderDetailPage } from './pages/AccountOrderDetailPage';
 import { ArticlesPage } from './pages/ArticlesPage';
+import { DealsPage } from './pages/DealsPage';
+import { PopularProductsPage } from './pages/PopularProductsPage';
+import { NewArrivalsPage } from './pages/NewArrivalsPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { HelpPage } from './pages/HelpPage';
@@ -43,6 +45,7 @@ import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { AccountAddressesPage } from './pages/AccountAddressesPage';
 import { AccountTaxAddressesPage } from './pages/AccountTaxAddressesPage';
 import { AccountPaymentMethodsPage } from './pages/AccountPaymentMethodsPage';
+import { SupportChat } from './components/chat/SupportChat';
 
 function App() {
   return (
@@ -69,6 +72,9 @@ function App() {
             <Route path="/product/:category/:id" element={<ProductDetailPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/deals" element={<DealsPage />} />
+            <Route path="/popular" element={<PopularProductsPage />} />
+            <Route path="/new-arrivals" element={<NewArrivalsPage />} />
             <Route path="/articles/:slug" element={<ArticleDetailPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/help" element={<HelpPage />} />
@@ -90,14 +96,13 @@ function App() {
             <Route path="/account/addresses" element={<AccountAddressesPage />} />
             <Route path="/account/tax-addresses" element={<AccountTaxAddressesPage />} />
             <Route path="/account/payment-methods" element={<AccountPaymentMethodsPage />} />
-            <Route element={<UpgradeFlowLayout />}>
-              <Route path="/upgrade-pc" element={<UpgradePcPage />} />
-              <Route path="/upgrade-pc/select" element={<UpgradeSelectPartsPage />} />
-              <Route path="/upgrade-pc/analyze" element={<UpgradeAnalyzePage />} />
-              <Route path="/upgrade-pc/summary" element={<UpgradeSummaryPage />} />
-            </Route>
+            <Route path="/upgrade-pc" element={<UpgradePcPage />} />
+            <Route path="/upgrade-pc/select" element={<UpgradeSelectPartsPage />} />
+            <Route path="/upgrade-pc/analyze" element={<UpgradeAnalyzePage />} />
+            <Route path="/upgrade-pc/summary" element={<UpgradeSummaryPage />} />
           </Route>
         </Routes>
+        <SupportChat />
       </BrowserRouter>
     </Provider>
   );

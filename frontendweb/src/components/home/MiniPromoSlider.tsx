@@ -66,7 +66,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
       }}
     >
       <div
-        className="relative h-[224px] w-full touch-pan-y overflow-hidden rounded-[18px] bg-zinc-900 shadow-md md:h-[240px] lg:h-auto lg:aspect-[636.48/371.28] xl:aspect-auto xl:h-[365px]"
+        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-[18px] bg-zinc-900 shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[280px]"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -101,7 +101,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                 <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
                   {slide.tag}
                 </span>
-                <h3 className="mt-2.5 text-xl font-bold leading-snug text-white lg:text-2xl xl:mt-3.5 xl:text-3xl">
+                <h3 className="mt-2 text-lg font-bold leading-snug text-white lg:text-xl xl:mt-2.5 xl:text-2xl">
                   {/* Each part between '|' stays whole; a line can only break between parts. */}
                   {slide.title.split('|').map((part, i) => (
                     <span key={i} className="inline-block">
@@ -109,8 +109,8 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                     </span>
                   ))}
                 </h3>
-                <p className="mt-1 line-clamp-1 text-sm text-white/75 xl:mt-2 xl:line-clamp-2 xl:text-base">{slide.subtitle}</p>
-                <span className="mt-3 inline-flex items-center gap-0.5 text-sm font-semibold text-white xl:mt-5 xl:text-base">
+                <p className="mt-1 line-clamp-1 text-sm text-white/75 xl:line-clamp-2">{slide.subtitle}</p>
+                <span className="mt-2 inline-flex items-center gap-0.5 text-sm font-semibold text-white xl:mt-3">
                   {slide.linkLabel}
                   <FiChevronRight size={15} aria-hidden="true" />
                 </span>

@@ -23,7 +23,7 @@ export interface AddressListResult {
 }
 
 function demoStorageKey(): string {
-  return `maxcom.addresses.${loadSession()?.user.id ?? 'guest'}`;
+  return `bvmcomputer.addresses.${loadSession()?.user.id ?? 'guest'}`;
 }
 
 function readDemoList(): SavedAddress[] {

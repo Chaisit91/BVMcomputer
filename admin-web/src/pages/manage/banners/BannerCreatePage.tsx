@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiUpload } from 'react-icons/fi'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
 import { createBanner, uploadBannerImage } from '../../../services/banner.service'
@@ -14,7 +14,6 @@ const inputClass =
 const typeOptions = [
   { value: 'hero', label: 'Hero Banner (แบนเนอร์ใหญ่บนสุด)' },
   { value: 'promo', label: 'Banner โปรโมชั่น (แถบการ์ดใต้ Hero)' },
-  { value: 'popup', label: 'Popup โปรโมชั่น' },
   { value: 'mini_promo_left', label: 'สไลด์กล่องซ้าย — โปรโมชั่นชิ้นส่วนคอม' },
   { value: 'mini_promo_right', label: 'สไลด์กล่องขวา — โปรโมชั่นคอมพร้อมใช้' },
   { value: 'category_hero', label: 'แบนเนอร์หัวหน้าเพจ (หมวดหมู่สินค้า / จัดสเปค / อัปเกรด)' },
@@ -43,8 +42,14 @@ const CATEGORY_HERO_SLUGS = [
 
 export function BannerCreatePage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const [stagedImage, setStagedImage] = useState<File | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Coming from a specific group's "+ เพิ่ม..." button on the list page pre-selects that
+  // group's type, so the admin never has to hunt for it in a 6-item dropdown.
+  const requestedType = searchParams.get('type')
+  const initialType = typeOptions.some((option) => option.value === requestedType) ? requestedType! : 'hero'
 
   const {
     register,
@@ -57,7 +62,7 @@ export function BannerCreatePage() {
     resolver: zodResolver(bannerFormSchema),
     defaultValues: {
       name: '',
-      type: 'hero',
+      type: initialType as BannerFormValues['type'],
       targetLink: '',
       startDate: '',
       endDate: '',

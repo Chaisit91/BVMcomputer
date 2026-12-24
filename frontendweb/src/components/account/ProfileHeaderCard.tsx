@@ -86,7 +86,7 @@ export function ProfileHeaderCard({ profile }: { profile: UserProfile }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="truncate text-xl font-bold text-ink">{fullName || 'ยังไม่ได้ระบุชื่อ'}</h2>
-              <span className="rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-brand">สมาชิก MAXCOM</span>
+              <span className="rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-brand">สมาชิก BVM COMPUTER</span>
             </div>
             <p className="mt-1.5 flex items-center gap-2 text-sm text-slate-500">
               <FiMail size={15} className="shrink-0" aria-hidden="true" />

@@ -30,6 +30,9 @@ export interface Product {
   price: number;
   originalPrice?: number;
   category: CategoryIconKey;
+  /** Real routable category slug (e.g. "desktop-pc") — `category` is only an icon lookup key and
+   * can't be used to link to the product's page (e.g. it has no "pc-sets" value at all). */
+  categorySlug?: string;
   badge?: ProductBadge;
   rating?: number;
   reviewCount?: number;
@@ -78,6 +81,8 @@ export interface SpecialDeal {
   originalPrice: number;
   discountPercent: number;
   category: CategoryIconKey;
+  /** Real routable category slug (e.g. "desktop-pc") — see Product.categorySlug. */
+  categorySlug?: string;
   stockLeft: number;
   /** 0–100, how much of the deal's stock has already sold — drives the progress bar. */
   soldPercent: number;

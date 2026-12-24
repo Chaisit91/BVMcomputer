@@ -37,10 +37,10 @@ export function Footer() {
         <div>
           <a href="#top" className="mb-4 flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white">
-              M
+              B
             </span>
             <span className="text-lg font-bold text-white">
-              MAX<span className="text-brand">COM</span>
+              BVM <span className="text-brand">COMPUTER</span>
             </span>
           </a>
           <p className="mb-5 text-sm leading-relaxed text-slate-400">
@@ -76,7 +76,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-3 py-5 text-xs text-slate-500 sm:flex-row">
-          <p>© 2026 MAXCOM CO., LTD. สงวนลิขสิทธิ์</p>
+          <p>© 2026 BVM COMPUTER CO., LTD. สงวนลิขสิทธิ์</p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-white">
               ข้อกำหนดการใช้งาน

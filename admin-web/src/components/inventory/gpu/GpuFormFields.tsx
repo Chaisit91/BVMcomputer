@@ -27,7 +27,6 @@ interface GpuFormFieldsProps {
   onStagedModelAssetsChange?: (files: File[]) => void
   register: UseFormRegister<GpuFormValues>
   errors: FieldErrors<GpuFormValues>
-  showSku?: boolean
 }
 
 export function GpuFormFields({
@@ -39,7 +38,6 @@ export function GpuFormFields({
   onStagedModelAssetsChange,
   register,
   errors,
-  showSku = true,
 }: GpuFormFieldsProps) {
   // Suggestions grow on their own from real GPU products already in the
   // catalog, instead of a hand-maintained list that goes stale.
@@ -62,50 +60,44 @@ export function GpuFormFields({
   }, [])
 
   return (
-    <div className="space-y-6">
-      <ProductImageUpload
-        productId={productId}
-        readOnly={readOnly}
-        stagedFiles={stagedImages}
-        onStagedFilesChange={onStagedImagesChange}
-      />
+    <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
+      <div className="space-y-6">
+        <ProductImageUpload
+          productId={productId}
+          readOnly={readOnly}
+          stagedFiles={stagedImages}
+          onStagedFilesChange={onStagedImagesChange}
+        />
 
-      <ProductModelAssetUpload
-        productId={productId}
-        readOnly={readOnly}
-        stagedFiles={stagedModelAssets}
-        onStagedFilesChange={onStagedModelAssetsChange}
-      />
+        <ProductModelAssetUpload
+          productId={productId}
+          readOnly={readOnly}
+          stagedFiles={stagedModelAssets}
+          onStagedFilesChange={onStagedModelAssetsChange}
+        />
 
-      <section className="card p-5">
-        <h2 className="mb-4 text-sm font-semibold text-gray-800">ข้อมูลทั่วไป (General Info)</h2>
-        <div className="space-y-4">
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">ชื่อสินค้า (Product Name)</label>
-            <input
-              type="text"
-              disabled={readOnly}
-              placeholder="กรอกชื่อสินค้าการ์ดจอ เช่น ASUS ROG Strix RTX 4070..."
-              className={inputClass}
-              {...register('name')}
-            />
-            {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-            {showSku && (
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสสินค้า (Product ID/SKU)</label>
-                <input type="text" disabled className={inputClass} {...register('sku')} />
-                <p className="mt-1 text-xs text-gray-400">กำหนดโดยระบบ แก้ไขไม่ได้</p>
-              </div>
-            )}
+        <section className="card p-5">
+          <h2 className="mb-4 text-sm font-semibold text-gray-800">ราคาสินค้าและสต็อก</h2>
+          <div className="space-y-4">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคา (Price ฿)</label>
-              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
+              <input
+                type="number"
+                disabled={readOnly}
+                onFocus={(e) => e.target.select()}
+                className={inputClass}
+                {...register('sellingPrice', { valueAsNumber: true })}
+              />
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือ (Stock)</label>
-              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('stock', { valueAsNumber: true })} />
+              <input
+                type="number"
+                disabled={readOnly}
+                onFocus={(e) => e.target.select()}
+                className={inputClass}
+                {...register('stock', { valueAsNumber: true })}
+              />
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">สถานะ (Status)</label>
@@ -118,35 +110,38 @@ export function GpuFormFields({
               </select>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <MerchandisingFields register={register} readOnly={readOnly} />
+        <MerchandisingFields register={register} readOnly={readOnly} />
+      </div>
 
-      <section className="card p-5">
-        <h2 className="mb-4 text-sm font-semibold text-gray-800">สเปคการ์ดจอ (GPU Specifications)</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <SpecSheetFields
-            category="gpu"
-            register={register}
-            errors={errors}
-            readOnly={readOnly}
-            suggestions={{ brand: brandOptions, series: seriesOptions, model: modelOptions, memorySize: memorySizeOptions }}
+      <div className="space-y-6 xl:col-span-2">
+        <section className="card p-5">
+          <h2 className="mb-1 text-sm font-semibold text-gray-800">สเปคการ์ดจอ (GPU Specifications)</h2>
+          <p className="mb-4 text-xs text-gray-400">กรอกข้อมูลเบื้องต้นของการ์ดจอ กรุณากรอกให้ครบถ้วน</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <SpecSheetFields
+              category="gpu"
+              register={register}
+              errors={errors}
+              readOnly={readOnly}
+              suggestions={{ brand: brandOptions, series: seriesOptions, model: modelOptions, memorySize: memorySizeOptions }}
+            />
+          </div>
+        </section>
+
+        <section className="card p-5">
+          <h2 className="mb-4 text-sm font-semibold text-gray-800">รายละเอียดเพิ่มเติม (Additional Details)</h2>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">คำอธิบาย (Description)</label>
+          <textarea
+            rows={4}
+            disabled={readOnly}
+            placeholder="กรอกจุดเด่น รายละเอียดการประกอบสินค้า หรือข้อมูลความสามารถเพิ่มเติม..."
+            className={inputClass}
+            {...register('description')}
           />
-        </div>
-      </section>
-
-      <section className="card p-5">
-        <h2 className="mb-4 text-sm font-semibold text-gray-800">รายละเอียดเพิ่มเติม (Additional Details)</h2>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">คำอธิบาย (Description)</label>
-        <textarea
-          rows={4}
-          disabled={readOnly}
-          placeholder="กรอกจุดเด่น รายละเอียดการประกอบสินค้า หรือข้อมูลความสามารถเพิ่มเติม..."
-          className={inputClass}
-          {...register('description')}
-        />
-      </section>
+        </section>
+      </div>
     </div>
   )
 }

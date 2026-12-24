@@ -3,7 +3,6 @@ import type { IconType } from 'react-icons';
 import { Link } from 'react-router-dom';
 import { FiChevronRight, FiCreditCard, FiHelpCircle, FiMessageCircle, FiShoppingCart, FiTruck } from 'react-icons/fi';
 import { InfoPageLayout } from '../components/layout/InfoPageLayout';
-import { SupportChat } from '../components/chat/SupportChat';
 import { useAppDispatch } from '../app/hooks';
 import { connectChat, openChat } from '../features/chat/chatSlice';
 
@@ -71,8 +70,6 @@ export function HelpPage() {
           </button>
         </HelpCard>
       </div>
-
-      <SupportChat />
     </InfoPageLayout>
   );
 }

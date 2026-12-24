@@ -39,10 +39,10 @@ export function StickyHeader() {
       <Container className="flex items-center gap-3 py-2.5">
         <Link to="/" className="flex shrink-0 items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-lg font-bold text-white">
-            M
+            B
           </span>
           <span className="hidden text-xl font-bold tracking-tight text-ink sm:block">
-            MAX<span className="text-brand">COM</span>
+            BVM <span className="text-brand">COMPUTER</span>
           </span>
         </Link>
 

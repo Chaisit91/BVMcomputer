@@ -27,7 +27,7 @@ const TODAY = new Date().toLocaleDateString('en-CA');
 const linkClass = 'font-semibold text-brand transition-colors hover:text-brand-dark';
 
 /**
- * "สร้างบัญชี MAXCOM" — sign-up page. One centred card with the form, same pill-field style as the
+ * "สร้างบัญชี BVM COMPUTER" — sign-up page. One centred card with the form, same pill-field style as the
  * login dialog. Submitting calls the existing auth flow (registerUser → POST /auth/register); on success the
  * customer is signed in exactly as after a login and sent to the home page.
  */
@@ -90,7 +90,7 @@ export function RegisterPage() {
           <div className="px-5 py-7 sm:px-10 sm:py-8">
             <div className="mx-auto w-full max-w-[680px]">
               <h1 className="text-center text-[26px] font-extrabold leading-tight text-ink sm:text-[28px]">
-                สร้างบัญชี <span className="text-brand">MAXCOM</span>
+                สร้างบัญชี <span className="text-brand">BVM COMPUTER</span>
               </h1>
               <p className="mt-1.5 text-center text-sm text-slate-500">สมัครสมาชิกเพื่อรับประสบการณ์ช้อปปิ้งที่ดียิ่งขึ้น</p>
 

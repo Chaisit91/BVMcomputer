@@ -49,17 +49,27 @@ export function GpuCreatePage() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-6 py-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <main className="mx-auto max-w-7xl space-y-6 px-6 py-6">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div>
           <h1 className="text-xl font-bold text-gray-900">เพิ่มการ์ดจอใหม่</h1>
           <p className="text-sm text-gray-400">กรอกข้อมูลสเปคสินค้าการ์ดจอใหม่เข้าสู่ระบบคลังสินค้า</p>
         </div>
-      </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+        <div className="mt-4 grid grid-cols-1 gap-4">
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">ชื่อสินค้า (Product Name)</label>
+            <input
+              type="text"
+              placeholder="กรอกชื่อสินค้าการ์ดจอ เช่น ASUS ROG Strix RTX 4070..."
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+              {...register('name')}
+            />
+            {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
+          </div>
+        </div>
+
         <GpuFormFields
-          showSku={false}
           register={register}
           errors={errors}
           stagedImages={stagedImages}
@@ -68,9 +78,9 @@ export function GpuCreatePage() {
           onStagedModelAssetsChange={setStagedModelAssets}
         />
 
-        {errors.root && <p className="text-sm text-rose-500">{errors.root.message}</p>}
+        {errors.root && <p className="mt-4 text-sm text-rose-500">{errors.root.message}</p>}
 
-        <div className="flex justify-end gap-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button
             type="button"
             onClick={() => navigate('/inventory/gpu')}

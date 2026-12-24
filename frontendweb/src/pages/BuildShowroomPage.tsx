@@ -46,10 +46,10 @@ export function BuildShowroomPage() {
         <div className="absolute inset-0 flex select-none items-center justify-center">
           <div className="flex items-center gap-[2.5vw] opacity-[0.07]">
             <span className="flex h-[16vw] w-[16vw] items-center justify-center rounded-[3vw] bg-brand text-[11vw] font-black leading-none text-white">
-              M
+              B
             </span>
             <span className="text-[13vw] font-black leading-none tracking-tight text-ink">
-              MAX<span className="text-brand">COM</span>
+              BVM <span className="text-brand">COMPUTER</span>
             </span>
           </div>
         </div>
@@ -58,9 +58,9 @@ export function BuildShowroomPage() {
 
       <header className="relative z-10 flex shrink-0 items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-lg font-bold text-white">M</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-lg font-bold text-white">B</span>
           <span className="text-xl font-bold tracking-tight text-ink">
-            MAX<span className="text-brand">COM</span>
+            BVM <span className="text-brand">COMPUTER</span>
           </span>
         </Link>
         <h1 className="hidden text-base font-bold text-ink sm:block">เครื่องที่คุณจัดสเปค</h1>

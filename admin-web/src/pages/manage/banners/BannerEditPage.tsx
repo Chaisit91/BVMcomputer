@@ -17,7 +17,6 @@ const inputClass =
 const typeOptions = [
   { value: 'hero', label: 'Hero Banner (แบนเนอร์ใหญ่บนสุด)' },
   { value: 'promo', label: 'Banner โปรโมชั่น (แถบการ์ดใต้ Hero)' },
-  { value: 'popup', label: 'Popup โปรโมชั่น' },
   { value: 'mini_promo_left', label: 'สไลด์กล่องซ้าย — โปรโมชั่นชิ้นส่วนคอม' },
   { value: 'mini_promo_right', label: 'สไลด์กล่องขวา — โปรโมชั่นคอมพร้อมใช้' },
   { value: 'category_hero', label: 'แบนเนอร์หัวหน้าเพจ (หมวดหมู่สินค้า / จัดสเปค / อัปเกรด)' },

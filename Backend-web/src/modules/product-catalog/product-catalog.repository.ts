@@ -311,6 +311,8 @@ export const productCatalogRepository = {
       price: row.promoPrice ? Number(row.promoPrice) : Number(row.sellingPrice),
       originalPrice: row.promoPrice ? Number(row.sellingPrice) : undefined,
       category: catalogCategoryToIconKey(row.category),
+      categorySlug: catalogCategoryToSlug(row.category),
+      imageUrl: row.images[0]?.url,
       badge: toHomeBadge(row.badge),
       rating: undefined,
       reviewCount: undefined,
@@ -320,6 +322,7 @@ export const productCatalogRepository = {
   specialDeals: async () => {
     const rows = await prisma.product.findMany({
       where: { status: 'active', badge: 'sale', promoPrice: { not: null } },
+      include: productInclude,
       take: 12,
       orderBy: { createdAt: 'desc' },
     })
@@ -336,6 +339,8 @@ export const productCatalogRepository = {
         originalPrice,
         discountPercent,
         category: catalogCategoryToIconKey(row.category),
+        categorySlug: catalogCategoryToSlug(row.category),
+        image: row.images[0]?.url,
         stockLeft: row.stock,
         soldPercent: Math.max(0, Math.min(100, soldPercent)),
       }
@@ -356,8 +361,56 @@ export const productCatalogRepository = {
       price: row.promoPrice ? Number(row.promoPrice) : Number(row.sellingPrice),
       originalPrice: row.promoPrice ? Number(row.sellingPrice) : undefined,
       category: catalogCategoryToIconKey(row.category),
+      categorySlug: catalogCategoryToSlug(row.category),
+      imageUrl: row.images[0]?.url,
       badge: toHomeBadge(row.badge),
       subtitle: row.brand ?? '',
+    }))
+  },
+
+  // GET /products/recommended-pc-sets — homepage "คอมเซ็ตแนะนำ" section.
+  recommendedPcSets: async () => {
+    const rows = await prisma.product.findMany({
+      where: { status: 'active', category: { in: ['desktop_pc', 'promo_set'] } },
+      include: productInclude,
+      take: 12,
+      orderBy: { createdAt: 'desc' },
+    })
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      slug: row.id,
+      price: row.promoPrice ? Number(row.promoPrice) : Number(row.sellingPrice),
+      originalPrice: row.promoPrice ? Number(row.sellingPrice) : undefined,
+      category: catalogCategoryToIconKey(row.category),
+      categorySlug: catalogCategoryToSlug(row.category),
+      imageUrl: row.images[0]?.url,
+      badge: toHomeBadge(row.badge),
+      rating: undefined,
+      reviewCount: undefined,
+    }))
+  },
+
+  // GET /products/new-arrivals — homepage "สินค้ามาใหม่" section.
+  newArrivals: async () => {
+    const rows = await prisma.product.findMany({
+      where: { status: 'active' },
+      include: productInclude,
+      take: 12,
+      orderBy: { createdAt: 'desc' },
+    })
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      slug: row.id,
+      price: row.promoPrice ? Number(row.promoPrice) : Number(row.sellingPrice),
+      originalPrice: row.promoPrice ? Number(row.sellingPrice) : undefined,
+      category: catalogCategoryToIconKey(row.category),
+      categorySlug: catalogCategoryToSlug(row.category),
+      imageUrl: row.images[0]?.url,
+      badge: toHomeBadge(row.badge),
+      rating: undefined,
+      reviewCount: undefined,
     }))
   },
 }

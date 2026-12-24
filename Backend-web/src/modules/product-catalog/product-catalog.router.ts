@@ -15,6 +15,14 @@ productCatalogRouter.get('/recommendations', async (_req, res) => {
   res.json(await productCatalogRepository.recommendations())
 })
 
+productCatalogRouter.get('/recommended-pc-sets', async (_req, res) => {
+  res.json(await productCatalogRepository.recommendedPcSets())
+})
+
+productCatalogRouter.get('/new-arrivals', async (_req, res) => {
+  res.json(await productCatalogRepository.newArrivals())
+})
+
 productCatalogRouter.get('/search', async (req, res) => {
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : ''
   if (!q) {

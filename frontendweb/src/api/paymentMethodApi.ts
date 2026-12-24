@@ -22,7 +22,7 @@ export interface PaymentMethodListResult {
 }
 
 function demoStorageKey(): string {
-  return `maxcom.payment-methods.${loadSession()?.user.id ?? 'guest'}`;
+  return `bvmcomputer.payment-methods.${loadSession()?.user.id ?? 'guest'}`;
 }
 
 function readDemoList(): PaymentMethod[] {

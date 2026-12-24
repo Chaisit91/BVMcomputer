@@ -36,7 +36,7 @@ const services: Service[] = [
     id: 'consult',
     icon: FaRegCommentDots,
     title: 'ปรึกษาทีมงาน',
-    description: 'สอบถามเรื่องสินค้า การเลือกสเปก การสั่งซื้อ หรือการจัดส่งกับทีมงาน MAXCOM',
+    description: 'สอบถามเรื่องสินค้า การเลือกสเปก การสั่งซื้อ หรือการจัดส่งกับทีมงาน BVM COMPUTER',
     cta: 'ไปหน้าช่วยเหลือ',
     to: '/help',
   },
@@ -50,10 +50,10 @@ const services: Service[] = [
   },
 ];
 
-/** "บริการของเรา" — what MAXCOM can do for the customer, each linking to where it's done. */
+/** "บริการของเรา" — what BVM COMPUTER can do for the customer, each linking to where it's done. */
 export function ServicesPage() {
   return (
-    <InfoPageLayout title="บริการของเรา" icon={BsTools} description="บริการด้านคอมพิวเตอร์ครบวงจรจาก MAXCOM">
+    <InfoPageLayout title="บริการของเรา" icon={BsTools} description="บริการด้านคอมพิวเตอร์ครบวงจรจาก BVM COMPUTER">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {services.map(({ id, icon: Icon, title, description, cta, to }) => (
           <Link
