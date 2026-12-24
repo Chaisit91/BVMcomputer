@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
+import { useInventorySort } from '../../../hooks/useInventorySort'
 import { FiBox, FiCheckCircle, FiEdit2, FiPlus, FiSlash, FiTrash2, FiX } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { InventorySortSelect } from '../../../components/ui/InventorySortSelect'
 import { facetValues } from '../../../lib/catalogFilters'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { motherboardPlatform } from '../../../lib/catalogGroups'
@@ -98,7 +100,7 @@ export function MotherboardListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [motherboards, setMotherboards] = useState<Motherboard[]>([])
   const [search, setSearch] = useState('')
-  const [sort, setSort] = useState<'newest' | 'price_asc' | 'price_desc' | 'stock_desc'>('newest')
+  const { sort, setSort, applySort } = useInventorySort()
 
   const brands = useToggleSet()
   const cpuSupports = useToggleSet()
@@ -252,11 +254,7 @@ export function MotherboardListPage() {
       )
     })
 
-    const sorted = [...filtered]
-    if (sort === 'price_asc') sorted.sort((a, b) => a.sellingPrice - b.sellingPrice)
-    if (sort === 'price_desc') sorted.sort((a, b) => b.sellingPrice - a.sellingPrice)
-    if (sort === 'stock_desc') sorted.sort((a, b) => b.stock - a.stock)
-    return sorted
+    return applySort(filtered)
   }, [
     motherboards,
     search,
@@ -316,16 +314,7 @@ export function MotherboardListPage() {
           placeholder="ค้นหาเมนบอร์ด รุ่น หรือ ID..."
           className="min-w-[220px] flex-1 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
         />
-        <select
-          value={sort}
-          onChange={(event) => setSort(event.target.value as typeof sort)}
-          className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none focus:border-rose-400"
-        >
-          <option value="newest">เรียงตาม: ล่าสุด</option>
-          <option value="price_asc">ราคาต่ำ-สูง</option>
-          <option value="price_desc">ราคาสูง-ต่ำ</option>
-          <option value="stock_desc">คงเหลือมากสุด</option>
-        </select>
+        <InventorySortSelect value={sort} onChange={setSort} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -441,7 +430,6 @@ export function MotherboardListPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">รหัส</th>
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     <th className="pb-3 pr-4 font-medium">ชิปเซ็ต</th>
@@ -455,11 +443,11 @@ export function MotherboardListPage() {
                 <tbody className="divide-y divide-gray-50">
                   {visibleMotherboards.map((mb) => (
                     <tr key={mb.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="py-3 pr-4 font-medium text-gray-800">{mb.sku}</td>
-                      <td className="max-w-xs truncate py-3 pr-4">
-                        <Link to={`/inventory/motherboard/${mb.id}`} className="text-gray-800 hover:text-rose-500">
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <Link to={`/inventory/motherboard/${mb.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
                           {mb.name}
                         </Link>
+                        <span className="text-xs text-gray-400">{mb.sku}</span>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{mb.brand}</td>
                       <td className="py-3 pr-4 text-gray-600">{mb.specs.chipset}</td>

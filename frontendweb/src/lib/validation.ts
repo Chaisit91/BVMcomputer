@@ -8,3 +8,11 @@ export function isValidThaiPhone(value: string): boolean {
 
 /** Minimum password length the backend enforces on registration. */
 export const MIN_PASSWORD_LENGTH = 8;
+
+/** At least MIN_PASSWORD_LENGTH characters and at least one English letter (any case) —
+ * blocks an all-digit password (e.g. a phone number), matching the backend's own check. */
+export function passwordPolicyError(password: string): string | undefined {
+  if (password.length < MIN_PASSWORD_LENGTH) return `รหัสผ่านต้องมีอย่างน้อย ${MIN_PASSWORD_LENGTH} ตัวอักษร`;
+  if (!/[A-Za-z]/.test(password)) return 'รหัสผ่านต้องมีตัวอักษรภาษาอังกฤษอย่างน้อย 1 ตัว ไม่ใช่ตัวเลขล้วน';
+  return undefined;
+}

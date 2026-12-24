@@ -5,7 +5,9 @@ import { Badge } from '../ui/Badge'
 import { SummaryCard } from '../ui/SummaryCard'
 import { useConfirm } from '../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../hooks/usePendingDelete'
+import { useInventorySort } from '../../hooks/useInventorySort'
 import { matchesSearchText } from '../../lib/textSearch'
+import { InventorySortSelect } from '../ui/InventorySortSelect'
 
 // The inventory list for a CPU-cooler category (ซิงค์ลม, ชุดน้ำ): search, sort,
 // sidebar filters and a table, laid out like the other inventory lists. Each
@@ -66,7 +68,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
   const [status, setStatus] = useState<'loading' | 'error' | 'success'>('loading')
   const [rows, setRows] = useState<CpuCoolerRow[]>([])
   const [search, setSearch] = useState('')
-  const [sort, setSort] = useState<'newest' | 'price_asc' | 'price_desc' | 'stock_desc'>('newest')
+  const { sort, setSort, applySort } = useInventorySort()
   const [selected, setSelected] = useState<Record<string, Set<string>>>({})
 
   useEffect(() => {
@@ -134,10 +136,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
           return !chosen?.size || valuesOf(row, filter).some((value) => chosen.has(value))
         }),
     )
-    if (sort === 'price_asc') filtered.sort((a, b) => a.sellingPrice - b.sellingPrice)
-    if (sort === 'price_desc') filtered.sort((a, b) => b.sellingPrice - a.sellingPrice)
-    if (sort === 'stock_desc') filtered.sort((a, b) => b.stock - a.stock)
-    return filtered
+    return applySort(filtered)
   }, [rows, search, sort, selected, config.filters])
 
   if (status === 'loading') {
@@ -172,16 +171,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
           placeholder={`ค้นหา${config.noun} รุ่น หรือ ID...`}
           className="min-w-[220px] flex-1 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
         />
-        <select
-          value={sort}
-          onChange={(event) => setSort(event.target.value as typeof sort)}
-          className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none focus:border-rose-400"
-        >
-          <option value="newest">เรียงตาม: ล่าสุด</option>
-          <option value="price_asc">ราคาต่ำ-สูง</option>
-          <option value="price_desc">ราคาสูง-ต่ำ</option>
-          <option value="stock_desc">คงเหลือมากสุด</option>
-        </select>
+        <InventorySortSelect value={sort} onChange={setSort} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -221,7 +211,6 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">รหัส</th>
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     {config.columns.map((column) => (
@@ -238,11 +227,11 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
                 <tbody className="divide-y divide-gray-50">
                   {visible.map((row) => (
                     <tr key={row.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="py-3 pr-4 font-medium text-gray-800">{row.sku}</td>
-                      <td className="max-w-xs truncate py-3 pr-4">
-                        <Link to={`${config.basePath}/${row.id}`} className="text-gray-800 hover:text-rose-500">
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <Link to={`${config.basePath}/${row.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
                           {row.name}
                         </Link>
+                        <span className="text-xs text-gray-400">{row.sku}</span>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{row.brand}</td>
                       {config.columns.map((column) => (

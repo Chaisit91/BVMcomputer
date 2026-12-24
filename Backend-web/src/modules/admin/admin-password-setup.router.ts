@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { sendPasswordSetupEmail } from '../../utils/email'
 import { hashPassword } from '../../utils/password'
 import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/passwordSetupToken'
+import { passwordPolicyError } from '../../lib/passwordPolicy'
 import { adminRepository } from './admin.repository'
 
 export const adminPasswordSetupRouter = Router()
@@ -50,8 +51,13 @@ adminPasswordSetupRouter.get('/:token', async (req, res) => {
 adminPasswordSetupRouter.post('/', async (req, res) => {
   const { token, newPassword } = req.body ?? {}
 
-  if (typeof token !== 'string' || typeof newPassword !== 'string' || newPassword.length < 8) {
-    res.status(400).json({ message: 'ข้อมูลไม่ถูกต้อง รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร' })
+  if (typeof token !== 'string' || typeof newPassword !== 'string') {
+    res.status(400).json({ message: 'ข้อมูลไม่ถูกต้อง' })
+    return
+  }
+  const passwordError = passwordPolicyError(newPassword)
+  if (passwordError) {
+    res.status(400).json({ message: passwordError })
     return
   }
 

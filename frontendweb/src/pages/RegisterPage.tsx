@@ -6,10 +6,9 @@ import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { clearRegisterError, registerUser, requestLogin } from '../features/auth/authSlice';
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
 import { AuthInputField, AuthPasswordField } from '../components/auth/AuthInputField';
-import { SocialAuthButtons } from '../components/auth/SocialAuthButtons';
 import { Container } from '../components/ui/Container';
 import { Spinner } from '../components/ui/Spinner';
-import { EMAIL_PATTERN, isValidThaiPhone, MIN_PASSWORD_LENGTH } from '../lib/validation';
+import { EMAIL_PATTERN, isValidThaiPhone, passwordPolicyError } from '../lib/validation';
 
 interface RegisterFormValues {
   firstName: string;
@@ -36,7 +35,7 @@ export function RegisterPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { isAuthenticated, registerError } = useAppSelector((state) => state.auth);
-  const triggerGoogleSignIn = useGoogleSignIn(() => navigate('/'));
+  const googleButtonRef = useGoogleSignIn(() => navigate('/'));
 
   const {
     register,
@@ -44,7 +43,8 @@ export function RegisterPage() {
     control,
     getValues,
     trigger,
-    formState: { errors, isSubmitting },
+    setError,
+    formState: { errors, isSubmitting, touchedFields },
   } = useForm<RegisterFormValues>({
     // Validate a field once it has been left, then re-validate on every change so a fixed value clears its error.
     mode: 'onBlur',
@@ -53,11 +53,18 @@ export function RegisterPage() {
   });
 
   const acceptTerms = useWatch({ control, name: 'acceptTerms' });
+  const birthDate = useWatch({ control, name: 'birthDate' });
 
   // A failed attempt from the last visit shouldn't greet the customer again.
   useEffect(() => {
     dispatch(clearRegisterError());
   }, [dispatch]);
+
+  // The "email already in use" rejection is about one specific field — show it there (red border +
+  // message under the email input) instead of only in the generic banner below.
+  useEffect(() => {
+    if (registerError === 'อีเมลนี้ถูกใช้งานแล้ว') setError('email', { type: 'server', message: registerError });
+  }, [registerError, setError]);
 
   // Returning the promise keeps react-hook-form's isSubmitting true until the request settles.
   const onSubmit = handleSubmit(async (values) => {
@@ -95,6 +102,7 @@ export function RegisterPage() {
                   placeholder="กรอกชื่อ"
                   autoComplete="given-name"
                   error={errors.firstName?.message}
+                  valid={touchedFields.firstName && !errors.firstName}
                   {...register('firstName', {
                     validate: (v) => v.trim().length >= 1 || REQUIRED,
                     maxLength: { value: 50, message: 'ไม่เกิน 50 ตัวอักษร' },
@@ -108,6 +116,7 @@ export function RegisterPage() {
                   placeholder="กรอกนามสกุล"
                   autoComplete="family-name"
                   error={errors.lastName?.message}
+                  valid={touchedFields.lastName && !errors.lastName}
                   {...register('lastName', {
                     validate: (v) => v.trim().length >= 1 || REQUIRED,
                     maxLength: { value: 50, message: 'ไม่เกิน 50 ตัวอักษร' },
@@ -123,6 +132,7 @@ export function RegisterPage() {
                   placeholder="08X-XXX-XXXX"
                   autoComplete="tel"
                   error={errors.phone?.message}
+                  valid={touchedFields.phone && !errors.phone}
                   {...register('phone', {
                     validate: (v) => (v.trim() ? isValidThaiPhone(v) || 'เบอร์โทรศัพท์ไม่ถูกต้อง' : REQUIRED),
                   })}
@@ -135,6 +145,7 @@ export function RegisterPage() {
                   max={TODAY}
                   autoComplete="bday"
                   error={errors.birthDate?.message}
+                  valid={touchedFields.birthDate && !errors.birthDate && !!birthDate}
                   {...register('birthDate', {
                     validate: (v) => !v || v <= TODAY || 'วันเกิดต้องไม่เป็นวันในอนาคต',
                   })}
@@ -149,6 +160,7 @@ export function RegisterPage() {
                     placeholder="example@email.com"
                     autoComplete="email"
                     error={errors.email?.message}
+                    valid={touchedFields.email && !errors.email}
                     {...register('email', {
                       validate: (v) => (v.trim() ? EMAIL_PATTERN.test(v.trim()) || 'รูปแบบอีเมลไม่ถูกต้อง' : REQUIRED),
                     })}
@@ -162,8 +174,9 @@ export function RegisterPage() {
                   placeholder="กรอกรหัสผ่าน"
                   autoComplete="new-password"
                   error={errors.password?.message}
+                  valid={touchedFields.password && !errors.password}
                   {...register('password', {
-                    validate: (v) => v.length >= MIN_PASSWORD_LENGTH || (v ? `รหัสผ่านต้องมีอย่างน้อย ${MIN_PASSWORD_LENGTH} ตัวอักษร` : REQUIRED),
+                    validate: (v) => (v ? passwordPolicyError(v) ?? true : REQUIRED),
                     // Editing the password re-checks the confirmation too — but only once one has been typed.
                     onChange: () => {
                       if (getValues('confirmPassword')) void trigger('confirmPassword');
@@ -178,6 +191,7 @@ export function RegisterPage() {
                   placeholder="กรอกรหัสผ่านอีกครั้ง"
                   autoComplete="new-password"
                   error={errors.confirmPassword?.message}
+                  valid={touchedFields.confirmPassword && !errors.confirmPassword}
                   {...register('confirmPassword', {
                     validate: (v) => (v ? v === getValues('password') || 'รหัสผ่านไม่ตรงกัน' : REQUIRED),
                   })}
@@ -199,7 +213,8 @@ export function RegisterPage() {
                   </label>
                 </div>
 
-                {registerError && (
+                {/* The "email already in use" case shows under the email field instead (see the useEffect above). */}
+                {registerError && registerError !== 'อีเมลนี้ถูกใช้งานแล้ว' && (
                   <p role="alert" className="sm:col-span-2 flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-600">
                     <FiAlertCircle size={16} className="mt-px shrink-0" aria-hidden="true" />
                     {registerError}
@@ -223,7 +238,7 @@ export function RegisterPage() {
                 <span className="h-px flex-1 bg-slate-200" />
               </div>
 
-              <SocialAuthButtons labelPrefix="สมัครสมาชิกด้วย" onSelect={() => void triggerGoogleSignIn()} />
+              <div ref={googleButtonRef} className="mx-auto w-full max-w-[400px]" />
 
               <p className="mt-5 text-center text-sm text-ink">
                 มีบัญชีอยู่แล้ว?{' '}

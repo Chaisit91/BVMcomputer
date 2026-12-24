@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
+import { useInventorySort } from '../../../hooks/useInventorySort'
 import { FiAlertTriangle, FiBox, FiEdit2, FiEye, FiMail, FiPlus, FiShield, FiTrash2, FiX } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
+import { InventorySortSelect } from '../../../components/ui/InventorySortSelect'
 import { deleteCpu, getCpus } from '../../../services/cpu.service'
 import type { Cpu, CpuStatus } from '../../../types/cpu'
 import { cpuFacetOptions, cpuFacetValue, LEGACY_CPU_SERIES, matchesCpuFacet } from '../../../lib/cpuFilters'
@@ -20,7 +22,6 @@ const statusMap: Record<CpuStatus, { label: string; variant: 'success' | 'warnin
 }
 
 type LoadStatus = 'loading' | 'error' | 'success'
-type SortOption = 'newest' | 'price_asc' | 'price_desc' | 'stock_desc'
 
 
 function getStockStatusLabel(stock: number) {
@@ -114,7 +115,7 @@ export function CpuListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [cpus, setCpus] = useState<Cpu[]>([])
   const [search, setSearch] = useState('')
-  const [sort, setSort] = useState<SortOption>('newest')
+  const { sort, setSort, applySort } = useInventorySort()
 
   const brands = useToggleSet()
   const series = useToggleSet()
@@ -235,11 +236,7 @@ export function CpuListPage() {
       return matchesSearch && matchesBrand && matchesSeries && matchesProcessor && matchesSocket && matchesAdded
     })
 
-    const sorted = [...filtered]
-    if (sort === 'price_asc') sorted.sort((a, b) => a.sellingPrice - b.sellingPrice)
-    if (sort === 'price_desc') sorted.sort((a, b) => b.sellingPrice - a.sellingPrice)
-    if (sort === 'stock_desc') sorted.sort((a, b) => b.stock - a.stock)
-    return sorted
+    return applySort(filtered)
   }, [cpus, search, sort, brands.selected, series.selected, processors.selected, sockets.selected, addedFilterKeys, addedSelections])
 
   if (status === 'loading') {
@@ -268,16 +265,7 @@ export function CpuListPage() {
             placeholder="ค้นหารหัสสินค้า หรือ ชื่อซีพียู..."
             className="min-w-[220px] rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
-          <select
-            value={sort}
-            onChange={(event) => setSort(event.target.value as SortOption)}
-            className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none focus:border-rose-400"
-          >
-            <option value="newest">เรียงตามล่าสุด</option>
-            <option value="price_asc">ราคาต่ำ-สูง</option>
-            <option value="price_desc">ราคาสูง-ต่ำ</option>
-            <option value="stock_desc">คงเหลือมากสุด</option>
-          </select>
+          <InventorySortSelect value={sort} onChange={setSort} />
           <Link
             to="/inventory/cpu/new"
             className="btn-primary"
@@ -400,7 +388,6 @@ export function CpuListPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">รหัสสินค้า (SKU)</th>
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า (Product Name)</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     <th className="pb-3 pr-4 font-medium">ซีรีส์</th>
@@ -413,8 +400,10 @@ export function CpuListPage() {
                 <tbody className="divide-y divide-gray-50">
                   {visibleCpus.map((cpu) => (
                     <tr key={cpu.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="py-3 pr-4 font-medium text-gray-800">{cpu.sku}</td>
-                      <td className="py-3 pr-4 text-gray-800">{cpu.name}</td>
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <p className="break-words font-medium text-gray-800">{cpu.name}</p>
+                        <span className="text-xs text-gray-400">{cpu.sku}</span>
+                      </td>
                       <td className="py-3 pr-4">
                         <Badge variant={cpu.brand === 'AMD' ? 'danger' : 'info'}>{cpu.brand}</Badge>
                       </td>

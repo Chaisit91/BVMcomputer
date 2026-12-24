@@ -32,6 +32,18 @@ function splitBody(body: Record<string, unknown>, subtypeFields: readonly string
   return { product, subtype }
 }
 
+// Admins type the name by hand (SKU is system-generated, so it can't catch a
+// re-entered item) — this is the one check against adding the same product twice.
+export async function assertNoDuplicateProductName(category: CatalogCategory, name: string) {
+  const trimmed = (name ?? '').trim()
+  if (!trimmed) return
+  const existing = await prisma.product.findFirst({
+    where: { category, name: { equals: trimmed, mode: 'insensitive' } },
+    select: { id: true },
+  })
+  if (existing) throw new ValidationError(`มีสินค้าชื่อ "${trimmed}" อยู่ในคลังแล้ว`)
+}
+
 // Prisma can't express "SpecField.category must equal Product.category" as a
 // cross-table constraint, so this checks it explicitly before writing — the
 // one place a mismatched category (a GPU field saved onto a RAM product)
@@ -151,6 +163,7 @@ export function createCategoryRepository({
     create: async (data: any) => {
       const { specs, extraSpecs, videoLinks, ...body } = data
       const { product, subtype } = splitBody(publicationFields(body), subtypeFields)
+      await assertNoDuplicateProductName(catalogCategory, product.name)
       product.sku = generateSku(catalogCategory.toUpperCase())
       assertValidProductPricing(product)
 

@@ -2,7 +2,6 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { FcGoogle } from 'react-icons/fc';
 import { FiAlertCircle, FiEye, FiEyeOff, FiLock, FiMail, FiX } from 'react-icons/fi';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { clearLoginError, loginUser } from '../../features/auth/authSlice';
@@ -31,7 +30,7 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
   const dispatch = useAppDispatch();
   const loginError = useAppSelector((state) => state.auth.loginError);
   const [showPassword, setShowPassword] = useState(false);
-  const triggerGoogleSignIn = useGoogleSignIn(onLoggedIn);
+  const googleButtonRef = useGoogleSignIn(onLoggedIn);
   const {
     register,
     handleSubmit,
@@ -147,16 +146,7 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
 
           <p className="mt-4 text-center text-sm text-slate-400">หรือเข้าสู่ระบบด้วย</p>
 
-          <div className="mt-3.5 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => void triggerGoogleSignIn()}
-              className="flex h-[46px] w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:border-slate-400"
-            >
-              <FcGoogle size={20} aria-hidden="true" />
-              เข้าสู่ระบบด้วย Google
-            </button>
-          </div>
+          <div ref={googleButtonRef} className="mx-auto mt-3.5 w-full max-w-[400px]" />
 
           <p className="mt-4 text-center text-sm text-slate-500">
             ไม่ใช่สมาชิก?{' '}

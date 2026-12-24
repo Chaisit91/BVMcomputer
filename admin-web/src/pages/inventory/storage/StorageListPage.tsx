@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
+import { useInventorySort } from '../../../hooks/useInventorySort'
 import { FiAlertTriangle, FiBox, FiEdit2, FiPackage, FiPlus, FiTrash2, FiX, FiXCircle } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { InventorySortSelect } from '../../../components/ui/InventorySortSelect'
 import { facetValues } from '../../../lib/catalogFilters'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { capacityGroup, storageFamily } from '../../../lib/catalogGroups'
@@ -100,6 +102,7 @@ export function StorageListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [items, setItems] = useState<Storage[]>([])
   const [search, setSearch] = useState('')
+  const { sort, setSort, applySort } = useInventorySort()
 
   const brands = useToggleSet()
   const types = useToggleSet()
@@ -201,7 +204,7 @@ export function StorageListPage() {
   }, [items])
 
   const visibleItems = useMemo(() => {
-    return items.filter((item) => {
+    return applySort(items.filter((item) => {
       const matchesSearch = matchesSearchText(search, item.name, item.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(item.brand)
       const matchesType = types.selected.size === 0 || types.selected.has(storageFamily(storageKind(item.specs)))
@@ -214,10 +217,11 @@ export function StorageListPage() {
         return selected.has(def.getValue(item))
       })
       return matchesSearch && matchesBrand && matchesType && matchesCapacity && matchesInterface && matchesAdded
-    })
+    }))
   }, [
     items,
     search,
+    sort,
     brands.selected,
     types.selected,
     capacities.selected,
@@ -252,6 +256,7 @@ export function StorageListPage() {
             placeholder="ค้นหาอุปกรณ์จัดเก็บข้อมูล รุ่น หรือ แบรนด์..."
             className="min-w-[220px] rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
+          <InventorySortSelect value={sort} onChange={setSort} />
           <Link
             to="/inventory/storage/new"
             className="btn-primary"
@@ -352,7 +357,6 @@ export function StorageListPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">รหัส</th>
                     <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     <th className="pb-3 pr-4 font-medium">ประเภท</th>
@@ -367,11 +371,11 @@ export function StorageListPage() {
                 <tbody className="divide-y divide-gray-50">
                   {visibleItems.map((item) => (
                     <tr key={item.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="py-3 pr-4 text-gray-500">{item.sku}</td>
-                      <td className="max-w-xs py-3 pr-4">
-                        <Link to={`/inventory/storage/${item.id}`} className="block truncate font-medium text-gray-800 hover:text-rose-500">
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <Link to={`/inventory/storage/${item.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
                           {item.name}
                         </Link>
+                        <span className="text-xs text-gray-400">{item.sku}</span>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
                       <td className="py-3 pr-4 text-gray-600">{storageKind(item.specs)}</td>

@@ -4,71 +4,42 @@ import { FiActivity, FiLayout, FiZap } from 'react-icons/fi';
 import { PiComputerTower } from 'react-icons/pi';
 import type { CategoryIconKey } from '../../types';
 import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog';
-import { applyCpuFilters, CPU_PRICE_CEILING, cpuSeriesOptions, cpuSocketOptions, defaultCpuFilters, type CpuFilterState } from '../../data/cpuProducts';
 import {
-  applyGpuFilters,
-  defaultGpuFilters,
-  GPU_PRICE_CEILING,
-  gpuBrandOptions,
-  gpuMemorySizeOptions,
-  gpuModelOptions,
-  gpuPowerOptions,
-  gpuSeriesOptions,
-  type GpuFilterState,
-} from '../../data/gpuProducts';
+  applyCpuFilters,
+  cpuProcessorLine,
+  cpuSeriesEra,
+  cpuSocketValue,
+  CPU_PRICE_CEILING,
+  defaultCpuFilters,
+  type CpuFilterState,
+} from '../../data/cpuProducts';
+import { applyGpuFilters, defaultGpuFilters, GPU_PRICE_CEILING, type GpuFilterState } from '../../data/gpuProducts';
 import {
   applyMotherboardFilters,
   defaultMotherboardFilters,
   MOTHERBOARD_PRICE_CEILING,
-  motherboardBrandOptions,
-  motherboardChipsetOptions,
-  motherboardCpuSupportOptions,
-  motherboardFormFactorOptions,
-  motherboardMaxMemoryOptions,
-  motherboardMemorySlotOptions,
-  motherboardMemoryTypeOptions,
-  motherboardSocketOptions,
   type MotherboardFilterState,
 } from '../../data/motherboardProducts';
-import {
-  applyRamFilters,
-  defaultRamFilters,
-  RAM_PRICE_CEILING,
-  ramBrandOptions,
-  ramCapacityOptions,
-  ramMemoryTypeOptions,
-  ramSeriesOptions,
-  ramSpeedOptions,
-  type RamFilterState,
-} from '../../data/ramProducts';
+import { applyRamFilters, defaultRamFilters, RAM_PRICE_CEILING, type RamFilterState } from '../../data/ramProducts';
 import {
   applyStorageFilters,
   defaultStorageFilters,
   STORAGE_PRICE_CEILING,
-  storageBrandOptions,
-  storageCapacityOptions,
-  storageTypeOptions,
   type StorageFilterState,
 } from '../../data/storageProducts';
-import { applyPsuFilters, defaultPsuFilters, PSU_PRICE_CEILING, psuBrandOptions, psuWattageOptions, type PsuFilterState } from '../../data/psuProducts';
-import { applyCaseFilters, CASE_PRICE_CEILING, caseBrandOptions, caseFormFactorOptions, defaultCaseFilters, type CaseFilterState } from '../../data/caseProducts';
-import { applyCoolingFilters, COOLING_PRICE_CEILING, coolingBrandOptions, defaultCoolingFilters, type CoolingFilterState } from '../../data/coolingProducts';
+import { applyPsuFilters, defaultPsuFilters, PSU_PRICE_CEILING, type PsuFilterState } from '../../data/psuProducts';
+import { applyCaseFilters, CASE_PRICE_CEILING, defaultCaseFilters, type CaseFilterState } from '../../data/caseProducts';
+import { applyCoolingFilters, COOLING_PRICE_CEILING, defaultCoolingFilters, type CoolingFilterState } from '../../data/coolingProducts';
 import {
   applyDesktopPcFilters,
   DESKTOP_PC_PRICE_CEILING,
   defaultDesktopPcFilters,
-  desktopPcBrandOptions,
-  desktopPcCpuPlatformOptions,
-  desktopPcUsageTypeOptions,
   type DesktopPcFilterState,
 } from '../../data/desktopPcProducts';
 import {
   applyPcSetFilters,
   defaultPcSetFilters,
   PC_SET_PRICE_CEILING,
-  pcSetBrandOptions,
-  pcSetCpuPlatformOptions,
-  pcSetUsageTypeOptions,
   type PcSetFilterState,
 } from '../../data/pcSetProducts';
 
@@ -93,12 +64,25 @@ export type ListFilterKey<F> = { [P in keyof F]: F[P] extends readonly string[] 
 
 export type FilterOption = string | { value: string; label: string };
 
-/** One collapsible checkbox group in the filter sidebar. */
+/** One collapsible checkbox group in the filter sidebar, options already resolved. */
 export interface FilterSectionConfig<F> {
   field: ListFilterKey<F>;
   title: string;
   options: readonly FilterOption[];
   defaultOpen?: boolean;
+}
+
+/**
+ * A category config's checkbox group: `valueOf` reads the raw spec off a loaded
+ * product, and CategoryListingPage turns the distinct values actually present into
+ * that section's options — not a hand-maintained guess list that drifts from what
+ * admins actually type into the spec (see data/*.ts's old `xxxOptions` exports).
+ */
+export interface FilterSectionSource<F, P> {
+  field: ListFilterKey<F>;
+  title: string;
+  defaultOpen?: boolean;
+  valueOf: (product: P) => string | null | undefined;
 }
 
 export interface SpecChipConfig {
@@ -131,8 +115,9 @@ export interface CategoryConfig<K extends ProductCategorySlug> {
   filters: {
     defaults: CategoryFilterMap[K];
     apply: (products: CategoryProductMap[K][], filters: CategoryFilterMap[K]) => CategoryProductMap[K][];
+    /** Fallback ceiling before real data loads — CategoryListingPage raises it if real prices go higher. */
     priceCeiling: number;
-    sections: FilterSectionConfig<CategoryFilterMap[K]>[];
+    sections: FilterSectionSource<CategoryFilterMap[K], CategoryProductMap[K]>[];
   };
 }
 
@@ -162,17 +147,10 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyCpuFilters,
       priceCeiling: CPU_PRICE_CEILING,
       sections: [
-        {
-          field: 'brands',
-          title: 'Brand',
-          defaultOpen: true,
-          options: [
-            { value: 'AMD', label: 'AMD' },
-            { value: 'Intel', label: 'INTEL' },
-          ],
-        },
-        { field: 'series', title: 'Processor Number', options: cpuSeriesOptions },
-        { field: 'sockets', title: 'Socket Type', options: cpuSocketOptions },
+        { field: 'brands', title: 'แบรนด์ (Brand)', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'series', title: 'ซีรีส์ (Series)', valueOf: (p) => cpuSeriesEra(p.series) },
+        { field: 'processorLines', title: 'รุ่นประมวลผล (Processor)', valueOf: (p) => cpuProcessorLine(p.name) },
+        { field: 'sockets', title: 'ประเภทซ็อกเก็ต (Socket)', valueOf: (p) => cpuSocketValue(p.socket) },
       ],
     },
   },
@@ -201,11 +179,11 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyGpuFilters,
       priceCeiling: GPU_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: gpuBrandOptions },
-        { field: 'series', title: 'GPU Series', options: gpuSeriesOptions },
-        { field: 'models', title: 'GPU Model', options: gpuModelOptions },
-        { field: 'memorySizes', title: 'Memory Size', options: gpuMemorySizeOptions },
-        { field: 'powers', title: 'Power Requirement', options: gpuPowerOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'series', title: 'GPU Series', valueOf: (p) => p.series },
+        { field: 'models', title: 'GPU Model', valueOf: (p) => p.model },
+        { field: 'memorySizes', title: 'Memory Size', valueOf: (p) => p.memorySize },
+        { field: 'powers', title: 'Power Requirement', valueOf: (p) => p.power },
       ],
     },
   },
@@ -234,14 +212,14 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyMotherboardFilters,
       priceCeiling: MOTHERBOARD_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: motherboardBrandOptions },
-        { field: 'cpuSupports', title: 'CPU Support', options: motherboardCpuSupportOptions },
-        { field: 'sockets', title: 'CPU Socket', options: motherboardSocketOptions },
-        { field: 'chipsets', title: 'Chipset', options: motherboardChipsetOptions },
-        { field: 'formFactors', title: 'Mainboard Support', options: motherboardFormFactorOptions },
-        { field: 'memorySlots', title: 'Memory Slots', options: motherboardMemorySlotOptions },
-        { field: 'memoryTypes', title: 'Memory Type', options: motherboardMemoryTypeOptions },
-        { field: 'maxMemories', title: 'Max Memory', options: motherboardMaxMemoryOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'cpuSupports', title: 'CPU Support', valueOf: (p) => p.cpuSupport },
+        { field: 'sockets', title: 'CPU Socket', valueOf: (p) => p.socket },
+        { field: 'chipsets', title: 'Chipset', valueOf: (p) => p.chipset },
+        { field: 'formFactors', title: 'Mainboard Support', valueOf: (p) => p.formFactor },
+        { field: 'memorySlots', title: 'Memory Slots', valueOf: (p) => p.memorySlots },
+        { field: 'memoryTypes', title: 'Memory Type', valueOf: (p) => p.memoryType },
+        { field: 'maxMemories', title: 'Max Memory', valueOf: (p) => p.maxMemory },
       ],
     },
   },
@@ -269,11 +247,11 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyRamFilters,
       priceCeiling: RAM_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: ramBrandOptions },
-        { field: 'series', title: 'Memory Series', options: ramSeriesOptions },
-        { field: 'capacities', title: 'Memory Capacity', options: ramCapacityOptions },
-        { field: 'speeds', title: 'Speed', options: ramSpeedOptions },
-        { field: 'memoryTypes', title: 'Memory Type', options: ramMemoryTypeOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'series', title: 'Memory Series', valueOf: (p) => p.series },
+        { field: 'capacities', title: 'Memory Capacity', valueOf: (p) => p.capacity },
+        { field: 'speeds', title: 'Speed', valueOf: (p) => p.speed },
+        { field: 'memoryTypes', title: 'Memory Type', valueOf: (p) => p.memoryType },
       ],
     },
   },
@@ -301,9 +279,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyStorageFilters,
       priceCeiling: STORAGE_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: storageBrandOptions },
-        { field: 'capacities', title: 'Capacity', options: storageCapacityOptions },
-        { field: 'types', title: 'Type', options: storageTypeOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'capacities', title: 'Capacity', valueOf: (p) => p.capacity },
+        { field: 'types', title: 'Type', valueOf: (p) => p.type },
       ],
     },
   },
@@ -331,8 +309,8 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyPsuFilters,
       priceCeiling: PSU_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: psuBrandOptions },
-        { field: 'wattages', title: 'Continuous Power W', options: psuWattageOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'wattages', title: 'Continuous Power W', valueOf: (p) => p.wattage },
       ],
     },
   },
@@ -360,8 +338,8 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyCaseFilters,
       priceCeiling: CASE_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: caseBrandOptions },
-        { field: 'formFactors', title: 'Mainboard Support', options: caseFormFactorOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'formFactors', title: 'Mainboard Support', valueOf: (p) => p.formFactor },
       ],
     },
   },
@@ -387,7 +365,7 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       defaults: defaultCoolingFilters,
       apply: applyCoolingFilters,
       priceCeiling: COOLING_PRICE_CEILING,
-      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, options: coolingBrandOptions }],
+      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, valueOf: (p) => p.brand }],
     },
   },
   'liquid-cooler': {
@@ -412,7 +390,7 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       defaults: defaultCoolingFilters,
       apply: applyCoolingFilters,
       priceCeiling: COOLING_PRICE_CEILING,
-      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, options: coolingBrandOptions }],
+      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, valueOf: (p) => p.brand }],
     },
   },
   cooling: {
@@ -434,7 +412,7 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       defaults: defaultCoolingFilters,
       apply: applyCoolingFilters,
       priceCeiling: COOLING_PRICE_CEILING,
-      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, options: coolingBrandOptions }],
+      sections: [{ field: 'brands', title: 'Brands', defaultOpen: true, valueOf: (p) => p.brand }],
     },
   },
   'desktop-pc': {
@@ -462,9 +440,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyDesktopPcFilters,
       priceCeiling: DESKTOP_PC_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: desktopPcBrandOptions },
-        { field: 'usageTypes', title: 'Usage Type', options: desktopPcUsageTypeOptions },
-        { field: 'cpuPlatforms', title: 'CPU Platform', options: desktopPcCpuPlatformOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'usageTypes', title: 'Usage Type', valueOf: (p) => p.usageType },
+        { field: 'cpuPlatforms', title: 'CPU Platform', valueOf: (p) => p.cpuPlatform },
       ],
     },
   },
@@ -494,9 +472,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       apply: applyPcSetFilters,
       priceCeiling: PC_SET_PRICE_CEILING,
       sections: [
-        { field: 'brands', title: 'Brand', defaultOpen: true, options: pcSetBrandOptions },
-        { field: 'usageTypes', title: 'Usage Type', options: pcSetUsageTypeOptions },
-        { field: 'cpuPlatforms', title: 'CPU Platform', options: pcSetCpuPlatformOptions },
+        { field: 'brands', title: 'Brand', defaultOpen: true, valueOf: (p) => p.brand },
+        { field: 'usageTypes', title: 'Usage Type', valueOf: (p) => p.usageType },
+        { field: 'cpuPlatforms', title: 'CPU Platform', valueOf: (p) => p.cpuPlatform },
       ],
     },
   },

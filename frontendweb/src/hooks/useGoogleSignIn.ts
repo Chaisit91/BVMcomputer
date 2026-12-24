@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAppDispatch } from '../app/hooks';
 import { GOOGLE_CLIENT_ID } from '../api/config';
 import { loginWithGoogle } from '../features/auth/authSlice';
@@ -11,7 +11,10 @@ declare global {
       accounts: {
         id: {
           initialize: (config: { client_id: string; callback: (response: { credential: string }) => void }) => void;
-          prompt: () => void;
+          renderButton: (
+            parent: HTMLElement,
+            options: { theme: string; size: string; shape: string; text: string; width: number },
+          ) => void;
         };
       };
     };
@@ -38,27 +41,26 @@ function loadGsiScript(): Promise<void> {
 }
 
 /**
- * Triggers Google's "One Tap" sign-in prompt from a regular button click, so our own custom-styled
- * "เข้าสู่ระบบด้วย Google" buttons (login dialog, register page) keep their look instead of being
- * replaced by Google's own rendered button.
- *
- * ponytail: One Tap can decline to show (recently dismissed, third-party cookies blocked, no FedCM
- * support) with no error — if that turns out to matter, swap to rendering Google's own button
- * (`renderButton`), which always works but can't be restyled.
+ * Renders Google's own "Sign in with Google" button into the returned ref's element —
+ * its account picker opens as a real, browser-centered popup instead of One Tap's
+ * fixed top-right corner. Trade-off: the button itself is Google's stock look, not
+ * ours (One Tap let us keep a custom-styled trigger button; this doesn't).
  */
 export function useGoogleSignIn(onSuccess?: () => void) {
   const dispatch = useAppDispatch();
-  const initialized = useRef(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rendered = useRef(false);
 
-  return useCallback(async () => {
+  useEffect(() => {
     if (!GOOGLE_CLIENT_ID) {
       console.warn('[google-signin] VITE_GOOGLE_CLIENT_ID is not set — Google sign-in is unavailable.');
       return;
     }
-    await loadGsiScript();
-    if (!window.google) return;
+    if (rendered.current) return;
+    let cancelled = false;
 
-    if (!initialized.current) {
+    loadGsiScript().then(() => {
+      if (cancelled || !window.google || !containerRef.current) return;
       window.google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
         callback: async (response) => {
@@ -66,8 +68,22 @@ export function useGoogleSignIn(onSuccess?: () => void) {
           if (loginWithGoogle.fulfilled.match(result)) onSuccess?.();
         },
       });
-      initialized.current = true;
-    }
-    window.google.accounts.id.prompt();
-  }, [dispatch, onSuccess]);
+      const width = Math.min(400, Math.max(200, containerRef.current.offsetWidth || 400));
+      window.google.accounts.id.renderButton(containerRef.current, {
+        theme: 'outline',
+        size: 'large',
+        shape: 'pill',
+        text: 'continue_with',
+        width,
+      });
+      rendered.current = true;
+    });
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return containerRef;
 }

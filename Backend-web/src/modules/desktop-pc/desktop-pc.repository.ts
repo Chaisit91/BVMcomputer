@@ -2,6 +2,7 @@ import { Product, DesktopPcComponent, DesktopPcHighlight, assertValidProductPric
 import { generateSku } from '../product/product.model'
 import { deriveDisplayStatus } from '../../lib/stockStatus'
 import { getProductName } from '../../lib/productLookup'
+import { assertNoDuplicateProductName } from '../../lib/categoryRepository'
 
 // admin-web's DesktopPcSpecs interface calls the motherboard slot "mainboard"
 const SLOT_TO_SPEC_KEY: Record<string, string> = {
@@ -90,6 +91,7 @@ export const desktopPcRepository = {
   create: async (data: any) => {
     const { components, highlights, ...body } = data
     const { product, desktopPc } = split(body)
+    await assertNoDuplicateProductName('desktop_pc', product.name)
     product.sku = generateSku('DESKTOP')
     assertValidProductPricing(product)
 

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
+import { useInventorySort } from '../../../hooks/useInventorySort'
 import { FiBox, FiCheckCircle, FiEdit2, FiHardDrive, FiLayers, FiPlus, FiTrash2, FiX } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { InventorySortSelect } from '../../../components/ui/InventorySortSelect'
 import { facetValues } from '../../../lib/catalogFilters'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { caseSizeFamily } from '../../../lib/catalogGroups'
@@ -90,6 +92,7 @@ export function CaseListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [items, setItems] = useState<Case[]>([])
   const [search, setSearch] = useState('')
+  const { sort, setSort, applySort } = useInventorySort()
 
   const brands = useToggleSet()
   const mbSupports = useToggleSet()
@@ -192,7 +195,7 @@ export function CaseListPage() {
   }, [items])
 
   const visibleItems = useMemo(() => {
-    return items.filter((item) => {
+    return applySort(items.filter((item) => {
       const matchesSearch = matchesSearchText(search, item.name, item.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(item.brand)
       const matchesMbSupport =
@@ -206,10 +209,11 @@ export function CaseListPage() {
         return selected.has(def.getValue(item))
       })
       return matchesSearch && matchesBrand && matchesMbSupport && matchesCaseType && matchesSidePanel && matchesAdded
-    })
+    }))
   }, [
     items,
     search,
+    sort,
     brands.selected,
     mbSupports.selected,
     caseTypes.selected,
@@ -244,6 +248,7 @@ export function CaseListPage() {
             placeholder="ค้นหาเคส รุ่น หรือ แบรนด์..."
             className="min-w-[220px] rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
+          <InventorySortSelect value={sort} onChange={setSort} />
           <Link
             to="/inventory/case/new"
             className="btn-primary"
@@ -362,8 +367,8 @@ export function CaseListPage() {
                           <FiBox size={18} />
                         </span>
                       </td>
-                      <td className="max-w-xs py-3 pr-4">
-                        <Link to={`/inventory/case/${item.id}`} className="block truncate font-medium text-gray-800 hover:text-rose-500">
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <Link to={`/inventory/case/${item.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
                           {item.name}
                         </Link>
                         <span className="text-xs text-gray-400">{item.sku}</span>

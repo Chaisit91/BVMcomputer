@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
+import { useInventorySort } from '../../../hooks/useInventorySort'
 import { FiBox, FiCheckCircle, FiCpu, FiEdit2, FiPlus, FiTrash2, FiX } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { InventorySortSelect } from '../../../components/ui/InventorySortSelect'
 import { facetValues } from '../../../lib/catalogFilters'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { capacityGroup } from '../../../lib/catalogGroups'
@@ -91,6 +93,7 @@ export function RamListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [rams, setRams] = useState<Ram[]>([])
   const [search, setSearch] = useState('')
+  const { sort, setSort, applySort } = useInventorySort()
 
   const brands = useToggleSet()
   const capacities = useToggleSet()
@@ -193,7 +196,7 @@ export function RamListPage() {
   }, [rams])
 
   const visibleRams = useMemo(() => {
-    return rams.filter((ram) => {
+    return applySort(rams.filter((ram) => {
       const matchesSearch = matchesSearchText(search, ram.name, ram.sku)
       const matchesBrand = brands.selected.size === 0 || brands.selected.has(ram.brand)
       const matchesCapacity = capacities.selected.size === 0 || capacities.selected.has(capacityGroup(ram.specs.capacity))
@@ -206,10 +209,11 @@ export function RamListPage() {
         return selected.has(def.getValue(ram))
       })
       return matchesSearch && matchesBrand && matchesCapacity && matchesSpeed && matchesType && matchesAdded
-    })
+    }))
   }, [
     rams,
     search,
+    sort,
     brands.selected,
     capacities.selected,
     speeds.selected,
@@ -244,6 +248,7 @@ export function RamListPage() {
             placeholder="ค้นหาแรม รุ่น หรือ ความเร็ว..."
             className="min-w-[220px] rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
+          <InventorySortSelect value={sort} onChange={setSort} />
           <Link
             to="/inventory/ram/new"
             className="btn-primary"
@@ -358,8 +363,8 @@ export function RamListPage() {
                 <tbody className="divide-y divide-gray-50">
                   {visibleRams.map((ram) => (
                     <tr key={ram.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="max-w-xs py-3 pr-4">
-                        <Link to={`/inventory/ram/${ram.id}`} className="block truncate font-medium text-gray-800 hover:text-rose-500">
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <Link to={`/inventory/ram/${ram.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
                           {ram.name}
                         </Link>
                         <span className="text-xs text-gray-400">{ram.sku}</span>

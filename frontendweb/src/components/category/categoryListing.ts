@@ -20,3 +20,14 @@ export function sortByPrice<T extends { price: number }>(products: T[], sort: Ca
   if (sort === 'price-desc') return [...products].sort((a, b) => b.price - a.price);
   return products;
 }
+
+/**
+ * Distinct, non-empty values a filter checkbox group should offer — read from the
+ * products actually loaded, not a hand-maintained guess list, so a box only ever
+ * shows up when it will actually match something, and nothing admin-entered is missed.
+ */
+export function facetValues<T>(products: T[], getValue: (product: T) => string | null | undefined): string[] {
+  return Array.from(new Set(products.map(getValue).map((value) => value?.trim() ?? '').filter(Boolean))).sort(
+    (left, right) => left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' }),
+  );
+}

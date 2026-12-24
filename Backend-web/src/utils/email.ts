@@ -1,38 +1,50 @@
-// Brevo's transactional email API — no domain verification needed to start
-// (just a single verified sender address), can send to any recipient.
-const BREVO_SEND_URL = 'https://api.brevo.com/v3/smtp/email'
+// Mailjet's Send API v3.1 — free tier (200/day, 6000/month, no card, no expiry) needs just
+// one sender address verified by clicking a link emailed to it.
+const MAILJET_SEND_URL = 'https://api.mailjet.com/v3.1/send'
 
-async function sendBrevoEmail(to: string, recipientName: string, subject: string, htmlContent: string, logLabel: string) {
-  const apiKey = process.env.BREVO_API_KEY
-  const senderEmail = process.env.BREVO_SENDER_EMAIL
+async function sendTransactionalEmail(to: string, recipientName: string, subject: string, htmlContent: string, logLabel: string) {
+  const apiKey = process.env.MAILJET_API_KEY
+  const apiSecret = process.env.MAILJET_API_SECRET
+  const senderEmail = process.env.MAILJET_SENDER_EMAIL
 
-  if (!apiKey || !senderEmail) {
-    console.warn(`[email] BREVO_API_KEY/BREVO_SENDER_EMAIL not set — would have sent ${logLabel} to ${to}`)
+  if (!apiKey || !apiSecret || !senderEmail) {
+    console.warn(`[email] MAILJET_API_KEY/MAILJET_API_SECRET/MAILJET_SENDER_EMAIL not set — would have sent ${logLabel} to ${to}`)
     return
   }
 
   try {
-    const res = await fetch(BREVO_SEND_URL, {
+    const res = await fetch(MAILJET_SEND_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'api-key': apiKey },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${Buffer.from(`${apiKey}:${apiSecret}`).toString('base64')}`,
+      },
       body: JSON.stringify({
-        sender: { email: senderEmail, name: 'BVMcomputer' },
-        to: [{ email: to, name: recipientName }],
-        subject,
-        htmlContent,
+        Messages: [
+          {
+            From: { Email: senderEmail, Name: 'BVMcomputer' },
+            To: [{ Email: to, Name: recipientName }],
+            Subject: subject,
+            HTMLPart: htmlContent,
+          },
+        ],
       }),
     })
 
+    // Mailjet can answer 200 with a per-message "error" status inside the body, so both
+    // the HTTP status and the message status need checking before calling this a success.
+    const body: any = await res.json().catch(() => null)
+    const messageStatus = body?.Messages?.[0]?.Status
     // The caller's own action (account creation, reset request) already succeeded by the
     // time this runs — a failed send shouldn't fail the whole request, just get logged.
-    if (!res.ok) console.error(`[email] failed to send ${logLabel}:`, res.status, await res.text())
+    if (!res.ok || messageStatus !== 'success') console.error(`[email] failed to send ${logLabel}:`, res.status, JSON.stringify(body))
   } catch (error) {
     console.error(`[email] failed to send ${logLabel}:`, error)
   }
 }
 
 export function sendPasswordSetupEmail(to: string, setupLink: string, recipientName: string, loginEmail: string) {
-  return sendBrevoEmail(
+  return sendTransactionalEmail(
     to,
     recipientName,
     'ตั้งรหัสผ่านบัญชีผู้ดูแลระบบ BVMcomputer',
@@ -49,7 +61,7 @@ export function sendPasswordSetupEmail(to: string, setupLink: string, recipientN
 }
 
 export function sendCustomerPasswordResetEmail(to: string, resetLink: string, recipientName: string) {
-  return sendBrevoEmail(
+  return sendTransactionalEmail(
     to,
     recipientName,
     'ตั้งรหัสผ่านใหม่ บัญชี BVMcomputer',
@@ -67,7 +79,7 @@ export function sendCustomerPasswordResetEmail(to: string, resetLink: string, re
 // signed in with Google) — there is nothing of ours to "reset", so this points them at the
 // right place instead of handing out a link that would silently bolt on a password login.
 export function sendGoogleOnlyAccountNoticeEmail(to: string, recipientName: string) {
-  return sendBrevoEmail(
+  return sendTransactionalEmail(
     to,
     recipientName,
     'เกี่ยวกับบัญชี BVMcomputer ของคุณ',

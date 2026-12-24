@@ -9,6 +9,8 @@ interface AuthInputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   icon?: IconType;
   /** Validation message (e.g. react-hook-form's `errors.x?.message`) — also turns the border red. */
   error?: string;
+  /** True once the field has been checked and passed (e.g. `touchedFields.x && !errors.x`) — turns the border green. Ignored while `error` is set. */
+  valid?: boolean;
   /** Control inside the right end of the pill, e.g. the show/hide-password button. */
   trailing?: ReactNode;
 }
@@ -18,7 +20,7 @@ interface AuthInputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
  * visible label and an error line. Forward-ref'd so it plugs straight into react-hook-form's `register`.
  */
 export const AuthInputField = forwardRef<HTMLInputElement, AuthInputFieldProps>(function AuthInputField(
-  { label, icon: Icon, error, trailing, required, className, id, ...input },
+  { label, icon: Icon, error, valid, trailing, required, className, id, ...input },
   ref,
 ) {
   const autoId = useId();
@@ -35,7 +37,7 @@ export const AuthInputField = forwardRef<HTMLInputElement, AuthInputFieldProps>(
       <div
         className={cn(
           'auth-input-wrap flex h-11 w-full items-center gap-2.5 rounded-xl border bg-slate-50 px-3.5 transition-colors focus-within:bg-white',
-          error ? 'border-red-500' : 'border-slate-200 focus-within:border-brand',
+          error ? 'border-red-500' : valid ? 'border-emerald-500' : 'border-slate-200 focus-within:border-brand',
         )}
       >
         {Icon && <Icon size={17} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />}

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Container } from '../ui/Container';
 import { ErrorState } from '../ui/ErrorState';
 import { ProductPagination } from './ProductPagination';
@@ -9,7 +9,7 @@ import { CategoryProductCard } from './CategoryProductCard';
 import { CategoryProductListRow } from './CategoryProductListRow';
 import { categoryConfigs, type CategoryConfig, type CategoryFilterMap } from './categoryConfigs';
 import { useCategoryProducts } from '../../hooks/useCategoryProducts';
-import { sortByPrice, type CategorySort, type CategoryView } from './categoryListing';
+import { facetValues, sortByPrice, type CategorySort, type CategoryView } from './categoryListing';
 import type { ProductCategorySlug } from '../../data/catalog';
 
 const PAGE_SIZE = 12;
@@ -22,7 +22,7 @@ const PAGE_SIZE = 12;
 export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { slug: K }) {
   const config: CategoryConfig<K> = categoryConfigs[slug];
   const { title, sectionId, hero } = config;
-  const { defaults: defaultFilters, apply: applyFilters, priceCeiling, sections } = config.filters;
+  const { defaults: defaultFilters, apply: applyFilters, sections: sectionSources } = config.filters;
 
   const { products, status, error, reload } = useCategoryProducts(slug);
   const [filters, setFilters] = useState<CategoryFilterMap[K]>(defaultFilters);
@@ -30,6 +30,32 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
   const [view, setView] = useState<CategoryView>('grid');
   const [page, setPage] = useState(1);
   const sectionRef = useRef<HTMLElement>(null);
+
+  // config.filters.priceCeiling is just a pre-data-load guess (see categoryConfigs.ts) — real
+  // admin-entered prices routinely run well past it, which would otherwise hide them by default
+  // (filters.maxPrice starts equal to that guess). Raised once real data's own max price is known.
+  const [priceCeiling, setPriceCeiling] = useState(config.filters.priceCeiling);
+  useEffect(() => {
+    if (products.length === 0) return;
+    const realMax = Math.ceil(Math.max(...products.map((p) => p.price)) / 1000) * 1000;
+    if (realMax <= priceCeiling) return;
+    setPriceCeiling(realMax);
+    setFilters((prev) => (prev.maxPrice === defaultFilters.maxPrice ? { ...prev, maxPrice: realMax } : prev));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [products]);
+
+  // Checkbox options read from the products actually loaded (see FilterSectionSource) —
+  // not a hand-maintained guess list that drifts from what's really in the catalog.
+  const sections = useMemo(
+    () =>
+      sectionSources.map((section) => ({
+        field: section.field,
+        title: section.title,
+        defaultOpen: section.defaultOpen,
+        options: facetValues(products, section.valueOf),
+      })),
+    [sectionSources, products],
+  );
 
   // Pure derived data — no side effect involved, so useMemo (not useEffect) is the right tool.
   const visibleProducts = useMemo(
@@ -41,10 +67,15 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
   const currentPage = Math.min(page, totalPages);
   const pageProducts = visibleProducts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  // Any change to what's being shown starts back at page 1.
+  // Any change to what's being shown starts back at page 1 — ticking a box while scrolled
+  // into page 2+ would otherwise silently swap in page 1's products at the same scroll
+  // offset (or let the browser's own scroll-clamping snap the page when the result list
+  // shrinks), which reads as the page randomly jumping. Scrolling back to the results'
+  // top keeps that motion deliberate instead.
   const handleFiltersChange = (next: CategoryFilterMap[K]) => {
     setFilters(next);
     setPage(1);
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const handleSortChange = (next: CategorySort) => {
     setSort(next);
@@ -112,7 +143,7 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
               priceCeiling={priceCeiling}
               filters={filters}
               onChange={handleFiltersChange}
-              onClear={() => handleFiltersChange(defaultFilters)}
+              onClear={() => handleFiltersChange({ ...defaultFilters, maxPrice: priceCeiling })}
             />
 
             <div className="min-w-0 flex-1">{renderBody()}</div>

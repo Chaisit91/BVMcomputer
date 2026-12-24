@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
@@ -22,6 +23,7 @@ export function RamCreatePage() {
     handleSubmit,
     watch,
     setValue,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<RamFormValues>({
     resolver: zodResolver(ramFormSchema),
@@ -41,10 +43,15 @@ export function RamCreatePage() {
   })
 
   const submitAs = async (values: RamFormValues, status: RamFormValues['status']) => {
-    const created = await createRam({ ...values, status, videoLinks, extraSpecs })
-    if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
-    if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
-    navigate('/inventory/ram')
+    try {
+      const created = await createRam({ ...values, status, videoLinks, extraSpecs })
+      if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
+      if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
+      navigate('/inventory/ram')
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'เพิ่มสินค้าไม่สำเร็จ กรุณาลองใหม่' })
+    }
   }
 
   const onPublish = handleSubmit((values) => submitAs(values, values.status))
@@ -73,6 +80,8 @@ export function RamCreatePage() {
           stagedModelAssets={stagedModelAssets}
           onStagedModelAssetsChange={setStagedModelAssets}
         />
+
+        {errors.root && <p className="mt-4 text-sm text-rose-500">{errors.root.message}</p>}
 
         <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-6">
           <button

@@ -7,6 +7,23 @@ import {
   type ProductCategorySlug,
 } from '../data/catalog';
 
+// Admin-entered spec fields (brand, socket, series, ...) sometimes carry a stray
+// leading tab/newline or an invisible formatting character (zero-width space, a
+// left/right-mark) typed by accident — invisible on screen, but it splits what
+// should be one filter option into two ("LGA 1700" vs "\tLGA 1700"). Stripped
+// once here so every consumer (filters, display, grouping) sees the same string.
+const INVISIBLE_CHARS = /[\u200B-\u200F\u202A-\u202E\uFEFF]/g;
+function normalizeText(value: string): string {
+  return value.replace(INVISIBLE_CHARS, '').trim();
+}
+function normalizeProduct<T>(product: T): T {
+  const normalized: Record<string, unknown> = { ...product };
+  for (const [key, value] of Object.entries(normalized)) {
+    if (typeof value === 'string') normalized[key] = normalizeText(value);
+  }
+  return normalized as T;
+}
+
 /** Compact, category-agnostic product row returned by search. */
 export interface ProductSummary {
   id: string;
@@ -20,8 +37,8 @@ export interface ProductSummary {
 }
 
 /** GET /products?category={slug} — every product in one category. */
-export function getCategoryProducts<K extends ProductCategorySlug>(slug: K): Promise<CategoryProductMap[K][]> {
-  return withMockFallback(
+export async function getCategoryProducts<K extends ProductCategorySlug>(slug: K): Promise<CategoryProductMap[K][]> {
+  const items = await withMockFallback(
     `GET /products?category=${slug}`,
     () => apiGet<CategoryProductMap[K][]>('/products', { category: slug }),
     async () => {
@@ -29,6 +46,7 @@ export function getCategoryProducts<K extends ProductCategorySlug>(slug: K): Pro
       return mockCatalog[slug];
     },
   );
+  return items.map(normalizeProduct);
 }
 
 /** GET /products/{slug}/{id} — one product, or null when it doesn't exist (404). */
@@ -37,7 +55,7 @@ export async function getCategoryProduct<K extends ProductCategorySlug>(
   id: string,
 ): Promise<CategoryProductMap[K] | null> {
   try {
-    return await withMockFallback(
+    const product = await withMockFallback(
       `GET /products/${slug}/:id`,
       () => apiGet<CategoryProductMap[K]>(`/products/${slug}/${encodeURIComponent(id)}`),
       async () => {
@@ -46,6 +64,7 @@ export async function getCategoryProduct<K extends ProductCategorySlug>(
         return found ?? null;
       },
     );
+    return product && normalizeProduct(product);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;

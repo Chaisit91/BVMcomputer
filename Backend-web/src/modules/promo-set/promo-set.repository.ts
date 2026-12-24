@@ -2,6 +2,7 @@ import { Product, PromoSetComponent, PromoSetExtraPart, PromoSetHighlight, Promo
 import { generateSku } from '../product/product.model'
 import { deriveDisplayStatus } from '../../lib/stockStatus'
 import { getProductName } from '../../lib/productLookup'
+import { assertNoDuplicateProductName } from '../../lib/categoryRepository'
 
 const PRODUCT_FIELDS = [
   'sku',
@@ -74,6 +75,7 @@ export const promoSetRepository = {
   create: async (data: any) => {
     const { components, extraParts, highlights, videoLinks, ...body } = data
     const { product, promoSet } = split(body)
+    await assertNoDuplicateProductName('promo_set', product.name)
     // code and sku are kept equal — PromoSet.code doubles as its Product's
     // sku (see promoSet.service.ts on the frontend) — both system-generated.
     const code = generateSku('PROMO')

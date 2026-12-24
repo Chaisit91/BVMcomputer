@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
@@ -19,6 +20,7 @@ export function LiquidCoolerCreatePage() {
     handleSubmit,
     watch,
     setValue,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<LiquidCoolerFormValues>({
     resolver: zodResolver(liquidCoolerFormSchema),
@@ -36,10 +38,15 @@ export function LiquidCoolerCreatePage() {
   })
 
   const onSubmit = async (values: LiquidCoolerFormValues) => {
-    const created = await createLiquidCooler(values)
-    if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
-    if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
-    navigate('/inventory/liquid-cooler')
+    try {
+      const created = await createLiquidCooler(values)
+      if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
+      if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
+      navigate('/inventory/liquid-cooler')
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'เพิ่มสินค้าไม่สำเร็จ กรุณาลองใหม่' })
+    }
   }
 
   return (
@@ -69,6 +76,8 @@ export function LiquidCoolerCreatePage() {
             </button>
           </div>
         </div>
+
+        {errors.root && <p className="mt-2 text-sm text-rose-500">{errors.root.message}</p>}
 
         <div className="mt-4 grid grid-cols-1 gap-4">
           <div>

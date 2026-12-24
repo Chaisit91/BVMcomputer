@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
@@ -41,6 +42,7 @@ export function PromoSetCreatePage() {
     handleSubmit,
     watch,
     setValue,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<PromoSetFormValues>({
     resolver: zodResolver(promoSetFormSchema),
@@ -94,10 +96,15 @@ export function PromoSetCreatePage() {
   }
 
   const onSubmit = async (values: PromoSetFormValues) => {
-    const created = await createPromoSet({ ...values, highlights, videoLinks, extraParts })
-    if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
-    if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
-    navigate('/inventory/promo-sets')
+    try {
+      const created = await createPromoSet({ ...values, highlights, videoLinks, extraParts })
+      if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
+      if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
+      navigate('/inventory/promo-sets')
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'เพิ่มสินค้าไม่สำเร็จ กรุณาลองใหม่' })
+    }
   }
 
   return (
@@ -328,6 +335,8 @@ export function PromoSetCreatePage() {
             </section>
           </div>
         </div>
+
+        {errors.root && <p className="mt-4 text-sm text-rose-500">{errors.root.message}</p>}
 
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { CoolingFormFields } from '../../../components/inventory/cooling/CoolingFormFields'
@@ -21,6 +22,7 @@ export function CoolingCreatePage() {
     handleSubmit,
     watch,
     setValue,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<CoolingFormValues>({
     resolver: zodResolver(coolingFormSchema),
@@ -39,10 +41,15 @@ export function CoolingCreatePage() {
   })
 
   const onSubmit = handleSubmit(async (values) => {
-    const created = await createCooling({ ...values, videoLinks, extraSpecs })
-    if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
-    if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
-    navigate('/inventory/cooling')
+    try {
+      const created = await createCooling({ ...values, videoLinks, extraSpecs })
+      if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
+      if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
+      navigate('/inventory/cooling')
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'เพิ่มสินค้าไม่สำเร็จ กรุณาลองใหม่' })
+    }
   })
 
   return (
@@ -68,6 +75,8 @@ export function CoolingCreatePage() {
           stagedModelAssets={stagedModelAssets}
           onStagedModelAssetsChange={setStagedModelAssets}
         />
+
+        {errors.root && <p className="mt-4 text-sm text-rose-500">{errors.root.message}</p>}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6">
           <p className="text-xs text-gray-400">ระบบบันทึกความปลอดภัยอัตโนมัติ</p>

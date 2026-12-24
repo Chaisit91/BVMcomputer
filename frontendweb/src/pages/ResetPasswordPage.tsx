@@ -7,7 +7,7 @@ import { getErrorMessage } from '../api/apiError';
 import { AuthPasswordField } from '../components/auth/AuthInputField';
 import { Container } from '../components/ui/Container';
 import { Spinner } from '../components/ui/Spinner';
-import { MIN_PASSWORD_LENGTH } from '../lib/validation';
+import { passwordPolicyError } from '../lib/validation';
 
 interface ResetPasswordFormValues {
   password: string;
@@ -31,7 +31,7 @@ export function ResetPasswordPage() {
     register,
     handleSubmit,
     getValues,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, touchedFields },
   } = useForm<ResetPasswordFormValues>({
     mode: 'onBlur',
     reValidateMode: 'onChange',
@@ -79,8 +79,9 @@ export function ResetPasswordPage() {
                   placeholder="กรอกรหัสผ่านใหม่"
                   autoComplete="new-password"
                   error={errors.password?.message}
+                  valid={touchedFields.password && !errors.password}
                   {...register('password', {
-                    validate: (v) => v.length >= MIN_PASSWORD_LENGTH || `รหัสผ่านต้องมีอย่างน้อย ${MIN_PASSWORD_LENGTH} ตัวอักษร`,
+                    validate: (v) => passwordPolicyError(v) ?? true,
                   })}
                 />
 
@@ -91,6 +92,7 @@ export function ResetPasswordPage() {
                   placeholder="กรอกรหัสผ่านใหม่อีกครั้ง"
                   autoComplete="new-password"
                   error={errors.confirmPassword?.message}
+                  valid={touchedFields.confirmPassword && !errors.confirmPassword}
                   {...register('confirmPassword', {
                     validate: (v) => (v ? v === getValues('password') || 'รหัสผ่านไม่ตรงกัน' : REQUIRED),
                   })}

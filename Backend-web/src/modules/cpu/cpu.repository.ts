@@ -1,7 +1,7 @@
 import { Product, ProductVideoLink, CpuBenchmark, assertValidProductPricing } from './cpu.model'
 import { generateSku } from '../product/product.model'
 import { deriveDisplayStatus } from '../../lib/stockStatus'
-import { upsertSpecValues } from '../../lib/categoryRepository'
+import { upsertSpecValues, assertNoDuplicateProductName } from '../../lib/categoryRepository'
 import { presentSpecs } from '../../lib/catalogPresentation'
 import { prisma } from '../../lib/prisma'
 
@@ -81,6 +81,7 @@ export const cpuRepository = {
   create: async (data: any) => {
     const { benchmarks, videoLinks, specs, ...body } = data
     const { product, cpu } = split(body)
+    await assertNoDuplicateProductName('cpu', product.name)
     product.sku = generateSku('CPU')
     assertValidProductPricing(product)
     const created = await Product.create({

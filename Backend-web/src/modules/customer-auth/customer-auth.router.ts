@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { OAuth2Client } from 'google-auth-library'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
+import { passwordPolicyError } from '../../lib/passwordPolicy'
 import {
   CUSTOMER_SESSION_COOKIE,
   customerAuthMiddleware,
@@ -15,7 +16,13 @@ import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/pa
 
 export const customerAuthRouter = Router()
 
-// Lazily constructed, same reasoning as the Brevo/email client — a missing
+// Postgres' @unique on email is case-sensitive, but a person doesn't reliably type (or Google
+// doesn't reliably hand back) the same casing every time — without this, "User@gmail.com" typed
+// at registration and "user@gmail.com" from Google sign-in look like two different people and
+// silently create a second account instead of linking to the first.
+const normalizeEmail = (email: string) => email.trim().toLowerCase()
+
+// Lazily constructed, same reasoning as the Mailjet client — a missing
 // GOOGLE_CLIENT_ID shouldn't crash the whole server, only "Sign in with Google" itself.
 let googleClient: OAuth2Client | null | undefined
 function getGoogleClient(): OAuth2Client | null {
@@ -53,9 +60,12 @@ function mobileToken(req: { headers: Record<string, unknown> }, token: string) {
 }
 
 customerAuthRouter.post('/register', async (req, res) => {
-  const { email, password, name, phone, birthDate } = req.body
-  if (typeof email !== 'string' || !email.trim()) throw new ValidationError('email is required')
-  if (typeof password !== 'string' || password.length < 8) throw new ValidationError('password must be at least 8 characters')
+  const { password, name, phone, birthDate } = req.body
+  if (typeof req.body?.email !== 'string' || !req.body.email.trim()) throw new ValidationError('email is required')
+  const email = normalizeEmail(req.body.email)
+  if (typeof password !== 'string') throw new ValidationError('password is required')
+  const passwordError = passwordPolicyError(password)
+  if (passwordError) throw new ValidationError(passwordError)
   if (typeof name !== 'string' || !name.trim()) throw new ValidationError('name is required')
   if (typeof phone !== 'string' || !phone.trim()) throw new ValidationError('phone is required')
 
@@ -102,7 +112,7 @@ customerAuthRouter.post('/google', async (req, res) => {
     const ticket = await client.verifyIdToken({ idToken: credential, audience: process.env.GOOGLE_CLIENT_ID })
     const data = ticket.getPayload()
     if (!data?.email) throw new Error('missing email claim')
-    payload = { sub: data.sub, email: data.email, name: data.name, picture: data.picture }
+    payload = { sub: data.sub, email: normalizeEmail(data.email), name: data.name, picture: data.picture }
   } catch {
     res.status(401).json({ message: 'ยืนยันตัวตนกับ Google ไม่สำเร็จ' })
     return
@@ -139,7 +149,8 @@ customerAuthRouter.post('/google', async (req, res) => {
 })
 
 customerAuthRouter.post('/login', async (req, res) => {
-  const { email, password, remember } = req.body
+  const { password, remember } = req.body
+  const email = typeof req.body?.email === 'string' ? normalizeEmail(req.body.email) : req.body?.email
   const customer = await prisma.customer.findUnique({ where: { email } })
   const valid = customer?.passwordHash ? await comparePassword(password, customer.passwordHash) : false
   if (!customer || !valid) {
@@ -159,10 +170,10 @@ customerAuthRouter.post('/login', async (req, res) => {
 // this endpoint is reachable by anyone on the public internet, so it must not reveal which
 // emails are registered.
 customerAuthRouter.post('/forgot-password', async (req, res) => {
-  const { email } = req.body ?? {}
-  if (typeof email !== 'string' || !email.trim()) throw new ValidationError('email is required')
+  const { email: rawEmail } = req.body ?? {}
+  if (typeof rawEmail !== 'string' || !rawEmail.trim()) throw new ValidationError('email is required')
 
-  const customer = await prisma.customer.findUnique({ where: { email: email.trim() } })
+  const customer = await prisma.customer.findUnique({ where: { email: normalizeEmail(rawEmail) } })
   if (customer) {
     if (customer.passwordHash) {
       const { rawToken, tokenHash, expiresAt } = createPasswordSetupToken()
@@ -188,9 +199,11 @@ customerAuthRouter.post('/forgot-password', async (req, res) => {
 // emailed link, with no session of their own yet.
 customerAuthRouter.post('/reset-password', async (req, res) => {
   const { token, newPassword } = req.body ?? {}
-  if (typeof token !== 'string' || typeof newPassword !== 'string' || newPassword.length < 8) {
-    throw new ValidationError('token and a password of at least 8 characters are required')
+  if (typeof token !== 'string' || typeof newPassword !== 'string') {
+    throw new ValidationError('token and newPassword are required')
   }
+  const passwordError = passwordPolicyError(newPassword)
+  if (passwordError) throw new ValidationError(passwordError)
 
   const customer = await prisma.customer.findUnique({ where: { passwordResetTokenHash: hashPasswordSetupToken(token) } })
   if (!customer || !customer.passwordResetExpiresAt || customer.passwordResetExpiresAt < new Date()) {

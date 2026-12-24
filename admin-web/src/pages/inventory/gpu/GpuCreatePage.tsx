@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { GpuFormFields } from '../../../components/inventory/gpu/GpuFormFields'
@@ -16,6 +17,7 @@ export function GpuCreatePage() {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<GpuFormValues>({
     resolver: zodResolver(gpuFormSchema),
@@ -35,10 +37,15 @@ export function GpuCreatePage() {
   })
 
   const onSubmit = async (values: GpuFormValues) => {
-    const created = await createGpu(values)
-    if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
-    if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
-    navigate('/inventory/gpu')
+    try {
+      const created = await createGpu(values)
+      if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
+      if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
+      navigate('/inventory/gpu')
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'เพิ่มสินค้าไม่สำเร็จ กรุณาลองใหม่' })
+    }
   }
 
   return (
@@ -60,6 +67,8 @@ export function GpuCreatePage() {
           stagedModelAssets={stagedModelAssets}
           onStagedModelAssetsChange={setStagedModelAssets}
         />
+
+        {errors.root && <p className="text-sm text-rose-500">{errors.root.message}</p>}
 
         <div className="flex justify-end gap-3">
           <button

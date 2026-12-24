@@ -1,12 +1,13 @@
 export type CpuBrand = 'Intel' | 'AMD';
-export type CpuSocket = 'AM4' | 'AM5' | 'sTR5' | 'LGA 1700' | 'LGA 1851';
 export type CpuBadge = 'แนะนำ' | 'สินค้าขายดี' | 'ใหม่';
 
 export interface CpuProduct {
   id: string;
   name: string;
   brand: CpuBrand;
-  socket: CpuSocket;
+  /** Admin-entered free text ("LGA1700", "LGA 1700", ...) — read through cpuSocketValue(), never directly. */
+  socket: string;
+  /** Admin-entered free text ("14th Gen Intel® Core™ i5 Processor", "9000 Series", ...) — read through cpuSeriesEra(), never directly. */
   series: string;
   cores: number;
   threads: number;
@@ -53,8 +54,9 @@ export type CpuStockStatus = 'in' | 'preorder';
 
 export interface CpuFilterState {
   brands: CpuBrand[];
-  sockets: CpuSocket[];
+  sockets: string[];
   series: string[];
+  processorLines: string[];
   stock: CpuStockStatus[];
   minPrice: number;
   maxPrice: number;
@@ -62,28 +64,50 @@ export interface CpuFilterState {
 
 export const CPU_PRICE_CEILING = 30000;
 
-// "Processor Number" filter options — a superset of what the mock catalog
-// actually has (Threadripper PRO / Ultra aren't in the 12 mock items yet),
-// matching the real filter list this is meant to mirror.
-export const cpuSeriesOptions = [
-  'CORE i3',
-  'CORE i5',
-  'CORE i7',
-  'CORE i9',
-  'Ryzen 5',
-  'Ryzen 7',
-  'Ryzen 9',
-  'RYZEN THREADRIPPER PRO',
-  'ULTRA 5',
-  'ULTRA 7',
-];
+// The admin types a full descriptive string into "series" ("14th Gen Intel® Core™ i5
+// Processor") rather than picking from a fixed list — these are the generation-era
+// buckets the storefront's "ซีรีส์ (Series)" filter actually offers, matched as a
+// substring of whatever was typed (see cpuSeriesEra), same as admin-web's inventory filter.
+export const CPU_SERIES_ERAS = [
+  '12th Gen',
+  '14th Gen',
+  'CORE ULTRA',
+  '5000 Series',
+  '7000 Series',
+  '7000 WX-Series',
+  '8000 Series',
+  '9000 Series',
+] as const;
 
-export const cpuSocketOptions: CpuSocket[] = ['AM4', 'AM5', 'sTR5', 'LGA 1700', 'LGA 1851'];
+const normalizeKey = (value: string) => value.trim().toLocaleLowerCase();
+
+/** The era bucket a typed series string belongs to, or the string itself if none match. */
+export function cpuSeriesEra(series: string): string {
+  const key = normalizeKey(series);
+  return CPU_SERIES_ERAS.find((era) => key.includes(normalizeKey(era))) ?? series.trim();
+}
+
+/** "LGA1700" / "LGA 1700" → always "LGA 1700", so a missing space doesn't split the filter in two. */
+export function cpuSocketValue(socket: string): string {
+  return socket.trim().replace(/^LGA\s*(\d+)$/i, 'LGA $1');
+}
+
+/** The processor family a product name names, e.g. "RYZEN 7", "CORE I5", "CORE ULTRA 5", "RYZEN THREADRIPPER PRO". */
+export function cpuProcessorLine(name: string): string {
+  return (
+    name.match(/\b(?:Ryzen\s+)?Threadripper(?:\s+PRO)?\b/i)?.[0] ??
+    name.match(/\bCore\s+Ultra\s+[3579]\b/i)?.[0] ??
+    name.match(/\bCore\s+i[3579]\b/i)?.[0] ??
+    name.match(/\bRyzen\s+[3579]\b/i)?.[0] ??
+    ''
+  );
+}
 
 export const defaultCpuFilters: CpuFilterState = {
   brands: [],
   sockets: [],
   series: [],
+  processorLines: [],
   stock: [],
   minPrice: 0,
   maxPrice: CPU_PRICE_CEILING,
@@ -92,8 +116,9 @@ export const defaultCpuFilters: CpuFilterState = {
 export function applyCpuFilters(products: CpuProduct[], filters: CpuFilterState): CpuProduct[] {
   return products.filter((product) => {
     if (filters.brands.length > 0 && !filters.brands.includes(product.brand)) return false;
-    if (filters.sockets.length > 0 && !filters.sockets.includes(product.socket)) return false;
-    if (filters.series.length > 0 && !filters.series.includes(product.series)) return false;
+    if (filters.sockets.length > 0 && !filters.sockets.includes(cpuSocketValue(product.socket))) return false;
+    if (filters.series.length > 0 && !filters.series.includes(cpuSeriesEra(product.series))) return false;
+    if (filters.processorLines.length > 0 && !filters.processorLines.includes(cpuProcessorLine(product.name))) return false;
     if (filters.stock.length > 0) {
       const status: CpuStockStatus = product.inStock ? 'in' : 'preorder';
       if (!filters.stock.includes(status)) return false;

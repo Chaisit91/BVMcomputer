@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiX } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
@@ -37,6 +38,7 @@ export function DesktopPcCreatePage() {
     handleSubmit,
     watch,
     setValue,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<DesktopPcFormValues>({
     resolver: zodResolver(desktopPcFormSchema),
@@ -76,10 +78,15 @@ export function DesktopPcCreatePage() {
   }
 
   const onSubmit = async (values: DesktopPcFormValues) => {
-    const created = await createDesktopPc({ ...values, highlights })
-    if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
-    if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
-    navigate('/inventory/desktop-pc')
+    try {
+      const created = await createDesktopPc({ ...values, highlights })
+      if (stagedImages.length) await uploadProductImages(created.id, stagedImages)
+      if (stagedModelAssets.length) await uploadModelAssets(created.id, stagedModelAssets)
+      navigate('/inventory/desktop-pc')
+    } catch (err) {
+      const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
+      setError('root', { message: message ?? 'เพิ่มสินค้าไม่สำเร็จ กรุณาลองใหม่' })
+    }
   }
 
   return (
@@ -249,6 +256,8 @@ export function DesktopPcCreatePage() {
             </section>
           </div>
         </div>
+
+        {errors.root && <p className="mt-4 text-sm text-rose-500">{errors.root.message}</p>}
 
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button

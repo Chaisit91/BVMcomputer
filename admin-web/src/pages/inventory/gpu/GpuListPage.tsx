@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
+import { useInventorySort } from '../../../hooks/useInventorySort'
 import { FiEdit2, FiPlus, FiTrash2, FiX } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { InventorySortSelect } from '../../../components/ui/InventorySortSelect'
 import { facetValues } from '../../../lib/catalogFilters'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { gpuFamily, gpuGeneration } from '../../../lib/catalogGroups'
@@ -93,6 +95,7 @@ function FilterGroup({
 }
 
 export function GpuListPage() {
+  const { sort, setSort, applySort } = useInventorySort()
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [gpus, setGpus] = useState<Gpu[]>([])
   const [search, setSearch] = useState('')
@@ -266,6 +269,7 @@ export function GpuListPage() {
             placeholder="ค้นหาชื่อสินค้า หรือ SKU..."
             className="min-w-[220px] rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
+          <InventorySortSelect value={sort} onChange={setSort} />
           <Link
             to="/inventory/gpu/new"
             className="btn-primary"
@@ -393,10 +397,10 @@ export function GpuListPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
-                  {visibleGpus.map((gpu) => (
+                  {applySort(visibleGpus).map((gpu) => (
                     <tr key={gpu.id}>
-                      <td className="max-w-xs py-3 pr-4">
-                        <Link to={`/inventory/gpu/${gpu.id}`} className="block truncate font-medium text-gray-800 hover:text-rose-500">
+                      <td className="max-w-xs whitespace-normal py-3 pr-4">
+                        <Link to={`/inventory/gpu/${gpu.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
                           {gpu.name}
                         </Link>
                         <span className="text-xs text-gray-400">ID: {gpu.sku}</span>
