@@ -31,12 +31,14 @@ export function StickyHeader() {
     <div
       aria-hidden={!visible}
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b border-slate-100 bg-white shadow-sm transition-transform duration-300 ease-out',
+        'fixed inset-x-0 top-0 z-40 border-b border-black/[0.04] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.07)] transition-transform duration-300 ease-out',
         visible ? 'translate-y-0' : '-translate-y-full',
-        !visible && 'pointer-events-none',
+        // Hidden above the viewport its shadow would still spill a grey band onto the top of the page.
+        !visible && 'pointer-events-none shadow-none',
       )}
     >
-      <Container className="flex items-center gap-3 py-2.5">
+      {/* pb-5 (vs pt-2.5): an extra 10px of breathing room between the row and the bottom divider/shadow. */}
+      <Container className="flex items-center gap-3 pb-5 pt-2.5">
         <Link to="/" className="flex shrink-0 items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-lg font-bold text-white">
             B

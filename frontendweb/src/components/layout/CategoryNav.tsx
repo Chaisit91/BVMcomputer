@@ -25,9 +25,11 @@ const navLinks: TopNavLink[] = [
  * Row under the header: category menu + the site's main pages. The current page is red with an
  * underline. On phones the links sit on their own row and scroll sideways if they don't fit.
  */
+// pb-2.5 gives the nav row 10px of breathing room above the divider. Its bottom edge is the header divider: a full-width hairline (black 4%) plus a soft shadow that fades onto the page, so the header reads as a raised white surface. The clip-path cuts the part of the blur that would spill upwards onto the main header row (it showed as a grey line between the two rows); the category dropdown is portaled, so it isn't clipped (relative z-10 so
+// the main content doesn't paint over the shadow). StickyHeader uses the same line and shadow.
 export function CategoryNav() {
   return (
-    <div className="border-b border-slate-100 bg-white">
+    <div className="relative z-10 border-b border-black/[0.04] bg-white pb-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.07)] [clip-path:inset(0_0_-40px_0)]">
       <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 md:h-12 md:flex-nowrap md:py-0">
         <CategoryMenuDropdown
           trigger={

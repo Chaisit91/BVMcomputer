@@ -66,7 +66,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
       }}
     >
       <div
-        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-[18px] bg-zinc-900 shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[280px]"
+        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-[18px] bg-zinc-900 shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[365px]"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >

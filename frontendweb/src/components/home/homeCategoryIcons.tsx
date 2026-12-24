@@ -162,11 +162,14 @@ export const FanIcon: CategoryIcon = ({ className }) => (
 /** Red 2×2 grid shown before the section title. */
 export function CategoryGridMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" className={className} aria-hidden="true" focusable="false">
-      <rect x="1" y="1" width="8" height="8" rx="2" fill="currentColor" />
-      <rect x="11" y="1" width="8" height="8" rx="2" fill="currentColor" />
-      <rect x="1" y="11" width="8" height="8" rx="2" fill="currentColor" />
-      <rect x="11" y="11" width="8" height="8" rx="2" fill="currentColor" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      {/* Optical offset: symmetric grid (centre 12.0); lifted to the middle of the Thai line incl. tone marks. */}
+      <g transform="translate(0 -0.9)">
+        <rect x="2" y="2" width="9" height="9" rx="2.4" fill="currentColor" />
+        <rect x="13" y="2" width="9" height="9" rx="2.4" fill="currentColor" />
+        <rect x="2" y="13" width="9" height="9" rx="2.4" fill="currentColor" />
+        <rect x="13" y="13" width="9" height="9" rx="2.4" fill="currentColor" />
+      </g>
     </svg>
   );
 }

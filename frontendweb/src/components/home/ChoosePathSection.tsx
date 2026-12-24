@@ -3,6 +3,8 @@ import { FiArrowRight, FiTrendingUp } from 'react-icons/fi';
 import { PiComputerTowerFill } from 'react-icons/pi';
 import { Link } from 'react-router-dom';
 import { Container } from '../ui/Container';
+import { SectionHeader } from '../ui/SectionHeader';
+import { WrenchScrewdriverIcon } from '../ui/SectionIcons';
 import { categoryIcons } from './categoryIcons';
 import { cn } from '../../lib/cn';
 import type { CategoryIconKey } from '../../types';
@@ -57,19 +59,19 @@ export function ChoosePathSection() {
   return (
     <section className="bg-slate-50 pb-10">
       <Container>
-        <div className="mb-5 flex items-end justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="h-6 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-            <h2 className="text-lg font-semibold text-ink sm:text-xl">เลือกเส้นทางที่เหมาะกับคุณ</h2>
-          </div>
-          {/* TODO(build-page): no buying-advice page yet — inert for now, matching other unbuilt nav links. */}
-          <a
-            href="#guide"
-            className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-slate-400 hover:text-brand sm:text-sm"
-          >
-            ไม่แน่ใจว่าจะเลือกแบบไหน? <span className="text-brand">ดูคำแนะนำ →</span>
-          </a>
-        </div>
+        <SectionHeader
+          icon={WrenchScrewdriverIcon}
+          title="บริการจัดสเปคและอัปเกรด"
+          action={
+            <p className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-zinc-500">
+              ไม่แน่ใจว่าจะเลือกแบบไหน?
+              {/* TODO(build-page): no buying-advice page yet — inert for now, matching other unbuilt nav links. */}
+              <a href="#guide" className="font-semibold text-[#DC2626] hover:underline">
+                ดูคำแนะนำ →
+              </a>
+            </p>
+          }
+        />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {pathCards.map((card) => (

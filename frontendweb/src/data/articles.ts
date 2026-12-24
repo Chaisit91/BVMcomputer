@@ -7,6 +7,8 @@ export interface Article {
   views: number;
   /** Real cover photo URL, once the backend provides one — falls back to an icon when absent. */
   imageUrl?: string;
+  /** Kind + topic label, e.g. "GUIDE • จัดสเปคคอม" — shown only when the backend provides one. */
+  category?: string;
 }
 
 export interface ArticleDetail extends Article {

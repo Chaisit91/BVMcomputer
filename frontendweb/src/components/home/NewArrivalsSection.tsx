@@ -1,7 +1,7 @@
 import { useAppSelector } from '../../app/hooks';
 import { PackageSolidIcon } from '../ui/SectionIcons';
 import { Container } from '../ui/Container';
-import { SectionHeading } from '../ui/SectionHeading';
+import { SectionHeader } from '../ui/SectionHeader';
 import { Skeleton } from '../ui/Skeleton';
 import { ProductCard } from './ProductCard';
 
@@ -17,7 +17,7 @@ export function NewArrivalsSection() {
   return (
     <section id="new-arrivals" aria-labelledby="new-arrivals-title" className="bg-slate-50 pb-10">
       <Container>
-        <SectionHeading icon={PackageSolidIcon} title="สินค้ามาใหม่" titleId="new-arrivals-title" viewAllTo="/new-arrivals" />
+        <SectionHeader icon={PackageSolidIcon} title="สินค้ามาใหม่" titleId="new-arrivals-title" viewAllTo="/new-arrivals" />
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           {status === 'loading' && newArrivals.length === 0
             ? Array.from({ length: VISIBLE_COUNT }).map((_, i) => <Skeleton key={i} className="h-40" />)

@@ -1,4 +1,5 @@
 import { Container } from '../ui/Container';
+import { SectionHeader } from '../ui/SectionHeader';
 import { categoryMenuItems } from '../../data/categoryMenuItems';
 import { CategoryFeatureCard, type CategoryFeatureItem } from './CategoryFeatureCard';
 import {
@@ -40,10 +41,7 @@ export function CategorySection() {
   return (
     <section className="bg-[#F8FAFC] py-10" aria-labelledby="home-categories-title">
       <Container>
-        <h2 id="home-categories-title" className="mb-5 flex items-center gap-2.5 text-xl font-bold text-[#27272A] sm:text-2xl">
-          <CategoryGridMark className="h-5 w-5 shrink-0 text-[#DC2626]" />
-          หมวดหมู่สินค้า
-        </h2>
+        <SectionHeader icon={CategoryGridMark} title="หมวดหมู่สินค้า" titleId="home-categories-title" />
 
         {/* Fixed-size cards (190×62) that wrap onto a new row when the row is full, left-aligned.
             On phones two cards share a row and split the width, so nothing overflows. */}

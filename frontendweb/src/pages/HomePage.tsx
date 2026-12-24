@@ -10,6 +10,10 @@ import { DualPromoSection } from '../components/home/DualPromoSection';
 import { SpecialDealsSection } from '../components/home/SpecialDealsSection';
 import { RecommendedPcSetsSection } from '../components/home/RecommendedPcSetsSection';
 import { NewArrivalsSection } from '../components/home/NewArrivalsSection';
+import { BestSellersSection } from '../components/home/BestSellersSection';
+import { HomeWideBannerSection } from '../components/home/HomeWideBannerSection';
+import { HomeArticlesSection } from '../components/home/HomeArticlesSection';
+import { HomeImageBannersSection } from '../components/home/HomeImageBannersSection';
 import { ServiceBadges } from '../components/shared/ServiceBadges';
 
 export function HomePage() {
@@ -33,7 +37,11 @@ export function HomePage() {
       <DualPromoSection />
       <SpecialDealsSection />
       <RecommendedPcSetsSection />
+      <HomeImageBannersSection />
       <NewArrivalsSection />
+      <BestSellersSection />
+      <HomeWideBannerSection />
+      <HomeArticlesSection />
       <ServiceBadges />
     </>
   );
