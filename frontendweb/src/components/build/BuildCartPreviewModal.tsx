@@ -1,9 +1,8 @@
-import { Suspense, lazy, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { IconType } from 'react-icons';
-import { FiArrowLeft, FiBox, FiCheck, FiList, FiLoader, FiX } from 'react-icons/fi';
+import { FiBox, FiCheck, FiList, FiX } from 'react-icons/fi';
 import { formatTHB } from '../../lib/format';
-import { Build3DErrorBoundary } from './Build3DErrorBoundary';
+import { buildShowroomUrl } from '../../pages/BuildShowroomPage';
 import type { StepId } from '../../types/build';
 
 export interface BuildCartPreviewItem {
@@ -30,17 +29,14 @@ interface BuildCartPreviewModalProps {
 
 const VAT_RATE = 0.07;
 
-// three.js is only downloaded when the 3D view is opened.
-const Build3DViewer = lazy(() => import('./Build3DViewer'));
-
 /**
  * Confirmation popup for the Build PC page — opens when "สร้างชุดสเปคคอม" is clicked.
  * Single scroll region for the whole popup body (table header stays sticky within it);
- * read-only review (no remove/quantity editing) + a 3D view of the assembled PC. Once confirmed,
+ * read-only review (no remove/quantity editing); "ดูเครื่องแบบ 3D" opens the assembled PC in a
+ * new tab (BuildShowroomPage). Once confirmed,
  * this is the only place that actually dispatches the items into the cart.
  */
 export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false, error = null }: BuildCartPreviewModalProps) {
-  const [view, setView] = useState<'review' | '3d'>('review');
   const selected = Object.fromEntries(items.map((item) => [item.categoryId, item.productId])) as Partial<Record<StepId, string>>;
 
   const itemsTotal = items.reduce((sum, item) => sum + item.unitPrice, 0);
@@ -76,32 +72,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-4">
-              {view === '3d' && (
-                <div className="flex h-[60vh] flex-col gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setView('review')}
-                    className="flex items-center gap-1.5 self-start text-sm font-semibold text-brand hover:text-brand-dark"
-                  >
-                    <FiArrowLeft size={14} aria-hidden="true" />
-                    กลับไปดูรายการ
-                  </button>
-                  <Build3DErrorBoundary>
-                    <Suspense
-                      fallback={
-                        <div className="flex flex-1 items-center justify-center">
-                          <FiLoader size={28} className="animate-spin text-brand" aria-hidden="true" />
-                        </div>
-                      }
-                    >
-                      <Build3DViewer selected={selected} />
-                    </Suspense>
-                  </Build3DErrorBoundary>
-                </div>
-              )}
-
-              {view === 'review' &&
-                (items.length === 0 ? (
+              {items.length === 0 ? (
                   <p className="py-16 text-center text-sm text-slate-400">ไม่มีสินค้าในรายการ</p>
                 ) : (
                   <>
@@ -197,7 +168,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                       </div>
                     </div>
                   </>
-                ))}
+                )}
             </div>
 
             <div className="shrink-0 border-t border-slate-100 px-5 py-4">
@@ -209,12 +180,12 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => setView(view === '3d' ? 'review' : '3d')}
+                  onClick={() => window.open(buildShowroomUrl(selected), '_blank', 'noopener')}
                   disabled={items.length === 0 || busy}
                   className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
                 >
                   <FiBox size={17} aria-hidden="true" />
-                  {view === '3d' ? 'ดูรายการ' : 'ดูเครื่องแบบ 3D'}
+                  ดูเครื่องแบบ 3D
                 </button>
 
                 <button

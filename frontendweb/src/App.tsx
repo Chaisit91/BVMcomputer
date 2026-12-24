@@ -15,6 +15,7 @@ import { CategoryListingPage } from './components/category/CategoryListingPage';
 import { DesktopPcCategoryPage } from './pages/DesktopPcCategoryPage';
 import { PcSetCategoryPage } from './pages/PcSetCategoryPage';
 import { BuildCategoryPage } from './pages/BuildCategoryPage';
+import { BuildShowroomPage } from './pages/BuildShowroomPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
@@ -47,6 +48,8 @@ function App() {
     <Provider store={store}>
       <BrowserRouter>
         <Routes>
+          {/* Full-tab 3D view of a build, without the site header/footer. */}
+          <Route path="/build/3d" element={<BuildShowroomPage />} />
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/category/cpu" element={<CpuCategoryPage />} />

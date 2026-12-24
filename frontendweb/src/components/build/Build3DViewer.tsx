@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { FiLoader } from 'react-icons/fi';
 import { getBuildModels, type BuildModelPart } from '../../services/build/buildModelService';
 import { assembleBuild } from './assembleBuild';
-import { createStage, VIEW_DIRECTION } from './buildStage';
+import { addDisplayStand, createStage, VIEW_DIRECTION, type StageMode } from './buildStage';
 import { getErrorMessage } from '../../api/apiError';
 import type { StepId } from '../../types/build';
 
@@ -14,7 +14,15 @@ import type { StepId } from '../../types/build';
 
 type Status = { state: 'loading' } | { state: 'ready'; parts: BuildModelPart[] } | { state: 'empty' } | { state: 'error'; message: string };
 
-export default function Build3DViewer({ selected }: { selected: Partial<Record<StepId, string>> }) {
+export default function Build3DViewer({
+  selected,
+  mode = 'dark',
+}: {
+  selected: Partial<Record<StepId, string>>;
+  /** showroom: the full-tab view (BuildShowroomPage) — clear backdrop and a display stand. */
+  mode?: StageMode;
+}) {
+  const showroom = mode === 'showroom';
   const mountRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>({ state: 'loading' });
   const selectedKey = JSON.stringify(selected);
@@ -25,10 +33,10 @@ export default function Build3DViewer({ selected }: { selected: Partial<Record<S
     let disposed = false;
     const picked = JSON.parse(selectedKey) as Partial<Record<StepId, string>>;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: mode === 'showroom' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
-    const stage = createStage(renderer);
+    const stage = createStage(renderer, mode);
     const scene = stage.scene;
 
     const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
@@ -66,13 +74,16 @@ export default function Build3DViewer({ selected }: { selected: Partial<Record<S
       if (disposed) return;
       const build = assembleBuild(models, new Map(files));
       scene.add(build);
+      const stand = mode === 'showroom' ? addDisplayStand(scene, build) : null;
 
-      // Frame the whole build, seen from the glass side.
+      // Frame the whole build (and its stand), seen from the glass side.
       const box = new THREE.Box3().setFromObject(build);
+      if (stand) box.expandByObject(stand);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3()).length();
       controls.target.copy(center);
-      camera.position.copy(center).add(VIEW_DIRECTION.clone().multiplyScalar(size * 1.5));
+      // The showroom fills a whole tab, so the build can sit closer.
+      camera.position.copy(center).add(VIEW_DIRECTION.clone().multiplyScalar(size * (stand ? 1.3 : 1.5)));
       controls.minDistance = size * 0.4;
       controls.maxDistance = size * 4;
       controls.update();
@@ -96,25 +107,29 @@ export default function Build3DViewer({ selected }: { selected: Partial<Record<S
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [selectedKey]);
+  }, [selectedKey, mode]);
 
   const standIns = status.state === 'ready' ? status.parts.filter((p) => !p.exact) : [];
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="relative min-h-[360px] flex-1 overflow-hidden rounded-xl bg-[#111827]">
+      <div className={`relative min-h-[360px] flex-1 overflow-hidden ${showroom ? '' : 'rounded-xl bg-[#111827]'}`}>
         <div ref={mountRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
         {status.state !== 'ready' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#111827] text-center">
+          <div
+            className={`absolute inset-0 flex flex-col items-center justify-center gap-2 text-center ${showroom ? '' : 'bg-[#111827]'}`}
+          >
             {status.state === 'loading' && (
               <>
                 <FiLoader size={28} className="animate-spin text-brand" aria-hidden="true" />
-                <p className="text-sm font-semibold text-white">กำลังประกอบเครื่องของคุณ...</p>
+                <p className={`text-sm font-semibold ${showroom ? 'text-ink' : 'text-white'}`}>กำลังประกอบเครื่องของคุณ...</p>
               </>
             )}
-            {status.state === 'empty' && <p className="text-sm text-slate-300">ยังไม่มีโมเดล 3D ของชิ้นส่วนที่เลือก</p>}
+            {status.state === 'empty' && (
+              <p className={`text-sm ${showroom ? 'text-slate-500' : 'text-slate-300'}`}>ยังไม่มีโมเดล 3D ของชิ้นส่วนที่เลือก</p>
+            )}
             {status.state === 'error' && (
-              <p role="alert" className="text-sm text-red-400">
+              <p role="alert" className={`text-sm ${showroom ? 'text-brand' : 'text-red-400'}`}>
                 แสดงโมเดล 3D ไม่ได้: {status.message}
               </p>
             )}
