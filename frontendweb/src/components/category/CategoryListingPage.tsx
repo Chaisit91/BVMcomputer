@@ -127,7 +127,7 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
 
   return (
     <>
-      <CategoryHeroBanner icon={config.icon} {...hero} />
+      <CategoryHeroBanner icon={config.icon} categorySlug={slug} {...hero} />
 
       <section ref={sectionRef} id={sectionId} className="scroll-mt-20 bg-slate-50 pb-16 pt-8">
         <Container>

@@ -52,6 +52,9 @@ import { LoginPage } from '../pages/login/LoginPage'
 import { ForgotPasswordPage } from '../pages/set-password/ForgotPasswordPage'
 import { SetPasswordPage } from '../pages/set-password/SetPasswordPage'
 import { ChatPage } from '../pages/manage/chats/ChatPage'
+import { ArticleCreatePage } from '../pages/manage/articles/ArticleCreatePage'
+import { ArticleEditPage } from '../pages/manage/articles/ArticleEditPage'
+import { ArticleListPage } from '../pages/manage/articles/ArticleListPage'
 import { BannerCreatePage } from '../pages/manage/banners/BannerCreatePage'
 import { BannerEditPage } from '../pages/manage/banners/BannerEditPage'
 import { BannerListPage } from '../pages/manage/banners/BannerListPage'
@@ -141,6 +144,9 @@ export function AuthRouter() {
           <Route path="/manage/banners" element={<BannerListPage />} />
           <Route path="/manage/banners/new" element={<BannerCreatePage />} />
           <Route path="/manage/banners/:bannerId/edit" element={<BannerEditPage />} />
+          <Route path="/manage/articles" element={<ArticleListPage />} />
+          <Route path="/manage/articles/new" element={<ArticleCreatePage />} />
+          <Route path="/manage/articles/:articleId/edit" element={<ArticleEditPage />} />
           <Route path="/manage/coupons" element={<CouponListPage />} />
           <Route path="/manage/coupons/new" element={<CouponCreatePage />} />
           <Route path="/manage/coupons/:couponId/edit" element={<CouponEditPage />} />

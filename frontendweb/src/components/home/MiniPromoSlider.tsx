@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom';
 import { WaveDots } from '../ui/WaveDots';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { cn } from '../../lib/cn';
-import type { MiniPromoSlide } from '../../data/miniPromoSlides';
+import type { MiniPromoBanner } from '../../types';
 
 interface MiniPromoSliderProps {
-  slides: MiniPromoSlide[];
+  slides: MiniPromoBanner[];
   /** Accessible name of this slider, e.g. "โปรโมชั่นชิ้นส่วนคอม". */
   label: string;
   /** Time each campaign stays on screen before the next one fades in. */
@@ -72,11 +72,10 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
       >
         {slides.map((slide, slideIndex) => {
           const active = slideIndex === index;
-          const Art = slide.art;
           return (
             <Link
               key={slide.id}
-              to={slide.to}
+              to={slide.href}
               inert={!active}
               aria-hidden={!active}
               className={cn(
@@ -85,13 +84,10 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                 active ? 'z-10 opacity-100' : 'z-0 opacity-0',
               )}
             >
-              {slide.image ? (
-                <img src={slide.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              {slide.imageUrl ? (
+                <img src={slide.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
               ) : (
-                <>
-                  <span className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-                  <Art className="pointer-events-none absolute right-6 top-1/2 h-20 w-20 -translate-y-1/2 text-white/20 lg:right-12 lg:h-32 lg:w-32 xl:right-14 xl:h-40 xl:w-40" />
-                </>
+                <span className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
               )}
 
               {/* Text: leaves quickly, arrives after a short delay, so old and new copy never overlap. The
@@ -103,7 +99,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                 )}
               >
                 <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
-                  {slide.badge}
+                  {slide.tag}
                 </span>
                 <h3 className="mt-2.5 text-xl font-bold leading-snug text-white lg:text-2xl xl:mt-3.5 xl:text-3xl">
                   {/* Each part between '|' stays whole; a line can only break between parts. */}

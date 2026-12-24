@@ -11,6 +11,8 @@ import { adminPasswordSetupRouter } from './modules/admin/admin-password-setup.r
 import { adminRouter } from './modules/admin/admin.router'
 import { announcementRouter } from './modules/announcement/announcement.router'
 import { authRouter } from './modules/auth/auth.router'
+import { articlePublicRouter } from './modules/article/article-public.router'
+import { articleRouter } from './modules/article/article.router'
 import { bannerPublicRouter } from './modules/banner/banner-public.router'
 import { bannerRouter } from './modules/banner/banner.router'
 import { caseRouter } from './modules/case/case.router'
@@ -127,6 +129,7 @@ app.use('/api/public/admin-password-setup', adminPasswordSetupRouter)
 // same reasoning as the public routers above.
 app.use('/api/public/support', chatPublicRouter)
 app.use('/api/public/banners', bannerPublicRouter)
+app.use('/api/public/articles', articlePublicRouter)
 app.use('/api/public/auth', customerAuthRouter)
 app.use('/api/public/account/addresses', customerAddressRouter)
 app.use('/api/public/account/tax-addresses', customerTaxAddressRouter)
@@ -151,6 +154,7 @@ app.use('/api/orders', ...sales, orderRouter)
 app.use('/api/coupons', ...sales, couponRouter)
 app.use('/api/chats', ...sales, chatRouter)
 app.use('/api/banners', ...content, bannerRouter)
+app.use('/api/articles', ...content, articleRouter)
 // adminRouter guards itself per-route (list/create/delete are super_admin
 // only; view/edit is self-or-team-lead-or-super_admin) — see admin.router.ts.
 app.use('/api/admins', adminRouter)

@@ -33,6 +33,7 @@ import { AccountWishlistPage } from './pages/AccountWishlistPage';
 import { AccountOrdersPage } from './pages/AccountOrdersPage';
 import { AccountOrderDetailPage } from './pages/AccountOrderDetailPage';
 import { ArticlesPage } from './pages/ArticlesPage';
+import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { HelpPage } from './pages/HelpPage';
 import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
@@ -68,6 +69,7 @@ function App() {
             <Route path="/product/:category/:id" element={<ProductDetailPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/articles/:slug" element={<ArticleDetailPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/help" element={<HelpPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

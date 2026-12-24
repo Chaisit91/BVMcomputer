@@ -128,6 +128,13 @@ enum BannerType {
   hero
   promo
   popup
+  // The storefront homepage's two side-by-side mini-promo sliders ("โปรโมชั่นชิ้นส่วนคอม" /
+  // "โปรโมชั่นคอมพร้อมใช้") — each slider cycles through its own banners of one of these types.
+  mini_promo_left
+  mini_promo_right
+  // The hero banner shown at the top of every product category page (CPU, GPU, ...) plus the
+  // build and upgrade-advisor pages — one per page, picked by `categorySlug` below.
+  category_hero
 }
 
 enum AdminRole {
@@ -826,6 +833,16 @@ model Banner {
   // image is set yet (see previewTone, the CSS-gradient fallback below).
   tag         String     @default("")
   tagColor    String     @default("")
+  // Mini-promo slider copy only (mini_promo_left/right) — the line under the title, and the CTA
+  // text (e.g. "ดูการ์ดจอ"). Unused by hero/promo/popup banners.
+  subtitle    String     @default("")
+  linkLabel   String     @default("")
+  // Manual slide order within a type (ascending) — lets an admin reorder a slider's banners
+  // without touching dates. Ties break by startDate desc, same as before this field existed.
+  sortOrder   Int        @default(0)
+  // category_hero only — which page this banner's image belongs to (a product category slug
+  // like "cpu"/"gpu", or "build"/"upgrade-pc" for those two standalone pages).
+  categorySlug String    @default("")
   previewTone String     @default("")
   imageUrl    String     @default("")
   imageWidth  Int?
@@ -833,6 +850,31 @@ model Banner {
   imageFormat String     @default("")
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
+}
+
+enum ArticleStatus {
+  draft
+  published
+}
+
+// Admin-authored (content_moderator), read on frontendweb's "บทความ" listing
+// and detail pages. content is a plain HTML string — a textarea in admin-web
+// for now, not sanitized since only trusted admins ever write it (same trust
+// level as the rest of this admin's free-text fields).
+model Article {
+  id            String        @id @default(cuid())
+  title         String
+  slug          String        @unique
+  excerpt       String
+  content       String        @default("")
+  coverImageUrl String        @default("")
+  status        ArticleStatus @default(draft)
+  views         Int           @default(0)
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, publishedAt])
 }
 
 enum CouponDiscountType {

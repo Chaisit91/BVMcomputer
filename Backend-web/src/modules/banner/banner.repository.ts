@@ -8,11 +8,19 @@ export const bannerRepository = {
   // Public storefront read: only banners currently inside their scheduled
   // window — `active` alone isn't enough, since a banner can be toggled on
   // ahead of its own startDate to stage it for later.
-  findActive: (type?: BannerType) => {
+  findActive: (type?: BannerType, categorySlug?: string) => {
     const now = new Date()
     return Banner.findMany({
-      where: { active: true, startDate: { lte: now }, endDate: { gte: now }, ...(type ? { type } : {}) },
-      orderBy: { startDate: 'desc' },
+      where: {
+        active: true,
+        startDate: { lte: now },
+        endDate: { gte: now },
+        ...(type ? { type } : {}),
+        ...(categorySlug ? { categorySlug } : {}),
+      },
+      // sortOrder lets an admin pin a deliberate slide order (used by the mini-promo sliders);
+      // every banner defaults to 0, so other types keep their old startDate-desc ordering.
+      orderBy: [{ sortOrder: 'asc' }, { startDate: 'desc' }],
     })
   },
   create: (data: any) => {

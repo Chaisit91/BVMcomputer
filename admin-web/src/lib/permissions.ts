@@ -7,7 +7,7 @@ import type { AdminRole } from '../types/admin'
 const sectionPrefixes: Partial<Record<AdminRole, string[]>> = {
   inventory_manager: ['/inventory'],
   sales_staff: ['/manage/orders', '/manage/users', '/manage/chats', '/manage/coupons'],
-  content_moderator: ['/manage/banners'],
+  content_moderator: ['/manage/banners', '/manage/articles'],
 }
 
 const alwaysAllowedPrefixes = ['/dashboard', '/announcements']

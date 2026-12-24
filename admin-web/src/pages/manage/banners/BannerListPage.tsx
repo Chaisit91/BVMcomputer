@@ -18,12 +18,40 @@ const typeTabs: { value: TypeFilter; label: string }[] = [
   { value: 'hero', label: 'Hero Banner' },
   { value: 'promo', label: 'Banner โปรโมชั่น' },
   { value: 'popup', label: 'Popup โปรโมชั่น' },
+  { value: 'mini_promo_left', label: 'สไลด์กล่องซ้าย (ชิ้นส่วนคอม)' },
+  { value: 'mini_promo_right', label: 'สไลด์กล่องขวา (คอมพร้อมใช้)' },
+  { value: 'category_hero', label: 'แบนเนอร์หัวหน้าเพจ' },
 ]
 
+/** Matches admin-web's CATEGORY_HERO_SLUGS in the create/edit forms — used to show a readable
+ * page name next to the type label instead of a bare slug. */
+const categoryHeroLabels: Record<string, string> = {
+  build: 'จัดสเปคคอม',
+  'upgrade-pc': 'อัปเกรดคอมเก่า',
+  cpu: 'ซีพียู',
+  gpu: 'การ์ดจอ',
+  motherboard: 'เมนบอร์ด',
+  ram: 'แรม',
+  storage: 'ฮาร์ดดิสก์ และ เอสเอสดี',
+  psu: 'พาวเวอร์ซัพพลาย',
+  case: 'เคส',
+  'air-cooler': 'ซิงค์ลม',
+  'liquid-cooler': 'ชุดน้ำ',
+  cooling: 'พัดลม',
+  'desktop-pc': 'คอมพิวเตอร์ตั้งโต๊ะ',
+  'pc-sets': 'คอมพิวเตอร์เซตโปรโมชั่น',
+}
+
+// "การ์ดไหน" at a glance — every list row, the delete confirm, and both forms show this exact
+// text, so an admin always knows which homepage card/slider a banner belongs to before they
+// add, edit, or delete it.
 const typeLabels: Record<BannerType, string> = {
-  hero: 'Hero Banner',
-  promo: 'Banner โปรโมชั่น',
+  hero: 'Hero Banner (แบนเนอร์ใหญ่บนสุด)',
+  promo: 'Banner โปรโมชั่น (แถบการ์ดใต้ Hero)',
   popup: 'Popup โปรโมชั่น',
+  mini_promo_left: 'สไลด์กล่องซ้าย — โปรโมชั่นชิ้นส่วนคอม',
+  mini_promo_right: 'สไลด์กล่องขวา — โปรโมชั่นคอมพร้อมใช้',
+  category_hero: 'แบนเนอร์หัวหน้าเพจ',
 }
 
 const statusFilterOptions: { value: 'all' | BannerStatus; label: string }[] = [
@@ -90,7 +118,9 @@ export function BannerListPage() {
   const scheduleDelete = useScheduleDelete()
 
   const handleDelete = async (banner: Banner) => {
-    if (!(await confirm(`ยืนยันการลบแบนเนอร์ "${banner.name}"?`))) return
+    const typeDetail =
+      banner.type === 'category_hero' ? `${typeLabels[banner.type]} — ${categoryHeroLabels[banner.categorySlug] ?? banner.categorySlug}` : typeLabels[banner.type]
+    if (!(await confirm(`ยืนยันการลบแบนเนอร์ "${banner.name}" — ${typeDetail}?`))) return
     setBanners((prev) => prev.filter((item) => item.id !== banner.id))
     scheduleDelete(`ลบแบนเนอร์ "${banner.name}" สำเร็จ`, () => deleteBanner(banner.id), () => {
       setBanners((prev) => [...prev, banner])
@@ -127,7 +157,9 @@ export function BannerListPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-gray-900">จัดการโฆษณาและแบนเนอร์</h1>
-          <p className="text-sm text-gray-400">จัดการภาพประชาสัมพันธ์ โปรโมชั่น และป็อปอัปแคมเปญที่แสดงบนหน้าแรกของระบบ</p>
+          <p className="text-sm text-gray-400">
+            จัดการภาพประชาสัมพันธ์ โปรโมชั่น ป็อปอัปแคมเปญ และสไลด์โปรโมชั่น 2 กล่องซ้าย-ขวาที่แสดงบนหน้าแรกของระบบ
+          </p>
         </div>
         <Link
           to="/manage/banners/new"
@@ -212,7 +244,17 @@ export function BannerListPage() {
                       )}
                     </td>
                     <td className="py-3 pr-4 font-medium text-gray-800">{banner.name}</td>
-                    <td className="py-3 pr-4 text-gray-600">{typeLabels[banner.type]}</td>
+                    <td className="py-3 pr-4 text-gray-600">
+                      {typeLabels[banner.type]}
+                      {(banner.type === 'mini_promo_left' || banner.type === 'mini_promo_right') && (
+                        <span className="ml-1 text-xs text-gray-400">(ลำดับสไลด์ {banner.sortOrder})</span>
+                      )}
+                      {banner.type === 'category_hero' && (
+                        <span className="ml-1 text-xs text-gray-400">
+                          ({(categoryHeroLabels[banner.categorySlug] ?? banner.categorySlug) || 'ยังไม่ได้เลือกหน้าเพจ'})
+                        </span>
+                      )}
+                    </td>
                     <td className="py-3 pr-4 text-blue-500">{banner.targetLink}</td>
                     <td className="py-3 pr-4 text-gray-600">{formatDisplayDate(banner.startDate)}</td>
                     <td className="py-3 pr-4 text-gray-600">{formatDisplayDate(banner.endDate)}</td>

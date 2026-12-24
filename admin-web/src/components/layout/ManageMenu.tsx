@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { FiChevronRight, FiFileText, FiMessageCircle, FiPercent, FiUsers } from 'react-icons/fi'
+import { FiBookOpen, FiChevronRight, FiFileText, FiMessageCircle, FiPercent, FiUsers } from 'react-icons/fi'
 import { HiMegaphone } from 'react-icons/hi2'
 import { Link, useLocation } from 'react-router-dom'
 import { canAccess } from '../../lib/permissions'
@@ -20,6 +20,7 @@ export const manageMenuItems: ManageMenuItem[] = [
   { id: 'orders', name: 'จัดการคำสั่งซื้อ', description: 'ตรวจสอบและอัปเดตสถานะคำสั่งซื้อ', icon: <FiFileText />, path: '/manage/orders' },
   { id: 'chats', name: 'แชทลูกค้า', description: 'ตอบแชทและข้อความสอบถามจากลูกค้าทุกช่องทางในระบบ', icon: <FiMessageCircle />, path: '/manage/chats' },
   { id: 'banners', name: 'จัดการโฆษณาและแบนเนอร์', description: 'จัดการภาพประชาสัมพันธ์ที่แสดงบนหน้าบ้าน', icon: <HiMegaphone />, path: '/manage/banners' },
+  { id: 'articles', name: 'จัดการบทความ', description: 'เขียนและเผยแพร่บทความที่แสดงบนหน้าบ้าน', icon: <FiBookOpen />, path: '/manage/articles' },
   { id: 'promotions', name: 'จัดการโปรโมชั่น', description: 'จัดการคูปองและส่วนลด', icon: <FiPercent />, path: '/manage/coupons' },
 ]
 

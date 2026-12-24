@@ -1,4 +1,4 @@
-import type { Category, Product, PromoBanner, SpecialDeal } from '../types';
+import type { Category, Product, SpecialDeal } from '../types';
 
 // Shared countdown for the whole "Special deals" event — every card ticks
 // down from the same deadline, rather than each having its own timer.
@@ -36,32 +36,9 @@ export const mockProducts: Product[] = [
   { id: 'p8', name: 'iCUE H150i RGB Elite Liquid Cooler', slug: 'icue-h150i-elite', price: 5490, category: 'accessory', badge: 'hot', rating: 4.7, reviewCount: 52 },
 ];
 
-export const mockPromoBanners: PromoBanner[] = [
-  {
-    id: 'b1',
-    title: 'PC BUILD WEEK',
-    tag: 'ลดสูงสุด 40%',
-    tagColor: 'red',
-    gradient: 'from-brand-dark via-ink to-ink-light',
-    href: '#promo-build-week',
-  },
-  {
-    id: 'b2',
-    title: 'คู่มือเลือกซื้อการ์ดจอ 2026',
-    tag: 'บทความใหม่',
-    tagColor: 'yellow',
-    gradient: 'from-sky-900 via-ink to-ink-light',
-    href: '#promo-guide',
-  },
-  {
-    id: 'b3',
-    title: 'แพ็กเกจอัปเกรดคอมทั้งระบบ',
-    tag: 'ผ่อน 0% 10 เดือน',
-    tagColor: 'yellow',
-    gradient: 'from-fuchsia-900 via-ink to-ink-light',
-    href: '#promo-upgrade',
-  },
-];
+// Hero/promo/mini-promo banners have no mock fallback by design — they're pure admin content
+// ("จัดการโฆษณาและแบนเนอร์"), so an empty/unreachable response just hides that section instead
+// of showing placeholder content (see homeApi.ts).
 
 export const mockSpecialDeals: SpecialDeal[] = [
   {

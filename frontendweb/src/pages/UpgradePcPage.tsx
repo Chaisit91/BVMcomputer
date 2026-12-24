@@ -6,6 +6,7 @@ import { UpgradeStepIndicator } from '../components/upgrade/UpgradeStepIndicator
 import { UpgradeSpecForm } from '../components/upgrade/UpgradeSpecForm';
 import { UpgradeSidebar } from '../components/upgrade/UpgradeSidebar';
 import { UpgradeArticles } from '../components/upgrade/UpgradeArticles';
+import { useCategoryHeroImage } from '../hooks/useCategoryHeroImage';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { clearCurrentPart, setCurrentPart, setCurrentSpec, setUpgradeDetails } from '../features/upgrade/upgradeSlice';
 import { getUnknownParts } from '../data/upgradeSpecFields';
@@ -19,6 +20,7 @@ import type { UpgradeComponentKey, UpgradeProduct } from '../types/upgrade';
 export function UpgradePcPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const heroImageUrl = useCategoryHeroImage('upgrade-pc');
   // The form reads/writes the `upgrade` slice directly, so nothing typed is lost on navigation
   // and the support chat can offer to send it to an admin.
   const { currentSpec: selection, budget, usage } = useAppSelector((state) => state.upgrade);
@@ -50,7 +52,7 @@ export function UpgradePcPage() {
     <>
       <section className="bg-slate-50 pb-16 pt-6">
         <Container>
-          <UpgradeHeroBanner />
+          <UpgradeHeroBanner imageUrl={heroImageUrl} />
           <UpgradeStepIndicator currentStep={currentStep} />
 
           {/* lg: the form stretches to the row height (so with no errors it ends level with the sidebar), while the

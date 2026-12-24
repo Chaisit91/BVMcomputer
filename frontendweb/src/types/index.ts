@@ -54,6 +54,20 @@ export interface PromoBanner {
   tagColor: 'red' | 'yellow';
   gradient: string;
   href: string;
+  imageUrl?: string;
+}
+
+/** One slide of the homepage's left/right mini-promo sliders — see DualPromoSection. */
+export interface MiniPromoBanner {
+  id: string;
+  title: string;
+  tag: string;
+  tagColor: 'red' | 'yellow';
+  subtitle: string;
+  linkLabel: string;
+  gradient: string;
+  href: string;
+  imageUrl?: string;
 }
 
 export interface SpecialDeal {

@@ -1,4 +1,4 @@
-export type BannerType = 'hero' | 'promo' | 'popup'
+export type BannerType = 'hero' | 'promo' | 'popup' | 'mini_promo_left' | 'mini_promo_right' | 'category_hero'
 export type BannerStatus = 'active' | 'inactive' | 'expired'
 
 export interface Banner {
@@ -13,6 +13,14 @@ export interface Banner {
   status: BannerStatus
   tag: string
   tagColor: 'red' | 'yellow' | ''
+  // mini_promo_left/right only — subtitle line and CTA text under the title.
+  subtitle: string
+  linkLabel: string
+  // mini_promo_left/right only — manual slide order within that slider (ascending).
+  sortOrder: number
+  // category_hero only — which page this banner belongs to (a product category slug, or
+  // "build"/"upgrade-pc").
+  categorySlug: string
   previewTone: string
   imageUrl: string
   imageWidth: number | null
