@@ -181,7 +181,8 @@ export async function generateModelLook(productId: string): Promise<ModelLookSta
     palette,
     materials: looks,
     summary: output.summary.trim().slice(0, 300),
-    generatedAt: new Date().toISOString(),
+    generatedAt: new Date().toISOString(),    // the shape read from the photos for the generated model (productForm.ts) stays
+    ...((product.modelLook as unknown as ModelLook | null)?.form ? { form: (product.modelLook as unknown as ModelLook).form } : {}),
   }
   await prisma.product.update({ where: { id: productId }, data: { modelLook: look as unknown as Prisma.InputJsonValue } })
   return { look, model, imageUrl, stale: false }

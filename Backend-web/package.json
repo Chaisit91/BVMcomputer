@@ -11,7 +11,9 @@
     "specs:sync": "ts-node prisma/scripts/specCatalog.ts",
     "test": "playwright test",
     "models:convert": "ts-node scripts/models/convertModels.ts",
-    "models:looks": "ts-node scripts/models/generateLooks.ts"
+    "models:looks": "ts-node scripts/models/generateLooks.ts",
+    "models:gpu": "ts-node scripts/models/generateGpuModels.ts",
+    "models:parts": "ts-node scripts/models/generatePartModels.ts"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"

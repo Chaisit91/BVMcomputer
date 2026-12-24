@@ -25,6 +25,8 @@ export interface ModelLook {
   /** Thai, one or two sentences: what was changed and why. */
   summary: string
   generatedAt: string
+  /** The product's shape read from its photos, for its generated 3D model (productForm.ts). */
+  form?: Record<string, string>
 }
 
 const HEX = /^#[0-9a-f]{6}$/i
