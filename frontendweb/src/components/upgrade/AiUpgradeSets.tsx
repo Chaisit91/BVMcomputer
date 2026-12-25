@@ -58,7 +58,7 @@ export function AiUpgradeSets({ request, upgrades, onApply }: AiUpgradeSetsProps
     Object.keys(upgrades).length === set.items.length;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+    <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-[0_4px_16px_rgba(15,23,42,0.08)] sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="text-lg font-semibold text-ink">ชุดอัปเกรดแนะนำ</h2>
@@ -79,7 +79,7 @@ export function AiUpgradeSets({ request, upgrades, onApply }: AiUpgradeSetsProps
       </div>
 
       {state.status === 'idle' && (
-        <div className="mt-5 flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-200 bg-slate-50/60 px-4 py-8 text-center">
+        <div className="mt-5 flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center">
           <p className="text-sm text-slate-500">
             ให้ AI ช่วยจัดชุดอัปเกรดจากสินค้าในร้านให้ 3 แบบ ใช้เวลาประมาณ 1 นาที หรือจะเลือกชิ้นส่วนเองจากแท็บด้านล่างก็ได้
           </p>
