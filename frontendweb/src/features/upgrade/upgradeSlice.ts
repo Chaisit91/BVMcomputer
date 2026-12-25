@@ -98,6 +98,10 @@ const upgradeSlice = createSlice({
         state.upgradeSelections[key] = product;
       }
     },
+    /** Step 3 sidebar's trash — drops that category's step-3 choice, so the step-2 product shows again. */
+    removeUpgradeSelection: (state, action: PayloadAction<UpgradeComponentKey>) => {
+      delete state.upgradeSelections[action.payload];
+    },
   },
 });
 
@@ -108,6 +112,7 @@ export const {
   setCurrentSpec,
   toggleUpgrade,
   toggleUpgradeSelection,
+  removeUpgradeSelection,
   removeUpgrade,
   clearUpgrades,
 } = upgradeSlice.actions;

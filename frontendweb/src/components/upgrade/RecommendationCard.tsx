@@ -2,6 +2,7 @@ import type { IconType } from 'react-icons';
 import { FiCheck, FiCheckCircle, FiRepeat, FiSearch, FiX } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { formatTHB } from '../../lib/format';
+import { splitProductName } from '../../lib/productName';
 import { cn } from '../../lib/cn';
 import type { RecommendationTier, UpgradeProduct } from '../../types/upgrade';
 
@@ -29,6 +30,8 @@ interface RecommendationCardProps {
   canDeselect: boolean;
   /** Select (or replace the category's pick); when deselectable, deselects. */
   onToggle: () => void;
+  /** Product page URL — "ดูสินค้า" opens it in a new tab. */
+  detailHref: string;
 }
 
 /**
@@ -45,6 +48,7 @@ export function RecommendationCard({
   selected,
   canDeselect,
   onToggle,
+  detailHref,
 }: RecommendationCardProps) {
   // "Not needed" items are the customer's current part — there's nothing to switch to.
   const canSelect = tier !== 'skip';
@@ -78,8 +82,12 @@ export function RecommendationCard({
               </span>
             )}
           </div>
-          <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-ink">{product.name}</h3>
-          <p className="truncate text-xs text-slate-400">{product.specifications.slice(0, 2).join(' · ')}</p>
+          {/* Model only, in full: the category prefix ("VGA(การ์ดจอ)"…) and trailing codes are dropped
+              and the name wraps instead of being cut — the full name is in the tooltip. */}
+          <h3 title={product.name} className="mt-1.5 whitespace-normal break-words text-sm font-semibold leading-snug text-ink">
+            {splitProductName(product.name).model}
+          </h3>
+          <p className="mt-0.5 text-xs leading-snug text-slate-400">{product.specifications.slice(0, 2).join(' · ')}</p>
 
           <ul className="mt-1.5 flex flex-col gap-0.5">
             {reasons.map((reason) => (
@@ -132,7 +140,10 @@ export function RecommendationCard({
             </button>
           ))}
         <Link
-          to={`/product/${product.category}/${product.productId}`}
+          to={detailHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`ดูสินค้า ${product.name} (เปิดแท็บใหม่)`}
           className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-brand text-xs font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           <FiSearch size={14} aria-hidden="true" />

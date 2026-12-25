@@ -17,6 +17,7 @@ type LoadStatus = 'loading' | 'error' | 'success'
 const categoryHeroLabels: Record<string, string> = {
   build: 'จัดสเปคคอม',
   'upgrade-pc': 'อัปเกรดคอมเก่า',
+  'spec-guide': 'โปสเตอร์คู่มือตรวจสอบสเปคคอม',
   cpu: 'ซีพียู',
   gpu: 'การ์ดจอ',
   motherboard: 'เมนบอร์ด',

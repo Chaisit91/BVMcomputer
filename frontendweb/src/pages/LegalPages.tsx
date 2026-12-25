@@ -1,41 +1,34 @@
-import type { IconType } from 'react-icons';
 import { FiFileText, FiShield } from 'react-icons/fi';
-import { InfoPageLayout } from '../components/layout/InfoPageLayout';
-import { EmptyState } from '../components/ui/EmptyState';
+import { DocumentPage } from '../components/layout/DocumentPage';
+import { privacyPolicy, termsOfService } from '../data/legalContent';
 
 /**
  * Pages behind the checkout's "นโยบายส่วนตัว" / "ข้อตกลงในการใช้บริการ" links.
- * TODO(content): the store's real policy text isn't in the project yet. Legal wording must come from
- * the business (not be invented here), so until it's supplied each page says so plainly.
+ * TODO(content/legal): the text in data/legalContent.ts is a MOCK draft — the page says so on top until
+ * the business has filled in its details and approved the wording (then remove `draftNote`).
  */
-function LegalPlaceholder({ title, icon, description }: { title: string; icon: IconType; description: string }) {
-  return (
-    <InfoPageLayout title={title} icon={icon} description={description}>
-      <EmptyState
-        icon={icon}
-        title="กำลังจัดทำเนื้อหา"
-        description={`เนื้อหา${title}ฉบับเต็มจะแสดงที่หน้านี้ หากมีข้อสงสัยสามารถติดต่อร้านได้ที่หน้าช่วยเหลือ`}
-      />
-    </InfoPageLayout>
-  );
-}
+const legalDraftNote = 'ฉบับร่างตัวอย่าง — ข้อมูลในวงเล็บ [ ] รอร้านกรอก และเนื้อหาทั้งหมดต้องได้รับการตรวจสอบก่อนใช้งานจริง';
 
 export function PrivacyPolicyPage() {
   return (
-    <LegalPlaceholder
+    <DocumentPage
       title="นโยบายส่วนตัว"
       icon={FiShield}
       description="การเก็บรวบรวม ใช้ และคุ้มครองข้อมูลส่วนบุคคลของลูกค้า"
+      document={privacyPolicy}
+      draftNote={legalDraftNote}
     />
   );
 }
 
 export function TermsPage() {
   return (
-    <LegalPlaceholder
+    <DocumentPage
       title="ข้อตกลงในการใช้บริการ"
       icon={FiFileText}
       description="เงื่อนไขการสั่งซื้อ การชำระเงิน และการใช้บริการเว็บไซต์"
+      document={termsOfService}
+      draftNote={legalDraftNote}
     />
   );
 }

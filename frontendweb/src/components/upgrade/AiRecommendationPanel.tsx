@@ -6,17 +6,22 @@ import { cn } from '../../lib/cn';
 import { formatTHB } from '../../lib/format';
 import { RecommendationCard } from './RecommendationCard';
 import { useAppSelector } from '../../app/hooks';
+import { useUpgradeProductHref } from '../../hooks/useUpgradeProductHref';
 import type { RequestStatus } from '../../types/api';
 import type { RecommendationTier, UpgradeAnalysisResult, UpgradeProduct, UpgradeSelection } from '../../types/upgrade';
 
 const tabs: { key: RecommendationTier; label: string }[] = [
   { key: 'primary', label: 'แนะนำหลัก' },
   { key: 'sequential', label: 'อัปเกรดตามลำดับ' },
-  { key: 'skip', label: 'ไม่จำเป็น' },
+  // No "ไม่จำเป็น" tab: parts the analysis marks 'skip' (keep what you have) aren't shown at all.
 ];
 
 /** Why "สรุปการอัปเกรด" didn't go straight to step 4. */
-export type ContinueNotice = { kind: 'stale' } | { kind: 'not-ready' } | { kind: 'problems'; count: number };
+export type ContinueNotice =
+  | { kind: 'stale' }
+  | { kind: 'not-ready' }
+  | { kind: 'problems'; count: number }
+  | { kind: 'cart-error' };
 
 interface AiRecommendationPanelProps {
   result: UpgradeAnalysisResult | null;
@@ -58,6 +63,8 @@ export function AiRecommendationPanel({
   const [activeTab, setActiveTab] = useState<RecommendationTier>('primary');
   const isLoading = status === 'loading';
   const items = result?.recommendations.filter((r) => r.tier === activeTab) ?? [];
+  // Coolers need the air-cooler list to pick the right product page; only load it when one is shown.
+  const productHref = useUpgradeProductHref(items.some((item) => item.category === 'cooling'));
   const sourceLabel = result?.source === 'ai' ? 'AI แนะนำ' : result?.source === 'rules' ? 'ระบบแนะนำ' : 'แนะนำ (Demo)';
   const budget = Number(useAppSelector((state) => state.upgrade.budget)) || null;
 
@@ -113,6 +120,7 @@ export function AiRecommendationPanel({
             selected={upgrades[item.category]?.productId === item.product.productId}
             canDeselect={upgradeSelections[item.category]?.productId === item.product.productId}
             onToggle={() => onToggle(item.product)}
+            detailHref={productHref({ productId: item.product.productId, category: item.category })}
           />
         ))}
       </div>
@@ -219,7 +227,9 @@ function ContinueNoticeBox({ notice, onConfirm, onDismiss }: { notice: ContinueN
       <FiAlertTriangle size={14} className="mt-px shrink-0" aria-hidden="true" />
       {notice.kind === 'stale'
         ? 'มีการเปลี่ยนสินค้าที่ยังไม่ได้วิเคราะห์ กรุณากด “วิเคราะห์ใหม่” ก่อนสรุปการอัปเกรด'
-        : 'ยังไม่มีผลวิเคราะห์ของชุดสินค้านี้ กรุณากด “วิเคราะห์ใหม่” ให้สำเร็จก่อน'}
+        : notice.kind === 'cart-error'
+          ? 'เพิ่มสินค้าลงตะกร้าไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'
+          : 'ยังไม่มีผลวิเคราะห์ของชุดสินค้านี้ กรุณากด “วิเคราะห์ใหม่” ให้สำเร็จก่อน'}
     </p>
   );
 }

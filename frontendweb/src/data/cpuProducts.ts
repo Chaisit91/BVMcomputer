@@ -66,7 +66,7 @@ export const CPU_PRICE_CEILING = 30000;
 
 // The admin types a full descriptive string into "series" ("14th Gen Intel® Core™ i5
 // Processor") rather than picking from a fixed list — these are the generation-era
-// buckets the storefront's "ซีรีส์ (Series)" filter actually offers, matched as a
+// buckets the storefront's "Series" filter actually offers, matched as a
 // substring of whatever was typed (see cpuSeriesEra), same as admin-web's inventory filter.
 export const CPU_SERIES_ERAS = [
   '12th Gen',

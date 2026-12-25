@@ -9,10 +9,12 @@ import type { CaseProduct } from './caseProducts';
 import type { CoolingProduct } from './coolingProducts';
 
 /*
- * Search + dropdown filters of the PC-builder page. Each filter is read from the product's own data and the dropdown
+ * Search + dropdown filters of the PC-builder page. Filter names are in English on purpose (the
+ * spec terms customers see on boxes and spec sheets); the choices inside come from the product data.
+ * Each filter is read from the product's own data and the dropdown
  * choices are the distinct values found in the loaded catalog, so they follow whatever the backend returns.
  * Two filters have no field of their own and are read out of one that does (never invented):
- *   ช่วงราคา (every category)  ← the product's price, grouped into fixed ranges
+ *   Price Range (every category)  ← the product's price, grouped into fixed ranges
  *   GPU "VRAM" / "Memory Type" ← the memory size text ("16GB GDDR7" → "16GB" / "GDDR7")
  * A product the value can't be read from simply doesn't match that filter.
  * Values that differ only in spacing or letter case ("LGA 1700" / "LGA1700") are one choice: the
@@ -78,10 +80,10 @@ const PRICE_RANGES: { label: string; below: number }[] = [
   { label: 'มากกว่า ฿50,000', below: Infinity },
 ];
 
-/** "ช่วงราคา" — available on every category. */
+/** "Price Range" — available on every category. */
 const priceRange = <T extends BrowseItem>(): ProductFilterDef<T> => ({
   key: 'priceRange',
-  label: 'ช่วงราคา',
+  label: 'Price Range',
   optionOrder: PRICE_RANGES.map((range) => range.label),
   values: (product) => [PRICE_RANGES.find((range) => product.price < range.below)!.label],
 });
@@ -99,13 +101,13 @@ export interface StepProducts {
 
 export const buildFilterDefs: { [K in StepId]: ProductFilterDef<StepProducts[K]>[] } = {
   cpu: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
+    single('brand', 'Brand', (p) => p.brand),
     single('socket', 'Socket', (p) => p.socket),
-    single('series', 'ซีรีส์', (p) => p.series),
+    single('series', 'Series', (p) => p.series),
     priceRange(),
   ],
   motherboard: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
+    single('brand', 'Brand', (p) => p.brand),
     single('socket', 'Socket', (p) => p.socket),
     single('chipset', 'Chipset', (p) => p.chipset),
     single('formFactor', 'Form Factor', (p) => p.formFactor),
@@ -113,7 +115,7 @@ export const buildFilterDefs: { [K in StepId]: ProductFilterDef<StepProducts[K]>
     priceRange(),
   ],
   gpu: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
+    single('brand', 'Brand', (p) => p.brand),
     single('series', 'GPU Series', (p) => p.series),
     single('model', 'GPU Chipset', (p) => p.model),
     single('vram', 'VRAM', (p) => splitVram(p.memorySize).size),
@@ -121,36 +123,36 @@ export const buildFilterDefs: { [K in StepId]: ProductFilterDef<StepProducts[K]>
     priceRange(),
   ],
   ram: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
-    single('series', 'ซีรีส์', (p) => p.series),
+    single('brand', 'Brand', (p) => p.brand),
+    single('series', 'Series', (p) => p.series),
     single('memoryType', 'Memory Type', (p) => p.memoryType),
-    single('capacity', 'ความจุ', (p) => p.capacity),
-    single('speed', 'ความเร็ว', (p) => p.speed),
+    single('capacity', 'Capacity', (p) => p.capacity),
+    single('speed', 'Speed', (p) => p.speed),
     priceRange(),
   ],
   storage: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
-    single('type', 'ประเภท', (p) => p.type),
-    single('capacity', 'ความจุ', (p) => p.capacity),
+    single('brand', 'Brand', (p) => p.brand),
+    single('type', 'Type', (p) => p.type),
+    single('capacity', 'Capacity', (p) => p.capacity),
     priceRange(),
   ],
   psu: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
-    single('wattage', 'กำลังไฟ', (p) => p.wattage),
-    single('certification', 'มาตรฐาน', (p) => p.certification),
+    single('brand', 'Brand', (p) => p.brand),
+    single('wattage', 'Wattage', (p) => p.wattage),
+    single('certification', 'Certification', (p) => p.certification),
     single('modular', 'Modular', (p) => p.modular),
     priceRange(),
   ],
   case: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
+    single('brand', 'Brand', (p) => p.brand),
     single('formFactor', 'Form Factor', (p) => p.formFactor),
-    single('caseType', 'ประเภทเคส', (p) => p.caseType),
-    single('sidePanel', 'ฝาข้าง', (p) => p.sidePanel),
+    single('caseType', 'Case Type', (p) => p.caseType),
+    single('sidePanel', 'Side Panel', (p) => p.sidePanel),
     priceRange(),
   ],
   cooling: [
-    single('brand', 'ยี่ห้อ', (p) => p.brand),
-    single('type', 'ประเภท', (p) => p.type),
+    single('brand', 'Brand', (p) => p.brand),
+    single('type', 'Type', (p) => p.type),
     {
       key: 'socket',
       label: 'Socket',
@@ -160,7 +162,7 @@ export const buildFilterDefs: { [K in StepId]: ProductFilterDef<StepProducts[K]>
           .map((socket) => socket.trim())
           .filter(Boolean),
     },
-    single('fanSize', 'ขนาดพัดลม', (p) => p.fanSize),
+    single('fanSize', 'Fan Size', (p) => p.fanSize),
     priceRange(),
   ],
 };

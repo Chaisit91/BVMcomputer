@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
@@ -7,9 +7,14 @@ import { AnalysisSpecCard } from '../components/upgrade/AnalysisSpecCard';
 import { CompatibilityScorePanel } from '../components/upgrade/CompatibilityScorePanel';
 import { AiRecommendationPanel, type ContinueNotice } from '../components/upgrade/AiRecommendationPanel';
 import { RecommendedProductsSection } from '../components/upgrade/RecommendedProductsSection';
-import { UpgradePromoBanner } from '../components/upgrade/UpgradePromoBanner';
+import { LoadingOverlay } from '../components/ui/LoadingOverlay';
+import { useStore } from 'react-redux';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
-import { toggleUpgradeSelection } from '../features/upgrade/upgradeSlice';
+import type { RootState } from '../app/store';
+import { addToCart } from '../features/cart/cartSlice';
+import { atLeast } from '../lib/minDuration';
+import { useRequireLogin } from '../hooks/useRequireLogin';
+import { removeUpgradeSelection, toggleUpgradeSelection } from '../features/upgrade/upgradeSlice';
 import { selectEffectiveUpgrades } from '../features/upgrade/upgradeSelectors';
 import { runUpgradeAnalysis, selectIsAnalysisStale } from '../features/upgrade/upgradeAnalysisSlice';
 import { upgradeSpecRows } from '../data/upgradeSpecRows';
@@ -21,6 +26,8 @@ import type { UpgradeProduct } from '../types/upgrade';
  * panel reads the effective build (choice ?? step-2 product), so the sidebar, AI cards, product
  * grid, totals and "needs re-analysis" state always agree. Removing a step-3 choice brings the
  * step-2 product back everywhere. Analysis runs on entry and then only on "วิเคราะห์ใหม่".
+ * "สรุปการอัปเกรด" adds the upgrade parts to the cart behind a loading overlay (at least 1.5s, like the
+ * PC builder's confirm) and then opens the cart — only once every part really is in it.
  */
 export function UpgradeAnalyzePage() {
   const navigate = useNavigate();
@@ -30,6 +37,11 @@ export function UpgradeAnalyzePage() {
   const { status, error, result } = useAppSelector((state) => state.upgradeAnalysis);
   const stale = useAppSelector(selectIsAnalysisStale);
   const [notice, setNotice] = useState<ContinueNotice | null>(null);
+  const store = useStore<RootState>();
+  // idle → loading (overlay shown) → leaving (overlay fades out, then the cart opens).
+  const [cartPhase, setCartPhase] = useState<'idle' | 'loading' | 'leaving'>('idle');
+  const addingToCartRef = useRef(false);
+  const requireLogin = useRequireLogin();
 
   const hasAnySpec = upgradeSpecRows.some((row) => currentSpec[row.key]);
 
@@ -64,14 +76,58 @@ export function UpgradeAnalyzePage() {
     document.getElementById('ai-recommendation-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // Step 4 only with an up-to-date, successful analysis; serious problems need explicit confirmation.
+  const addUpgradesToCart = async () => {
+    if (addingToCartRef.current) return;
+    // Signed out: nothing is added and no loading starts — the login dialog opens and the customer presses
+    // "สรุปการอัปเกรด" again after signing in (same as the PC builder).
+    if (!requireLogin()) return;
+    addingToCartRef.current = true;
+    setNotice(null);
+    setCartPhase('loading');
+    const parts = upgradeSpecRows.flatMap((row) => (upgrades[row.key] ? [upgrades[row.key]!] : []));
+    const addParts = async () => {
+      // Let the overlay paint before the work starts (waits for the browser's next frames, not a fixed delay).
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      if (parts.length === 0) throw new Error('no items');
+      const quantityOf = (id: string) => store.getState().cart.items.find((line) => line.product.id === id)?.quantity ?? 0;
+      const before = new Map(parts.map((p) => [p.productId, quantityOf(p.productId)]));
+      // TODO(backend): the cart only lives in Redux today. When a server cart API exists, await it here
+      // (Promise.all over the parts) and only continue once it has answered.
+      parts.forEach((product) =>
+        dispatch(
+          addToCart({
+            id: product.productId,
+            name: product.name,
+            slug: product.productId,
+            price: product.price,
+            category: product.category,
+            brand: product.brand,
+            skuCode: product.sku,
+            imageUrl: product.image,
+          }),
+        ),
+      );
+      const allAdded = parts.every((p) => quantityOf(p.productId) === (before.get(p.productId) ?? 0) + 1);
+      if (!allAdded) throw new Error('cart not updated');
+    };
+    try {
+      await atLeast(addParts(), 1500);
+      setCartPhase('leaving'); // the overlay fades out; onHidden then opens the cart
+    } catch {
+      addingToCartRef.current = false;
+      setCartPhase('idle');
+      showNotice({ kind: 'cart-error' });
+    }
+  };
+
+  // Only with an up-to-date, successful analysis; serious problems need explicit confirmation.
   const handleContinue = () => {
-    if (status === 'loading') return;
+    if (status === 'loading' || cartPhase !== 'idle') return;
     if (stale) return showNotice({ kind: 'stale' });
     if (status !== 'succeeded' || !result) return showNotice({ kind: 'not-ready' });
     const problems = result.checks.filter((c) => c.status === 'incompatible').length;
     if (problems > 0) return showNotice({ kind: 'problems', count: problems });
-    navigate('/upgrade-pc/summary');
+    void addUpgradesToCart();
   };
 
   return (
@@ -117,7 +173,15 @@ export function UpgradeAnalyzePage() {
                 travel and release at the right time instead of unsticking early and jumping. */}
             <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-[300px_1fr_330px]">
               <div>
-                <AnalysisSpecCard currentSpec={currentSpec} upgrades={upgrades} />
+                <AnalysisSpecCard
+                  currentSpec={currentSpec}
+                  upgrades={upgrades}
+                  upgradeSelections={upgradeSelections}
+                  onRemoveSelection={(key) => {
+                    dispatch(removeUpgradeSelection(key));
+                    setNotice(null);
+                  }}
+                />
               </div>
               <CompatibilityScorePanel status={status} error={error} result={result} stale={stale} onRetry={handleReanalyze} />
               <div className="md:col-span-2 lg:col-span-1">
@@ -131,7 +195,7 @@ export function UpgradeAnalyzePage() {
                   onToggle={handleToggle}
                   onReanalyze={handleReanalyze}
                   onContinue={handleContinue}
-                  onConfirmContinue={() => navigate('/upgrade-pc/summary')}
+                  onConfirmContinue={() => void addUpgradesToCart()}
                   onDismissNotice={() => setNotice(null)}
                 />
               </div>
@@ -145,10 +209,14 @@ export function UpgradeAnalyzePage() {
               recommendedLabel={result?.source === 'ai' ? 'AI แนะนำ' : result?.source === 'rules' ? 'ระบบแนะนำ' : 'แนะนำ (Demo)'}
               onToggle={handleToggle}
             />
-            <UpgradePromoBanner onContinue={handleContinue} />
           </>
         )}
       </Container>
+      <LoadingOverlay
+        open={cartPhase === 'loading'}
+        label="กำลังเพิ่มสินค้าลงตะกร้า..."
+        onHidden={() => { if (cartPhase === 'leaving') navigate('/cart'); }}
+      />
     </section>
   );
 }

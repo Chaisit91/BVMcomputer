@@ -1,5 +1,6 @@
 import type { IconType } from 'react-icons';
 import { FiCheck, FiShoppingCart } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { formatTHB } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import type { UpgradeProduct } from '../../types/upgrade';
@@ -17,12 +18,21 @@ interface UpgradeProductCardProps {
   isCurrentPart?: boolean;
   /** When selected, keep it selected — clicking doesn't deselect (e.g. the step-2 product shown on step 3). */
   lockSelection?: boolean;
+  /**
+   * Product page URL. When given (steps 2 and 3), clicking the card opens that page in a new tab and
+   * only the "เลือกสินค้า" button selects. Without it, clicking anywhere on the card toggles.
+   */
+  detailHref?: string;
 }
 
 /**
- * One replacement-part option (step 2 grid, step 3 "สินค้าที่แนะนำสำหรับคุณ"). Clicking the card
- * calls onToggle — select, replace, or (clicking the selected one again) deselect. The cart icon
- * is the one thing that doesn't, so it stops propagation.
+ * One replacement-part option (step 2 grid, step 3 "สินค้าที่แนะนำสำหรับคุณ"). The "เลือกสินค้า" /
+ * "เลือกแล้ว" button calls onToggle — select, replace, or (pressed again) deselect.
+ *
+ * With detailHref (steps 2 and 3) the rest of the card is a link to the product page in a new tab: a
+ * link stretched over the whole card underneath the two buttons, so the buttons never open the page
+ * and the card never selects. Without it, clicking anywhere on the card toggles.
+ * Both buttons stop propagation so they never trigger the card as well.
  */
 export function UpgradeProductCard({
   product,
@@ -33,6 +43,7 @@ export function UpgradeProductCard({
   badge,
   isCurrentPart = false,
   lockSelection = false,
+  detailHref,
 }: UpgradeProductCardProps) {
   const primarySpecs = product.specifications.slice(0, 2).join(' · ');
   const secondarySpecs = product.specifications.slice(2).join(' · ');
@@ -40,14 +51,23 @@ export function UpgradeProductCard({
 
   return (
     <article
-      onClick={isLocked ? undefined : onToggle}
+      onClick={detailHref || isLocked ? undefined : onToggle}
       title={selected && lockSelection ? 'สินค้าที่คุณเลือกไว้ใน STEP 2' : undefined}
       className={cn(
-        'flex flex-col rounded-xl border p-3 transition-shadow',
-        isLocked ? 'cursor-default' : 'cursor-pointer',
+        'relative flex flex-col rounded-xl border p-3 transition-shadow',
+        isLocked && !detailHref ? 'cursor-default' : 'cursor-pointer',
         selected ? 'border-brand bg-red-50/50 ring-1 ring-brand/30' : 'border-slate-200 bg-white hover:shadow-card',
       )}
     >
+      {detailHref && (
+        <Link
+          to={detailHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`ดูรายละเอียด ${product.name} (เปิดแท็บใหม่)`}
+          className="absolute inset-0 z-[1] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+        />
+      )}
       <div className="relative flex aspect-[4/3] items-center justify-center rounded-lg bg-white p-2">
         {selected && (
           <span className="absolute left-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white shadow-sm">
@@ -79,7 +99,7 @@ export function UpgradeProductCard({
             e.stopPropagation();
             onAddToCart();
           }}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink transition-colors hover:bg-slate-100 hover:text-brand"
+          className="relative z-[2] flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink transition-colors hover:bg-slate-100 hover:text-brand"
         >
           <FiShoppingCart size={16} aria-hidden="true" />
         </button>
@@ -89,8 +109,13 @@ export function UpgradeProductCard({
         type="button"
         aria-pressed={selected}
         disabled={isLocked}
+        onClick={(e) => {
+          // Never let it reach the card (the card link sits underneath; without one the card itself toggles).
+          e.stopPropagation();
+          if (!isLocked) onToggle();
+        }}
         className={cn(
-          'mt-2 h-9 w-full rounded-md border text-sm font-semibold transition-colors',
+          'relative z-[2] mt-2 h-9 w-full rounded-md border text-sm font-semibold transition-colors',
           isCurrentPart
             ? 'cursor-default border-slate-200 bg-slate-50 text-slate-400'
             : selected

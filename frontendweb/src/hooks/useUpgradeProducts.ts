@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useCategoryProducts } from './useCategoryProducts';
 import { useCatalogs } from './useCatalogs';
 import { toUpgradeProducts } from '../services/upgrade/productSearchService';
@@ -26,9 +26,18 @@ export function useUpgradeProducts(component: UpgradeComponentKey, options?: { e
   );
   const products = isCooling ? coolerProducts : single.products;
   const upgradeProducts = useMemo(() => toUpgradeProducts(component, products), [component, products]);
+  // Product page URL. A cooler's page lives under its own category (air-cooler / liquid-cooler), not "cooling".
+  const airCoolerIds = useMemo(() => new Set((coolers.catalogs['air-cooler'] ?? []).map((p) => p.id)), [coolers.catalogs]);
+  const productHref = useCallback(
+    (productId: string) => {
+      const slug = isCooling ? (airCoolerIds.has(productId) ? 'air-cooler' : 'liquid-cooler') : component;
+      return `/product/${slug}/${productId}`;
+    },
+    [isCooling, airCoolerIds, component],
+  );
 
   if (isCooling) {
-    return { products: upgradeProducts, catalogProducts: products, status: coolers.status, error: coolers.error, reload: coolers.reload };
+    return { products: upgradeProducts, catalogProducts: products, productHref, status: coolers.status, error: coolers.error, reload: coolers.reload };
   }
-  return { products: upgradeProducts, catalogProducts: products, status: single.status, error: single.error, reload: single.reload };
+  return { products: upgradeProducts, catalogProducts: products, productHref, status: single.status, error: single.error, reload: single.reload };
 }

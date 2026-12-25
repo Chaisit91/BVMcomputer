@@ -27,6 +27,8 @@ const MINI_PROMO_TYPES = ['mini_promo_left', 'mini_promo_right']
 const CATEGORY_HERO_SLUGS = [
   { value: 'build', label: 'จัดสเปคคอม' },
   { value: 'upgrade-pc', label: 'อัปเกรดคอมเก่า' },
+  // Not a hero: posters for the storefront's /guides/check-pc-spec page (several allowed, shown in sortOrder).
+  { value: 'spec-guide', label: 'โปสเตอร์คู่มือตรวจสอบสเปคคอม' },
   { value: 'cpu', label: 'ซีพียู' },
   { value: 'gpu', label: 'การ์ดจอ' },
   { value: 'motherboard', label: 'เมนบอร์ด' },

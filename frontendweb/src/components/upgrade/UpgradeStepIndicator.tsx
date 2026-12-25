@@ -1,12 +1,13 @@
 import { FiCheck } from 'react-icons/fi';
 import { cn } from '../../lib/cn';
 
-// Exactly 4 steps — AI analysis and compatibility checking are one and the same step.
+// 3 steps — AI analysis and compatibility checking are one and the same step. The summary page
+// that follows step 3 isn't a step of its own here: it shows all three as done.
+// '|' marks where a title may wrap on narrow screens, so Thai words never split mid-word.
 const steps = [
-  { id: 1, title: 'กรอกสเปคคอมปัจจุบัน', subtitle: 'ระบุสเปคที่ใช้อยู่' },
-  { id: 2, title: 'เลือกชิ้นส่วนอัปเกรด', subtitle: 'เลือกสินค้าที่ต้องการ' },
+  { id: 1, title: 'กรอกสเปคคอม|ปัจจุบัน', subtitle: 'ระบุสเปคที่ใช้อยู่' },
+  { id: 2, title: 'เลือกชิ้นส่วน|อัปเกรด', subtitle: 'เลือกสินค้าที่ต้องการ' },
   { id: 3, title: 'AI วิเคราะห์', subtitle: 'ประมวลผลและให้คำแนะนำ' },
-  { id: 4, title: 'สรุปและเพิ่มลงตะกร้า', subtitle: 'พร้อมสั่งซื้อได้ทันที' },
 ];
 
 /**
@@ -22,7 +23,7 @@ export function UpgradeStepIndicator({ currentStep }: { currentStep: number }) {
         const isDone = step.id < currentStep;
         return (
           <div key={step.id} className="flex items-start">
-            <div className="flex w-20 flex-col items-center gap-1.5 text-center sm:w-36">
+            <div className="flex w-24 flex-col items-center gap-1.5 text-center sm:w-44">
               <span
                 className={cn(
                   'flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-sm font-bold',
@@ -34,13 +35,17 @@ export function UpgradeStepIndicator({ currentStep }: { currentStep: number }) {
               <span
                 className={cn('text-[13px] font-semibold', isActive ? 'text-brand' : isDone ? 'text-ink' : 'text-slate-400')}
               >
-                {step.title}
+                {step.title.split('|').map((part) => (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ))}
               </span>
               <span className="hidden text-[12px] leading-snug text-slate-400 sm:block">{step.subtitle}</span>
             </div>
             {index < steps.length - 1 && (
               <span
-                className={cn('mt-[17px] h-0.5 w-6 shrink-0 rounded-full sm:w-10', isDone ? 'bg-brand' : 'bg-slate-300')}
+                className={cn('mt-[17px] h-0.5 w-4 shrink-0 rounded-full sm:w-16', isDone ? 'bg-brand' : 'bg-slate-300')}
                 aria-hidden="true"
               />
             )}

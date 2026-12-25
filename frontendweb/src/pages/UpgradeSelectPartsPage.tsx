@@ -61,7 +61,7 @@ export function UpgradeSelectPartsPage() {
   const budgetLeft = budgetBaht === null ? null : budgetBaht - otherPicksTotal;
 
   // The active tab's list comes from the Redux catalog (fetched once per category, then cached).
-  const { products: loadedProducts, catalogProducts, status, error, reload: retryLoad } = useUpgradeProducts(activeKey);
+  const { products: loadedProducts, catalogProducts, productHref, status, error, reload: retryLoad } = useUpgradeProducts(activeKey);
   // null = still loading; a failed load shows the error state instead of an empty grid.
   const products = useMemo(
     () => (status === 'succeeded' ? loadedProducts : status === 'failed' ? [] : null),
@@ -289,6 +289,7 @@ export function UpgradeSelectPartsPage() {
                         icon={Icon}
                         selected={upgrades[activeKey]?.productId === product.productId}
                         badge={isIncompatible(product) ? 'ไม่เข้ากับเครื่อง' : undefined}
+                        detailHref={productHref(product.productId)}
                         onToggle={() => dispatch(toggleUpgrade({ key: activeKey, product }))}
                         onAddToCart={() => handleAddToCart(product)}
                       />

@@ -44,11 +44,11 @@ const faqItems = [
   { question: 'ชำระเงินแบบไหนได้บ้าง?', answer: 'รองรับการชำระเงินผ่านระบบออนไลน์ที่ปลอดภัย ทั้งบัตรเครดิต/เดบิต และโอนผ่านธนาคาร' },
 ];
 
-type TabId = 'specs' | 'reviews' | 'faq';
+// The customer-review tab was removed on request; add it back here (and its panel) once reviews exist.
+type TabId = 'specs' | 'faq';
 
 const tabs: { id: TabId; label: string }[] = [
   { id: 'specs', label: 'สเปคสินค้า' },
-  { id: 'reviews', label: 'รีวิวจากลูกค้า' },
   { id: 'faq', label: 'คำถามที่พบบ่อย' },
 ];
 
@@ -313,7 +313,6 @@ export function ProductDetailPage() {
                 )}
               >
                 {tab.label}
-                {tab.id === 'reviews' && ` (${product.reviewCount})`}
               </button>
             ))}
           </div>
@@ -338,33 +337,6 @@ export function ProductDetailPage() {
                     ))}
                   </ul>
                 </div>
-              </div>
-            )}
-
-            {activeTab === 'reviews' && (
-              <div className="max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
-                {product.reviewCount > 0 ? (
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl font-bold text-ink">{product.rating.toFixed(1)}</span>
-                    <div>
-                      <span className="flex items-center gap-0.5 text-amber-500">
-                        {Array.from({ length: 5 }).map((_, index) => (
-                          <FiStar
-                            key={index}
-                            size={14}
-                            aria-hidden="true"
-                            className={index < Math.round(product.rating) ? 'fill-current' : 'text-slate-200'}
-                          />
-                        ))}
-                      </span>
-                      <p className="text-xs text-slate-400">จาก {product.reviewCount} รีวิว</p>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="text-sm text-slate-400">
-                    สินค้านี้ยังไม่มีรีวิวจากลูกค้า — ระบบเขียนรีวิวกำลังจะเปิดให้ใช้งานเร็ว ๆ นี้
-                  </p>
-                )}
               </div>
             )}
 

@@ -52,7 +52,7 @@ export function RecommendedProductsSection({
   const [activeKey, setActiveKey] = useState<UpgradeComponentKey>('cpu');
   // From the Redux catalog cache. Optional browsing section — while loading or on failure it
   // just stays empty rather than blocking the page.
-  const { products: loadedProducts, status } = useUpgradeProducts(activeKey);
+  const { products: loadedProducts, productHref, status } = useUpgradeProducts(activeKey);
 
   // Recomputed whenever the selection changes, so the product in effect — including a step-2
   // product that comes back after a deselect — is always on the grid with its ✓, even when it
@@ -126,6 +126,7 @@ export function RecommendedProductsSection({
             lockSelection={!upgradeSelections[activeKey]}
             isCurrentPart={currentSpec[activeKey]?.productId === product.productId}
             badge={recommendedIds.has(product.productId) ? recommendedLabel : undefined}
+            detailHref={productHref(product.productId)}
             onToggle={() => onToggle(product)}
             onAddToCart={() => handleAddToCart(product)}
           />

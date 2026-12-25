@@ -359,9 +359,9 @@ test.describe('PC build (จัดสเปคคอม)', () => {
       await expect(page.getByRole('searchbox', SEARCH)).toHaveAttribute('placeholder', 'ค้นหารุ่น...')
     })
 
-    test('CPU filters are ยี่ห้อ, Socket, ซีรีส์, ช่วงราคา, plus the sort dropdown and "ล้างทั้งหมด"', async ({ page }) => {
+    test('CPU filters are Brand, Socket, Series, Price Range, plus the sort dropdown and "ล้างทั้งหมด"', async ({ page }) => {
       await page.goto('/build')
-      for (const name of ['ยี่ห้อ', 'Socket', 'ซีรีส์', 'ช่วงราคา', 'เรียงตาม: แนะนำ']) {
+      for (const name of ['Brand', 'Socket', 'Series', 'Price Range', 'เรียงตาม: แนะนำ']) {
         await expect(pill(page, name)).toBeVisible()
       }
       await expect(pill(page, 'ล้างทั้งหมด')).toBeDisabled()
@@ -387,11 +387,11 @@ test.describe('PC build (จัดสเปคคอม)', () => {
       await expect(optionCards(page)).toHaveCount(before)
     })
 
-    test('a ยี่ห้อ filter keeps only that brand, and "ทั้งหมด" clears it', async ({ page }) => {
+    test('a Brand filter keeps only that brand, and "ทั้งหมด" clears it', async ({ page }) => {
       await page.goto('/build')
       await expect(optionCards(page).first()).toBeVisible()
       const before = await optionCards(page).count()
-      await pill(page, 'ยี่ห้อ').click()
+      await pill(page, 'Brand').click()
       await page.getByRole('menuitemradio', { name: 'AMD' }).click()
       await expect(pill(page, 'AMD')).toBeVisible()
       const amd = await optionCards(page).count()
@@ -404,11 +404,11 @@ test.describe('PC build (จัดสเปคคอม)', () => {
       await expect(optionCards(page)).toHaveCount(before)
     })
 
-    test('the ช่วงราคา filter keeps only products in that range', async ({ page }) => {
+    test('the Price Range filter keeps only products in that range', async ({ page }) => {
       await page.goto('/build')
       await expect(optionCards(page).first()).toBeVisible()
       const before = await optionCards(page).count()
-      await pill(page, 'ช่วงราคา').click()
+      await pill(page, 'Price Range').click()
       await page.getByRole('menuitemradio', { name: '฿5,000 - ฿10,000' }).click()
       const prices = (await optionCards(page).allInnerTexts()).map(priceOf)
       expect(prices.length).toBeGreaterThan(0)
@@ -423,13 +423,13 @@ test.describe('PC build (จัดสเปคคอม)', () => {
       await page.goto('/build')
       await expect(optionCards(page).first()).toBeVisible()
       const before = await optionCards(page).count()
-      await pill(page, 'ยี่ห้อ').click()
+      await pill(page, 'Brand').click()
       await page.getByRole('menuitemradio', { name: 'AMD' }).click()
       await page.getByRole('searchbox', SEARCH).fill('ryzen')
       await expect(pill(page, 'ล้างทั้งหมด')).toBeEnabled()
       await pill(page, 'ล้างทั้งหมด').click()
       await expect(page.getByRole('searchbox', SEARCH)).toHaveValue('')
-      await expect(pill(page, 'ยี่ห้อ')).toBeVisible()
+      await expect(pill(page, 'Brand')).toBeVisible()
       await expect(optionCards(page)).toHaveCount(before)
       await expect(pill(page, 'ล้างทั้งหมด')).toBeDisabled()
     })
@@ -457,7 +457,7 @@ test.describe('PC build (จัดสเปคคอม)', () => {
       await page.getByRole('button', { name: /การ์ดจอ/ }).first().click()
       await expect(box).toHaveValue('')
       await expect(page.getByRole('heading', { level: 2, name: /^การ์ดจอ \(\d+\)$/ })).toBeVisible()
-      for (const name of ['GPU Series', 'GPU Chipset', 'VRAM', 'Memory Type', 'ช่วงราคา']) {
+      for (const name of ['GPU Series', 'GPU Chipset', 'VRAM', 'Memory Type', 'Price Range']) {
         await expect(pill(page, name)).toBeVisible()
       }
       await expect(pill(page, 'Socket')).toHaveCount(0)

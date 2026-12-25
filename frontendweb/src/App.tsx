@@ -38,6 +38,7 @@ import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { HelpPage } from './pages/HelpPage';
 import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
+import { SpecCheckGuidePage } from './pages/SpecCheckGuidePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
@@ -71,6 +72,7 @@ function App() {
             <Route path="/product/:category/:id" element={<ProductDetailPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/guides/check-pc-spec" element={<SpecCheckGuidePage />} />
             <Route path="/deals" element={<DealsPage />} />
             <Route path="/popular" element={<PopularProductsPage />} />
             <Route path="/new-arrivals" element={<NewArrivalsPage />} />

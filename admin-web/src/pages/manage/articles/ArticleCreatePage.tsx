@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { FiFileText, FiImage, FiUpload } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
+import { RichTextEditor } from '../../../components/ui/RichTextEditor'
 import { articleFormSchema, type ArticleFormValues } from '../../../schemas/article.schema'
 import { createArticle, uploadArticleImage } from '../../../services/article.service'
 
@@ -17,6 +18,7 @@ export function ArticleCreatePage() {
 
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
@@ -109,14 +111,13 @@ export function ArticleCreatePage() {
 
         <div className="card p-6">
           <h2 className="mb-4 text-sm font-semibold text-gray-800">เนื้อหาบทความ (Content)</h2>
-          <textarea
-            rows={16}
-            placeholder="เขียนเนื้อหาบทความที่นี่ — รองรับ HTML พื้นฐาน เช่น <h2>, <p>, <img>, <table>"
-            className={`${inputClass} font-mono text-xs leading-relaxed`}
-            {...register('content')}
+          <Controller
+            name="content"
+            control={control}
+            render={({ field }) => <RichTextEditor value={field.value ?? ''} onChange={field.onChange} />}
           />
           <p className="mt-2 text-xs text-gray-400">
-            ช่องนี้รองรับโค้ด HTML พื้นฐาน จะแสดงผลตามที่เขียนในหน้าบทความจริง (ยังไม่มีตัวแก้ไขแบบ WYSIWYG)
+            ใช้ปุ่มด้านบนจัดหัวข้อ ตัวหนา รายการ ตาราง และกล่องเคล็ดลับได้เลยโดยไม่ต้องเขียนโค้ด — หน้าตาที่เห็นคือหน้าตาในหน้าบทความจริง
           </p>
         </div>
 

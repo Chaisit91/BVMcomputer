@@ -1,7 +1,7 @@
 import { FiAlertCircle, FiCheckCircle, FiLock, FiTrash2, FiX } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
 import { categoryIcons } from '../home/categoryIcons';
 import { cn } from '../../lib/cn';
+import { splitProductName } from '../../lib/productName';
 import { formatTHB } from '../../lib/format';
 import { upgradeSpecRows as specRows } from '../../data/upgradeSpecRows';
 import type { UpgradeComponentKey, UpgradeSelection } from '../../types/upgrade';
@@ -18,8 +18,8 @@ interface UpgradeCurrentSpecSidebarProps {
 
 /**
  * Right column of step 2. Each row shows the part the customer will end up with:
- * their current one, or — once they've picked a replacement — the new one with an
- * "อัปเกรด" badge and "จาก <old part>", so old → new is visible in real time.
+ * their current one, or — once they've picked a replacement — the new one (in red) with an
+ * "อัปเกรด" badge and a trash button that puts the current part back.
  */
 export function UpgradeCurrentSpecSidebar({
   currentSpec,
@@ -35,14 +35,9 @@ export function UpgradeCurrentSpecSidebar({
   return (
     <div className="flex flex-col gap-4 lg:sticky lg:top-20">
       <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
-        <div className="mb-2 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="h-5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-            <h2 className="text-base font-bold text-ink">สเปคคอมปัจจุบันของคุณ</h2>
-          </div>
-          <Link to="/upgrade-pc" className="text-xs font-medium text-brand hover:text-brand-dark">
-            ดูทั้งหมด →
-          </Link>
+        <div className="mb-2 flex items-center gap-2.5">
+          <span className="h-5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+          <h2 className="text-base font-bold text-ink">สเปคคอมปัจจุบันของคุณ</h2>
         </div>
 
         <ul className="flex flex-col divide-y divide-slate-100">
@@ -51,9 +46,12 @@ export function UpgradeCurrentSpecSidebar({
             const upgrade = upgrades[key];
             const shown = upgrade ?? current;
             const Icon = categoryIcons[key];
+            // Just the model: the row label already names the category, so the name's category prefix and
+            // trailing codes (part number, warranty…) are left out — the full name is in the tooltip.
+            const shownName = shown ? splitProductName(shown.name) : null;
 
             return (
-              <li key={key} className="flex items-center gap-3 py-2">
+              <li key={key} className="flex items-start gap-3 py-2.5">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-slate-50 p-1.5">
                   {shown?.image ? (
                     <img src={shown.image} alt={shown.name} className="h-full w-full object-contain" />
@@ -62,28 +60,41 @@ export function UpgradeCurrentSpecSidebar({
                   )}
                 </div>
 
+                {/* Full names, wrapping onto as many lines as they need — the row grows with them. */}
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold text-ink">{label}</p>
-                  {shown ? (
+                  <div className="flex items-center gap-2">
+                    <p className="text-xs font-bold text-ink">{label}</p>
+                    {upgrade && (
+                      <span className="shrink-0 rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-brand">
+                        อัปเกรด
+                      </span>
+                    )}
+                  </div>
+                  {shown && shownName ? (
                     <>
-                      <p className={cn('truncate text-sm font-medium', upgrade ? 'text-brand' : 'text-ink')}>{shown.name}</p>
-                      <p className="truncate text-xs text-slate-400">
-                        {upgrade
-                          ? current
-                            ? `จาก ${current.name}`
-                            : 'เพิ่มชิ้นส่วนใหม่'
-                          : shown.specifications.join(' · ')}
+                      <p
+                        title={shown.name}
+                        className={cn('mt-0.5 whitespace-normal break-words text-[13px] font-medium leading-[1.35]', upgrade ? 'text-brand' : 'text-ink')}
+                      >
+                        {shownName.model}
                       </p>
                     </>
                   ) : (
-                    <p className="text-sm text-slate-400">ยังไม่ได้ระบุ</p>
+                    <p className="mt-0.5 text-[13px] text-slate-400">ยังไม่ได้ระบุ</p>
                   )}
                 </div>
 
+                {/* Trash sits on the right, vertically centred on the row — only on upgraded rows. */}
                 {upgrade && (
-                  <span className="shrink-0 rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-brand">
-                    อัปเกรด
-                  </span>
+                  <button
+                    type="button"
+                    aria-label={`ยกเลิกการอัปเกรด ${label}`}
+                    title="นำสินค้าอัปเกรดออก"
+                    onClick={() => onRemoveUpgrade(key)}
+                    className="flex h-8 w-8 shrink-0 items-center justify-center self-center rounded-lg text-slate-400 transition-colors hover:bg-red-50 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                  >
+                    <FiTrash2 size={17} aria-hidden="true" />
+                  </button>
                 )}
               </li>
             );
@@ -116,16 +127,16 @@ export function UpgradeCurrentSpecSidebar({
               return (
                 <li
                   key={key}
-                  className="flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-1.5"
+                  className="flex items-start justify-between gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-1.5"
                 >
-                  <span className="min-w-0 truncate text-xs text-ink">
-                    <span className="font-semibold">{label}:</span> {upgrade.name}
+                  <span className="min-w-0 flex-1 whitespace-normal break-words text-xs leading-snug text-ink">
+                    <span className="font-semibold">{label}:</span> <span title={upgrade.name}>{splitProductName(upgrade.name).model}</span>
                   </span>
                   <button
                     type="button"
                     aria-label={`ยกเลิกการอัปเกรด ${label}`}
                     onClick={() => onRemoveUpgrade(key)}
-                    className="shrink-0 text-slate-400 transition-colors hover:text-brand"
+                    className="mt-px shrink-0 text-slate-400 transition-colors hover:text-brand"
                   >
                     <FiX size={14} aria-hidden="true" />
                   </button>

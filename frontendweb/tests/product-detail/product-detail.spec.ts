@@ -42,7 +42,7 @@ test.describe('Product detail — tabs', () => {
   test('each tab shows only its own panel, and quick switching ends on the last tab', async ({ page }) => {
     await page.goto(PRODUCT_URL)
     await signIn(page) // buying needs an account
-    const tabs = ['สเปคสินค้า', 'รีวิวจากลูกค้า', 'คำถามที่พบบ่อย']
+    const tabs = ['สเปคสินค้า', 'คำถามที่พบบ่อย']
     for (const name of tabs) {
       const tab = page.getByRole('button', { name }).or(page.getByRole('tab', { name }))
       await tab.first().click()

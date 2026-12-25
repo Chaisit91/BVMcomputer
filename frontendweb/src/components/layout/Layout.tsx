@@ -6,6 +6,7 @@ import { CategoryNav } from './CategoryNav';
 import { StickyHeader } from './StickyHeader';
 import { Footer } from './Footer';
 import { CartDrawer } from '../cart/CartDrawer';
+import { CartAddedToast } from '../cart/CartAddedToast';
 import { PageTransition } from './PageTransition';
 
 /** Shared site chrome (Header + category nav + Footer) around every routed page. */
@@ -38,6 +39,7 @@ export function Layout() {
       <Footer />
 
       <CartDrawer />
+      <CartAddedToast />
     </div>
   );
 }

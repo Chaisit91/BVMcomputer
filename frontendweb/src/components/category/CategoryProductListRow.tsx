@@ -18,7 +18,7 @@ interface CategoryProductListRowProps<K extends ProductCategorySlug> {
 export function CategoryProductListRow<K extends ProductCategorySlug>({ slug, product }: CategoryProductListRowProps<K>) {
   const config: CategoryConfig<K> = categoryConfigs[slug];
   const Icon = config.icon;
-  const handleAddToCart = useAddCategoryProductToCart(product, config.cartCategory);
+  const handleAddToCart = useAddCategoryProductToCart(product, config.cartCategory, config.title);
 
   return (
     <Link
