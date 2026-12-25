@@ -45,6 +45,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
       <ProductThumb product={product} />
       <div className="flex flex-1 flex-col gap-1.5 p-2">
         <h3 className="line-clamp-2 min-h-[2rem] text-xs font-medium text-ink">{product.name}</h3>
+        {product.soldCount ? <p className="text-[11px] text-slate-500">ขายแล้ว {product.soldCount.toLocaleString('th-TH')} ชิ้น</p> : null}
         <div className="mt-auto flex items-center justify-between gap-1">
           <PriceTag price={product.price} originalPrice={product.originalPrice} size="xs" />
           <IconButton

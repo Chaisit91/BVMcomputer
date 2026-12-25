@@ -28,5 +28,9 @@ export const getMiniPromoRight = (): Promise<MiniPromoBanner[]> =>
 export const getRecommendedPcSets = (): Promise<Product[]> =>
   withMockFallback('GET /products/recommended-pc-sets', () => apiGet<Product[]>('/products/recommended-pc-sets'), () => mockProducts);
 
+// No mock fallback: with no backend the section just stays empty rather than showing made-up sellers.
+export const getBestSellers = (): Promise<Product[]> =>
+  withMockFallback('GET /products/best-sellers', () => apiGet<Product[]>('/products/best-sellers'), () => []);
+
 export const getNewArrivals = (): Promise<Product[]> =>
   withMockFallback('GET /products/new-arrivals', () => apiGet<Product[]>('/products/new-arrivals'), () => mockProducts);

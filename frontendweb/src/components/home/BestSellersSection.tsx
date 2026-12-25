@@ -1,15 +1,24 @@
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
+import { useAppSelector } from '../../app/hooks';
 import { Container } from '../ui/Container';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TrophySolidIcon } from '../ui/SectionIcons';
+import { Skeleton } from '../ui/Skeleton';
+import { ProductCard } from './ProductCard';
+
+// Homepage teaser, same size as สินค้ายอดนิยม.
+const VISIBLE_COUNT = 6;
 
 /**
- * Homepage "สินค้าขายดี" — header only for now (between สินค้ามาใหม่ and บทความและรีวิว).
- * TODO(backend): add the product grid once there is a best-sellers endpoint (e.g. GET /api/public/products/best-sellers)
- * and point "ดูทั้งหมด" at a dedicated page; until then it opens /popular, the closest existing listing.
+ * Homepage "สินค้าขายดี" — GET /products/best-sellers: only products that have really sold,
+ * ranked by units ordered, each showing "ขายแล้ว N ชิ้น". Hidden while nothing has sold yet.
  */
 export function BestSellersSection() {
+  const { bestSellers, status } = useAppSelector((state) => state.home);
+  const visible = bestSellers.slice(0, VISIBLE_COUNT);
+  if (status === 'succeeded' && visible.length === 0) return null;
+
   return (
     <section id="best-sellers" aria-labelledby="best-sellers-title" className="bg-slate-50 pb-10">
       <Container>
@@ -27,6 +36,11 @@ export function BestSellersSection() {
             </Link>
           }
         />
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+          {status === 'loading' && bestSellers.length === 0
+            ? Array.from({ length: VISIBLE_COUNT }).map((_, i) => <Skeleton key={i} className="h-40" />)
+            : visible.map((product) => <ProductCard key={product.id} product={product} />)}
+        </div>
       </Container>
     </section>
   );

@@ -11,6 +11,10 @@ productCatalogRouter.get('/popular', async (_req, res) => {
   res.json(await productCatalogRepository.popular())
 })
 
+productCatalogRouter.get('/best-sellers', async (_req, res) => {
+  res.json(await productCatalogRepository.bestSellers())
+})
+
 productCatalogRouter.get('/recommendations', async (_req, res) => {
   res.json(await productCatalogRepository.recommendations())
 })

@@ -5,6 +5,7 @@ import {
   getMiniPromoLeft,
   getMiniPromoRight,
   getNewArrivals,
+  getBestSellers,
   getProducts,
   getPromoBanners,
   getRecommendedPcSets,
@@ -22,6 +23,7 @@ interface HomeState {
   miniPromoRight: MiniPromoBanner[];
   recommendedPcSets: Product[];
   newArrivals: Product[];
+  bestSellers: Product[];
   status: 'idle' | 'loading' | 'succeeded' | 'failed';
 }
 
@@ -35,6 +37,7 @@ const initialState: HomeState = {
   miniPromoRight: [],
   recommendedPcSets: [],
   newArrivals: [],
+  bestSellers: [],
   status: 'idle',
 };
 
@@ -51,6 +54,7 @@ export const fetchHomeData = createAsyncThunk('home/fetchHomeData', async () => 
     miniPromoRight,
     recommendedPcSets,
     newArrivals,
+    bestSellers,
   ] = await Promise.all([
     getCategories(),
     getProducts(),
@@ -61,6 +65,7 @@ export const fetchHomeData = createAsyncThunk('home/fetchHomeData', async () => 
     getMiniPromoRight(),
     getRecommendedPcSets(),
     getNewArrivals(),
+    getBestSellers(),
   ]);
   return {
     categories,
@@ -72,6 +77,7 @@ export const fetchHomeData = createAsyncThunk('home/fetchHomeData', async () => 
     miniPromoRight,
     recommendedPcSets,
     newArrivals,
+    bestSellers,
   };
 });
 
@@ -95,6 +101,7 @@ const homeSlice = createSlice({
         state.miniPromoRight = action.payload.miniPromoRight;
         state.recommendedPcSets = action.payload.recommendedPcSets;
         state.newArrivals = action.payload.newArrivals;
+        state.bestSellers = action.payload.bestSellers;
       })
       .addCase(fetchHomeData.rejected, (state) => {
         state.status = 'failed';

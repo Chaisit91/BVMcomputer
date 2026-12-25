@@ -240,6 +240,63 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
   }),
 }
 
+// Seconds until the next 00:00 in Thailand (UTC+7, no daylight saving).
+function secondsToThaiMidnight(now = Date.now()) {
+  const day = 86_400_000
+  const thaiNow = now + 7 * 3_600_000
+  return Math.ceil((day - (thaiNow % day)) / 1000)
+}
+
+// ---- homepage lists: admin badges first, then filled from real data ----
+
+const HOME_LIST_SIZE = 12
+type HomeRow = Awaited<ReturnType<typeof findHomeRows>>[number]
+
+function findHomeRows(where: Record<string, unknown>, take?: number) {
+  return prisma.product.findMany({
+    where: { status: 'active', stock: { gt: 0 }, images: { some: {} }, ...where },
+    include: productInclude,
+    orderBy: { createdAt: 'desc' },
+    ...(take ? { take } : {}),
+  })
+}
+
+const soldCount = (row: HomeRow) => row.orderLineItems.reduce((sum, line) => sum + line.quantity, 0)
+const discountRatio = (row: HomeRow) =>
+  row.promoPrice && Number(row.sellingPrice) > 0 ? 1 - Number(row.promoPrice) / Number(row.sellingPrice) : 0
+
+// Takes rows in the given order, but one category at a time in turn, so a list isn't all graphics cards.
+function mixCategories(rows: HomeRow[], limit: number) {
+  const byCategory = new Map<string, HomeRow[]>()
+  for (const row of rows) byCategory.set(row.category, [...(byCategory.get(row.category) ?? []), row])
+  const queues = [...byCategory.values()]
+  const out: HomeRow[] = []
+  while (out.length < limit && queues.some((q) => q.length)) for (const q of queues) if (q.length && out.length < limit) out.push(q.shift()!)
+  return out
+}
+
+// `first` (admin-picked) stays on top in its own order; the rest of the list comes from `fill`.
+function topUp(first: HomeRow[], fill: HomeRow[], limit = HOME_LIST_SIZE) {
+  const taken = new Set(first.map((r) => r.id))
+  return [...first.slice(0, limit), ...mixCategories(fill.filter((r) => !taken.has(r.id)), Math.max(0, limit - first.length))]
+}
+
+function homeCard(row: HomeRow) {
+  return {
+    id: row.id,
+    name: row.name,
+    slug: row.id,
+    price: row.promoPrice ? Number(row.promoPrice) : Number(row.sellingPrice),
+    originalPrice: row.promoPrice ? Number(row.sellingPrice) : undefined,
+    category: catalogCategoryToIconKey(row.category),
+    categorySlug: catalogCategoryToSlug(row.category),
+    imageUrl: row.images[0]?.url,
+    badge: toHomeBadge(row.badge),
+    rating: undefined,
+    reviewCount: undefined,
+  }
+}
+
 export const productCatalogRepository = {
   listByCategory: async (slug: string) => {
     const category = slugToCatalogCategory(slug)
@@ -297,35 +354,36 @@ export const productCatalogRepository = {
   },
 
   // GET /products/popular — homeApi's flat Product shape, not a category one.
+  // "สินค้ายอดนิยม": products the admin marked hot/bestseller, then the most-ordered, then
+  // discounted items across categories.
   popular: async () => {
+    const [picked, all] = await Promise.all([findHomeRows({ badge: { in: ['bestseller', 'hot'] } }), findHomeRows({})])
+    const fill = [...all].sort((a, b) => soldCount(b) - soldCount(a) || discountRatio(b) - discountRatio(a))
+    return topUp(picked, fill).map(homeCard)
+  },
+
+  // "สินค้าขายดี": only products that have really sold, ranked by units ordered (every order
+  // except cancelled ones counts) — nothing made up; empty until the first order.
+  bestSellers: async () => {
     const rows = await prisma.product.findMany({
-      where: { status: 'active', badge: { in: ['bestseller', 'hot'] } },
+      where: { status: 'active', orderLineItems: { some: { order: { status: { not: 'cancelled' } } } } },
       include: productInclude,
-      take: 12,
-      orderBy: { createdAt: 'desc' },
     })
-    return rows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      slug: row.id,
-      price: row.promoPrice ? Number(row.promoPrice) : Number(row.sellingPrice),
-      originalPrice: row.promoPrice ? Number(row.sellingPrice) : undefined,
-      category: catalogCategoryToIconKey(row.category),
-      categorySlug: catalogCategoryToSlug(row.category),
-      imageUrl: row.images[0]?.url,
-      badge: toHomeBadge(row.badge),
-      rating: undefined,
-      reviewCount: undefined,
-    }))
+    return rows
+      .map((row) => ({ row, sold: soldCount(row) }))
+      .filter((r) => r.sold > 0)
+      .sort((a, b) => b.sold - a.sold || Number(b.row.createdAt) - Number(a.row.createdAt))
+      .slice(0, HOME_LIST_SIZE)
+      .map(({ row, sold }) => ({ ...homeCard(row), soldCount: sold }))
   },
 
   specialDeals: async () => {
-    const rows = await prisma.product.findMany({
-      where: { status: 'active', badge: 'sale', promoPrice: { not: null } },
-      include: productInclude,
-      take: 12,
-      orderBy: { createdAt: 'desc' },
-    })
+    // Admin "sale" picks first, then the biggest discounts in the shop, mixed across categories.
+    const [picked, discounted] = await Promise.all([
+      findHomeRows({ badge: 'sale', promoPrice: { not: null } }),
+      findHomeRows({ promoPrice: { not: null } }),
+    ])
+    const rows = topUp(picked, [...discounted].sort((a, b) => discountRatio(b) - discountRatio(a)))
     return rows.map((row) => {
       const price = Number(row.promoPrice)
       const originalPrice = Number(row.sellingPrice)
@@ -343,6 +401,8 @@ export const productCatalogRepository = {
         image: row.images[0]?.url,
         stockLeft: row.stock,
         soldPercent: Math.max(0, Math.min(100, soldPercent)),
+        // Deals run per day: the countdown ends at the next midnight, Thai time.
+        endsInSeconds: secondsToThaiMidnight(),
       }
     })
   },

@@ -5,6 +5,7 @@ import { categoryIcons } from './categoryIcons';
 import type { SpecialDeal } from '../../types';
 
 function formatCountdown(totalSeconds: number): string {
+  if (!Number.isFinite(totalSeconds)) return '';
   const clamped = Math.max(0, totalSeconds);
   const hours = Math.floor(clamped / 3600);
   const minutes = Math.floor((clamped % 3600) / 60);
@@ -58,7 +59,7 @@ export function SpecialDealCard({ deal, remainingSeconds }: SpecialDealCardProps
 
       <div className="mt-2.5 flex items-center justify-center gap-1.5 rounded-lg border border-brand/40 px-3 py-2 text-xs font-medium tabular-nums text-brand">
         <FiShoppingCart size={14} aria-hidden="true" />
-        <span>เหลือ {formatCountdown(remainingSeconds)}</span>
+        <span>{formatCountdown(remainingSeconds) ? `เหลือ ${formatCountdown(remainingSeconds)}` : 'ซื้อเลย'}</span>
       </div>
     </>
   );

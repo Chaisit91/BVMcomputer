@@ -42,6 +42,8 @@ export interface Product {
   imageUrl?: string;
   /** Short "key spec" line (e.g. "CORE i7 · 3.4GHz · 20C 28T") for the cart/checkout item list. */
   shortSpec?: string;
+  /** Units actually ordered — sent only by the best-sellers list (GET /products/best-sellers). */
+  soldCount?: number;
 }
 
 /** Upsell item in the cart drawer's "สินค้าที่คุณอาจสนใจ" section — a Product plus a short type line. */
