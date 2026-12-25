@@ -17,7 +17,8 @@ export async function analyzeUpgrade(request: UpgradeAnalysisRequest): Promise<U
   try {
     return await withMockFallback(
       'POST /upgrade/analyze',
-      () => apiPost<UpgradeAnalysisResult>('/upgrade/analyze', request),
+      // The AI can take a while; the backend gives up at 75 s and falls back to rule-based picks.
+      () => apiPost<UpgradeAnalysisResult>('/upgrade/analyze', request, { timeout: 90_000 }),
       () => mockAnalyzeUpgrade(request),
     );
   } catch (error) {

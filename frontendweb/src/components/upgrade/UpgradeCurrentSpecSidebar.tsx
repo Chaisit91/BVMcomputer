@@ -2,6 +2,7 @@ import { FiAlertCircle, FiCheckCircle, FiLock, FiTrash2, FiX } from 'react-icons
 import { Link } from 'react-router-dom';
 import { categoryIcons } from '../home/categoryIcons';
 import { cn } from '../../lib/cn';
+import { formatTHB } from '../../lib/format';
 import { upgradeSpecRows as specRows } from '../../data/upgradeSpecRows';
 import type { UpgradeComponentKey, UpgradeSelection } from '../../types/upgrade';
 
@@ -9,6 +10,8 @@ interface UpgradeCurrentSpecSidebarProps {
   currentSpec: UpgradeSelection;
   upgrades: UpgradeSelection;
   onRemoveUpgrade: (key: UpgradeComponentKey) => void;
+  /** The customer's budget in baht — shown against the picks' total (null = none given). */
+  budget?: number | null;
   onClearUpgrades: () => void;
   onContinue: () => void;
 }
@@ -22,10 +25,12 @@ export function UpgradeCurrentSpecSidebar({
   currentSpec,
   upgrades,
   onRemoveUpgrade,
+  budget = null,
   onClearUpgrades,
   onContinue,
 }: UpgradeCurrentSpecSidebarProps) {
   const upgradeCount = specRows.filter((row) => upgrades[row.key]).length;
+  const picksTotal = Object.values(upgrades).reduce((sum, p) => sum + (p?.price ?? 0), 0);
 
   return (
     <div className="flex flex-col gap-4 lg:sticky lg:top-20">
@@ -128,6 +133,25 @@ export function UpgradeCurrentSpecSidebar({
               );
             })}
           </ul>
+        )}
+
+        {upgradeCount > 0 && (
+          <div className="mt-3 flex flex-col gap-0.5 border-t border-slate-100 pt-2.5 text-xs">
+            <div className="flex items-baseline justify-between">
+              <span className="text-slate-500">ราคารวมชิ้นที่เลือก</span>
+              <span className="text-sm font-bold text-ink">{formatTHB(picksTotal)}</span>
+            </div>
+            {budget !== null && (
+              <div className="flex items-baseline justify-between">
+                <span className="text-slate-500">งบประมาณ {formatTHB(budget)}</span>
+                {picksTotal > budget ? (
+                  <span className="font-semibold text-brand">เกินงบ {formatTHB(picksTotal - budget)}</span>
+                ) : (
+                  <span className="font-semibold text-emerald-600">เหลือ {formatTHB(budget - picksTotal)}</span>
+                )}
+              </div>
+            )}
+          </div>
         )}
 
         <div

@@ -60,11 +60,29 @@ export interface UpgradeAnalysisRequest {
 export interface UpgradeAnalysisResult {
   /** 'mock' = computed in the browser from catalog data because the AI backend isn't connected. */
   /** rules = checked by Backend-web against the shop's spec data; mock = in-browser estimate. */
-  source: 'rules' | 'mock';
+  /** ai = picked by the AI and verified by Backend-web; rules = Backend-web's rule-based picks. */
+  source: 'ai' | 'rules' | 'mock';
+  /** The budget the backend held the primary picks to, in baht (null = none given). */
+  budget?: number | null;
   score: number;
   maxScore: number;
   checks: CompatibilityCheck[];
   insight: string;
   recommendations: UpgradeRecommendation[];
   analyzedAt: string;
+}
+
+/** One ready-made upgrade set from the AI (POST /upgrade/sets), offered as a choice in step 2. */
+export interface UpgradeSet {
+  id: string;
+  name: string;
+  summary: string;
+  /** Sum of the set's parts, in baht. */
+  total: number;
+  items: { category: UpgradeComponentKey; product: UpgradeProduct; reason: string }[];
+}
+
+export interface UpgradeSetsResult {
+  sets: UpgradeSet[];
+  budget: number | null;
 }

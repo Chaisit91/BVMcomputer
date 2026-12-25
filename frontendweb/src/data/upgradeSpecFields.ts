@@ -32,6 +32,9 @@ export function isUnknownAnswer(value: string): boolean {
   return UNKNOWN_ANSWERS.has(normalized) || UNKNOWN_ANSWERS.has(normalized.replace(/[.\s]/g, ''));
 }
 
+/** Smallest budget accepted — below this there's no part worth upgrading to. */
+export const MIN_UPGRADE_BUDGET = 500;
+
 export type UpgradeSpecFieldId = UpgradeComponentKey | 'budget' | 'usage';
 
 export type UpgradeSpecErrors = Partial<Record<UpgradeSpecFieldId, string>>;
@@ -53,7 +56,10 @@ export function validateUpgradeSpec({ selection, budget, usage }: UpgradeSpecVal
   for (const field of specFields) {
     if (field.required && !selection[field.key]) errors[field.key] = 'กรุณาค้นหาและเลือกรุ่นจากรายการ';
   }
-  if (!budget) errors.budget = 'กรุณาเลือกงบประมาณ';
+  const budgetBaht = Number(budget);
+  if (!budget) errors.budget = 'กรุณากรอกงบประมาณ';
+  else if (!Number.isFinite(budgetBaht) || budgetBaht < MIN_UPGRADE_BUDGET)
+    errors.budget = `งบประมาณต้องไม่น้อยกว่า ${MIN_UPGRADE_BUDGET.toLocaleString('en-US')} บาท`;
   if (!usage) errors.usage = 'กรุณาเลือกจุดประสงค์การใช้งาน';
   return errors;
 }

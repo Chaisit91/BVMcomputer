@@ -5,6 +5,7 @@ import { Spinner } from '../ui/Spinner';
 import { cn } from '../../lib/cn';
 import { formatTHB } from '../../lib/format';
 import { RecommendationCard } from './RecommendationCard';
+import { useAppSelector } from '../../app/hooks';
 import type { RequestStatus } from '../../types/api';
 import type { RecommendationTier, UpgradeAnalysisResult, UpgradeProduct, UpgradeSelection } from '../../types/upgrade';
 
@@ -57,7 +58,8 @@ export function AiRecommendationPanel({
   const [activeTab, setActiveTab] = useState<RecommendationTier>('primary');
   const isLoading = status === 'loading';
   const items = result?.recommendations.filter((r) => r.tier === activeTab) ?? [];
-  const sourceLabel = result?.source === 'rules' ? 'ระบบแนะนำ' : 'แนะนำ (Demo)';
+  const sourceLabel = result?.source === 'ai' ? 'AI แนะนำ' : result?.source === 'rules' ? 'ระบบแนะนำ' : 'แนะนำ (Demo)';
+  const budget = Number(useAppSelector((state) => state.upgrade.budget)) || null;
 
   const picked = Object.values(upgrades).filter((p): p is UpgradeProduct => Boolean(p));
   const total = picked.reduce((sum, p) => sum + p.price, 0);
@@ -120,6 +122,16 @@ export function AiRecommendationPanel({
           <span className="text-slate-500">ราคารวมชิ้นส่วนอัปเกรด ({picked.length} รายการ)</span>
           <span className="font-bold text-ink">{formatTHB(total)}</span>
         </div>
+        {budget && (
+          <div className="flex items-baseline justify-between gap-2 text-xs">
+            <span className="text-slate-500">งบประมาณ {formatTHB(budget)}</span>
+            {total > budget ? (
+              <span className="font-semibold text-brand">เกินงบ {formatTHB(total - budget)}</span>
+            ) : (
+              <span className="font-semibold text-emerald-600">เหลือ {formatTHB(budget - total)}</span>
+            )}
+          </div>
+        )}
 
         <AnalysisStatusLine status={status} stale={stale} hasResult={Boolean(result)} />
 

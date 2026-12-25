@@ -39,12 +39,19 @@ export function toUpgradeProducts<K extends UpgradeComponentKey>(
 
 /**
  * Autocomplete filter over an already-loaded category list — the lists are small enough
- * that a round-trip per keystroke isn't worth it. Empty query = first 8 items.
+ * that a round-trip per keystroke isn't worth it. Every word typed must appear somewhere in the
+ * brand, name or spec line, in any order ("palit 3050", "16gb ddr4"). Returns every match — the
+ * dropdown scrolls — sorted by name; an empty query lists the whole category.
  */
 export function filterUpgradeProducts(pool: UpgradeProduct[], query: string): UpgradeProduct[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return pool.slice(0, 8);
-  return pool.filter((item) => `${item.brand} ${item.name}`.toLowerCase().includes(q)).slice(0, 8);
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = words.length
+    ? pool.filter((item) => {
+        const text = `${item.brand} ${item.name} ${item.specifications.join(' ')}`.toLowerCase();
+        return words.every((word) => text.includes(word));
+      })
+    : pool;
+  return [...matches].sort((a, b) => a.name.trim().localeCompare(b.name.trim(), 'en', { numeric: true }));
 }
 
 /**

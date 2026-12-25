@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { IconType } from 'react-icons';
-import { FiSearch, FiX } from 'react-icons/fi';
+import { FiSearch } from 'react-icons/fi';
 import { filterUpgradeProducts } from '../../services/upgrade/productSearchService';
 import { useUpgradeProducts } from '../../hooks/useUpgradeProducts';
 import { checkBuildCompatibility, type BuildCompatibility } from '../../services/build/compatibilityService';
@@ -90,41 +90,43 @@ export function SpecSearchField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={inputId} className="text-xs font-medium text-slate-500">
-        {label}{' '}
-        {required ? <span className="text-brand">*</span> : <span className="text-slate-400">(ไม่บังคับ)</span>}
+      <label htmlFor={inputId} className="text-[13px] font-medium text-slate-600">
+        {label}
+        {!required && <span className="ml-1 font-normal text-slate-400">(ไม่บังคับ)</span>}
       </label>
 
       {value ? (
-        <div className="flex items-center gap-3 rounded-lg border border-brand/30 bg-red-50 px-3 py-2">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
+        <div className="flex h-[60px] items-center gap-3 rounded-lg border border-slate-200 bg-white pl-2 pr-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-slate-50">
             {value.image ? (
-              <img src={value.image} alt={value.name} className="h-full w-full rounded-lg object-contain" />
+              <img src={value.image} alt="" className="h-full w-full rounded-md object-contain p-0.5" />
             ) : (
-              <Icon size={24} className="text-slate-300" aria-hidden="true" />
+              <Icon size={20} className="text-slate-300" aria-hidden="true" />
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{value.name}</p>
+            <p className="truncate text-sm font-medium text-ink" title={value.name}>
+              {cleanName(value.name)}
+            </p>
             <p className="truncate text-xs text-slate-400">
-              {value.brand} · SKU: {value.sku}
+              {[value.brand, ...value.specifications].filter(Boolean).join(' · ')}
             </p>
           </div>
           <button
             type="button"
             aria-label={`เปลี่ยน${label}`}
             onClick={onClear}
-            className="shrink-0 text-slate-400 transition-colors hover:text-brand"
+            className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink"
           >
-            <FiX size={16} aria-hidden="true" />
+            เปลี่ยน
           </button>
         </div>
       ) : (
         <div ref={containerRef} className="relative">
           <div
             className={cn(
-              'flex h-11 items-center rounded-lg border px-3',
-              error ? 'border-red-300 bg-red-50/40 focus-within:border-red-400' : 'border-slate-200 focus-within:border-brand',
+              'flex h-[60px] items-center rounded-lg border bg-white px-3.5 transition-colors',
+              error ? 'border-red-300 focus-within:border-red-400' : 'border-slate-200 hover:border-slate-300 focus-within:border-ink',
             )}
           >
             <FiSearch size={15} className="shrink-0 text-slate-400" aria-hidden="true" />
@@ -147,13 +149,12 @@ export function SpecSearchField({
           {open && !checking && results.length > 0 && (
             <div
               role="listbox"
-              className="absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-y-auto no-scrollbar rounded-lg border border-slate-200 bg-white p-1.5 shadow-card"
+              className="absolute left-0 right-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1.5 shadow-card"
             >
-              {hiddenCount > 0 && (
-                <p className="px-2.5 pb-1.5 pt-1 text-[11px] text-slate-400">
-                  แสดงเฉพาะรุ่นที่ใช้ร่วมกับสเปคที่กรอกไว้ได้ (ซ่อน {hiddenCount} รุ่น)
-                </p>
-              )}
+              <p className="px-2.5 pb-1.5 pt-1 text-[11px] text-slate-400">
+                {query.trim() ? `พบ ${results.length} รุ่น` : `ทั้งหมด ${results.length} รุ่น — พิมพ์ชื่อรุ่นหรือสเปคเพื่อค้นหา`}
+                {hiddenCount > 0 && ` · แสดงเฉพาะรุ่นที่ใช้ร่วมกับสเปคที่กรอกไว้ได้ (ซ่อน ${hiddenCount} รุ่น)`}
+              </p>
               {results.map((item) => (
                 <button
                   key={item.productId}
@@ -165,10 +166,19 @@ export function SpecSearchField({
                     setQuery('');
                     setOpen(false);
                   }}
-                  className="flex w-full flex-col items-start gap-0.5 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-slate-50"
+                  className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-slate-50"
                 >
-                  <p className="truncate text-sm text-ink">{item.name}</p>
-                  <p className="truncate text-[11px] text-slate-400">{item.specifications.join(' · ')}</p>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-slate-50">
+                    {item.image ? (
+                      <img src={item.image} alt="" loading="lazy" className="h-full w-full rounded-md object-contain" />
+                    ) : (
+                      <Icon size={16} className="text-slate-300" aria-hidden="true" />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm text-ink">{item.name}</span>
+                    <span className="block truncate text-[11px] text-slate-400">{item.specifications.filter(Boolean).join(' · ')}</span>
+                  </span>
                 </button>
               ))}
             </div>
@@ -197,4 +207,9 @@ export function SpecSearchField({
       )}
     </div>
   );
+}
+
+/** Drops the shop's Thai category prefix ("RAM (แรม) ", "CPU ") so the model name leads. */
+function cleanName(name: string): string {
+  return name.replace(/^\s*[A-Z0-9.\- ]{2,14}\s*\([^)]*[\u0E00-\u0E7F][^)]*\)\s*/, '').replace(/\s+/g, ' ').trim() || name.trim();
 }

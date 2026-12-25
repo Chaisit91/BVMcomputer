@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiCheck } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
@@ -7,6 +7,7 @@ import { ProductPagination } from '../components/category/ProductPagination';
 import { UpgradeStepIndicator } from '../components/upgrade/UpgradeStepIndicator';
 import { UpgradeProductCard } from '../components/upgrade/UpgradeProductCard';
 import { UpgradeCurrentSpecSidebar } from '../components/upgrade/UpgradeCurrentSpecSidebar';
+import { AiUpgradeSets } from '../components/upgrade/AiUpgradeSets';
 import { BuildSearchFilter } from '../components/build/BuildSearchFilter';
 import { browseStep, buildStepTitles, emptyBrowseState, filterOptionsFor, hasActiveBrowse, type BrowseState } from '../data/buildFilters';
 import { categoryIcons } from '../components/home/categoryIcons';
@@ -14,8 +15,10 @@ import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { addToCart } from '../features/cart/cartSlice';
 import { clearUpgrades, removeUpgrade, toggleUpgrade } from '../features/upgrade/upgradeSlice';
 import { useUpgradeProducts } from '../hooks/useUpgradeProducts';
+import { checkBuildCompatibility, type BuildCompatibility } from '../services/build/compatibilityService';
 import { cn } from '../lib/cn';
-import type { UpgradeComponentKey, UpgradeProduct } from '../types/upgrade';
+import { formatTHB } from '../lib/format';
+import type { UpgradeComponentKey, UpgradeProduct, UpgradeSet } from '../types/upgrade';
 
 // Mainboard isn't a tab here on purpose — it appears in the sidebar as part of the current
 // spec, but swapping it isn't offered in this step.
@@ -40,11 +43,22 @@ const PAGE_SIZE = 12;
 export function UpgradeSelectPartsPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { currentSpec, upgrades } = useAppSelector((state) => state.upgrade);
+  const { currentSpec, upgrades, unknownParts, budget, usage } = useAppSelector((state) => state.upgrade);
 
   const [activeKey, setActiveKey] = useState<UpgradeComponentKey>('cpu');
   const [page, setPage] = useState(1);
   const [browse, setBrowse] = useState<BrowseState>(emptyBrowseState);
+  // Over-budget models are hidden unless the customer asks to see them.
+  const [showOverBudget, setShowOverBudget] = useState(false);
+  const [showIncompatible, setShowIncompatible] = useState(false);
+
+  // Budget left for this tab's category: the budget minus what's picked in the other categories.
+  const budgetBaht = Number(budget) > 0 ? Number(budget) : null;
+  const otherPicksTotal = Object.entries(upgrades).reduce(
+    (sum, [key, product]) => (key !== activeKey && product ? sum + product.price : sum),
+    0,
+  );
+  const budgetLeft = budgetBaht === null ? null : budgetBaht - otherPicksTotal;
 
   // The active tab's list comes from the Redux catalog (fetched once per category, then cached).
   const { products: loadedProducts, catalogProducts, status, error, reload: retryLoad } = useUpgradeProducts(activeKey);
@@ -56,11 +70,54 @@ export function UpgradeSelectPartsPage() {
   const loadError = status === 'failed' ? (error ?? 'โหลดข้อมูลสินค้าไม่สำเร็จ') : null;
 
   // Filtered on the catalog's own fields (socket, chipset, VRAM ...), shown as upgrade products.
-  const matchingProducts = useMemo(() => {
+  const browsedProducts = useMemo(() => {
     if (!products) return [];
     const byId = new Map(products.map((p) => [p.productId, p]));
     return browseStep(activeKey, catalogProducts as never[], browse).flatMap((p: { id: string }) => byId.get(p.id) ?? []);
   }, [products, catalogProducts, activeKey, browse]);
+  // The PC as it will be after the upgrade, without this tab's part: current parts, replaced by the
+  // upgrades picked in other tabs. Each option of this tab is checked against it by the shop's rules.
+  const buildForCheck = useMemo(() => {
+    const parts: Partial<Record<UpgradeComponentKey, string>> = {};
+    for (const source of [currentSpec, upgrades])
+      for (const [key, product] of Object.entries(source))
+        if (product && key !== activeKey) parts[key as UpgradeComponentKey] = product.productId;
+    return parts;
+  }, [currentSpec, upgrades, activeKey]);
+  const checkKey = `${activeKey}:${JSON.stringify(buildForCheck)}`;
+  const [check, setCheck] = useState<{ key: string; result: BuildCompatibility | null } | null>(null);
+  useEffect(() => {
+    if (check?.key === checkKey) return;
+    let cancelled = false;
+    checkBuildCompatibility(buildForCheck, activeKey).then((result) => {
+      if (!cancelled) setCheck({ key: checkKey, result });
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkKey]);
+  // Undefined while checking, or when the check isn't available: then nothing is hidden.
+  const verdicts = check?.key === checkKey ? check.result?.options : undefined;
+  const isIncompatible = (p: UpgradeProduct) => verdicts?.[p.productId]?.status === 'incompatible';
+  const incompatibleCount = browsedProducts.filter(isIncompatible).length;
+
+  // The pick already made in this tab stays visible even if it no longer fits, so it can be un-picked.
+  const isPicked = (p: UpgradeProduct) => upgrades[activeKey]?.productId === p.productId;
+  const fittingProducts = useMemo(
+    () => (showIncompatible ? browsedProducts : browsedProducts.filter((p) => !isIncompatible(p) || isPicked(p))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [browsedProducts, showIncompatible, verdicts, upgrades, activeKey],
+  );
+  const matchingProducts = useMemo(
+    () =>
+      budgetLeft === null || showOverBudget
+        ? fittingProducts
+        : fittingProducts.filter((p) => p.price <= budgetLeft || isPicked(p)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fittingProducts, budgetLeft, showOverBudget, upgrades, activeKey],
+  );
+  const overBudgetCount = budgetLeft === null ? 0 : fittingProducts.filter((p) => p.price > budgetLeft).length;
   // Dropdown choices come from the whole category, so they stay put while filtering.
   const filterFields = useMemo(
     () =>
@@ -76,12 +133,20 @@ export function UpgradeSelectPartsPage() {
   const handleTabChange = (key: UpgradeComponentKey) => {
     setActiveKey(key);
     setPage(1);
+    setShowOverBudget(false);
+    setShowIncompatible(false);
     setBrowse(emptyBrowseState);
   };
 
   const updateBrowse = (next: BrowseState) => {
     setBrowse(next);
     setPage(1);
+  };
+
+  // An AI set replaces every step-2 pick; the customer can change any of them afterwards.
+  const handleApplySet = (set: UpgradeSet) => {
+    dispatch(clearUpgrades());
+    for (const item of set.items) dispatch(toggleUpgrade({ key: item.category, product: item.product }));
   };
 
   const handleAddToCart = (product: UpgradeProduct) => {
@@ -111,8 +176,12 @@ export function UpgradeSelectPartsPage() {
               เลือกชิ้นส่วนที่ต้องการอัปเกรด
             </h1>
             <p className="mt-1 pl-4 text-sm text-slate-500">
-              เลือกสินค้าที่คุณสนใจได้ด้วยตัวเอง จากนั้น AI จะช่วยตรวจสอบความเหมาะสมในขั้นตอนถัดไป
+              เลือกชุดที่ AI จัดให้ หรือเลือกสินค้าเองได้ จากนั้น AI จะช่วยตรวจสอบความเหมาะสมในขั้นตอนถัดไป
             </p>
+
+            <div className="mt-4">
+              <AiUpgradeSets request={{ currentSpec, unknownParts, budget, usage }} upgrades={upgrades} onApply={handleApplySet} />
+            </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
               {tabs.map((tab) => {
@@ -167,6 +236,41 @@ export function UpgradeSelectPartsPage() {
                 />
               )}
 
+              {incompatibleCount > 0 && status === 'succeeded' && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600">
+                  <span>
+                    {showIncompatible
+                      ? `แสดงรุ่นที่ใช้กับเครื่องนี้ไม่ได้ด้วย (${incompatibleCount} รุ่น) — ต้องเปลี่ยนชิ้นอื่นร่วมด้วย`
+                      : `แสดงเฉพาะรุ่นที่ใช้กับเครื่องนี้ได้ · ซ่อน ${incompatibleCount} รุ่นที่ไม่เข้ากัน`}
+                  </span>
+                  <button type="button" onClick={() => { setShowIncompatible((v) => !v); setPage(1); }} className="font-semibold underline underline-offset-2">
+                    {showIncompatible ? 'ซ่อนรุ่นที่ไม่เข้ากัน' : 'แสดงทั้งหมด'}
+                  </button>
+                </div>
+              )}
+
+              {budgetLeft !== null && status === 'succeeded' && (
+                <div
+                  className={cn(
+                    'mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs',
+                    budgetLeft > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700',
+                  )}
+                >
+                  <span>
+                    {budgetLeft > 0
+                      ? `งบที่เหลือสำหรับหมวดนี้ ${formatTHB(budgetLeft)}`
+                      : 'ชิ้นที่เลือกในหมวดอื่นใช้งบหมดแล้ว'}
+                    {overBudgetCount > 0 &&
+                      (showOverBudget ? ` · แสดงรุ่นที่เกินงบด้วย (${overBudgetCount} รุ่น)` : ` · ซ่อนรุ่นที่เกินงบ ${overBudgetCount} รุ่น`)}
+                  </span>
+                  {overBudgetCount > 0 && (
+                    <button type="button" onClick={() => { setShowOverBudget((v) => !v); setPage(1); }} className="font-semibold underline underline-offset-2">
+                      {showOverBudget ? 'ซ่อนรุ่นที่เกินงบ' : 'แสดงทั้งหมด'}
+                    </button>
+                  )}
+                </div>
+              )}
+
               <div className="mt-4">
                 {products === null ? (
                   <div className="py-16 text-center text-sm text-slate-400">กำลังโหลดสินค้า...</div>
@@ -174,7 +278,7 @@ export function UpgradeSelectPartsPage() {
                   <ErrorState message={loadError} onRetry={retryLoad} />
                 ) : visibleProducts.length === 0 ? (
                   <div className="rounded-xl border border-dashed border-slate-200 py-16 text-center text-sm text-slate-400">
-                    ไม่พบสินค้าที่ตรงกับตัวกรองที่เลือก
+                    {overBudgetCount > 0 && !showOverBudget ? 'ไม่มีรุ่นที่อยู่ในงบที่เหลือ กด “แสดงทั้งหมด” เพื่อดูรุ่นที่เกินงบ' : incompatibleCount > 0 && !showIncompatible ? 'ไม่มีรุ่นที่ใช้กับเครื่องนี้ได้ กด “แสดงทั้งหมด” เพื่อดูทุกรุ่น' : 'ไม่พบสินค้าที่ตรงกับตัวกรองที่เลือก'}
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -184,6 +288,7 @@ export function UpgradeSelectPartsPage() {
                         product={product}
                         icon={Icon}
                         selected={upgrades[activeKey]?.productId === product.productId}
+                        badge={isIncompatible(product) ? 'ไม่เข้ากับเครื่อง' : undefined}
                         onToggle={() => dispatch(toggleUpgrade({ key: activeKey, product }))}
                         onAddToCart={() => handleAddToCart(product)}
                       />
@@ -207,6 +312,7 @@ export function UpgradeSelectPartsPage() {
           <UpgradeCurrentSpecSidebar
             currentSpec={currentSpec}
             upgrades={upgrades}
+            budget={budgetBaht}
             onRemoveUpgrade={(key) => dispatch(removeUpgrade(key))}
             onClearUpgrades={() => dispatch(clearUpgrades())}
             onContinue={() => navigate('/upgrade-pc/analyze')}
