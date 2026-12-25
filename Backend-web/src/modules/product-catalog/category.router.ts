@@ -26,7 +26,6 @@ const categories = [
   { id: 'air-cooler', name: 'ซิงค์ลม', slug: 'air-cooler', icon: 'cooling' },
   { id: 'liquid-cooler', name: 'ชุดน้ำ', slug: 'liquid-cooler', icon: 'cooling' },
   { id: 'cooling', name: 'พัดลม', slug: 'cooling', icon: 'cooling' },
-  { id: 'desktop-pc', name: 'คอมพิวเตอร์ตั้งโต๊ะ', slug: 'desktop-pc', icon: 'desktop' },
   { id: 'pc-sets', name: 'คอมพิวเตอร์เซ็ตโปรโมชั่น', slug: 'pc-sets', icon: 'accessory' },
 ]
 

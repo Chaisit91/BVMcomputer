@@ -27,9 +27,6 @@ import { CpuListPage } from '../pages/inventory/cpu/CpuListPage'
 import { CustomBuildCreatePage } from '../pages/inventory/custom-build/CustomBuildCreatePage'
 import { CustomBuildEditPage } from '../pages/inventory/custom-build/CustomBuildEditPage'
 import { CustomBuildPage } from '../pages/inventory/custom-build/CustomBuildPage'
-import { DesktopPcCreatePage } from '../pages/inventory/desktop-pc/DesktopPcCreatePage'
-import { DesktopPcEditPage } from '../pages/inventory/desktop-pc/DesktopPcEditPage'
-import { DesktopPcListPage } from '../pages/inventory/desktop-pc/DesktopPcListPage'
 import { GpuCreatePage } from '../pages/inventory/gpu/GpuCreatePage'
 import { GpuEditPage } from '../pages/inventory/gpu/GpuEditPage'
 import { GpuListPage } from '../pages/inventory/gpu/GpuListPage'
@@ -90,10 +87,6 @@ export function AuthRouter() {
           <Route path="/inventory/promo-sets/new" element={<PromoSetCreatePage />} />
           <Route path="/inventory/promo-sets/:setId" element={<PromoSetEditPage readOnly />} />
           <Route path="/inventory/promo-sets/:setId/edit" element={<PromoSetEditPage />} />
-          <Route path="/inventory/desktop-pc" element={<DesktopPcListPage />} />
-          <Route path="/inventory/desktop-pc/new" element={<DesktopPcCreatePage />} />
-          <Route path="/inventory/desktop-pc/:productId" element={<DesktopPcEditPage readOnly />} />
-          <Route path="/inventory/desktop-pc/:productId/edit" element={<DesktopPcEditPage />} />
           <Route path="/inventory/cpu" element={<CpuListPage />} />
           <Route path="/inventory/cpu/new" element={<CpuCreatePage />} />
           <Route path="/inventory/cpu/:cpuId" element={<CpuEditPage readOnly />} />

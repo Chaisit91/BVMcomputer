@@ -37,7 +37,6 @@ const CATEGORY_HERO_SLUGS = [
   { value: 'air-cooler', label: 'ซิงค์ลม' },
   { value: 'liquid-cooler', label: 'ชุดน้ำ' },
   { value: 'cooling', label: 'พัดลม' },
-  { value: 'desktop-pc', label: 'คอมพิวเตอร์ตั้งโต๊ะ' },
   { value: 'pc-sets', label: 'คอมพิวเตอร์เซตโปรโมชั่น' },
 ]
 

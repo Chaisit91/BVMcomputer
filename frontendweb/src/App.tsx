@@ -12,7 +12,6 @@ import { PsuCategoryPage } from './pages/PsuCategoryPage';
 import { CaseCategoryPage } from './pages/CaseCategoryPage';
 import { CoolingCategoryPage } from './pages/CoolingCategoryPage';
 import { CategoryListingPage } from './components/category/CategoryListingPage';
-import { DesktopPcCategoryPage } from './pages/DesktopPcCategoryPage';
 import { PcSetCategoryPage } from './pages/PcSetCategoryPage';
 import { BuildCategoryPage } from './pages/BuildCategoryPage';
 import { BuildShowroomPage } from './pages/BuildShowroomPage';
@@ -66,7 +65,7 @@ function App() {
             <Route path="/category/air-cooler" element={<CategoryListingPage slug="air-cooler" />} />
             <Route path="/category/liquid-cooler" element={<CategoryListingPage slug="liquid-cooler" />} />
             <Route path="/category/cooling" element={<CoolingCategoryPage />} />
-            <Route path="/category/desktop-pc" element={<DesktopPcCategoryPage />} />
+            <Route path="/category/desktop-pc" element={<Navigate to="/" replace />} />
             <Route path="/category/pc-sets" element={<PcSetCategoryPage />} />
             <Route path="/build" element={<BuildCategoryPage />} />
             <Route path="/product/:category/:id" element={<ProductDetailPage />} />
