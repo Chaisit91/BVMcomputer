@@ -3,13 +3,12 @@ import { Link } from 'react-router-dom'
 import { FiBox, FiImage, FiShoppingCart } from 'react-icons/fi'
 import { useAppSelector } from '../../store/hooks'
 import type { AdminAccount, AdminRole } from '../../types/admin'
-import type { ActionItem, AnnouncementBrief, CategoryStat, LowStockItem, MiniStat, RecentOrder } from '../../types/dashboard'
+import type { ActionItem, AnnouncementBrief, CategoryStat, LowStockItem, RecentOrder } from '../../types/dashboard'
 import type { Banner } from '../../types/banner'
 import { ActionQueueList } from '../../components/dashboard/ActionQueueList'
 import { AnnouncementFeed } from '../../components/dashboard/AnnouncementFeed'
 import { LowStockList } from '../../components/dashboard/LowStockList'
-import { CategoryCard } from '../../components/dashboard/CategoryCard'
-import { MiniStatCard } from '../../components/dashboard/MiniStatCard'
+import { StockByCategory } from '../../components/dashboard/StockByCategory'
 import { RecentOrdersTable } from '../../components/dashboard/RecentOrdersTable'
 import {
   computeCategories,
@@ -17,7 +16,7 @@ import {
   computeLatestAnnouncements,
   computeLowStock,
   computeRecentOrders,
-  getMiniStats,
+  computeOrderActionItems,
   loadAllCatalogItems,
 } from '../../services/dashboard.service'
 import { getAnnouncements } from '../../services/announcement.service'
@@ -48,7 +47,7 @@ const DEPARTMENT_INFO: Record<DepartmentRole, { title: string; tagline: string; 
     color: 'bg-blue-50 text-blue-600',
     duties: [
       'เพิ่ม/แก้ไข/ลบสินค้าทุกหมวด: ซีพียู, การ์ดจอ, เมนบอร์ด, แรม, สตอเรจ, พาวเวอร์ซัพพลาย, เคส, ชุดระบายความร้อน',
-      'จัดการโปรโมชั่นเซ็ต, จัดสเปคคอม, งานอัพเกรดคอม',
+      'จัดการโปรโมชั่นเซ็ต และช่วยฝ่ายคำสั่งซื้อเช็กชิ้นส่วนงานจัดสเปคและอัพเกรดคอม',
       'อัปเดตราคาและจำนวนสต็อกให้ตรงกับของจริง',
       'อัปโหลดรูปสินค้า',
     ],
@@ -60,6 +59,7 @@ const DEPARTMENT_INFO: Record<DepartmentRole, { title: string; tagline: string; 
     color: 'bg-emerald-50 text-emerald-600',
     duties: [
       'ดูและอัปเดตสถานะคำสั่งซื้อ (รอดำเนินการ → เตรียมสินค้า → จัดส่ง → สำเร็จ/ยกเลิก)',
+      'จัดสเปคคอมและอัพเกรดคอมตามคำขอของลูกค้า แล้วสร้างคำสั่งซื้อให้',
       'ใส่เลขพัสดุ ตรวจสลิปโอนเงินที่ลูกค้าอัปโหลด',
       'ดูข้อมูลลูกค้าและประวัติการสั่งซื้อ',
       'ปรับสถานะบัญชีลูกค้า (active/inactive/suspended)',
@@ -82,7 +82,6 @@ interface OverviewData {
   actionItems: ActionItem[]
   lowStock: LowStockItem[]
   categories: CategoryStat[]
-  miniStats: MiniStat[]
   recentOrders: RecentOrder[]
   bannerSummary: { active: number; total: number } | null
   expiringBanners: Banner[]
@@ -97,11 +96,10 @@ interface OverviewData {
 // Backend-web/src/index.ts's requireRole wiring) — sales_staff can't reach
 // catalog endpoints and content_moderator can't reach orders, so this is
 // deliberately three separate small fetches rather than one shared loader.
-const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories' | 'miniStats' | 'recentOrders' | 'bannerSummary' | 'expiringBanners'> = {
+const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories' | 'recentOrders' | 'bannerSummary' | 'expiringBanners'> = {
   actionItems: [],
   lowStock: [],
   categories: [],
-  miniStats: [],
   recentOrders: [],
   bannerSummary: null,
   expiringBanners: [],
@@ -109,11 +107,10 @@ const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories
 
 async function loadOverviewData(role: DepartmentRole): Promise<OverviewData> {
   if (role === 'inventory_manager') {
-    const [catalog, upgrades, builds, miniStats, myVerifications] = await Promise.all([
+    const [catalog, upgrades, builds, myVerifications] = await Promise.all([
       loadAllCatalogItems(),
       getComputerUpgrades(),
       getCustomBuilds(),
-      getMiniStats(),
       getMyUpgradeVerificationsToday(),
     ])
     return {
@@ -121,18 +118,23 @@ async function loadOverviewData(role: DepartmentRole): Promise<OverviewData> {
       actionItems: computeInventoryActionItems(upgrades, builds),
       lowStock: computeLowStock(catalog),
       categories: computeCategories(catalog),
-      miniStats,
       myToday: [{ label: 'ตรวจสอบรายการอัปเกรดไปแล้ว', count: myVerifications }],
     }
   }
   if (role === 'sales_staff') {
-    const [orders, unread, myReplies] = await Promise.all([getOrders(), getUnreadChatSummary(), getMyChatRepliesToday()])
-    const pendingToday = orders.filter((o) => o.orderStatus === 'pending').length
+    const [orders, unread, myReplies, upgrades, builds] = await Promise.all([
+      getOrders(),
+      getUnreadChatSummary(),
+      getMyChatRepliesToday(),
+      getComputerUpgrades(),
+      getCustomBuilds(),
+    ])
     return {
       ...emptyOverview,
       actionItems: [
         { id: 'chats', label: 'แชทลูกค้าที่ยังไม่ได้ตอบ', count: unread.total, href: '/manage/chats', tone: 'urgent' },
-        { id: 'orders-pending', label: 'คำสั่งซื้อที่รอดำเนินการ', count: pendingToday, href: '/manage/orders', tone: 'normal' },
+        ...computeOrderActionItems(orders),
+        ...computeInventoryActionItems(upgrades, builds),
       ],
       recentOrders: computeRecentOrders(orders),
       myToday: [{ label: 'ตอบแชทลูกค้าไปแล้ว', count: myReplies }],
@@ -220,19 +222,8 @@ export function DepartmentOverviewPage() {
 
       {overview && overview.categories.length > 0 && (
         <div className="card p-6">
-          <h2 className="mb-4 text-sm font-semibold text-gray-800">ภาพรวมหมวดหมู่สินค้า</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {overview.categories.map((category) => (
-              <CategoryCard key={category.id} {...category} />
-            ))}
-          </div>
-          {overview.miniStats.length > 0 && (
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {overview.miniStats.map((mini) => (
-                <MiniStatCard key={mini.id} {...mini} />
-              ))}
-            </div>
-          )}
+          <h2 className="mb-4 text-sm font-semibold text-gray-800">สต็อกแต่ละหมวด</h2>
+          <StockByCategory categories={overview.categories} />
         </div>
       )}
 
@@ -318,7 +309,7 @@ export function DepartmentOverviewPage() {
                     <p className="text-xs text-gray-400">{member.jobTitle || '-'}</p>
                   </div>
                   <span
-                    className={`rounded-full px-2 py-1 text-xs font-medium ${
+                    className={`rounded px-2 py-1 text-xs font-medium ${
                       member.status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-500'
                     }`}
                   >

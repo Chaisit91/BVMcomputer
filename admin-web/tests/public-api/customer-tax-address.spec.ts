@@ -9,7 +9,7 @@ test.describe('Customer tax addresses (public API)', () => {
     const email = `pw-tax-address-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
 
       const resA = await api.post(TAX_BASE, {
         data: {

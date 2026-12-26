@@ -6,7 +6,8 @@ import type { AdminRole } from '../types/admin'
 // anything enforced only here.
 const sectionPrefixes: Partial<Record<AdminRole, string[]>> = {
   inventory_manager: ['/inventory'],
-  sales_staff: ['/manage/orders', '/manage/users', '/manage/chats', '/manage/coupons'],
+  // Customers' build and upgrade requests belong to sales, from the chat to the paid order; inventory can open them too.
+  sales_staff: ['/inventory/custom-build', '/inventory/computer-upgrade', '/manage/orders', '/manage/users', '/manage/chats', '/manage/coupons'],
   content_moderator: ['/manage/banners', '/manage/articles'],
 }
 

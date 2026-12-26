@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { desktopPcService } from './desktop-pc.service'
 
 export const desktopPcRouter = Router()
 
 desktopPcRouter.get('/', async (req, res) => {
-  res.json(await desktopPcService.list())
+  res.json(await cached(req, 'admin:desktop-pc', desktopPcService.list, ADMIN_STALE_MS))
 })
 
 desktopPcRouter.get('/:id', async (req, res) => {

@@ -1,3 +1,4 @@
+import { LanguageSwitch } from '../../components/ui/LanguageSwitch'
 import { useEffect, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
@@ -8,7 +9,7 @@ import { z } from 'zod'
 import { Button } from '../../components/ui/Button'
 import { TextField } from '../../components/ui/TextField'
 import { requestPasswordReset } from '../../services/admin.service'
-import loginBackground from '../../assets/login-background.png'
+import loginBackground from '../../assets/login-background.webp'
 
 const forgotPasswordSchema = z.object({
   personalEmail: z.string().min(1, 'กรุณากรอกอีเมล').email('รูปแบบอีเมลไม่ถูกต้อง'),
@@ -76,18 +77,19 @@ export function ForgotPasswordPage() {
         className="absolute inset-0 animate-welcome-zoom bg-cover bg-center"
         style={{ backgroundImage: `url(${loginBackground})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#05070d]/93 via-[#05070d]/85 to-[#05070d]/96" />
+      <div className="absolute inset-0 bg-gradient-to-b from-chrome-deep/90 via-chrome-deep/80 to-chrome-deep/95" />
       <div className="halftone-dots absolute inset-0 opacity-10" />
+      <LanguageSwitch className="on-dark !absolute right-4 top-4 z-10 sm:right-6 sm:top-6" />
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center animate-fade-in">
-        <div className="tech-grid relative w-full overflow-hidden rounded-3xl border border-white/15 bg-[#0b0e16] p-8 shadow-2xl shadow-black/80 ring-1 ring-white/5 sm:p-10">
+        <div className="tech-grid relative w-full overflow-hidden rounded-3xl border border-white/15 on-dark bg-chrome p-8 shadow-2xl shadow-black/80 ring-1 ring-white/5 sm:p-10">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/70 to-transparent" />
 
           <div className="mb-8 flex flex-col items-center text-center">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500 text-white shadow-lg shadow-rose-500/40">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500 text-white">
               <FiMonitor size={24} />
             </div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">BVMcomputer</span>
+            <span className="text-xs font-display font-semibold text-gray-500">BVMcomputer</span>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">ลืมรหัสผ่าน</h1>
             <p className="mt-1.5 text-sm text-gray-400">กรอกอีเมลส่วนตัว (Gmail) ที่ผูกกับบัญชีของคุณ</p>
           </div>

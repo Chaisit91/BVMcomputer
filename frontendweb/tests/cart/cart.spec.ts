@@ -23,7 +23,7 @@ test.describe('Cart page', () => {
     await addCase1(page)
     await expect(page.getByRole('heading', { name: 'ตะกร้าสินค้า' })).toBeVisible()
     await expect(page.getByText(ITEM).first()).toBeVisible()
-    await expect(page.getByText('฿3,290').first()).toBeVisible()
+    await expect(page.getByText('฿3,290').filter({ visible: true }).first()).toBeVisible()
     await expect(page.getByRole('heading', { name: 'สรุปคำสั่งซื้อ' })).toBeVisible()
   })
 

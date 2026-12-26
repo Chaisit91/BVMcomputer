@@ -1,3 +1,4 @@
+import { locale } from '../../../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
@@ -19,7 +20,7 @@ const statusTabs: { value: StatusFilter; label: string }[] = [
 
 function formatDisplayDate(iso: string | null) {
   if (!iso) return '-'
-  return new Date(iso).toLocaleDateString('th-TH', { year: 'numeric', month: '2-digit', day: '2-digit' })
+  return new Date(iso).toLocaleDateString(locale(), { year: 'numeric', month: '2-digit', day: '2-digit' })
 }
 
 export function ArticleListPage() {

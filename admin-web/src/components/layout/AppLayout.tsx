@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import { useFlashToast } from '../../lib/useFlashToast'
 import { useAppSelector } from '../../store/hooks'
@@ -12,18 +13,25 @@ export function AppLayout() {
   const { toast, dismiss } = useFlashToast()
   const isSuperAdmin = useAppSelector((state) => state.auth.user?.role === 'super_admin')
 
+  // Menus stay on screen while a page's code downloads.
+  const page = (
+    <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-sm text-gray-400">กำลังโหลด...</div>}>
+      <Outlet />
+    </Suspense>
+  )
+
   return (
-    <div className="app-backdrop min-h-screen">
+    <div className="app-backdrop min-h-screen page-enter">
       {isSuperAdmin ? (
         <>
           <Topbar />
-          <Outlet />
+          {page}
         </>
       ) : (
         <div className="md:flex md:min-h-screen">
           <Sidebar />
           <div className="min-w-0 flex-1">
-            <Outlet />
+            {page}
           </div>
         </div>
       )}

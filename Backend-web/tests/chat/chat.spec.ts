@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { sessionCookieHeader } from '../support/jwt'
+import type { APIRequestContext } from '@playwright/test'
+import { customerSessionCookieHeader, sessionCookieHeader } from '../support/jwt'
 import { createFixtureAdmin, deleteFixtureAdmin, createFixtureCustomer, deleteFixtureCustomer, prisma } from '../support/fixtures'
 
 // Covers TC-012..TC-013: any admin can reply without claiming a case first,
@@ -11,12 +12,19 @@ const TINY_PNG = Buffer.from(
   'base64',
 )
 
+/** Sends as the signed-in customer, the way the shop's chat does: open the one conversation, then post into it. */
+async function send(request: APIRequestContext, customerId: string, body: object) {
+  const headers = { Cookie: customerSessionCookieHeader(customerId) }
+  const { id } = await (await request.post('/api/public/support/conversations', { headers, data: {} })).json()
+  return request.post(`/api/public/support/conversations/${id}/messages`, { headers, ...body })
+}
+
 test.describe('Customer chat', () => {
   test('a customer message via the public endpoint opens a conversation', async ({ request }) => {
     const customer = await createFixtureCustomer()
     try {
-      const res = await request.post(`/api/public/chats/${customer.id}/messages`, {
-        data: { content: 'สวัสดีครับ อยากสอบถามสินค้า' },
+      const res = await send(request, customer.id, {
+        data: { text: 'สวัสดีครับ อยากสอบถามสินค้า' },
       })
       expect(res.status()).toBe(201)
       const message = await res.json()
@@ -37,7 +45,7 @@ test.describe('Customer chat', () => {
     const admin1 = await createFixtureAdmin('sales_staff')
     const admin2 = await createFixtureAdmin('sales_staff')
     try {
-      await request.post(`/api/public/chats/${customer.id}/messages`, { data: { content: 'มีของชิ้นนี้ไหมครับ' } })
+      await send(request, customer.id, { data: { text: 'มีของชิ้นนี้ไหมครับ' } })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
 
       const reply1 = await request.post(`/api/chats/${conversation.id}/messages`, {
@@ -69,8 +77,8 @@ test.describe('Customer chat', () => {
     const customer = await createFixtureCustomer()
     const admin = await createFixtureAdmin('sales_staff')
     try {
-      await request.post(`/api/public/chats/${customer.id}/messages`, { data: { content: 'ข้อความ 1' } })
-      await request.post(`/api/public/chats/${customer.id}/messages`, { data: { content: 'ข้อความ 2' } })
+      await send(request, customer.id, { data: { text: 'ข้อความ 1' } })
+      await send(request, customer.id, { data: { text: 'ข้อความ 2' } })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
       expect(conversation.unreadCount).toBe(2)
 
@@ -91,12 +99,12 @@ test.describe('Customer chat — attachments', () => {
   test('a customer can send an attachment-only message (no text) via the public endpoint', async ({ request }) => {
     const customer = await createFixtureCustomer()
     try {
-      const res = await request.post(`/api/public/chats/${customer.id}/messages`, {
+      const res = await send(request, customer.id, {
         multipart: { files: { name: 'photo.png', mimeType: 'image/png', buffer: TINY_PNG } },
       })
       expect(res.status()).toBe(201)
       const message = await res.json()
-      expect(message.content).toBe('')
+      expect(message.text ?? '').toBe('')
       expect(message.attachments).toHaveLength(1)
       expect(message.attachments[0]).toMatchObject({ fileName: 'photo.png', contentType: 'image/png' })
       expect(message.attachments[0].url).toContain('chat-attachments/')
@@ -109,7 +117,7 @@ test.describe('Customer chat — attachments', () => {
     const customer = await createFixtureCustomer()
     const admin = await createFixtureAdmin('sales_staff')
     try {
-      await request.post(`/api/public/chats/${customer.id}/messages`, { data: { content: 'ขอดูรูปสินค้าหน่อยครับ' } })
+      await send(request, customer.id, { data: { text: 'ขอดูรูปสินค้าหน่อยครับ' } })
       const conversation = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: customer.id } })
 
       const reply = await request.post(`/api/chats/${conversation.id}/messages`, {
@@ -135,7 +143,7 @@ test.describe('Customer chat — attachments', () => {
   test('the public endpoint rejects a disallowed file type', async ({ request }) => {
     const customer = await createFixtureCustomer()
     try {
-      const res = await request.post(`/api/public/chats/${customer.id}/messages`, {
+      const res = await send(request, customer.id, {
         multipart: { files: { name: 'note.txt', mimeType: 'text/plain', buffer: Buffer.from('not an image') } },
       })
       expect(res.status()).toBe(400)
@@ -149,7 +157,7 @@ test.describe('Customer chat — attachments', () => {
   }) => {
     const customer = await createFixtureCustomer()
     try {
-      const res = await request.post(`/api/public/chats/${customer.id}/messages`, {
+      const res = await send(request, customer.id, {
         // Plain text content, but labeled as an image — passes the allowlist
         // check (the declared type is fine), fails the magic-byte sniff.
         multipart: {
@@ -165,18 +173,27 @@ test.describe('Customer chat — attachments', () => {
   test('a message with neither content nor a file is rejected', async ({ request }) => {
     const customer = await createFixtureCustomer()
     try {
-      const res = await request.post(`/api/public/chats/${customer.id}/messages`, { data: {} })
+      const res = await send(request, customer.id, { data: {} })
       expect(res.status()).toBe(400)
     } finally {
       await deleteFixtureCustomer(customer.id)
     }
   })
 
-  test('a made-up customerId is rejected before any upload is attempted', async ({ request }) => {
-    const res = await request.post('/api/public/chats/not-a-real-customer-id/messages', {
-      multipart: { files: { name: 'photo.png', mimeType: 'image/png', buffer: TINY_PNG } },
-    })
-    expect(res.status()).toBe(404)
+  test('signed out is refused, and nobody can read or post into someone else\'s chat', async ({ request }) => {
+    const [owner, stranger] = [await createFixtureCustomer(), await createFixtureCustomer()]
+    try {
+      await send(request, owner.id, { data: { text: 'ข้อความส่วนตัว' } })
+      const { id } = await prisma.chatConversation.findUniqueOrThrow({ where: { customerId: owner.id } })
+      const url = `/api/public/support/conversations/${id}/messages`
+      const headers = { Cookie: customerSessionCookieHeader(stranger.id) }
+      expect((await request.post(url, { data: { text: 'x' } })).status()).toBe(401)
+      expect((await request.get(url, { headers })).status()).toBe(404)
+      expect((await request.post(url, { headers, data: { text: 'x' } })).status()).toBe(404)
+    } finally {
+      await deleteFixtureCustomer(owner.id)
+      await deleteFixtureCustomer(stranger.id)
+    }
   })
 
   test('sending too many messages in a short window is rate-limited', async ({ request }) => {
@@ -184,7 +201,7 @@ test.describe('Customer chat — attachments', () => {
     try {
       let lastStatus = 0
       for (let i = 0; i < 21; i++) {
-        const res = await request.post(`/api/public/chats/${customer.id}/messages`, { data: { content: `msg ${i}` } })
+        const res = await send(request, customer.id, { data: { text: `msg ${i}` } })
         lastStatus = res.status()
       }
       expect(lastStatus).toBe(429)

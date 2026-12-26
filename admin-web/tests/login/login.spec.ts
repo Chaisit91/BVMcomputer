@@ -40,3 +40,36 @@ test.describe('Login page', () => {
     await expect(page).toHaveURL(/\/login$/)
   })
 })
+
+test.describe('Remember me', () => {
+  for (const remember of [true, false]) {
+    test(remember ? 'ticked: closing the browser keeps the admin signed in, wherever they open the site' : 'not ticked: closing the browser signs the admin out', async ({ browser }) => {
+      const admin = await createFixtureAdminWithPassword('sales_staff', 'fixturepass123')
+      const first = await browser.newContext({ baseURL: 'http://localhost:5173' })
+      try {
+        const page = await first.newPage()
+        await page.goto('/login')
+        await page.getByPlaceholder('กรอกอีเมลหรือชื่อผู้ใช้').fill(admin.email)
+        await page.getByPlaceholder('กรอกรหัสผ่าน').fill('fixturepass123')
+        if (remember) await page.getByText('จดจำการเข้าสู่ระบบ').click()
+        await page.getByRole('button', { name: 'เข้าสู่ระบบ' }).click()
+        await expect(page).toHaveURL(/\/dashboard$/)
+
+        // A closed browser drops cookies that have no expiry date.
+        const kept = (await first.cookies()).filter((cookie) => cookie.expires !== -1)
+        const again = await browser.newContext({ baseURL: 'http://localhost:5173' })
+        await again.addCookies(kept)
+        const later = await again.newPage()
+        for (const path of ['/', '/login']) {
+          await later.goto(path)
+          await expect(later).toHaveURL(remember ? /\/dashboard$/ : /\/login$/)
+        }
+        if (!remember) await expect(later.getByRole('button', { name: 'เข้าสู่ระบบ' })).toBeVisible()
+        await again.close()
+      } finally {
+        await first.close()
+        await deleteFixtureAdmin(admin.id)
+      }
+    })
+  }
+})

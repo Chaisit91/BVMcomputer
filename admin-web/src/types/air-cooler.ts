@@ -7,6 +7,8 @@ export interface AirCooler {
   name: string
   brand: string
   sellingPrice: number
+  /** null = no promo running. */
+  promoPrice: number | null
   costPrice: number
   stock: number
   publishImmediately: boolean

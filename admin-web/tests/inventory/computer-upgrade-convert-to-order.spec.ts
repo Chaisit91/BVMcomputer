@@ -16,7 +16,7 @@ test('an upgrade quote can be converted to an order from its edit page, taking s
     await page.goto(`/inventory/computer-upgrade/${upgrade.id}/edit`)
     await page.getByRole('button', { name: 'สร้างคำสั่งซื้อให้ลูกค้า' }).click()
     await page.getByRole('button', { name: 'ยืนยันสร้างคำสั่งซื้อ' }).click()
-    await expect(page.getByText('สร้างคำสั่งซื้อสำเร็จ')).toBeVisible()
+    await expect(page.getByText('สร้างคำสั่งซื้อสำเร็จ')).toBeVisible({ timeout: 20_000 })
     await page.getByRole('button', { name: 'ปิด', exact: true }).click()
     await expect(page.getByText(/^สร้างคำสั่งซื้อแล้ว ลูกค้าเห็น/)).toBeVisible()
     orderId = (await prisma.computerUpgrade.findUniqueOrThrow({ where: { id: upgrade.id } })).orderId

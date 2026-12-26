@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import multer from 'multer'
 import { uploadImage } from '../../utils/uploadImage'
 import { articleService } from './article.service'
@@ -12,7 +13,7 @@ const upload = multer({
 })
 
 articleRouter.get('/', async (req, res) => {
-  res.json(await articleService.list())
+  res.json(await cached(req, 'admin:article', articleService.list, ADMIN_STALE_MS))
 })
 
 articleRouter.get('/:id', async (req, res) => {

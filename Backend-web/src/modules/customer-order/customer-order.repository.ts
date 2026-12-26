@@ -138,14 +138,8 @@ export const customerOrderRepository = {
     const subtotal = lineItems.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)
     const shippingFee = (SHIPPING_FEE[shippingMethod] ?? 0) + (paymentMethod === 'cod' ? COD_FEE : 0)
 
-    let discount = 0
-    if (couponCode) {
-      const result = await couponService.validate(couponCode, subtotal)
-      if (!result.valid) throw new ValidationError(result.message ?? 'โค้ดส่วนลดใช้ไม่ได้')
-      discount = result.discount
-    }
-
     const order = await prisma.$transaction(async (tx) => {
+      const coupon = couponCode ? await couponService.redeem(tx, String(couponCode), subtotal, customerId) : null
       for (const item of lineItems) {
         await tx.product.update({ where: { id: item.productId }, data: { stock: { decrement: item.quantity } } })
       }
@@ -162,7 +156,9 @@ export const customerOrderRepository = {
           subdistrict: shippingAddress.subdistrict,
           paymentMethod,
           shippingFee,
-          discount,
+          discount: coupon?.discount ?? 0,
+          couponId: coupon?.id,
+          couponCode: coupon?.code ?? '',
           tracksStock: true,
           placedFrom,
           items: { create: lineItems },

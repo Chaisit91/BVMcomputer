@@ -50,7 +50,7 @@ export function InventoryMenu({ onNavigate, isOpen = true }: { onNavigate?: () =
   const location = useLocation()
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#0d0e11] shadow-xl shadow-black/50">
+    <div className="w-full overflow-hidden rounded-xl border border-white/10 on-dark bg-chrome shadow-xl shadow-black/50">
       <p className="border-b border-white/10 px-4 py-3 text-sm font-semibold text-gray-300">
         หมวดหมู่อุปกรณ์คอมพิวเตอร์
       </p>

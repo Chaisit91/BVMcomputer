@@ -16,7 +16,7 @@ function ProductThumb({ product }: { product: Product }) {
   return (
     <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-t-lg bg-white">
       {product.imageUrl ? (
-        <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain" />
+        <img src={product.imageUrl} alt={product.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />
       ) : (
         <Icon size={36} className="text-slate-300" aria-hidden="true" />
       )}

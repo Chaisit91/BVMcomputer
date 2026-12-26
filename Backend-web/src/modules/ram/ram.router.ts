@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { ramService } from './ram.service'
 
 export const ramRouter = Router()
 
 ramRouter.get('/', async (req, res) => {
-  res.json(await ramService.list())
+  res.json(await cached(req, 'admin:ram', ramService.list, ADMIN_STALE_MS))
 })
 
 ramRouter.get('/:id', async (req, res) => {

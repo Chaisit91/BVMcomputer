@@ -9,12 +9,12 @@ test.describe('Customer profile (public API)', () => {
     const email = `pw-profile-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'Somchai Jaidee' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'Somchai Jaidee' } })
 
       const profileRes = await api.get(`${BASE}/profile`)
       expect(profileRes.status()).toBe(200)
       const profile = await profileRes.json()
-      expect(profile).toMatchObject({ email, firstName: 'Somchai', lastName: 'Jaidee', phone: '' })
+      expect(profile).toMatchObject({ email, firstName: 'Somchai', lastName: 'Jaidee', phone: '0800000000' })
 
       const updateRes = await api.put(`${BASE}/profile`, {
         data: { firstName: 'Somchai', lastName: 'Updated', phone: '0811111111', birthDate: '1995-05-20', gender: 'male' },

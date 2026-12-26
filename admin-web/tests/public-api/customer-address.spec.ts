@@ -9,7 +9,7 @@ const ADDR_BASE = 'http://localhost:8080/api/public/account/addresses'
 
 async function registeredCustomerApi(email: string) {
   const api = await playwrightRequest.newContext()
-  await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+  await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
   return api
 }
 

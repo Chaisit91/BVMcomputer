@@ -33,6 +33,8 @@ export interface Order {
   placedFrom: string
   shippingFee: number
   discount: number
+  /** Coupon the customer used at checkout; empty when none. */
+  couponCode: string
   paymentSlipFilename: string
   paymentSlipUploadedAt: string
   carrierName: string

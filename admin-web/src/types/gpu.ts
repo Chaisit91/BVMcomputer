@@ -17,6 +17,8 @@ export interface Gpu {
   chipsetModel: string
   memorySize: string
   sellingPrice: number
+  /** null = no promo running. */
+  promoPrice: number | null
   stock: number
   status: GpuStatus
   specs: GpuSpecs

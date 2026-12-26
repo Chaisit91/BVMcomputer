@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { promoSetService } from './promo-set.service'
 
 export const promoSetRouter = Router()
 
 promoSetRouter.get('/', async (req, res) => {
-  res.json(await promoSetService.list())
+  res.json(await cached(req, 'admin:promo-set', promoSetService.list, ADMIN_STALE_MS))
 })
 
 promoSetRouter.get('/:id', async (req, res) => {

@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { orderService } from './order.service'
 
 export const orderRouter = Router()
 
 orderRouter.get('/', async (req, res) => {
-  res.json(await orderService.list())
+  res.json(await cached(req, 'admin:order', orderService.list, ADMIN_STALE_MS))
 })
 
 orderRouter.get('/:id', async (req, res) => {

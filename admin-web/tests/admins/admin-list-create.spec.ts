@@ -24,12 +24,15 @@ test.describe('Admin accounts — list and create', () => {
       await page.getByPlaceholder('กรอกนามสกุล').fill('Fixture Admin')
       await page.getByPlaceholder('example@bvm.com').fill(email)
       await page.getByPlaceholder('your.name@gmail.com').fill(personalEmail)
-      await page.getByPlaceholder('0XX-XXX-XXXX').fill('0000000000')
+      await page.getByPlaceholder('0XX-XXX-XXXX').fill(`08${String(suffix).slice(-8)}`)
       await page.locator('select[name="role"]').selectOption('sales_staff')
       await page.locator('input[type="password"]').first().fill('fixturepass123')
       await page.locator('input[type="password"]').nth(1).fill('fixturepass123')
       await page.getByRole('button', { name: 'สร้างบัญชีผู้ดูแล' }).click()
 
+      // The set-password link is shown once, to copy, before going back to the list.
+      await expect(page.getByText('สร้างบัญชีผู้ดูแลสำเร็จ')).toBeVisible({ timeout: 20_000 })
+      await page.getByRole('button', { name: 'เสร็จสิ้น' }).click()
       await expect(page).toHaveURL(/\/admins$/)
       await expect(page.getByText('New Fixture Admin')).toBeVisible()
 

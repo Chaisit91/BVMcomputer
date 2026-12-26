@@ -7,6 +7,7 @@ import { Badge } from '../../../components/ui/Badge'
 import { StatChip } from '../../../components/ui/SummaryCard'
 import { Toggle } from '../../../components/ui/Toggle'
 import { deriveCouponStatus } from '../../../lib/couponStatus'
+import { formatDateTime } from '../../../lib/formatDate'
 import { deleteCoupon, getCoupons, updateCouponActive } from '../../../services/coupon.service'
 import type { Coupon, CouponStatus } from '../../../types/coupon'
 
@@ -15,18 +16,17 @@ type LoadStatus = 'loading' | 'error' | 'success'
 const statusFilterOptions: { value: 'all' | CouponStatus; label: string }[] = [
   { value: 'all', label: 'สถานะทั้งหมด' },
   { value: 'active', label: 'ใช้งานอยู่' },
+  { value: 'scheduled', label: 'รอถึงเวลาเริ่ม' },
   { value: 'inactive', label: 'ปิดใช้งาน' },
+  { value: 'used_up', label: 'ใช้ครบแล้ว' },
   { value: 'expired', label: 'หมดอายุ' },
 ]
 
-function formatDisplayDate(isoDate: string) {
-  if (!isoDate) return '-'
-  const [year, month, day] = isoDate.split('-')
-  return `${day}/${month}/${year}`
-}
+const ended: Partial<Record<CouponStatus, string>> = { expired: 'หมดอายุ', used_up: 'ใช้ครบแล้ว' }
 
 function formatDiscount(coupon: Coupon) {
-  return coupon.discountType === 'percent' ? `${coupon.discountValue}%` : `฿${coupon.discountValue.toLocaleString()}`
+  if (coupon.discountType === 'fixed') return `฿${coupon.discountValue.toLocaleString()}`
+  return `${coupon.discountValue}%${coupon.maxDiscount ? ` (สูงสุด ฿${coupon.maxDiscount.toLocaleString()})` : ''}`
 }
 
 export function CouponListPage() {
@@ -57,18 +57,17 @@ export function CouponListPage() {
       total: coupons.length,
       active: coupons.filter((c) => c.status === 'active').length,
       inactive: coupons.filter((c) => c.status === 'inactive').length,
-      expired: coupons.filter((c) => c.status === 'expired').length,
+      ended: coupons.filter((c) => ended[c.status]).length,
     }),
     [coupons],
   )
 
   const toggleActive = async (coupon: Coupon) => {
-    if (coupon.status === 'expired') return
     const nextActive = !coupon.active
     await updateCouponActive(coupon.id, nextActive)
     setCoupons((prev) =>
       prev.map((item) =>
-        item.id === coupon.id ? { ...item, active: nextActive, status: deriveCouponStatus(nextActive, item.endDate) } : item,
+        item.id === coupon.id ? { ...item, active: nextActive, status: deriveCouponStatus({ ...item, active: nextActive }) } : item,
       ),
     )
   }
@@ -117,7 +116,7 @@ export function CouponListPage() {
         <StatChip dotColor="bg-gray-400" label="โค้ดทั้งหมด" value={String(summary.total)} />
         <StatChip dotColor="bg-emerald-500" label="ใช้งานอยู่" value={String(summary.active)} />
         <StatChip dotColor="bg-gray-400" label="ปิดใช้งาน" value={String(summary.inactive)} />
-        <StatChip dotColor="bg-rose-500" label="หมดอายุ" value={String(summary.expired)} />
+        <StatChip dotColor="bg-rose-500" label="หมดอายุ / ใช้ครบแล้ว" value={String(summary.ended)} />
       </div>
 
       <div className="card p-5">
@@ -152,8 +151,8 @@ export function CouponListPage() {
                   <th className="pb-3 pr-4 font-medium">โค้ด</th>
                   <th className="pb-3 pr-4 font-medium">ส่วนลด</th>
                   <th className="pb-3 pr-4 font-medium">ยอดซื้อขั้นต่ำ</th>
-                  <th className="pb-3 pr-4 font-medium">วันเริ่มต้น</th>
-                  <th className="pb-3 pr-4 font-medium">วันสิ้นสุด</th>
+                  <th className="pb-3 pr-4 font-medium">ใช้ไปแล้ว</th>
+                  <th className="pb-3 pr-4 font-medium">ช่วงเวลาที่ใช้ได้</th>
                   <th className="pb-3 pr-4 font-medium">สถานะ</th>
                   <th className="pb-3 pr-4 font-medium">การจัดการ</th>
                 </tr>
@@ -163,14 +162,20 @@ export function CouponListPage() {
                   <tr key={coupon.id} className="whitespace-nowrap hover:bg-gray-50/80">
                     <td className="py-3 pr-4 font-medium text-gray-800">{coupon.code}</td>
                     <td className="py-3 pr-4 text-gray-600">{formatDiscount(coupon)}</td>
-                    <td className="py-3 pr-4 text-gray-600">฿{coupon.minSubtotal.toLocaleString()}</td>
-                    <td className="py-3 pr-4 text-gray-600">{formatDisplayDate(coupon.startDate)}</td>
-                    <td className="py-3 pr-4 text-gray-600">{formatDisplayDate(coupon.endDate)}</td>
+                    <td className="py-3 pr-4 text-gray-600">{coupon.minSubtotal > 0 ? `฿${coupon.minSubtotal.toLocaleString()}` : 'ไม่มี'}</td>
+                    <td className="py-3 pr-4 text-gray-600">
+                      {coupon.usedCount.toLocaleString()} / {coupon.usageLimit?.toLocaleString() ?? 'ไม่จำกัด'}
+                    </td>
+                    <td className="py-3 pr-4 text-xs leading-relaxed text-gray-600">
+                      {formatDateTime(coupon.startDate)}
+                      <br />
+                      ถึง {formatDateTime(coupon.endDate)}
+                    </td>
                     <td className="py-3 pr-4">
-                      {coupon.status === 'expired' ? (
-                        <Badge variant="neutral">หมดอายุ</Badge>
+                      {ended[coupon.status] ? (
+                        <Badge variant="neutral">{ended[coupon.status]}</Badge>
                       ) : (
-                        <Toggle checked={coupon.status === 'active'} onChange={() => toggleActive(coupon)} />
+                        <Toggle checked={coupon.active} onChange={() => toggleActive(coupon)} label={coupon.status === 'scheduled' ? 'รอเริ่ม' : undefined} />
                       )}
                     </td>
                     <td className="py-3 pr-4">

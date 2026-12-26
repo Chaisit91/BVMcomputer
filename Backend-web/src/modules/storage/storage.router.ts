@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { storageService } from './storage.service'
 
 export const storageRouter = Router()
 
 storageRouter.get('/', async (req, res) => {
-  res.json(await storageService.list())
+  res.json(await cached(req, 'admin:storage', storageService.list, ADMIN_STALE_MS))
 })
 
 storageRouter.get('/:id', async (req, res) => {

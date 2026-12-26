@@ -7,12 +7,12 @@ const BASE = 'http://localhost:8080/api/public'
 // shape (matching frontendweb/src/data/cpuProducts.ts field-for-field),
 // search, and the three homepage merchandising feeds (popular/deals/recommendations).
 test.describe('Product catalog (public API)', () => {
-  test('categories lists exactly our 10 real categories, not the decorative homepage extras', async () => {
-    const api = await playwrightRequest.newContext()
+  test('categories lists exactly our 11 real categories, not the decorative homepage extras', async () => {
+    const api = await playwrightRequest.newContext({ extraHTTPHeaders: { 'Cache-Control': 'no-cache' } })
     const res = await api.get(`${BASE}/categories`)
     const categories = await res.json()
     const slugs = categories.map((c: any) => c.slug)
-    expect(slugs).toEqual(['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'cooling', 'desktop-pc', 'pc-sets'])
+    expect(slugs).toEqual(['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'air-cooler', 'liquid-cooler', 'cooling', 'pc-sets'])
     expect(slugs).not.toContain('keyboard')
 
     // icon is a narrower vocabulary than slug (CategoryIconKey) — neither
@@ -55,7 +55,7 @@ test.describe('Product catalog (public API)', () => {
       },
     })
     try {
-      const api = await playwrightRequest.newContext()
+      const api = await playwrightRequest.newContext({ extraHTTPHeaders: { 'Cache-Control': 'no-cache' } })
       const listRes = await api.get(`${BASE}/products?category=cpu`)
       const list = await listRes.json()
       const found = list.find((p: any) => p.id === product.id)
@@ -126,7 +126,7 @@ test.describe('Product catalog (public API)', () => {
       },
     })
     try {
-      const api = await playwrightRequest.newContext()
+      const api = await playwrightRequest.newContext({ extraHTTPHeaders: { 'Cache-Control': 'no-cache' } })
       const res = await api.get(`${BASE}/products/cpu/${product.id}`)
       const detail = await res.json()
       expect(detail.soldCount).toBe(3) // only the non-cancelled order's quantity counts
@@ -168,7 +168,7 @@ test.describe('Product catalog (public API)', () => {
       },
     })
     try {
-      const api = await playwrightRequest.newContext()
+      const api = await playwrightRequest.newContext({ extraHTTPHeaders: { 'Cache-Control': 'no-cache' } })
       const res = await api.get(`${BASE}/products/cpu/${product.id}`)
       expect(res.status()).toBe(404)
     } finally {
@@ -178,12 +178,12 @@ test.describe('Product catalog (public API)', () => {
 
   test('popular, special deals, and recommendations only surface products admin flagged for them', async () => {
     const popular = await prisma.product.create({
-      data: { category: 'cpu', sku: `PW-POP-${Date.now()}`, name: 'PW Fixture Popular', sellingPrice: 5000, status: 'active', badge: 'bestseller',
+      data: { category: 'cpu', sku: `PW-POP-${Date.now()}`, name: 'PW Fixture Popular', sellingPrice: 5000, stock: 5, images: { create: { url: 'https://example.com/pw.png', isPrimary: true } }, status: 'active', badge: 'bestseller',
         cpu: { create: { series: 'x', processorLine: 'x', socket: 'AM5', processorNumber: 'x', cores: 1, threads: 1, baseFrequencyGhz: 1, maxTurboFrequencyGhz: 1, l2CacheMb: 1, l3CacheMb: 1, graphics: 'x', tdpWatts: 1, maxTdpWatts: 1, warrantyMonths: 12 } } },
     })
     const dealStock = 20
     const deal = await prisma.product.create({
-      data: { category: 'cpu', sku: `PW-DEAL-${Date.now()}`, name: 'PW Fixture Deal', sellingPrice: 10000, promoPrice: 8000, stock: 10, dealStartStock: dealStock, status: 'active', badge: 'sale',
+      data: { category: 'cpu', sku: `PW-DEAL-${Date.now()}`, name: 'PW Fixture Deal', images: { create: { url: 'https://example.com/pw.png', isPrimary: true } }, sellingPrice: 10000, promoPrice: 8000, stock: 10, dealStartStock: dealStock, status: 'active', badge: 'sale',
         cpu: { create: { series: 'x', processorLine: 'x', socket: 'AM5', processorNumber: 'x', cores: 1, threads: 1, baseFrequencyGhz: 1, maxTurboFrequencyGhz: 1, l2CacheMb: 1, l3CacheMb: 1, graphics: 'x', tdpWatts: 1, maxTdpWatts: 1, warrantyMonths: 12 } } },
     })
     const recommended = await prisma.product.create({
@@ -191,7 +191,7 @@ test.describe('Product catalog (public API)', () => {
         cpu: { create: { series: 'x', processorLine: 'x', socket: 'AM5', processorNumber: 'x', cores: 1, threads: 1, baseFrequencyGhz: 1, maxTurboFrequencyGhz: 1, l2CacheMb: 1, l3CacheMb: 1, graphics: 'x', tdpWatts: 1, maxTdpWatts: 1, warrantyMonths: 12 } } },
     })
     try {
-      const api = await playwrightRequest.newContext()
+      const api = await playwrightRequest.newContext({ extraHTTPHeaders: { 'Cache-Control': 'no-cache' } })
 
       const popularList = await (await api.get(`${BASE}/products/popular`)).json()
       expect(popularList.some((p: any) => p.id === popular.id)).toBe(true)
@@ -223,13 +223,15 @@ test.describe('Product catalog (public API)', () => {
         sku: `PW-ICON-${Date.now()}`,
         name: 'PW Fixture Desktop',
         sellingPrice: 25000,
+        stock: 5,
+        images: { create: { url: 'https://example.com/pw.png', isPrimary: true } },
         status: 'active',
         badge: 'bestseller',
         desktopPc: { create: { category: 'desktop', specSummary: 'x', os: 'x', warranty: '12 months' } },
       },
     })
     try {
-      const api = await playwrightRequest.newContext()
+      const api = await playwrightRequest.newContext({ extraHTTPHeaders: { 'Cache-Control': 'no-cache' } })
       const popularList = await (await api.get(`${BASE}/products/popular`)).json()
       const entry = popularList.find((p: any) => p.id === desktopPc.id)
       expect(entry).toBeTruthy()

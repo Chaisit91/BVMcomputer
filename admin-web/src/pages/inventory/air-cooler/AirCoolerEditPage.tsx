@@ -8,6 +8,7 @@ import { AirCoolerFormFields } from '../../../components/inventory/air-cooler/Ai
 import { airCoolerFormSchema, type AirCoolerFormValues } from '../../../schemas/air-cooler.schema'
 import { deleteAirCooler, getAirCoolerDetail, saveAirCooler } from '../../../services/air-cooler.service'
 import type { AirCooler } from '../../../types/air-cooler'
+import { toPromoEnabled } from '../../../lib/promoPrice'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -44,6 +45,8 @@ export function AirCoolerEditPage({ readOnly = false }: { readOnly?: boolean }) 
           name: result.name,
           brand: result.brand,
           sellingPrice: result.sellingPrice,
+          promoEnabled: toPromoEnabled(result.promoPrice),
+          promoPrice: result.promoPrice ?? 0,
           costPrice: result.costPrice,
           stock: result.stock,
           publishImmediately: result.publishImmediately,

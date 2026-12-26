@@ -11,6 +11,16 @@ export interface CustomerAuthenticatedRequest extends Request {
 // session clobbering the other.
 export const CUSTOMER_SESSION_COOKIE = 'bvm_customer_session'
 
+/** Who is signed in, for routes that also work for guests; undefined when nobody is. */
+export function optionalCustomerId(req: Request): string | undefined {
+  const bearer = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1]
+  try {
+    return verifyToken(req.cookies?.[CUSTOMER_SESSION_COOKIE] ?? bearer ?? '').id
+  } catch {
+    return undefined
+  }
+}
+
 export async function customerAuthMiddleware(req: CustomerAuthenticatedRequest, res: Response, next: NextFunction) {
   // The storefront sends the httpOnly cookie; the mobile app (mobile-app/) has
   // no cookie jar it can rely on, so it sends the same JWT as a Bearer token.

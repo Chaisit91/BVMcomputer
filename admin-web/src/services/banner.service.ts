@@ -1,15 +1,8 @@
 import { api } from '../lib/api'
+import { toLocalInput } from '../lib/localDateTime'
 import { deriveBannerStatus } from '../lib/bannerStatus'
 import type { BannerFormValues } from '../schemas/banner.schema'
 import type { Banner } from '../types/banner'
-
-// The API speaks UTC ISO timestamps; <input type="datetime-local"> wants yyyy-mm-ddThh:mm
-// in the admin's own time zone.
-function toLocalInput(iso: string | null): string {
-  if (!iso) return ''
-  const date = new Date(iso)
-  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
-}
 
 function toApi(data: BannerFormValues) {
   return { ...data, startDate: new Date(data.startDate).toISOString(), endDate: new Date(data.endDate).toISOString() }

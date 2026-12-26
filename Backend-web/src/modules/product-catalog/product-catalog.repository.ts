@@ -80,20 +80,25 @@ function commonFields(row: ProductWithCommon) {
   }
 }
 
+const bundleParts = { include: { product: { select: { name: true, brand: true } } } }
+
+// Only the category's own table is joined: each extra one is another round trip to the database.
+// (`undefined` leaves a relation out while keeping one row type for every category.)
+function subtypeInclude(category: CatalogCategory) {
+  const own = (key: CatalogCategory) => (category === key ? true : undefined) as true
+  return {
+    cpu: own('cpu'),
+    gpu: own('gpu'),
+    ram: own('ram'),
+    desktopPc: (category === 'desktop_pc' ? { include: { components: bundleParts } } : undefined) as { include: { components: typeof bundleParts } },
+    promoSet: (category === 'promo_set' ? { include: { parts: bundleParts } } : undefined) as { include: { parts: typeof bundleParts } },
+  }
+}
+
 function findRawByCategory(category: CatalogCategory) {
   return prisma.product.findMany({
     where: { category, status: 'active' },
-    include: {
-      ...productInclude,
-      cpu: true,
-      gpu: true,
-      ram: true,
-      case: true,
-      psu: true,
-      cooling: true,
-      desktopPc: { include: { components: { include: { product: true } } } },
-      promoSet: { include: { parts: { include: { product: true } } } },
-    },
+    include: { ...productInclude, ...subtypeInclude(category) },
     orderBy: { createdAt: 'desc' },
   })
 }
@@ -241,7 +246,7 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
 }
 
 // Seconds until the next 00:00 in Thailand (UTC+7, no daylight saving).
-function secondsToThaiMidnight(now = Date.now()) {
+export function secondsToThaiMidnight(now = Date.now()) {
   const day = 86_400_000
   const thaiNow = now + 7 * 3_600_000
   return Math.ceil((day - (thaiNow % day)) / 1000)
@@ -308,27 +313,19 @@ export const productCatalogRepository = {
   getOne: async (slug: string, id: string) => {
     const category = slugToCatalogCategory(slug)
     if (!category) return null
-    const row = await prisma.product.findFirst({
-      where: { id, category, status: 'active' },
-      include: {
-        ...productInclude,
-        cpu: true,
-        gpu: true,
-        ram: true,
-        case: true,
-        psu: true,
-        cooling: true,
-        desktopPc: { include: { components: { include: { product: true } } } },
-        promoSet: { include: { parts: { include: { product: true } } } },
-      },
-    })
+    const [row, images] = await Promise.all([
+      prisma.product.findFirst({
+        where: { id, category, status: 'active' },
+        include: { ...productInclude, ...subtypeInclude(category) },
+      }),
+      // Every photo, for the product page's gallery (lists carry only the primary one).
+      prisma.productImage.findMany({
+        where: { productId: id },
+        orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }],
+        select: { url: true },
+      }),
+    ])
     if (!row) return null
-    // Every photo, for the product page's gallery (lists carry only the primary one).
-    const images = await prisma.productImage.findMany({
-      where: { productId: id },
-      orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }],
-      select: { url: true },
-    })
     return { ...transforms[category](row), specSheet: specSheet(row), imageUrls: images.map((image) => image.url) }
   },
 

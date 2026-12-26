@@ -8,6 +8,7 @@ import { LiquidCoolerFormFields } from '../../../components/inventory/liquid-coo
 import { liquidCoolerFormSchema, type LiquidCoolerFormValues } from '../../../schemas/liquid-cooler.schema'
 import { deleteLiquidCooler, getLiquidCoolerDetail, saveLiquidCooler } from '../../../services/liquid-cooler.service'
 import type { LiquidCooler } from '../../../types/liquid-cooler'
+import { toPromoEnabled } from '../../../lib/promoPrice'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -44,6 +45,8 @@ export function LiquidCoolerEditPage({ readOnly = false }: { readOnly?: boolean 
           name: result.name,
           brand: result.brand,
           sellingPrice: result.sellingPrice,
+          promoEnabled: toPromoEnabled(result.promoPrice),
+          promoPrice: result.promoPrice ?? 0,
           costPrice: result.costPrice,
           stock: result.stock,
           publishImmediately: result.publishImmediately,

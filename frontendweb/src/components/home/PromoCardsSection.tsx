@@ -108,7 +108,7 @@ export function PromoCardsSection() {
                     )}
                   >
                     {banner.imageUrl && (
-                      <img src={banner.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                      <img src={banner.imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 

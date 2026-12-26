@@ -1,51 +1,56 @@
+import { Suspense } from 'react';
 import { Provider } from 'react-redux';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { store } from './app/store';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
-import { CpuCategoryPage } from './pages/CpuCategoryPage';
-import { GpuCategoryPage } from './pages/GpuCategoryPage';
-import { MotherboardCategoryPage } from './pages/MotherboardCategoryPage';
-import { RamCategoryPage } from './pages/RamCategoryPage';
-import { StorageCategoryPage } from './pages/StorageCategoryPage';
-import { PsuCategoryPage } from './pages/PsuCategoryPage';
-import { CaseCategoryPage } from './pages/CaseCategoryPage';
-import { CoolingCategoryPage } from './pages/CoolingCategoryPage';
 import { CategoryListingPage } from './components/category/CategoryListingPage';
-import { PcSetCategoryPage } from './pages/PcSetCategoryPage';
-import { BuildCategoryPage } from './pages/BuildCategoryPage';
-import { BuildShowroomPage } from './pages/BuildShowroomPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { QrPaymentPage } from './pages/QrPaymentPage';
 import { RequireLogin } from './components/auth/RequireLogin';
-import { UpgradePcPage } from './pages/UpgradePcPage';
-import { UpgradeSelectPartsPage } from './pages/UpgradeSelectPartsPage';
-import { UpgradeAnalyzePage } from './pages/UpgradeAnalyzePage';
-import { UpgradeSummaryPage } from './pages/UpgradeSummaryPage';
-import { SearchPage } from './pages/SearchPage';
-import { AccountProfilePage } from './pages/AccountProfilePage';
-import { AccountProfileEditPage } from './pages/AccountProfileEditPage';
-import { AccountWishlistPage } from './pages/AccountWishlistPage';
-import { AccountOrdersPage } from './pages/AccountOrdersPage';
-import { AccountOrderDetailPage } from './pages/AccountOrderDetailPage';
-import { ArticlesPage } from './pages/ArticlesPage';
-import { DealsPage } from './pages/DealsPage';
-import { PopularProductsPage } from './pages/PopularProductsPage';
-import { NewArrivalsPage } from './pages/NewArrivalsPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { HelpPage } from './pages/HelpPage';
-import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
-import { SpecCheckGuidePage } from './pages/SpecCheckGuidePage';
-import { RegisterPage } from './pages/RegisterPage';
-import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
-import { ResetPasswordPage } from './pages/ResetPasswordPage';
-import { AccountAddressesPage } from './pages/AccountAddressesPage';
-import { AccountTaxAddressesPage } from './pages/AccountTaxAddressesPage';
-import { AccountPaymentMethodsPage } from './pages/AccountPaymentMethodsPage';
 import { SupportChat } from './components/chat/SupportChat';
+import { lazyPage } from './lib/lazyPage';
+
+const UpgradeGuidePage = lazyPage(() => import('./pages/UpgradeGuidePage'), 'UpgradeGuidePage');
+const CpuCategoryPage = lazyPage(() => import('./pages/CpuCategoryPage'), 'CpuCategoryPage');
+const GpuCategoryPage = lazyPage(() => import('./pages/GpuCategoryPage'), 'GpuCategoryPage');
+const MotherboardCategoryPage = lazyPage(() => import('./pages/MotherboardCategoryPage'), 'MotherboardCategoryPage');
+const RamCategoryPage = lazyPage(() => import('./pages/RamCategoryPage'), 'RamCategoryPage');
+const StorageCategoryPage = lazyPage(() => import('./pages/StorageCategoryPage'), 'StorageCategoryPage');
+const PsuCategoryPage = lazyPage(() => import('./pages/PsuCategoryPage'), 'PsuCategoryPage');
+const CaseCategoryPage = lazyPage(() => import('./pages/CaseCategoryPage'), 'CaseCategoryPage');
+const CoolingCategoryPage = lazyPage(() => import('./pages/CoolingCategoryPage'), 'CoolingCategoryPage');
+const PcSetCategoryPage = lazyPage(() => import('./pages/PcSetCategoryPage'), 'PcSetCategoryPage');
+const BuildCategoryPage = lazyPage(() => import('./pages/BuildCategoryPage'), 'BuildCategoryPage');
+const BuildShowroomPage = lazyPage(() => import('./pages/BuildShowroomPage'), 'BuildShowroomPage');
+const ProductDetailPage = lazyPage(() => import('./pages/ProductDetailPage'), 'ProductDetailPage');
+const CartPage = lazyPage(() => import('./pages/CartPage'), 'CartPage');
+const CheckoutPage = lazyPage(() => import('./pages/CheckoutPage'), 'CheckoutPage');
+const QrPaymentPage = lazyPage(() => import('./pages/QrPaymentPage'), 'QrPaymentPage');
+const UpgradePcPage = lazyPage(() => import('./pages/UpgradePcPage'), 'UpgradePcPage');
+const UpgradeSelectPartsPage = lazyPage(() => import('./pages/UpgradeSelectPartsPage'), 'UpgradeSelectPartsPage');
+const UpgradeAnalyzePage = lazyPage(() => import('./pages/UpgradeAnalyzePage'), 'UpgradeAnalyzePage');
+const UpgradeSummaryPage = lazyPage(() => import('./pages/UpgradeSummaryPage'), 'UpgradeSummaryPage');
+const SearchPage = lazyPage(() => import('./pages/SearchPage'), 'SearchPage');
+const AccountProfilePage = lazyPage(() => import('./pages/AccountProfilePage'), 'AccountProfilePage');
+const AccountProfileEditPage = lazyPage(() => import('./pages/AccountProfileEditPage'), 'AccountProfileEditPage');
+const AccountWishlistPage = lazyPage(() => import('./pages/AccountWishlistPage'), 'AccountWishlistPage');
+const AccountOrdersPage = lazyPage(() => import('./pages/AccountOrdersPage'), 'AccountOrdersPage');
+const AccountOrderDetailPage = lazyPage(() => import('./pages/AccountOrderDetailPage'), 'AccountOrderDetailPage');
+const ArticlesPage = lazyPage(() => import('./pages/ArticlesPage'), 'ArticlesPage');
+const DealsPage = lazyPage(() => import('./pages/DealsPage'), 'DealsPage');
+const PopularProductsPage = lazyPage(() => import('./pages/PopularProductsPage'), 'PopularProductsPage');
+const NewArrivalsPage = lazyPage(() => import('./pages/NewArrivalsPage'), 'NewArrivalsPage');
+const ArticleDetailPage = lazyPage(() => import('./pages/ArticleDetailPage'), 'ArticleDetailPage');
+const ServicesPage = lazyPage(() => import('./pages/ServicesPage'), 'ServicesPage');
+const HelpPage = lazyPage(() => import('./pages/HelpPage'), 'HelpPage');
+const PrivacyPolicyPage = lazyPage(() => import('./pages/LegalPages'), 'PrivacyPolicyPage');
+const TermsPage = lazyPage(() => import('./pages/LegalPages'), 'TermsPage');
+const SpecCheckGuidePage = lazyPage(() => import('./pages/SpecCheckGuidePage'), 'SpecCheckGuidePage');
+const RegisterPage = lazyPage(() => import('./pages/RegisterPage'), 'RegisterPage');
+const ForgotPasswordPage = lazyPage(() => import('./pages/ForgotPasswordPage'), 'ForgotPasswordPage');
+const ResetPasswordPage = lazyPage(() => import('./pages/ResetPasswordPage'), 'ResetPasswordPage');
+const AccountAddressesPage = lazyPage(() => import('./pages/AccountAddressesPage'), 'AccountAddressesPage');
+const AccountTaxAddressesPage = lazyPage(() => import('./pages/AccountTaxAddressesPage'), 'AccountTaxAddressesPage');
+const AccountPaymentMethodsPage = lazyPage(() => import('./pages/AccountPaymentMethodsPage'), 'AccountPaymentMethodsPage');
 
 function App() {
   return (
@@ -53,7 +58,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           {/* Full-tab 3D view of a build, without the site header/footer. */}
-          <Route path="/build/3d" element={<BuildShowroomPage />} />
+          <Route path="/build/3d" element={<Suspense fallback={null}><BuildShowroomPage /></Suspense>} />
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/category/cpu" element={<CpuCategoryPage />} />
@@ -72,6 +77,7 @@ function App() {
             <Route path="/product/:category/:id" element={<ProductDetailPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
+            <Route path="/guides/upgrade/:guideId" element={<UpgradeGuidePage />} />
             <Route path="/guides/check-pc-spec" element={<SpecCheckGuidePage />} />
             <Route path="/deals" element={<DealsPage />} />
             <Route path="/popular" element={<PopularProductsPage />} />

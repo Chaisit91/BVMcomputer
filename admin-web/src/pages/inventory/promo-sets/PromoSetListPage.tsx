@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FiAlertCircle, FiCheckCircle, FiFlag, FiPackage, FiPlus } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { PromoSetCard } from '../../../components/inventory/promo-sets/PromoSetCard'
@@ -8,6 +8,8 @@ import { getPromoSets } from '../../../services/promoSet.service'
 import type { PromoSet, PromoSetStatus } from '../../../types/promoSet'
 
 type LoadStatus = 'loading' | 'error' | 'success'
+// Hundreds of cards with pictures drawn at once made scrolling stutter.
+const BATCH = 24
 type SortOption = 'newest' | 'price_asc' | 'price_desc' | 'stock_desc'
 
 const statusOptions: { value: PromoSetStatus | 'all'; label: string }[] = [
@@ -33,6 +35,18 @@ export function PromoSetListPage() {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<PromoSetStatus | 'all'>('all')
   const [sort, setSort] = useState<SortOption>('newest')
+  const [shown, setShown] = useState(BATCH)
+
+  // Adds the next cards shortly before the end of the list is reached.
+  const endOfList = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setShown((count) => count + BATCH),
+      { rootMargin: '800px' },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -153,11 +167,13 @@ export function PromoSetListPage() {
           <p className="py-12 text-center text-sm text-gray-400">ไม่พบเซ็ตที่ค้นหา</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {visibleSets.map((set) => (
+            {visibleSets.slice(0, shown).map((set) => (
               <PromoSetCard key={set.id} set={set} />
             ))}
           </div>
         )}
+        {/* The key makes a new marker after each batch, so it is checked again while still in view. */}
+        {shown < visibleSets.length && <div key={shown} ref={endOfList} className="h-px" />}
       </div>
     </main>
   )

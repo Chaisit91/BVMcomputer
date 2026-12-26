@@ -36,7 +36,7 @@ export function CategoryProductListRow<K extends ProductCategorySlug>({ slug, pr
           </span>
         )}
         {product.imageUrl ? (
-          <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain" />
+          <img src={product.imageUrl} alt={product.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />
         ) : (
           <Icon size={44} className="text-slate-300" aria-hidden="true" />
         )}

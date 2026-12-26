@@ -1,10 +1,11 @@
 import { CustomBuild, CustomBuildComponent } from './custom-build.model'
-import { getProductName } from '../../lib/productLookup'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
 import { createOrderFromBundle, requestOrderSelect, toRequestOrder } from '../../lib/bundleOrder'
 
-async function shape(row: any) {
+const withNames = { include: { product: { select: { name: true } } } }
+
+function shape(row: any) {
   const { components, order, ...own } = row
   const shapedComponents: Record<string, string> = {}
   // Raw slot -> productId, alongside the resolved-name `components` above —
@@ -12,7 +13,7 @@ async function shape(row: any) {
   const componentIds: Record<string, string> = {}
   const prices: Record<string, number> = {}
   for (const c of components) {
-    shapedComponents[c.slot] = await getProductName(c.productId)
+    shapedComponents[c.slot] = c.product.name
     componentIds[c.slot] = c.productId
     prices[c.slot] = Number(c.price)
   }
@@ -22,12 +23,12 @@ async function shape(row: any) {
 
 export const customBuildRepository = {
   findMany: async () => {
-    const rows = await CustomBuild.findMany({ include: { components: true, order: { select: requestOrderSelect } }, orderBy: { createdAt: 'desc' } })
-    return Promise.all(rows.map(shape))
+    const rows = await CustomBuild.findMany({ include: { components: withNames, order: { select: requestOrderSelect } }, orderBy: { createdAt: 'desc' } })
+    return rows.map(shape)
   },
 
   findById: async (id: string) => {
-    const row = await CustomBuild.findUnique({ where: { id }, include: { components: true, order: { select: requestOrderSelect } } })
+    const row = await CustomBuild.findUnique({ where: { id }, include: { components: withNames, order: { select: requestOrderSelect } } })
     return row ? shape(row) : null
   },
 
@@ -91,14 +92,12 @@ export const customBuildRepository = {
       paymentMethod?: string
     },
   ) => {
-    const build = await CustomBuild.findUnique({ where: { id }, include: { components: true } })
+    const build = await CustomBuild.findUnique({ where: { id }, include: { components: withNames } })
     if (!build) return null
     if (build.orderId) throw new ValidationError('สเปคนี้ถูกแปลงเป็นคำสั่งซื้อไปแล้ว')
     if (build.components.length === 0) throw new ValidationError('สเปคนี้ยังไม่มีสินค้าที่เลือกไว้')
 
-    const lines = await Promise.all(
-      build.components.map(async (c) => ({ productId: c.productId, name: await getProductName(c.productId), category: c.slot, unitPrice: c.price })),
-    )
+    const lines = build.components.map((c) => ({ productId: c.productId, name: c.product.name, category: c.slot, unitPrice: c.price }))
     return createOrderFromBundle({
       customerId: build.customerId,
       customerNameSnapshot: build.customerNameSnapshot,

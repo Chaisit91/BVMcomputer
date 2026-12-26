@@ -35,8 +35,10 @@ test.describe('Inventory list pages — role gate', () => {
       }
     })
 
-    test(`${category.path}: a non-inventory role is forbidden`, async ({ page, context }) => {
-      const staff = await createFixtureAdmin('sales_staff')
+    // Builds and upgrades are shared with the orders department, so the outsider there is content.
+    const shared = /custom-build|computer-upgrade/.test(category.path)
+    test(`${category.path}: ${shared ? 'the content role' : 'the orders department'} is forbidden`, async ({ page, context }) => {
+      const staff = await createFixtureAdmin(shared ? 'content_moderator' : 'sales_staff')
       try {
         await loginAs(context, staff.id, staff.role)
         await page.goto(category.path)

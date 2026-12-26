@@ -32,7 +32,7 @@ export function SpecialDealCard({ deal, remainingSeconds }: SpecialDealCardProps
         {deal.image ? (
           // object-contain keeps the whole product visible at its natural proportions —
           // a wide GPU and a squarer CPU/PSU/mainboard box both just sit centered, no crop/stretch.
-          <img src={deal.image} alt={deal.name} className="h-full w-full object-contain p-3" />
+          <img src={deal.image} alt={deal.name} loading="lazy" decoding="async" className="h-full w-full object-contain p-3" />
         ) : (
           <Icon size={64} className="text-slate-300" aria-hidden="true" />
         )}

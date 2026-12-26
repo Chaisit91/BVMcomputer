@@ -3,7 +3,8 @@ import { defineConfig, devices } from '@playwright/test'
 // Full browser E2E for frontendweb, modelled on admin-web's playwright.config.ts.
 // The backend is not connected yet, so the app is started in mock mode
 // (VITE_API_MODE=mock) on its own port — the suite needs nothing but this dev server.
-const PORT = 5199
+// PW_PORT lets a second run go at the same time as another one.
+const PORT = Number(process.env.PW_PORT ?? 5199)
 
 export default defineConfig({
   testDir: './tests',

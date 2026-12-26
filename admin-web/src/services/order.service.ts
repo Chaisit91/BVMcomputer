@@ -26,6 +26,7 @@ function mapOrderFromApi(raw: any): Order {
     source: raw.customBuild ? 'build' : raw.computerUpgrade ? 'upgrade' : 'cart',
     shippingFee: Number(raw.shippingFee ?? 0),
     discount: Number(raw.discount ?? 0),
+    couponCode: raw.couponCode ?? '',
     paymentSlipFilename: raw.paymentSlipFilename ?? '',
     paymentSlipUploadedAt: raw.paymentSlipUploadedAt ?? '',
     carrierName: raw.carrierName ?? '',

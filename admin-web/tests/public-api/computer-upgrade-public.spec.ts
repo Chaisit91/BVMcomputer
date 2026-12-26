@@ -16,7 +16,7 @@ test.describe('Computer upgrade request submission (public API)', () => {
     let upgradeId: string | undefined
     try {
       const registerRes = await api.post(`${AUTH_BASE}/register`, {
-        data: { email, password: 'supersecret123', name: 'PW Fixture' },
+        data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' },
       })
       const customerId = (await registerRes.json()).user.id
 

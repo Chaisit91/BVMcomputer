@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { signIn } from '../support/app'
 
-const CATEGORIES = ['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'cooling', 'desktop-pc', 'pc-sets']
+const CATEGORIES = ['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'cooling', 'pc-sets']
 
 test.describe('Category listing pages', () => {
   for (const slug of CATEGORIES) {

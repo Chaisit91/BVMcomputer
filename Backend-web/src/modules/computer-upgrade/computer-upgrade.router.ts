@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import multer from 'multer'
 import type { AuthenticatedRequest } from '../../middleware/authMiddleware'
 import { uploadImage } from '../../utils/uploadImage'
@@ -14,8 +15,8 @@ const upload = multer({
   },
 })
 
-computerUpgradeRouter.get('/', async (_req, res) => {
-  res.json(await computerUpgradeService.list())
+computerUpgradeRouter.get('/', async (req, res) => {
+  res.json(await cached(req, 'admin:computer-upgrade', computerUpgradeService.list, ADMIN_STALE_MS))
 })
 
 computerUpgradeRouter.get('/my-verifications-today', async (req: AuthenticatedRequest, res) => {

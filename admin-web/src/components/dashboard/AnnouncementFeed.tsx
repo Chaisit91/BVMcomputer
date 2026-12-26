@@ -25,7 +25,7 @@ export function AnnouncementFeed({ announcements }: { announcements: Announcemen
             <p className="text-sm font-medium text-gray-800">{item.authorName}</p>
             <p className="text-xs text-gray-400">{timeAgo(item.createdAt)}</p>
           </div>
-          <p className="mt-1 line-clamp-2 text-sm text-gray-600">{item.content}</p>
+          <p translate="no" className="mt-1 line-clamp-2 text-sm text-gray-600">{item.content}</p>
         </li>
       ))}
       <li className="pt-3 text-center">

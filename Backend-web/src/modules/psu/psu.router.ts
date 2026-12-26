@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { psuService } from './psu.service'
 
 export const psuRouter = Router()
 
 psuRouter.get('/', async (req, res) => {
-  res.json(await psuService.list())
+  res.json(await cached(req, 'admin:psu', psuService.list, ADMIN_STALE_MS))
 })
 
 psuRouter.get('/:id', async (req, res) => {

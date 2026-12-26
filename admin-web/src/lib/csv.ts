@@ -8,7 +8,7 @@ function cell(value: string | number): string {
 
 /** Downloads rows as a UTF-8 CSV that Excel opens with Thai text intact (hence the BOM). */
 export function downloadCsv(filename: string, header: string[], rows: (string | number)[][]) {
-  const body = [header, ...rows].map((row) => row.map(cell).join(',')).join('\r\n')
+  const body = [header, ...rows].map((row) => row.map((value) => cell(typeof value === 'string' ? t(value) : value)).join(',')).join('\r\n')
   const url = URL.createObjectURL(new Blob(['\uFEFF', body], { type: 'text/csv;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
@@ -17,4 +17,6 @@ export function downloadCsv(filename: string, header: string[], rows: (string | 
   link.click()
   link.remove()
   URL.revokeObjectURL(url)
-}
+}import { t } from '../i18n'
+
+

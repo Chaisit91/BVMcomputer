@@ -1,5 +1,9 @@
+import { getLanguage } from '../../i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FiCalendar, FiChevronLeft, FiChevronRight, FiClock } from 'react-icons/fi'
+
+/** Thai shows the Buddhist year. */
+const yearOffset = () => (getLanguage() === 'th' ? 543 : 0)
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
 const WEEKDAYS = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส']
@@ -15,13 +19,14 @@ const build = (y: number, mo: number, d: number, h: number, mi: number) => `${y}
 // Shown in Buddhist-era years like the rest of the admin; typing accepts either era.
 function toText(value: string) {
   const p = parse(value)
-  return p ? `${pad(p.d)}/${pad(p.mo + 1)}/${p.y + 543} ${pad(p.h)}:${pad(p.mi)}` : ''
+  return p ? `${pad(p.d)}/${pad(p.mo + 1)}/${p.y + yearOffset()} ${pad(p.h)}:${pad(p.mi)}` : ''
 }
 
 function fromText(text: string) {
   const m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*$/.exec(text)
   if (!m) return null
   const [d, mo, rawYear, h, mi] = m.slice(1).map(Number)
+  // Either calendar can be typed, whatever the language.
   const y = rawYear > 2400 ? rawYear - 543 : rawYear
   const date = new Date(y, mo - 1, d, h, mi)
   const valid = date.getFullYear() === y && date.getMonth() === mo - 1 && date.getDate() === d && h < 24 && mi < 60
@@ -114,7 +119,7 @@ export function DateTimeField({ id, value, onChange, defaultTime = [0, 0], inval
               <FiChevronLeft size={18} />
             </button>
             <p className="text-sm font-semibold text-gray-800">
-              {MONTHS[view.mo]} {view.y + 543}
+              {MONTHS[view.mo]} {view.y + yearOffset()}
             </p>
             <button type="button" onClick={() => shiftMonth(1)} aria-label="เดือนถัดไป" className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100">
               <FiChevronRight size={18} />

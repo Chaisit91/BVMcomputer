@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import multer from 'multer'
+import sharp from 'sharp'
 import { uploadImage } from '../../utils/uploadImage'
 import { bannerService } from './banner.service'
 
@@ -44,9 +45,14 @@ bannerRouter.post('/:id/image', upload.single('file'), async (req, res) => {
     return
   }
   const id = (req.params as any).id as string
-  const ext = file.originalname.split('.').pop() ?? 'jpg'
+  // Camera-size photos made the homepage slow: stored as WebP, no wider than the site ever shows (2x screens).
+  const animated = file.mimetype === 'image/gif'
+  const ext = animated ? 'gif' : 'webp'
+  const image = animated
+    ? file.buffer
+    : await sharp(file.buffer).rotate().resize({ width: 2880, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer()
   const path = `banners/${id}-${Date.now()}.${ext}`
-  const url = await uploadImage(path, file.buffer, file.mimetype)
+  const url = await uploadImage(path, image, `image/${ext}`)
   res.json(await bannerService.setImage(id, { url, format: ext }))
 })
 

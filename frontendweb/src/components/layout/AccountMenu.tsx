@@ -70,10 +70,10 @@ export function AccountMenu({ answersSignInRequests = true }: AccountMenuProps) 
               </Link>
             </DropdownMenu.Item>
             <DropdownMenu.Item asChild>
-              <a href="#orders" className={itemClassName}>
+              <Link to="/account/orders" className={itemClassName}>
                 <FiPackage size={19} strokeWidth={1.8} className="shrink-0 text-[#253047]" aria-hidden="true" />
                 คำสั่งซื้อของฉัน
-              </a>
+              </Link>
             </DropdownMenu.Item>
             <DropdownMenu.Separator className="my-1.5 border-t border-slate-100" />
             <DropdownMenu.Item asChild>

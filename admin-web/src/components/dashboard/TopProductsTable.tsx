@@ -13,7 +13,7 @@ export function TopProductsTable({ products }: { products: TopProduct[] }) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-[40rem] text-left text-sm">
         <thead>
           <tr className="text-xs text-gray-400">
             <th className="pb-3 font-medium">อันดับ</th>

@@ -1,0 +1,49 @@
+/* Hallmark · redesign: restyle · genre: modern-minimal · shape: app screen · theme: Blueprint (dealt 2/3) · blueprint: whiteprint
+ * brand red kept · layout, content and wiring unchanged
+ * waive 59 · radius 2-3px instead of 0: dense form controls all day */
+/* .card too: a dialog opened from the blue menu bar is still a white sheet. */
+:root,
+.card {
+  /* Neutrals: the whiteprint sheet, a cool paper with prussian ink. Space-separated RGB so Tailwind can add opacity. */
+  --paper: 241 244 249;
+  --gray-50: 244 247 251;
+  --gray-100: 232 238 246;
+  --gray-200: 208 218 232;
+  --gray-300: 172 187 208;
+  --gray-400: 92 110 138;
+  --gray-500: 75 94 124;
+  --gray-600: 57 75 104;
+  --gray-700: 41 58 86;
+  --gray-800: 27 43 70;
+  --gray-900: 15 31 57;
+  --ink: 15 31 57;
+  /* Menu ground: prussian blue. */
+  --chrome: 11 36 71;
+  --chrome-deep: 7 25 51;
+  /* Brand red, the storefront's #e2001a: primary action, current selection, danger. Nothing else. */
+  --rose-50: 255 246 246;
+  --rose-100: 255 226 228;
+  --rose-200: 255 196 200;
+  --rose-300: 255 147 154;
+  --rose-400: 244 78 91;
+  --rose-500: 226 0 26;
+  --rose-600: 184 0 21;
+  --focus: 29 79 145;
+  --font-body: 'IBM Plex Sans Thai', 'Leelawadee UI', system-ui, sans-serif;
+  --font-display: 'Chakra Petch', 'IBM Plex Sans Thai', 'Leelawadee UI', sans-serif;
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The same utility classes on the blue menus and dark panels: muted text gets lighter instead of darker. */
+.on-dark {
+  --gray-100: 240 245 252;
+  --gray-200: 221 231 245;
+  --gray-300: 194 209 231;
+  --gray-400: 164 184 213;
+  --gray-500: 142 165 199;
+  --gray-600: 120 145 182;
+  --rose-400: 255 122 131;
+  --focus: 240 245 252;
+}

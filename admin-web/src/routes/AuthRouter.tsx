@@ -2,68 +2,70 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from '../components/layout/AppLayout'
 import { DashboardPage } from '../pages/dashboard/DashboardPage'
 import { NotFoundPage } from '../pages/status/NotFoundPage'
-import { AdminCreatePage } from '../pages/admins/AdminCreatePage'
-import { AdminEditPage } from '../pages/admins/AdminEditPage'
-import { AdminListPage } from '../pages/admins/AdminListPage'
-import { AnnouncementsPage } from '../pages/announcements/AnnouncementsPage'
-import { CaseCreatePage } from '../pages/inventory/case/CaseCreatePage'
-import { CaseEditPage } from '../pages/inventory/case/CaseEditPage'
-import { CaseListPage } from '../pages/inventory/case/CaseListPage'
-import { ComputerUpgradeCreatePage } from '../pages/inventory/computer-upgrade/ComputerUpgradeCreatePage'
-import { ComputerUpgradeEditPage } from '../pages/inventory/computer-upgrade/ComputerUpgradeEditPage'
-import { ComputerUpgradeListPage } from '../pages/inventory/computer-upgrade/ComputerUpgradeListPage'
-import { CoolingCreatePage } from '../pages/inventory/cooling/CoolingCreatePage'
-import { AirCoolerCreatePage } from '../pages/inventory/air-cooler/AirCoolerCreatePage'
-import { AirCoolerEditPage } from '../pages/inventory/air-cooler/AirCoolerEditPage'
-import { AirCoolerListPage } from '../pages/inventory/air-cooler/AirCoolerListPage'
-import { LiquidCoolerCreatePage } from '../pages/inventory/liquid-cooler/LiquidCoolerCreatePage'
-import { LiquidCoolerEditPage } from '../pages/inventory/liquid-cooler/LiquidCoolerEditPage'
-import { LiquidCoolerListPage } from '../pages/inventory/liquid-cooler/LiquidCoolerListPage'
-import { CoolingEditPage } from '../pages/inventory/cooling/CoolingEditPage'
-import { CoolingListPage } from '../pages/inventory/cooling/CoolingListPage'
-import { CpuCreatePage } from '../pages/inventory/cpu/CpuCreatePage'
-import { CpuEditPage } from '../pages/inventory/cpu/CpuEditPage'
-import { CpuListPage } from '../pages/inventory/cpu/CpuListPage'
-import { CustomBuildCreatePage } from '../pages/inventory/custom-build/CustomBuildCreatePage'
-import { CustomBuildEditPage } from '../pages/inventory/custom-build/CustomBuildEditPage'
-import { CustomBuildPage } from '../pages/inventory/custom-build/CustomBuildPage'
-import { GpuCreatePage } from '../pages/inventory/gpu/GpuCreatePage'
-import { GpuEditPage } from '../pages/inventory/gpu/GpuEditPage'
-import { GpuListPage } from '../pages/inventory/gpu/GpuListPage'
-import { MotherboardCreatePage } from '../pages/inventory/motherboard/MotherboardCreatePage'
-import { MotherboardEditPage } from '../pages/inventory/motherboard/MotherboardEditPage'
-import { MotherboardListPage } from '../pages/inventory/motherboard/MotherboardListPage'
-import { PromoSetCreatePage } from '../pages/inventory/promo-sets/PromoSetCreatePage'
-import { PromoSetEditPage } from '../pages/inventory/promo-sets/PromoSetEditPage'
-import { PromoSetListPage } from '../pages/inventory/promo-sets/PromoSetListPage'
-import { PsuCreatePage } from '../pages/inventory/psu/PsuCreatePage'
-import { PsuEditPage } from '../pages/inventory/psu/PsuEditPage'
-import { PsuListPage } from '../pages/inventory/psu/PsuListPage'
-import { RamCreatePage } from '../pages/inventory/ram/RamCreatePage'
-import { RamEditPage } from '../pages/inventory/ram/RamEditPage'
-import { RamListPage } from '../pages/inventory/ram/RamListPage'
-import { StorageCreatePage } from '../pages/inventory/storage/StorageCreatePage'
-import { StorageEditPage } from '../pages/inventory/storage/StorageEditPage'
-import { StorageListPage } from '../pages/inventory/storage/StorageListPage'
 import { LoginPage } from '../pages/login/LoginPage'
 import { ForgotPasswordPage } from '../pages/set-password/ForgotPasswordPage'
 import { SetPasswordPage } from '../pages/set-password/SetPasswordPage'
-import { ChatPage } from '../pages/manage/chats/ChatPage'
-import { ArticleCreatePage } from '../pages/manage/articles/ArticleCreatePage'
-import { ArticleEditPage } from '../pages/manage/articles/ArticleEditPage'
-import { ArticleListPage } from '../pages/manage/articles/ArticleListPage'
-import { BannerCreatePage } from '../pages/manage/banners/BannerCreatePage'
-import { BannerEditPage } from '../pages/manage/banners/BannerEditPage'
-import { BannerListPage } from '../pages/manage/banners/BannerListPage'
-import { CouponCreatePage } from '../pages/manage/coupons/CouponCreatePage'
-import { CouponEditPage } from '../pages/manage/coupons/CouponEditPage'
-import { CouponListPage } from '../pages/manage/coupons/CouponListPage'
-import { OrderEditPage } from '../pages/manage/orders/OrderEditPage'
-import { OrderListPage } from '../pages/manage/orders/OrderListPage'
-import { UserCreatePage } from '../pages/manage/users/UserCreatePage'
-import { UserEditPage } from '../pages/manage/users/UserEditPage'
-import { UserListPage } from '../pages/manage/users/UserListPage'
 import { ProtectedRoute } from './ProtectedRoute'
+import { lazyPage } from '../lib/lazyPage'
+
+const AdminCreatePage = lazyPage(() => import('../pages/admins/AdminCreatePage'), 'AdminCreatePage')
+const AdminEditPage = lazyPage(() => import('../pages/admins/AdminEditPage'), 'AdminEditPage')
+const AdminListPage = lazyPage(() => import('../pages/admins/AdminListPage'), 'AdminListPage')
+const AnnouncementsPage = lazyPage(() => import('../pages/announcements/AnnouncementsPage'), 'AnnouncementsPage')
+const CaseCreatePage = lazyPage(() => import('../pages/inventory/case/CaseCreatePage'), 'CaseCreatePage')
+const CaseEditPage = lazyPage(() => import('../pages/inventory/case/CaseEditPage'), 'CaseEditPage')
+const CaseListPage = lazyPage(() => import('../pages/inventory/case/CaseListPage'), 'CaseListPage')
+const ComputerUpgradeCreatePage = lazyPage(() => import('../pages/inventory/computer-upgrade/ComputerUpgradeCreatePage'), 'ComputerUpgradeCreatePage')
+const ComputerUpgradeEditPage = lazyPage(() => import('../pages/inventory/computer-upgrade/ComputerUpgradeEditPage'), 'ComputerUpgradeEditPage')
+const ComputerUpgradeListPage = lazyPage(() => import('../pages/inventory/computer-upgrade/ComputerUpgradeListPage'), 'ComputerUpgradeListPage')
+const CoolingCreatePage = lazyPage(() => import('../pages/inventory/cooling/CoolingCreatePage'), 'CoolingCreatePage')
+const AirCoolerCreatePage = lazyPage(() => import('../pages/inventory/air-cooler/AirCoolerCreatePage'), 'AirCoolerCreatePage')
+const AirCoolerEditPage = lazyPage(() => import('../pages/inventory/air-cooler/AirCoolerEditPage'), 'AirCoolerEditPage')
+const AirCoolerListPage = lazyPage(() => import('../pages/inventory/air-cooler/AirCoolerListPage'), 'AirCoolerListPage')
+const LiquidCoolerCreatePage = lazyPage(() => import('../pages/inventory/liquid-cooler/LiquidCoolerCreatePage'), 'LiquidCoolerCreatePage')
+const LiquidCoolerEditPage = lazyPage(() => import('../pages/inventory/liquid-cooler/LiquidCoolerEditPage'), 'LiquidCoolerEditPage')
+const LiquidCoolerListPage = lazyPage(() => import('../pages/inventory/liquid-cooler/LiquidCoolerListPage'), 'LiquidCoolerListPage')
+const CoolingEditPage = lazyPage(() => import('../pages/inventory/cooling/CoolingEditPage'), 'CoolingEditPage')
+const CoolingListPage = lazyPage(() => import('../pages/inventory/cooling/CoolingListPage'), 'CoolingListPage')
+const CpuCreatePage = lazyPage(() => import('../pages/inventory/cpu/CpuCreatePage'), 'CpuCreatePage')
+const CpuEditPage = lazyPage(() => import('../pages/inventory/cpu/CpuEditPage'), 'CpuEditPage')
+const CpuListPage = lazyPage(() => import('../pages/inventory/cpu/CpuListPage'), 'CpuListPage')
+const CustomBuildCreatePage = lazyPage(() => import('../pages/inventory/custom-build/CustomBuildCreatePage'), 'CustomBuildCreatePage')
+const CustomBuildEditPage = lazyPage(() => import('../pages/inventory/custom-build/CustomBuildEditPage'), 'CustomBuildEditPage')
+const CustomBuildPage = lazyPage(() => import('../pages/inventory/custom-build/CustomBuildPage'), 'CustomBuildPage')
+const GpuCreatePage = lazyPage(() => import('../pages/inventory/gpu/GpuCreatePage'), 'GpuCreatePage')
+const GpuEditPage = lazyPage(() => import('../pages/inventory/gpu/GpuEditPage'), 'GpuEditPage')
+const GpuListPage = lazyPage(() => import('../pages/inventory/gpu/GpuListPage'), 'GpuListPage')
+const MotherboardCreatePage = lazyPage(() => import('../pages/inventory/motherboard/MotherboardCreatePage'), 'MotherboardCreatePage')
+const MotherboardEditPage = lazyPage(() => import('../pages/inventory/motherboard/MotherboardEditPage'), 'MotherboardEditPage')
+const MotherboardListPage = lazyPage(() => import('../pages/inventory/motherboard/MotherboardListPage'), 'MotherboardListPage')
+const PromoSetCreatePage = lazyPage(() => import('../pages/inventory/promo-sets/PromoSetCreatePage'), 'PromoSetCreatePage')
+const PromoSetEditPage = lazyPage(() => import('../pages/inventory/promo-sets/PromoSetEditPage'), 'PromoSetEditPage')
+const PromoSetListPage = lazyPage(() => import('../pages/inventory/promo-sets/PromoSetListPage'), 'PromoSetListPage')
+const PsuCreatePage = lazyPage(() => import('../pages/inventory/psu/PsuCreatePage'), 'PsuCreatePage')
+const PsuEditPage = lazyPage(() => import('../pages/inventory/psu/PsuEditPage'), 'PsuEditPage')
+const PsuListPage = lazyPage(() => import('../pages/inventory/psu/PsuListPage'), 'PsuListPage')
+const RamCreatePage = lazyPage(() => import('../pages/inventory/ram/RamCreatePage'), 'RamCreatePage')
+const RamEditPage = lazyPage(() => import('../pages/inventory/ram/RamEditPage'), 'RamEditPage')
+const RamListPage = lazyPage(() => import('../pages/inventory/ram/RamListPage'), 'RamListPage')
+const StorageCreatePage = lazyPage(() => import('../pages/inventory/storage/StorageCreatePage'), 'StorageCreatePage')
+const StorageEditPage = lazyPage(() => import('../pages/inventory/storage/StorageEditPage'), 'StorageEditPage')
+const StorageListPage = lazyPage(() => import('../pages/inventory/storage/StorageListPage'), 'StorageListPage')
+const ChatPage = lazyPage(() => import('../pages/manage/chats/ChatPage'), 'ChatPage')
+const ArticleCreatePage = lazyPage(() => import('../pages/manage/articles/ArticleCreatePage'), 'ArticleCreatePage')
+const ArticleEditPage = lazyPage(() => import('../pages/manage/articles/ArticleEditPage'), 'ArticleEditPage')
+const ArticleListPage = lazyPage(() => import('../pages/manage/articles/ArticleListPage'), 'ArticleListPage')
+const BannerCreatePage = lazyPage(() => import('../pages/manage/banners/BannerCreatePage'), 'BannerCreatePage')
+const BannerEditPage = lazyPage(() => import('../pages/manage/banners/BannerEditPage'), 'BannerEditPage')
+const BannerListPage = lazyPage(() => import('../pages/manage/banners/BannerListPage'), 'BannerListPage')
+const CouponCreatePage = lazyPage(() => import('../pages/manage/coupons/CouponCreatePage'), 'CouponCreatePage')
+const CouponEditPage = lazyPage(() => import('../pages/manage/coupons/CouponEditPage'), 'CouponEditPage')
+const CouponListPage = lazyPage(() => import('../pages/manage/coupons/CouponListPage'), 'CouponListPage')
+const OrderEditPage = lazyPage(() => import('../pages/manage/orders/OrderEditPage'), 'OrderEditPage')
+const OrderListPage = lazyPage(() => import('../pages/manage/orders/OrderListPage'), 'OrderListPage')
+const UserCreatePage = lazyPage(() => import('../pages/manage/users/UserCreatePage'), 'UserCreatePage')
+const UserEditPage = lazyPage(() => import('../pages/manage/users/UserEditPage'), 'UserEditPage')
+const UserListPage = lazyPage(() => import('../pages/manage/users/UserListPage'), 'UserListPage')
 
 export function AuthRouter() {
   return (

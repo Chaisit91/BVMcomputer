@@ -12,8 +12,8 @@ export function Toggle({ checked, onChange, label }: ToggleProps) {
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-rose-300 focus-visible:ring-offset-2 ${
-          checked ? 'bg-rose-500' : 'bg-gray-200'
+        className={`inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+          checked ? 'bg-blue-600' : 'bg-gray-300'
         }`}
       >
         <span

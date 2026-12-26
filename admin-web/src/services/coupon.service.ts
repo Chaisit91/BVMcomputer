@@ -1,20 +1,34 @@
 import { api } from '../lib/api'
 import { deriveCouponStatus } from '../lib/couponStatus'
+import { toLocalInput } from '../lib/localDateTime'
 import type { CouponFormValues } from '../schemas/coupon.schema'
 import type { Coupon } from '../types/coupon'
 
 function mapCouponFromApi(raw: any): Coupon {
-  return {
+  const coupon = {
     id: raw.id,
     code: raw.code,
     discountType: raw.discountType,
     discountValue: Number(raw.discountValue),
     minSubtotal: Number(raw.minSubtotal),
     maxDiscount: raw.maxDiscount === null || raw.maxDiscount === undefined ? null : Number(raw.maxDiscount),
-    startDate: raw.startDate ? raw.startDate.split('T')[0] : '',
-    endDate: raw.endDate ? raw.endDate.split('T')[0] : '',
+    usageLimit: raw.usageLimit,
+    perCustomerLimit: raw.perCustomerLimit,
+    usedCount: raw.usedCount,
+    startDate: toLocalInput(raw.startDate),
+    endDate: toLocalInput(raw.endDate),
     active: raw.active,
-    status: deriveCouponStatus(raw.active, raw.endDate),
+  }
+  return { ...coupon, status: deriveCouponStatus(coupon) }
+}
+
+function toApi(data: CouponFormValues) {
+  return {
+    ...data,
+    // A cap only means something for percentages; left over from switching type it would cut a fixed discount.
+    maxDiscount: data.discountType === 'percent' ? data.maxDiscount : null,
+    startDate: new Date(data.startDate).toISOString(),
+    endDate: new Date(data.endDate).toISOString(),
   }
 }
 
@@ -30,11 +44,11 @@ export function getCouponDetail(id: string): Promise<Coupon | null> {
 }
 
 export function createCoupon(data: CouponFormValues): Promise<{ id: string }> {
-  return api.post('/coupons', data).then((res) => ({ id: res.data.id }))
+  return api.post('/coupons', toApi(data)).then((res) => ({ id: res.data.id }))
 }
 
 export function saveCoupon(id: string, data: CouponFormValues): Promise<void> {
-  return api.put(`/coupons/${id}`, data).then(() => undefined)
+  return api.put(`/coupons/${id}`, toApi(data)).then(() => undefined)
 }
 
 export function updateCouponActive(id: string, active: boolean): Promise<void> {

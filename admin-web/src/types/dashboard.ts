@@ -1,8 +1,12 @@
+import type { OrderStatus } from './order'
+
 export interface StatCardData {
   id: string
   label: string
   value: string
-  icon: 'box' | 'wallet' | 'cart' | 'alert'
+  note: string
+  href: string
+  alert?: boolean
 }
 
 // A thing this admin should go do something about today — distinct from the
@@ -25,27 +29,18 @@ export interface AnnouncementBrief {
 }
 
 export interface CategoryStat {
+  /** Also the page's name in /inventory. */
   id: string
   name: string
-  count: number
-  percent: number
-  icon: 'cpu' | 'gpu' | 'motherboard' | 'ram' | 'storage' | 'psu' | 'case' | 'cooling'
-}
-
-export interface MiniStat {
-  id: string
-  name: string
-  count: number
-  unit: string
-  icon: 'package' | 'cpu'
+  ready: number
+  low: number
+  out: number
 }
 
 export interface SalesTrendPoint {
   label: string
   value: number
 }
-
-export type OrderStatus = 'success' | 'shipping' | 'pending'
 
 export interface RecentOrder {
   id: string
@@ -54,14 +49,17 @@ export interface RecentOrder {
   item: string
   total: number
   status: OrderStatus
+  paid: boolean
   date: string
 }
 
 export interface LowStockItem {
   id: string
   name: string
+  category: string
   remaining: number
-  urgent: boolean
+  /** The product's edit page, where its stock is changed. */
+  href: string
 }
 
 export type StockStatus = 'in_stock' | 'low_stock'
@@ -79,7 +77,6 @@ export interface TopProduct {
 export interface DashboardData {
   stats: StatCardData[]
   categories: CategoryStat[]
-  miniStats: MiniStat[]
   actionItems: ActionItem[]
   latestAnnouncements: AnnouncementBrief[]
   weeklyTrend: SalesTrendPoint[]

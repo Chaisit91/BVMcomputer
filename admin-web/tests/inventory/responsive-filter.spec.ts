@@ -54,12 +54,10 @@ test.describe('Inventory filter panel — responsive sticky behavior', () => {
     const aside = page.locator('aside').filter({ hasNotText: 'BVMcomputer' })
     const before = await aside.boundingBox()
     await page.mouse.wheel(0, 1200)
-    const after = await aside.boundingBox()
 
     expect(before).not.toBeNull()
-    expect(after).not.toBeNull()
     // Not sticky on mobile — it must have scrolled up and out of view with
     // the rest of the page, not held its position.
-    expect((before?.y ?? 0) - (after?.y ?? 0)).toBeGreaterThan(200)
+    await expect.poll(async () => (before?.y ?? 0) - ((await aside.boundingBox())?.y ?? 0)).toBeGreaterThan(200)
   })
 })

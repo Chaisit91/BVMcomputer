@@ -233,7 +233,7 @@ export function AdminListPage() {
                     </td>
                     <td className="py-3 pr-4 text-gray-600">{admin.email}</td>
                     <td className="py-3 pr-4">
-                      <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${adminRoleMeta[admin.role].badgeClass}`}>
+                      <span className={`inline-flex items-center rounded px-2.5 py-1 text-xs font-medium ${adminRoleMeta[admin.role].badgeClass}`}>
                         {adminRoleMeta[admin.role].label}
                         {admin.role !== 'super_admin' && admin.isTeamLead && ' · หัวหน้าแผนก'}
                       </span>

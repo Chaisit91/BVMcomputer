@@ -1,3 +1,4 @@
+import { LanguageSwitch } from '../ui/LanguageSwitch'
 import { useEffect, useRef, useState } from 'react'
 import { FiChevronDown, FiLogOut, FiMenu, FiMonitor, FiUser, FiUsers, FiX } from 'react-icons/fi'
 import { HiMegaphone } from 'react-icons/hi2'
@@ -49,7 +50,7 @@ export function Sidebar() {
   const departmentItems =
     user?.role === 'inventory_manager'
       ? inventoryMenuItems
-      : manageMenuItems.filter((item) => !item.path || canAccess(user?.role, item.path))
+      : [...manageMenuItems, ...inventoryMenuItems].filter((item) => !item.path || canAccess(user?.role, item.path))
 
   const roleLabel = user?.role ? adminRoleMeta[user.role].label : 'ผู้ดูแลระบบ'
 
@@ -74,12 +75,15 @@ export function Sidebar() {
 
   const navContent = (
     <>
-      <Link to="/dashboard" onClick={handleNavigate} className="mb-6 flex items-center gap-2 px-1">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500 text-white">
-          <FiMonitor size={16} />
-        </span>
-        <span className="text-sm font-semibold text-gray-100">BVMcomputer</span>
-      </Link>
+      <div className="mb-6 flex items-center justify-between gap-2">
+        <Link to="/dashboard" onClick={handleNavigate} className="flex items-center gap-2 px-1">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500 text-white">
+            <FiMonitor size={16} />
+          </span>
+          <span className="text-sm font-display font-semibold text-gray-100">BVMcomputer</span>
+        </Link>
+        <LanguageSwitch />
+      </div>
 
       <nav className="flex-1 space-y-0.5 overflow-y-auto">
         <Link to="/admins" onClick={handleNavigate} className={rowClass(location.pathname.startsWith('/admins'))}>
@@ -89,7 +93,7 @@ export function Sidebar() {
 
         <div className="my-3 border-t border-white/[0.06]" />
 
-        <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-600">{roleLabel}</p>
+        <p className="px-3 pb-1.5 text-[11px] font-semibold text-gray-600">{roleLabel}</p>
         {departmentItems.map((item) => {
           const isActive = item.path === location.pathname
           const content = (
@@ -142,7 +146,7 @@ export function Sidebar() {
         {/* Opens upward (bottom-full) since this sits at the very bottom of
             the sidebar — a downward dropdown here would run off-screen. */}
         <div
-          className={`absolute inset-x-0 bottom-full mb-2 origin-bottom overflow-hidden rounded-xl border border-white/10 bg-[#0d0e11] shadow-xl shadow-black/50 transition-all duration-200 ease-out ${
+          className={`absolute inset-x-0 bottom-full mb-2 origin-bottom overflow-hidden rounded-xl border border-white/10 on-dark bg-chrome shadow-xl shadow-black/50 transition duration-200 ease-out ${
             profileMenuOpen ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible translate-y-1 scale-95 opacity-0'
           }`}
         >
@@ -191,7 +195,7 @@ export function Sidebar() {
       {/* Mobile-only top strip — the sidebar itself is a slide-in drawer below
           md, so there's still something to tap to open it and somewhere for
           the unread badges to live when the full nav is off-screen. */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/[0.06] bg-[#0d0e11] px-4 py-3 md:hidden">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/[0.06] on-dark bg-chrome px-4 py-3 md:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -204,7 +208,7 @@ export function Sidebar() {
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500 text-white">
             <FiMonitor size={16} />
           </span>
-          <span className="text-sm font-semibold text-gray-100">BVMcomputer</span>
+          <span className="text-sm font-display font-semibold text-gray-100">BVMcomputer</span>
         </Link>
         <Link to="/announcements" className="relative rounded-md p-1.5 text-gray-400 hover:bg-white/5 hover:text-gray-200" aria-label="ประกาศ">
           <HiMegaphone size={20} />
@@ -223,7 +227,7 @@ export function Sidebar() {
           onClick={() => setMobileOpen(false)}
         />
         <div
-          className={`absolute inset-y-0 left-0 flex w-72 flex-col bg-[#0d0e11] p-4 shadow-2xl transition-transform duration-250 ease-out ${
+          className={`absolute inset-y-0 left-0 flex w-72 flex-col on-dark bg-chrome p-4 shadow-2xl transition-transform duration-250 ease-out ${
             mobileOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -240,7 +244,7 @@ export function Sidebar() {
       </div>
 
       {/* Desktop persistent sidebar */}
-      <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r md:border-white/[0.06] md:bg-[#0d0e11] md:p-4">
+      <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r md:border-white/[0.06] on-dark md:bg-chrome md:p-4">
         {navContent}
       </aside>
 

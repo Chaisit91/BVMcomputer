@@ -1,10 +1,12 @@
 import 'dotenv/config'
+import compression from 'compression'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import express from 'express'
 import { authMiddleware } from './middleware/authMiddleware'
+import { clearCacheOnWrite } from './lib/responseCache'
 import { errorMiddleware } from './middleware/errorMiddleware'
-import { requireRole } from './middleware/roleMiddleware'
+import { requireRole, salesReadProducts } from './middleware/roleMiddleware'
 import { upgradePublicRouter } from './modules/compatibility/upgrade-public.router'
 import { buildPublicRouter } from './modules/compatibility/build-public.router'
 import { adminPasswordSetupRouter } from './modules/admin/admin-password-setup.router'
@@ -56,6 +58,7 @@ import { ramRouter } from './modules/ram/ram.router'
 import { storageRouter } from './modules/storage/storage.router'
 import { specFieldRouter } from './modules/spec-field/spec-field.router'
 import { cpuRouter } from './modules/cpu/cpu.router'
+import { dashboardRouter, productOptionsRouter } from './modules/dashboard/dashboard.router'
 
 const app = express()
 
@@ -81,8 +84,10 @@ app.use(
     credentials: true,
   }),
 )
+app.use(compression())
 app.use(express.json())
 app.use(cookieParser())
+app.use(clearCacheOnWrite)
 
 // No auth — lets infra (the Playwright test runner's webServer readiness
 // check, uptime monitors) confirm the server is up without needing a session.
@@ -94,17 +99,22 @@ app.get('/health', (_req, res) => res.status(200).json({ ok: true }))
 // of which role is named (see roleMiddleware.ts).
 const inventory = [authMiddleware, requireRole('inventory_manager')] as const
 const sales = [authMiddleware, requireRole('sales_staff')] as const
+// Customers' build and upgrade requests: run by sales from chat to delivery, with inventory helping on parts.
+const requests = [authMiddleware, requireRole('sales_staff', 'inventory_manager')] as const
+const parts = [...requests, salesReadProducts] as const
 const content = [authMiddleware, requireRole('content_moderator')] as const
 
-app.use('/api/cpus', ...inventory, cpuRouter)
-app.use('/api/gpus', ...inventory, gpuRouter)
-app.use('/api/motherboards', ...inventory, motherboardRouter)
-app.use('/api/air-coolers', ...inventory, airCoolerRouter)
-app.use('/api/liquid-coolers', ...inventory, liquidCoolerRouter)
-app.use('/api/rams', ...inventory, ramRouter)
-app.use('/api/storages', ...inventory, storageRouter)
-app.use('/api/cases', ...inventory, caseRouter)
-app.use('/api/psus', ...inventory, psuRouter)
+app.use('/api/dashboard', ...inventory, dashboardRouter)
+app.use('/api/product-options', ...requests, productOptionsRouter)
+app.use('/api/cpus', ...parts, cpuRouter)
+app.use('/api/gpus', ...parts, gpuRouter)
+app.use('/api/motherboards', ...parts, motherboardRouter)
+app.use('/api/air-coolers', ...parts, airCoolerRouter)
+app.use('/api/liquid-coolers', ...parts, liquidCoolerRouter)
+app.use('/api/rams', ...parts, ramRouter)
+app.use('/api/storages', ...parts, storageRouter)
+app.use('/api/cases', ...parts, caseRouter)
+app.use('/api/psus', ...parts, psuRouter)
 app.use('/api/coolings', ...inventory, coolingRouter)
 app.use('/api/spec-fields', ...inventory, specFieldRouter)
 app.use('/api/desktop-pcs', ...inventory, desktopPcRouter)
@@ -112,8 +122,8 @@ app.use('/api/products/:productId/model-assets', ...inventory, productModelAsset
 app.use('/api/products/:productId/model-look', ...inventory, modelLookRouter)
 app.use('/api/products/:productId/images', ...inventory, productImageRouter)
 app.use('/api/promo-sets', ...inventory, promoSetRouter)
-app.use('/api/custom-builds', ...inventory, customBuildRouter)
-app.use('/api/computer-upgrades', ...inventory, computerUpgradeRouter)
+app.use('/api/custom-builds', ...requests, customBuildRouter)
+app.use('/api/computer-upgrades', ...requests, computerUpgradeRouter)
 // No auth — called by the storefront (frontendweb). Its dev origin is in
 // CORS_ORIGIN (.env.example); add the production origin there too.
 app.use('/api/public/computer-upgrades', computerUpgradePublicRouter)

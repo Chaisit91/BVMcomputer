@@ -29,7 +29,7 @@ export function ConfirmDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 animate-fade-in bg-black/80" onClick={onCancel} />
-      <div className="card relative w-full max-w-sm animate-modal-in p-6">
+      <div role="dialog" aria-modal="true" aria-label={title} className="card relative w-full max-w-sm animate-modal-in p-6">
         <div className="mb-4 flex items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-500">
             <FiAlertTriangle size={20} />

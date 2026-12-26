@@ -69,7 +69,9 @@ test.describe('Responsive — layout switches', () => {
   test('checkout shipping options sit side by side on desktop and stack on mobile', async ({ page }) => {
     await openCheckout(page)
     await page.setViewportSize({ width: 1280, height: 900 })
-    const [a, b] = await page.getByRole('radio', { name: /จัดส่ง/ }).all()
+    const options = page.getByRole('radio', { name: /จัดส่ง/ })
+    await expect(options).toHaveCount(2)
+    const [a, b] = await options.all()
     expect(Math.abs(((await a.boundingBox())?.y ?? 0) - ((await b.boundingBox())?.y ?? 99))).toBeLessThan(4)
 
     await page.setViewportSize({ width: 375, height: 700 })

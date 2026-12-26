@@ -12,7 +12,7 @@ test.describe('Customer wishlist (public API)', () => {
     const email = `pw-wishlist-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
 
       const addRes = await api.post(WISHLIST_BASE, { data: { category: 'cpu', productId: cpu!.id } })
       expect(addRes.status()).toBe(201)
@@ -46,7 +46,7 @@ test.describe('Customer wishlist (public API)', () => {
     const email = `pw-wishlist-slug-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       const addRes = await api.post(WISHLIST_BASE, { data: { category: 'desktop-pc', productId: desktopPc!.id } })
       const entry = await addRes.json()
       expect(entry.category).toBe('desktop-pc')

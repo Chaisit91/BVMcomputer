@@ -19,7 +19,7 @@ export function PromoSetCard({ set }: { set: PromoSet }) {
   const cover = set.images?.[0]
 
   return (
-    <div className="overflow-hidden card">
+    <div className="card overflow-hidden">
       <div className="relative flex h-48 items-center justify-center bg-gray-50">
         <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-rose-500">
           {set.code}
@@ -29,7 +29,7 @@ export function PromoSetCard({ set }: { set: PromoSet }) {
         </span>
         {cover ? (
           // contain, not cover: the whole picture shows, never cropped or spilling out of the card.
-          <img src={cover.url} alt={cover.altText || set.name} loading="lazy" className="h-full w-full object-contain p-3" />
+          <img src={cover.url} alt={cover.altText || set.name} loading="lazy" decoding="async" className="h-full w-full object-contain p-3" />
         ) : (
           <FiMonitor className="text-gray-300" size={56} />
         )}

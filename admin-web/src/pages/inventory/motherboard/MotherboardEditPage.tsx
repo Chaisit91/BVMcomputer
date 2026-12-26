@@ -8,6 +8,7 @@ import { MotherboardFormFields } from '../../../components/inventory/motherboard
 import { motherboardFormSchema, type MotherboardFormValues } from '../../../schemas/motherboard.schema'
 import { deleteMotherboard, getMotherboardDetail, saveMotherboard } from '../../../services/motherboard.service'
 import type { Motherboard } from '../../../types/motherboard'
+import { toPromoEnabled } from '../../../lib/promoPrice'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -44,6 +45,8 @@ export function MotherboardEditPage({ readOnly = false }: { readOnly?: boolean }
           name: result.name,
           brand: result.brand,
           sellingPrice: result.sellingPrice,
+          promoEnabled: toPromoEnabled(result.promoPrice),
+          promoPrice: result.promoPrice ?? 0,
           costPrice: result.costPrice,
           stock: result.stock,
           publishImmediately: result.publishImmediately,

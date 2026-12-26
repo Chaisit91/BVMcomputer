@@ -29,7 +29,7 @@ export function Avatar({ url, initials, size, className = '' }: AvatarProps) {
   return (
     <span
       style={{ width: dimension, height: dimension }}
-      className={`flex shrink-0 items-center justify-center rounded-full bg-rose-500 font-semibold text-white ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-blue-600 font-semibold text-white ${className}`}
     >
       {initials}
     </span>

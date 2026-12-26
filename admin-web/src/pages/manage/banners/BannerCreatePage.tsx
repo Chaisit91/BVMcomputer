@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiUpload } from 'react-icons/fi'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { BannerPreview } from '../../../components/BannerPreview'
 import { DateTimeField } from '../../../components/ui/DateTimeField'
 import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
@@ -91,7 +92,7 @@ export function BannerCreatePage() {
   const type = watch('type')
   const isMiniPromo = MINI_PROMO_TYPES.includes(type)
   const isCategoryHero = type === 'category_hero'
-  const stagedImageUrl = stagedImage ? URL.createObjectURL(stagedImage) : null
+  const stagedImageUrl = useMemo(() => (stagedImage ? URL.createObjectURL(stagedImage) : null), [stagedImage])
 
   const onSubmit = handleSubmit(async (values) => {
     try {
@@ -230,23 +231,12 @@ export function BannerCreatePage() {
         <div className="card p-6">
           <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
             <FiMonitor className="text-rose-500" />
-            ตัวอย่างการแสดงผลบนหน้าแรก (Live Preview)
+            ตัวอย่างการแสดงผลบนหน้าร้าน (Live Preview)
           </h2>
           <p className="mb-3 text-xs text-gray-400">
             จะแสดงเป็น: {typeOptions.find((option) => option.value === type)?.label}
           </p>
-          <div
-            className="relative flex h-40 items-end overflow-hidden rounded-2xl bg-gradient-to-br from-gray-700 to-gray-900 px-6 py-4"
-          >
-            {stagedImageUrl && <img src={stagedImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-            <div className="relative">
-              <p className="text-lg font-bold text-white">{name || 'ชื่อแบนเนอร์'}</p>
-            </div>
-          </div>
-          {!stagedImageUrl && (
-            <p className="mt-2 text-xs text-gray-400">ยังไม่ได้อัปโหลดรูป — ตัวอย่างนี้ใช้สีเทาแทนไปก่อน</p>
-          )}
+          <BannerPreview type={type} name={name} imageUrl={stagedImageUrl} categorySlug={watch('categorySlug')} />
         </div>
 
         {errors.root && <p className="text-sm text-rose-500">{errors.root.message}</p>}

@@ -19,11 +19,10 @@ test.describe('Forgot password page', () => {
     await expect(page.getByRole('alert')).toBeVisible()
   })
 
-  test('mock mode never pretends an email was sent', async ({ page }) => {
+  test('the reply never reveals whether the email has an account', async ({ page }) => {
     await page.goto('/forgot-password')
     await page.getByPlaceholder('example@email.com').fill('someone@example.com')
     await page.getByRole('button', { name: 'รีเซ็ตรหัสผ่าน' }).click()
-    // The backend has no reset endpoint yet: an honest error, not a success message.
-    await expect(page.getByRole('alert')).toBeVisible()
+    await expect(page.getByRole('status')).toContainText('หากอีเมลนี้มีอยู่ในระบบ')
   })
 })

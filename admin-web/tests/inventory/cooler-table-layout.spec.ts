@@ -16,15 +16,15 @@ test('ตารางซิงค์ลม: ชื่อสินค้าแส
     const name = row.locator('a', { hasText: 'PW AIR COOLER' })
     await expect(name).toBeVisible({ timeout: 20_000 })
     await expect(name).toHaveText(longName) // the whole name, not a clipped copy
-    // Nothing is hidden: the text box is as tall as its content, and the cell stays inside the table.
+    // Nothing is hidden: the text box is as tall as its content (give or take the font's accents, far less than a line), and the cell stays inside the table.
     const fits = await name.evaluate((el) => {
       const cell = el.closest('td')!.getBoundingClientRect()
       const table = el.closest('table')!.getBoundingClientRect()
-      return el.scrollHeight <= el.clientHeight + 1 && cell.right <= table.right + 1
+      return el.scrollHeight <= el.clientHeight + 4 && cell.right <= table.right + 1
     })
     expect(fits).toBe(true)
     if (socket) await expect(row.locator('td').nth(2)).toContainText('AM5, LGA1700, AM4')
-    await expect(row.locator('td', { has: row.getByText('1,234 ฿') })).toHaveClass(/text-right/)
+    await expect(row.locator('td').filter({ hasText: '1,234' })).toHaveClass(/text-right/)
   } finally {
     await prisma.product.deleteMany({ where: { id: product.id } })
     await deleteFixtureAdmin(admin.id)

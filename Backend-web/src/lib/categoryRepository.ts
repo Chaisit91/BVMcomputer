@@ -154,8 +154,19 @@ export function createCategoryRepository({
 
   const repository = {
     findMany: async () => {
-      const rows = await Product.findMany({ where: { category: catalogCategory }, include })
-      return rows.map((row) => shape(row, subtypeAccessor))
+      // Asked for side by side: nested includes wait for each other, one trip to the database apiece.
+      const ofCategory = { where: { product: { category: catalogCategory } } }
+      const [rows, specValues, extraSpecs, videoLinks] = await Promise.all([
+        Product.findMany({ where: { category: catalogCategory }, include: subtypeAccessor ? { [subtypeAccessor]: true } : undefined }),
+        prisma.productSpecValue.findMany({ ...ofCategory, select: { productId: true, value: true, field: { select: { key: true } } } }),
+        prisma.extraSpec.findMany(ofCategory),
+        prisma.productVideoLink.findMany(ofCategory),
+      ])
+      const byId = new Map(rows.map((row) => [row.id, { ...row, specValues: [] as unknown[], extraSpecs: [] as unknown[], videoLinks: [] as unknown[] }]))
+      for (const value of specValues) byId.get(value.productId)?.specValues.push(value)
+      for (const spec of extraSpecs) if (spec.productId) byId.get(spec.productId)?.extraSpecs.push(spec)
+      for (const link of videoLinks) if (link.productId) byId.get(link.productId)?.videoLinks.push(link)
+      return [...byId.values()].map((row) => shape(row, subtypeAccessor))
     },
 
     findById: async (id: string) => shape(await Product.findUnique({ where: { id }, include }), subtypeAccessor),

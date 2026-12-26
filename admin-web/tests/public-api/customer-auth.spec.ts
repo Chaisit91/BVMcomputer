@@ -12,7 +12,7 @@ test.describe('Customer auth (public API)', () => {
     const api = await playwrightRequest.newContext()
     try {
       const registerRes = await api.post(`${BASE}/register`, {
-        data: { email, password: 'supersecret123', name: 'PW Fixture Customer' },
+        data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture Customer' },
       })
       expect(registerRes.status()).toBe(201)
       const { user } = await registerRes.json()
@@ -45,7 +45,7 @@ test.describe('Customer auth (public API)', () => {
     const email = `pw-customer-auth-wrongpw-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       const res = await api.post(`${BASE}/login`, { data: { email, password: 'wrong-password', remember: false } })
       expect(res.status()).toBe(401)
     } finally {
@@ -57,9 +57,9 @@ test.describe('Customer auth (public API)', () => {
     const email = `pw-customer-auth-dup-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      const first = await api.post(`${BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      const first = await api.post(`${BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       expect(first.status()).toBe(201)
-      const second = await api.post(`${BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      const second = await api.post(`${BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       expect(second.status()).toBe(409)
     } finally {
       await prisma.customer.deleteMany({ where: { email } })

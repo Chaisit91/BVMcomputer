@@ -85,7 +85,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
               )}
             >
               {slide.imageUrl ? (
-                <img src={slide.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={slide.imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               ) : (
                 <span className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
               )}
@@ -98,9 +98,11 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                   active ? 'opacity-100 delay-[250ms] duration-300' : 'opacity-0 duration-150',
                 )}
               >
-                <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
-                  {slide.tag}
-                </span>
+                {slide.tag && (
+                  <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
+                    {slide.tag}
+                  </span>
+                )}
                 <h3 className="mt-2 text-lg font-bold leading-snug text-white lg:text-xl xl:mt-2.5 xl:text-2xl">
                   {/* Each part between '|' stays whole; a line can only break between parts. */}
                   {slide.title.split('|').map((part, i) => (

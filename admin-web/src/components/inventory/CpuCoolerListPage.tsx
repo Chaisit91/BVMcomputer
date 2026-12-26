@@ -56,7 +56,7 @@ function getStockStatus(stock: number): { label: string; variant: 'success' | 'w
 
 /** The values of a spec for filtering: one per line when `multi`. */
 function valuesOf(row: CpuCoolerRow, filter: FilterDef): string[] {
-  const raw = filter.key === 'brand' ? row.brand : row.specs[filter.key] ?? ''
+  const raw = filter.key === 'brand' ? row.brand ?? '' : row.specs[filter.key] ?? ''
   const parts = filter.multi ? raw.split(/\n+/) : [raw]
   return parts.map((part) => part.trim()).filter(Boolean)
 }

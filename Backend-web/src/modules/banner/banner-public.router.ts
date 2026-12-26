@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import type { BannerType } from '../../../generated/prisma'
+import { cached } from '../../lib/responseCache'
 import { bannerRepository } from './banner.repository'
 
 export const bannerPublicRouter = Router()
@@ -19,7 +20,7 @@ const VALID_TYPES: BannerType[] = [
 bannerPublicRouter.get('/', async (req, res) => {
   const type = VALID_TYPES.includes(req.query.type as BannerType) ? (req.query.type as BannerType) : undefined
   const categorySlug = typeof req.query.categorySlug === 'string' ? req.query.categorySlug : undefined
-  const banners = await bannerRepository.findActive(type, categorySlug)
+  const banners = await cached(req, `banners:${type}:${categorySlug}`, () => bannerRepository.findActive(type, categorySlug))
   // Shaped to match frontendweb's PromoBanner contract (title/tag/tagColor/
   // gradient/href) — imageUrl rides along too, for once the storefront is
   // ready to prefer a real image over the CSS-gradient fallback.

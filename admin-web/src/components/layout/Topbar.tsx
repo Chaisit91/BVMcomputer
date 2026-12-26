@@ -1,3 +1,4 @@
+import { LanguageSwitch } from '../ui/LanguageSwitch'
 import { useEffect, useRef, useState } from 'react'
 import { FiBell, FiChevronDown, FiLogOut, FiMenu, FiMonitor, FiUser, FiX } from 'react-icons/fi'
 import { HiMegaphone } from 'react-icons/hi2'
@@ -104,21 +105,21 @@ export function Topbar() {
   // Always mounted, visibility driven by CSS — a conditionally-rendered panel
   // can only ever animate its *entrance* (it's gone from the DOM the instant
   // state flips), which is exactly why closing felt instant/not smooth.
-  // transition-all here covers both directions.
+  // transition here covers both directions.
   const dropdownPanelClass = (open: boolean) =>
-    `absolute top-full origin-top transition-all duration-200 ease-out ${
+    `absolute top-full origin-top transition-[opacity,transform,visibility] duration-200 ease-out ${
       open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-1 scale-95 opacity-0'
     }`
 
   return (
-    <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#0d0e11]">
+    <header className="sticky top-0 z-20 border-b border-white/[0.06] on-dark bg-chrome">
       <div className="flex items-center justify-between px-4 py-3 md:px-6">
         <div className="flex items-center gap-4 md:gap-8">
           <Link to="/dashboard" className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500 text-white">
               <FiMonitor size={16} />
             </span>
-            <span className="text-sm font-semibold text-gray-100">BVMcomputer</span>
+            <span className="text-sm font-display font-semibold text-gray-100">BVMcomputer</span>
           </Link>
 
           <nav ref={navRef} className="hidden items-center gap-1 text-sm font-medium md:flex">
@@ -154,7 +155,8 @@ export function Topbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-3 md:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+          <LanguageSwitch />
           <button
             ref={hamburgerRef}
             type="button"
@@ -220,7 +222,7 @@ export function Topbar() {
             </button>
 
             <div
-              className={`right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-xl border border-white/10 bg-[#0d0e11] shadow-xl shadow-black/50 ${dropdownPanelClass(
+              className={`right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-xl border border-white/10 on-dark bg-chrome shadow-xl shadow-black/50 ${dropdownPanelClass(
                 openMenu === 'user',
               )}`}
             >

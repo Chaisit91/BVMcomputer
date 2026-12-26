@@ -1,5 +1,8 @@
+import { locale } from '../i18n'
 import { api } from '../lib/api'
-import { getOrders } from './order.service'
+import { getItemCategory, orderCategories } from '../lib/orderCategory'
+import { getRequestStage } from '../lib/requestStage'
+import { getOrders, getOrderTotal } from './order.service'
 import { getUnreadChatSummary } from './chat.service'
 import { getAnnouncements } from './announcement.service'
 import { getCustomBuilds } from './customBuild.service'
@@ -10,7 +13,6 @@ import type {
   CategoryStat,
   DashboardData,
   LowStockItem,
-  MiniStat,
   RecentOrder,
   SalesTrendPoint,
   StatCardData,
@@ -39,70 +41,74 @@ interface RawCatalogItem {
 type Orders = Awaited<ReturnType<typeof getOrders>>
 type Catalog = { def: (typeof CATEGORY_DEFS)[number]; items: RawCatalogItem[] }[]
 
-const CATEGORY_DEFS: { id: string; apiPath: string; name: string; icon: CategoryStat['icon'] }[] = [
-  { id: 'cpu', apiPath: 'cpus', name: 'ซีพียู (CPU)', icon: 'cpu' },
-  { id: 'gpu', apiPath: 'gpus', name: 'การ์ดจอ (GPU)', icon: 'gpu' },
-  { id: 'mb', apiPath: 'motherboards', name: 'เมนบอร์ด (Motherboard)', icon: 'motherboard' },
-  { id: 'ram', apiPath: 'rams', name: 'แรม (RAM)', icon: 'ram' },
-  { id: 'storage', apiPath: 'storages', name: 'ฮาร์ดดิสก์/เอสเอสดี', icon: 'storage' },
-  { id: 'psu', apiPath: 'psus', name: 'พาวเวอร์ซัพพลาย', icon: 'psu' },
-  { id: 'case', apiPath: 'cases', name: 'เคส (Case)', icon: 'case' },
-  { id: 'air-cooler', apiPath: 'air-coolers', name: 'ซิงค์ลม', icon: 'cooling' },
-  { id: 'liquid-cooler', apiPath: 'liquid-coolers', name: 'ชุดน้ำ', icon: 'cooling' },
-  { id: 'cooling', apiPath: 'coolings', name: 'พัดลม', icon: 'cooling' },
+const CATEGORY_DEFS: { id: string; category: string; name: string }[] = [
+  { id: 'cpu', category: 'cpu', name: 'ซีพียู (CPU)' },
+  { id: 'gpu', category: 'gpu', name: 'การ์ดจอ (GPU)' },
+  { id: 'motherboard', category: 'motherboard', name: 'เมนบอร์ด (Motherboard)' },
+  { id: 'ram', category: 'ram', name: 'แรม (RAM)' },
+  { id: 'storage', category: 'storage', name: 'ฮาร์ดดิสก์/เอสเอสดี' },
+  { id: 'psu', category: 'psu', name: 'พาวเวอร์ซัพพลาย' },
+  { id: 'case', category: 'case', name: 'เคส (Case)' },
+  { id: 'air-cooler', category: 'air_cooler', name: 'ซิงค์ลม' },
+  { id: 'liquid-cooler', category: 'liquid_cooler', name: 'ชุดน้ำ' },
+  { id: 'cooling', category: 'cooling', name: 'พัดลม' },
+  { id: 'promo-sets', category: 'promo_set', name: 'คอมเซ็ตโปรโมชั่น' },
 ]
-
-function fetchCategory(apiPath: string): Promise<RawCatalogItem[]> {
-  return api.get<RawCatalogItem[]>(`/${apiPath}`).then((res) => res.data)
-}
 
 function isLowStock(status: string) {
   return status === 'low_stock' || status === 'out_of_stock'
 }
 
 export async function loadAllCatalogItems(): Promise<Catalog> {
-  const lists = await Promise.all(CATEGORY_DEFS.map((category) => fetchCategory(category.apiPath)))
-  return CATEGORY_DEFS.map((def, index) => ({ def, items: lists[index] }))
+  const { data } = await api.get<(RawCatalogItem & { category: string })[]>('/dashboard/products')
+  return CATEGORY_DEFS.map((def) => ({ def, items: data.filter((item) => item.category === def.category) }))
 }
 
-// Every stat below reads from the SAME catalog/orders fetch (loaded once in
-// getDashboardData) instead of each re-fetching all 8 category endpoints +
-// the orders list independently — that redundancy was ~38 HTTP requests per
-// dashboard load instead of 9, which is what was making it feel slow.
+// Every stat below reads from the SAME catalog/orders fetch (loaded once in getDashboardData).
+
+const baht = (value: number) => `฿${Math.round(value).toLocaleString()}`
+
+/** Counts as sold only once the money is in: a cancelled or unpaid order is not income. */
+const isIncome = (order: Orders[number]) =>
+  order.orderStatus !== 'cancelled' && (order.paymentStatus === 'paid' || (order.orderStatus === 'completed' && order.paymentStatus === 'pending'))
+
+const income = (orders: Orders) => orders.filter(isIncome).reduce((sum, order) => sum + getOrderTotal(order), 0)
+
+const stageOf = (order: Orders[number]) =>
+  getRequestStage({
+    cancelled: false,
+    ready: true,
+    order: { id: order.id, status: order.orderStatus, paymentStatus: order.paymentStatus, paymentMethod: order.paymentMethod, slipSent: !!order.paymentSlipFilename },
+  })
+
+const sameMonth = (at: string, month: Date) => {
+  const date = new Date(at)
+  return date.getFullYear() === month.getFullYear() && date.getMonth() === month.getMonth()
+}
 
 function computeStats(catalog: Catalog, orders: Orders): StatCardData[] {
-  const totalProducts = catalog.reduce((sum, c) => sum + c.items.length, 0)
-  const lowStockCount = catalog.reduce((sum, c) => sum + c.items.filter((i) => isLowStock(i.status)).length, 0)
-
-  const todayStr = new Date().toDateString()
-  const todaysOrders = orders.filter((o) => new Date(o.orderedAt).toDateString() === todayStr)
-  const todaysSales = todaysOrders.reduce(
-    (sum, o) => sum + o.items.reduce((s, item) => s + item.quantity * item.unitPrice, 0),
-    0,
-  )
+  const now = new Date()
+  const today = orders.filter((order) => new Date(order.orderedAt).toDateString() === now.toDateString())
+  const thisMonth = orders.filter((order) => sameMonth(order.orderedAt, now))
+  const unpaid = orders.filter((order) => ['awaiting_payment', 'check_slip'].includes(stageOf(order)))
+  const products = catalog.flatMap(({ items }) => items)
+  const out = products.filter((item) => item.status === 'out_of_stock').length
+  const low = products.filter((item) => item.status === 'low_stock').length
 
   return [
-    { id: 'products', label: 'สินค้าทั้งหมด', value: `${totalProducts.toLocaleString()} รายการ`, icon: 'box' },
-    { id: 'sales', label: 'ยอดขายวันนี้', value: todaysSales.toLocaleString(), icon: 'wallet' },
-    { id: 'orders', label: 'คำสั่งซื้อวันนี้', value: `${todaysOrders.length} รายการ`, icon: 'cart' },
-    { id: 'lowstock', label: 'สินค้าใกล้หมด', value: `${lowStockCount} รายการ`, icon: 'alert' },
+    { id: 'sales', label: 'ยอดขายวันนี้', value: baht(income(today)), note: `เดือนนี้ ${baht(income(thisMonth))}`, href: '/manage/orders' },
+    { id: 'orders', label: 'คำสั่งซื้อวันนี้', value: `${today.length} รายการ`, note: `เดือนนี้ ${thisMonth.length} รายการ`, href: '/manage/orders' },
+    { id: 'unpaid', label: 'เงินที่รอลูกค้าชำระ', value: baht(unpaid.reduce((sum, order) => sum + getOrderTotal(order), 0)), note: `จาก ${unpaid.length} คำสั่งซื้อ`, href: '/manage/orders' },
+    { id: 'stock', label: 'สินค้าหมดสต็อก', value: `${out} รายการ`, note: `ใกล้หมดอีก ${low} รายการ`, href: '/inventory/promo-sets', alert: out > 0 },
   ]
 }
 
 export function computeCategories(catalog: Catalog): CategoryStat[] {
-  return catalog.map(({ def, items }) => ({
-    id: def.id,
-    name: def.name,
-    count: items.length,
-    // Share of this category's stock that's healthy (not low/out of stock).
-    percent: items.length === 0 ? 100 : Math.round((items.filter((i) => !isLowStock(i.status)).length / items.length) * 1000) / 10,
-    icon: def.icon,
-  }))
-}
-
-export async function getMiniStats(): Promise<MiniStat[]> {
-  const desktopPcs = await api.get<{ category: string }[]>('/desktop-pcs').then((res) => res.data)
-  return [{ id: 'prebuilt', name: 'คอมพิวเตอร์ครบชุด', count: desktopPcs.length, unit: 'ชุด', icon: 'package' }]
+  return catalog.map(({ def, items }) => {
+    const low = items.filter((item) => item.status === 'low_stock').length
+    const out = items.filter((item) => item.status === 'out_of_stock').length
+    return { id: def.id, name: def.name, ready: items.length - low - out, low, out }
+  })
 }
 
 // "Needs action today" — distinct from the read-only stats above: unread
@@ -119,6 +125,14 @@ export function computeInventoryActionItems(upgrades: ComputerUpgrade[], builds:
   return [
     { id: 'upgrade-verify', label: 'รายการอัปเกรดที่ยังไม่ตรวจสอบ', count: pendingVerifications, href: '/inventory/computer-upgrade', tone: 'normal' },
     { id: 'new-builds', label: 'คำขอสั่งประกอบคอมใหม่', count: newBuilds, href: '/inventory/custom-build', tone: 'normal' },
+  ]
+}
+
+export function computeOrderActionItems(orders: Orders): ActionItem[] {
+  const stages = orders.map(stageOf)
+  return [
+    { id: 'slips', label: 'สลิปโอนเงินที่ต้องตรวจ', count: stages.filter((stage) => stage === 'check_slip').length, href: '/manage/orders', tone: 'urgent' },
+    { id: 'to-ship', label: 'คำสั่งซื้อที่ต้องจัดส่ง', count: stages.filter((stage) => stage === 'to_ship' || stage === 'cod_to_ship').length, href: '/manage/orders', tone: 'urgent' },
   ]
 }
 
@@ -139,10 +153,6 @@ export function computeLatestAnnouncements(announcements: Announcement[]): Annou
 const THAI_WEEKDAYS = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส']
 const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
-function orderTotal(order: Orders[number]) {
-  return order.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
-}
-
 function computeWeeklyTrend(orders: Orders): SalesTrendPoint[] {
   const now = new Date()
   const days: SalesTrendPoint[] = []
@@ -150,7 +160,7 @@ function computeWeeklyTrend(orders: Orders): SalesTrendPoint[] {
     const day = new Date(now)
     day.setDate(now.getDate() - i)
     const dayStr = day.toDateString()
-    const value = orders.filter((o) => new Date(o.orderedAt).toDateString() === dayStr).reduce((sum, o) => sum + orderTotal(o), 0)
+    const value = income(orders.filter((o) => new Date(o.orderedAt).toDateString() === dayStr))
     days.push({ label: THAI_WEEKDAYS[day.getDay()], value })
   }
   return days
@@ -161,12 +171,7 @@ function computeMonthlyTrend(orders: Orders): SalesTrendPoint[] {
   const months: SalesTrendPoint[] = []
   for (let i = 11; i >= 0; i--) {
     const month = new Date(now.getFullYear(), now.getMonth() - i, 1)
-    const value = orders
-      .filter((o) => {
-        const d = new Date(o.orderedAt)
-        return d.getFullYear() === month.getFullYear() && d.getMonth() === month.getMonth()
-      })
-      .reduce((sum, o) => sum + orderTotal(o), 0)
+    const value = income(orders.filter((order) => sameMonth(order.orderedAt, month)))
     months.push({ label: THAI_MONTHS[month.getMonth()], value })
   }
   return months
@@ -181,29 +186,30 @@ export function computeRecentOrders(orders: Orders): RecentOrder[] {
       code: o.orderCode,
       customer: o.customerName,
       item: o.items[0] ? o.items[0].name + (o.items.length > 1 ? ` และอีก ${o.items.length - 1} รายการ` : '') : '-',
-      total: orderTotal(o),
-      status: o.orderStatus === 'completed' ? 'success' : o.orderStatus === 'shipping' ? 'shipping' : 'pending',
-      date: new Date(o.orderedAt).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
+      total: getOrderTotal(o),
+      status: o.orderStatus,
+      paid: o.paymentStatus === 'paid',
+      date: new Date(o.orderedAt).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
     }))
 }
 
 export function computeLowStock(catalog: Catalog): LowStockItem[] {
   return catalog
-    .flatMap((c) => c.items)
-    .filter((item) => isLowStock(item.status))
-    .sort((a, b) => a.stock - b.stock)
-    .slice(0, 10)
-    .map((item) => ({ id: item.id, name: item.name, remaining: item.stock, urgent: item.stock <= 3 }))
+    .flatMap(({ def, items }) => items.filter((item) => isLowStock(item.status)).map((item) => ({ def, item })))
+    .sort((a, b) => a.item.stock - b.item.stock)
+    .slice(0, 5)
+    .map(({ def, item }) => ({ id: item.id, name: item.name, category: def.name, remaining: item.stock, href: `/inventory/${def.id}/${item.id}/edit` }))
 }
 
 function computeTopProducts(catalog: Catalog, orders: Orders): TopProduct[] {
   const stockByName = new Map(catalog.flatMap((c) => c.items).map((item) => [item.name, item.status]))
 
   const totals = new Map<string, { name: string; category: string; sold: number; revenue: number }>()
-  for (const order of orders) {
+  const now = new Date()
+  for (const order of orders.filter((o) => isIncome(o) && sameMonth(o.orderedAt, now))) {
     for (const item of order.items) {
       const key = `${item.name}::${item.category}`
-      const current = totals.get(key) ?? { name: item.name, category: item.category, sold: 0, revenue: 0 }
+      const current = totals.get(key) ?? { name: item.name, category: orderCategories[getItemCategory(order, item.category)].label, sold: 0, revenue: 0 }
       current.sold += item.quantity
       current.revenue += item.quantity * item.unitPrice
       totals.set(key, current)
@@ -225,10 +231,9 @@ function computeTopProducts(catalog: Catalog, orders: Orders): TopProduct[] {
 }
 
 export async function getDashboardData(): Promise<DashboardData> {
-  const [catalog, orders, miniStats, unreadChats, upgrades, builds, announcements] = await Promise.all([
+  const [catalog, orders, unreadChats, upgrades, builds, announcements] = await Promise.all([
     loadAllCatalogItems(),
     getOrders(),
-    getMiniStats(),
     getUnreadChatSummary(),
     getComputerUpgrades(),
     getCustomBuilds(),
@@ -238,8 +243,7 @@ export async function getDashboardData(): Promise<DashboardData> {
   return {
     stats: computeStats(catalog, orders),
     categories: computeCategories(catalog),
-    miniStats,
-    actionItems: computeActionItems(unreadChats, upgrades, builds),
+    actionItems: [...computeOrderActionItems(orders), ...computeActionItems(unreadChats, upgrades, builds)],
     latestAnnouncements: computeLatestAnnouncements(announcements),
     weeklyTrend: computeWeeklyTrend(orders),
     recentOrders: computeRecentOrders(orders),

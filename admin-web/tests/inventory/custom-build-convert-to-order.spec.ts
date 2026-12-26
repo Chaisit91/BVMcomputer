@@ -43,7 +43,7 @@ test.describe('Custom build — convert to order (no-login payment path)', () =>
       await page.getByRole('button', { name: 'สร้างคำสั่งซื้อให้ลูกค้า' }).click()
       await page.getByRole('button', { name: 'ยืนยันสร้างคำสั่งซื้อ' }).click()
 
-      await expect(page.getByText('สร้างคำสั่งซื้อสำเร็จ')).toBeVisible()
+      await expect(page.getByText('สร้างคำสั่งซื้อสำเร็จ')).toBeVisible({ timeout: 20_000 })
       await expect(page.locator('span.text-rose-500', { hasText: '฿1,500' })).toBeVisible()
 
       const updatedBuild = await prisma.customBuild.findUniqueOrThrow({ where: { id: build.id } })

@@ -297,7 +297,7 @@ export function OrderListPage() {
                       {order.source === 'cart' && order.placedFrom && (
                         <span className="mb-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
                           <FiShoppingBag size={13} />
-                          สั่งจาก{orderOriginLabels[order.placedFrom] ?? 'หน้าอื่นๆ'}
+                          {`สั่งจาก${orderOriginLabels[order.placedFrom] ?? 'หน้าอื่นๆ'}`}
                         </span>
                       )}
                       {order.source !== 'cart' && (

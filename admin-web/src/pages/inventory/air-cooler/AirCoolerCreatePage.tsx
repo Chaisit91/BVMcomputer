@@ -29,6 +29,8 @@ export function AirCoolerCreatePage() {
       name: '',
       brand: '',
       sellingPrice: 0,
+      promoEnabled: false,
+      promoPrice: 0,
       costPrice: 0,
       stock: 0,
       publishImmediately: true,

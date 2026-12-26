@@ -4,6 +4,7 @@ import { api } from '../../lib/api'
 interface CatalogProduct {
   id: string
   name: string
+  category: string
   sku?: string
   sellingPrice?: string | number
   promoPrice?: string | number | null
@@ -15,7 +16,17 @@ const currentPrice = (product?: CatalogProduct) => Number(product?.promoPrice ||
 
 // Shows the last list straight away when a form is reopened; it is still refetched
 // each time, because prices and stock picked from an old list would be wrong.
-const cache = new Map<string, CatalogProduct[]>()
+let known: CatalogProduct[] | undefined
+let loading: Promise<CatalogProduct[]> | undefined
+
+/** One request for all the boxes on a form, however many there are. */
+function loadProducts() {
+  loading ??= api
+    .get<CatalogProduct[]>('/product-options')
+    .then(({ data }) => (known = data))
+    .finally(() => (loading = undefined))
+  return loading
+}
 
 export function ProductPicker({
   category,
@@ -24,6 +35,7 @@ export function ProductPicker({
   className,
   disabled = false,
 }: {
+  /** e.g. `cpus`; "a+b" offers several kinds together (the CPU cooler slot takes air and liquid coolers). */
   category: string
   value: string
   /** `price` is the product's current shop price (0 when cleared). */
@@ -33,35 +45,22 @@ export function ProductPicker({
   // Kept for backwards compatibility with existing form callers.
   selectedLabel?: string
 }) {
-  const [options, setOptions] = useState<CatalogProduct[]>(cache.get(category) ?? [])
-  const [status, setStatus] = useState<'loading' | 'error' | 'success'>(cache.has(category) ? 'success' : 'loading')
+  const [products, setProducts] = useState(known)
+  const [failed, setFailed] = useState(false)
+  const kinds = category.split('+').map((path) => path.replace(/s$/, '').replace('-', '_'))
+  const options = (products ?? []).filter((product) => kinds.includes(product.category))
+  const status = products ? 'success' : failed ? 'error' : 'loading'
 
   useEffect(() => {
-    const cached = cache.get(category)
-    if (cached) {
-      setOptions(cached)
-      setStatus('success')
-    }
-
     let cancelled = false
-    // "a+b" lists the products of several categories together (e.g. the CPU cooler
-    // slot takes air and liquid coolers).
-    Promise.all(category.split('+').map((path) => api.get<CatalogProduct[]>(`/${path}`).then((res) => res.data)))
-      .then((lists) => {
-        if (cancelled) return
-        const products = lists.flat()
-        cache.set(category, products)
-        setOptions(products)
-        setStatus('success')
-      })
-      .catch(() => {
-        if (!cancelled && !cached) setStatus('error')
-      })
-
+    loadProducts().then(
+      (list) => !cancelled && setProducts(list),
+      () => !cancelled && setFailed(true),
+    )
     return () => {
       cancelled = true
     }
-  }, [category])
+  }, [])
 
   if (status === 'error') {
     return <p className="text-xs text-red-500">โหลดรายการสินค้าไม่สำเร็จ กรุณาลองใหม่</p>

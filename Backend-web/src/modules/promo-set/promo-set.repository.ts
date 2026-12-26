@@ -1,7 +1,7 @@
 import { Product, PromoSetComponent, PromoSetExtraPart, PromoSetHighlight, PromoSetVideoLink, assertValidProductPricing } from './promo-set.model'
+import { prisma } from '../../lib/prisma'
 import { generateSku } from '../product/product.model'
 import { deriveDisplayStatus } from '../../lib/stockStatus'
-import { getProductName } from '../../lib/productLookup'
 import { assertNoDuplicateProductName } from '../../lib/categoryRepository'
 
 const PRODUCT_FIELDS = [
@@ -31,14 +31,14 @@ function split(body: Record<string, unknown>) {
   return { product, promoSet }
 }
 
-async function shape(row: any) {
+function shape(row: any) {
   const { promoSet, ...own } = row
   const components: Record<string, string> = {}
   // Raw slot -> productId, alongside the resolved-name `components` above —
   // the edit form needs the actual id to preselect each ProductPicker dropdown.
   const componentIds: Record<string, string> = {}
   for (const p of promoSet.parts) {
-    components[p.slot] = await getProductName(p.productId)
+    components[p.slot] = p.product.name
     componentIds[p.slot] = p.productId
   }
   return {
@@ -56,22 +56,60 @@ async function shape(row: any) {
   }
 }
 
-const include = {
-  promoSet: { include: { parts: true, extraParts: true, highlights: true, videoLinks: true } },
-  // Main picture first, so the admin cards can show it.
-  images: { orderBy: [{ isPrimary: 'desc' as const }, { sortOrder: 'asc' as const }] },
+/**
+ * Sets with everything they hold. Each table is asked at the same time and joined here: nested in one query,
+ * Prisma asks them one after another, and every trip to the database costs 40 ms or more.
+ */
+async function load(id?: string) {
+  const own = { where: { promoSetId: id } }
+  const [products, sets, parts, extraParts, highlights, videoLinks, images] = await Promise.all([
+    Product.findMany({ where: { id, category: 'promo_set' } }),
+    prisma.promoSet.findMany({ where: { productId: id } }),
+    PromoSetComponent.findMany(own),
+    PromoSetExtraPart.findMany(own),
+    PromoSetHighlight.findMany(own),
+    PromoSetVideoLink.findMany(own),
+    // Main picture first, so the admin cards can show it.
+    prisma.productImage.findMany({
+      where: id ? { productId: id } : { product: { category: 'promo_set' } },
+      orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }],
+    }),
+  ])
+  const names = new Map(
+    (await Product.findMany({ where: { id: { in: [...new Set(parts.map((part) => part.productId))] } }, select: { id: true, name: true } })).map(
+      (product) => [product.id, product.name],
+    ),
+  )
+  const bySet = new Map(sets.map((set) => [set.productId, set]))
+  const [partsOf, extrasOf, highlightsOf, videosOf, imagesOf] = [parts, extraParts, highlights, videoLinks, images].map((rows) => {
+    const groups = new Map<string, any[]>()
+    for (const row of rows as any[]) {
+      const key = row.promoSetId ?? row.productId
+      groups.set(key, [...(groups.get(key) ?? []), row])
+    }
+    return groups
+  })
+  return products.flatMap((product) => {
+    const set = bySet.get(product.id)
+    if (!set) return []
+    return shape({
+      ...product,
+      images: imagesOf.get(product.id) ?? [],
+      promoSet: {
+        ...set,
+        parts: (partsOf.get(product.id) ?? []).map((part) => ({ ...part, product: { name: names.get(part.productId) } })),
+        extraParts: extrasOf.get(product.id) ?? [],
+        highlights: highlightsOf.get(product.id) ?? [],
+        videoLinks: videosOf.get(product.id) ?? [],
+      },
+    })
+  })
 }
 
 export const promoSetRepository = {
-  findMany: async () => {
-    const rows = await Product.findMany({ where: { category: 'promo_set' }, include })
-    return Promise.all(rows.map(shape))
-  },
+  findMany: () => load(),
 
-  findById: async (id: string) => {
-    const row = await Product.findUnique({ where: { id }, include })
-    return row ? shape(row) : null
-  },
+  findById: async (id: string) => (await load(id))[0] ?? null,
 
   // ponytail: expects `components` as { <slot>: productId } — see desktop-pc.repository.ts
   create: async (data: any) => {

@@ -1,5 +1,5 @@
 export type CouponDiscountType = 'fixed' | 'percent'
-export type CouponStatus = 'active' | 'inactive' | 'expired'
+export type CouponStatus = 'active' | 'scheduled' | 'inactive' | 'used_up' | 'expired'
 
 export interface Coupon {
   id: string
@@ -8,9 +8,14 @@ export interface Coupon {
   discountValue: number
   minSubtotal: number
   maxDiscount: number | null
+  /** null = no limit. */
+  usageLimit: number | null
+  perCustomerLimit: number | null
+  /** Orders that used it, cancelled ones not counted. */
+  usedCount: number
   startDate: string
   endDate: string
   active: boolean
-  // Derived from active + endDate, same rule as Banner — not a stored field.
+  // Derived (lib/couponStatus.ts) — not a stored field.
   status: CouponStatus
 }

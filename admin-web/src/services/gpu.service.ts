@@ -1,4 +1,5 @@
 import { api } from '../lib/api'
+import { toPromoPriceField } from '../lib/promoPrice'
 import type { GpuFormValues } from '../schemas/gpu.schema'
 import type { Gpu } from '../types/gpu'
 
@@ -6,7 +7,13 @@ import type { Gpu } from '../types/gpu'
 // numbers — coerce here so arithmetic/sorting/toLocaleString downstream isn't
 // silently operating on strings.
 function fromApi(row: any): Gpu {
-  return { ...row, sellingPrice: Number(row.sellingPrice) }
+  return { ...row, sellingPrice: Number(row.sellingPrice), promoPrice: row.promoPrice == null ? null : Number(row.promoPrice) }
+}
+
+// A promo is just a non-null promoPrice on the backend; the form has an explicit toggle + number.
+function toApiBody(data: GpuFormValues) {
+  const { promoEnabled, promoPrice, ...rest } = data
+  return { ...rest, promoPrice: toPromoPriceField(promoEnabled, promoPrice) }
 }
 
 export function getGpus(): Promise<Gpu[]> {
@@ -21,11 +28,11 @@ export function getGpuDetail(id: string): Promise<Gpu | null> {
 }
 
 export function saveGpu(id: string, data: GpuFormValues): Promise<void> {
-  return api.put(`/gpus/${id}`, data).then(() => undefined)
+  return api.put(`/gpus/${id}`, toApiBody(data)).then(() => undefined)
 }
 
 export function createGpu(data: GpuFormValues): Promise<{ id: string }> {
-  return api.post<Gpu>('/gpus', data).then((res) => ({ id: res.data.id }))
+  return api.post<Gpu>('/gpus', toApiBody(data)).then((res) => ({ id: res.data.id }))
 }
 
 export function deleteGpu(id: string): Promise<void> {

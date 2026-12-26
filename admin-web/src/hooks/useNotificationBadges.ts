@@ -7,6 +7,7 @@ import { useAppSelector } from '../store/hooks'
 
 // Not true push — just a tight enough poll that it feels near-instant without
 // standing up a WebSocket/SSE server for a small internal team.
+// Tabs nobody is looking at skip their turn.
 const NOTIFICATION_POLL_INTERVAL_MS = 5_000
 
 // Shared by Topbar (super_admin) and Sidebar (every other role) — both show
@@ -36,7 +37,7 @@ export function useNotificationBadges() {
         .catch(() => {})
     }
     poll()
-    const interval = setInterval(poll, NOTIFICATION_POLL_INTERVAL_MS)
+    const interval = setInterval(() => document.hidden || poll(), NOTIFICATION_POLL_INTERVAL_MS)
     return () => {
       cancelled = true
       clearInterval(interval)
@@ -57,7 +58,7 @@ export function useNotificationBadges() {
         .catch(() => {})
     }
     poll()
-    const interval = setInterval(poll, NOTIFICATION_POLL_INTERVAL_MS)
+    const interval = setInterval(() => document.hidden || poll(), NOTIFICATION_POLL_INTERVAL_MS)
     return () => {
       cancelled = true
       clearInterval(interval)

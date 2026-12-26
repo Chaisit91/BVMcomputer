@@ -408,7 +408,7 @@ export function OrderEditPage() {
           <div className="mt-4 flex items-center justify-end gap-3 border-t border-gray-100 pt-4">
             <span className="text-xs text-gray-400">
               สินค้า {getItemsTotal(items).toLocaleString()} + ค่าส่ง {detail.shippingFee.toLocaleString()}
-              {detail.discount > 0 && ` - ส่วนลด ${detail.discount.toLocaleString()}`}
+              {detail.discount > 0 && ` - ส่วนลด ${detail.discount.toLocaleString()}${detail.couponCode && ` (โค้ด ${detail.couponCode})`}`}
             </span>
             <span className="text-sm font-medium text-gray-600">ยอดที่ลูกค้าต้องจ่าย:</span>
             <span className="text-lg font-bold text-rose-500">{getOrderTotal({ ...detail, items }).toLocaleString()}</span>

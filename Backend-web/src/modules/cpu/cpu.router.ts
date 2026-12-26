@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { cpuService } from './cpu.service'
 
 export const cpuRouter = Router()
 
 cpuRouter.get('/', async (req, res) => {
-  res.json(await cpuService.list())
+  res.json(await cached(req, 'admin:cpu', cpuService.list, ADMIN_STALE_MS))
 })
 
 cpuRouter.get('/:id', async (req, res) => {

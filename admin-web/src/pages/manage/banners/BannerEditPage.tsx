@@ -4,6 +4,7 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiTrash2, FiUpload } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { BannerPreview } from '../../../components/BannerPreview'
 import { DateTimeField } from '../../../components/ui/DateTimeField'
 import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
@@ -307,23 +308,12 @@ export function BannerEditPage() {
         <div className="card p-6">
           <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
             <FiMonitor className="text-rose-500" />
-            ตัวอย่างการแสดงผลบนหน้าแรก (Live Preview)
+            ตัวอย่างการแสดงผลบนหน้าร้าน (Live Preview)
           </h2>
           <p className="mb-3 text-xs text-gray-400">
             จะแสดงเป็น: {typeOptions.find((option) => option.value === type)?.label}
           </p>
-          <div
-            className="relative flex h-40 items-end overflow-hidden rounded-2xl bg-gradient-to-br from-gray-700 to-gray-900 px-6 py-4"
-          >
-            {detail.imageUrl && <img src={detail.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-            <div className="relative">
-              <p className="text-lg font-bold text-white">{name || 'ชื่อแบนเนอร์'}</p>
-            </div>
-          </div>
-          {!detail.imageUrl && (
-            <p className="mt-2 text-xs text-gray-400">ยังไม่ได้อัปโหลดรูป — ตัวอย่างนี้ใช้สีเทาแทนไปก่อน</p>
-          )}
+          <BannerPreview type={type} name={name} imageUrl={detail.imageUrl} categorySlug={watch('categorySlug')} />
         </div>
 
         {errors.root && <p className="text-sm text-rose-500">{errors.root.message}</p>}

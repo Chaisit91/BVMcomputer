@@ -83,7 +83,10 @@ authRouter.post('/logout', (_req, res) => {
 // interceptor actually calls on 401. Upgrade to real refresh tokens if
 // session hijacking/rotation becomes a concern.
 authRouter.post('/refresh', authMiddleware, (req: AuthenticatedRequest, res) => {
-  const token = signToken({ id: req.user!.id, role: req.user!.role })
-  setSessionCookie(res, token, false)
+  // A remembered login (30-day token) stays remembered.
+  const { iat = 0, exp = 0 } = req.user as { iat?: number; exp?: number }
+  const remember = (exp - iat) * 1000 > DAY_MS
+  const token = signToken({ id: req.user!.id, role: req.user!.role }, remember ? '30d' : '1d')
+  setSessionCookie(res, token, remember)
   res.status(204).send()
 })

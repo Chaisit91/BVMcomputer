@@ -1,26 +1,12 @@
-import type { ReactNode } from 'react'
-import { FiAlertTriangle, FiBox, FiCreditCard, FiShoppingBag } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 import type { StatCardData } from '../../types/dashboard'
 
-const icons: Record<StatCardData['icon'], ReactNode> = {
-  box: <FiBox />,
-  wallet: <FiCreditCard />,
-  cart: <FiShoppingBag />,
-  alert: <FiAlertTriangle />,
-}
-
-export function StatCard({ label, value, icon }: StatCardData) {
+export function StatCard({ label, value, note, href, alert }: StatCardData) {
   return (
-    <div className="card p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm text-gray-400">{label}</p>
-          <p className="mt-2 text-2xl font-bold text-gray-900">{value}</p>
-        </div>
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
-          {icons[icon]}                                                       
-        </span>
-      </div>
-    </div>
+    <Link to={href} className="card block p-4 sm:p-5 hover:border-ink">
+      <p className="text-sm text-gray-500">{label}</p>
+      <p className={`mt-1.5 text-xl font-semibold sm:text-2xl tabular-nums ${alert ? 'text-rose-600' : 'text-gray-900'}`}>{value}</p>
+      <p className="mt-1 text-xs text-gray-500">{note}</p>
+    </Link>
   )
 }

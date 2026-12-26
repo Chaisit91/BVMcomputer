@@ -9,7 +9,7 @@ test.describe('Customer payment methods (public API)', () => {
     const email = `pw-pm-gateway-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       const res = await api.post(PM_BASE, { data: { token: 'tok_fake', makeDefault: true } })
       expect(res.status()).toBe(501)
     } finally {
@@ -21,7 +21,7 @@ test.describe('Customer payment methods (public API)', () => {
     const email = `pw-pm-crud-${Date.now()}@test.local`
     const api = await playwrightRequest.newContext()
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       const customer = await prisma.customer.findUniqueOrThrow({ where: { email } })
 
       const cardA = await prisma.customerPaymentMethod.create({

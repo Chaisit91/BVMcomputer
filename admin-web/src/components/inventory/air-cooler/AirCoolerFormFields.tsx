@@ -40,6 +40,9 @@ export function AirCoolerFormFields({
   setValue,
 }: AirCoolerFormFieldsProps) {
   const stock = watch('stock') || 0
+  const promoEnabled = watch('promoEnabled')
+  const sellingPrice = watch('sellingPrice') || 0
+  const promoPrice = watch('promoPrice') || 0
   const publishImmediately = watch('publishImmediately')
 
   return (
@@ -67,6 +70,29 @@ export function AirCoolerFormFields({
               <input type="number" disabled={readOnly} className={inputClass} {...register('sellingPrice', { valueAsNumber: true })} />
               {errors.sellingPrice && <p className="mt-1 text-xs text-red-500">{errors.sellingPrice.message}</p>}
             </div>
+            <div className="flex items-center justify-between border-t border-gray-50 pt-4">
+              <div>
+                <p className="text-sm font-medium text-gray-700">เปิดใช้ราคาโปรโมชัน</p>
+                <p className="text-xs text-gray-400">กำหนดราคาพิเศษชั่วคราวแทนราคาขายปกติ</p>
+              </div>
+              <Toggle checked={promoEnabled} onChange={(value) => !readOnly && setValue('promoEnabled', value)} />
+            </div>
+            {promoEnabled && (
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาโปรโมชัน (Promo Price)</label>
+                <input
+                  type="number"
+                  disabled={readOnly}
+                  onFocus={(e) => e.target.select()}
+                  className={inputClass}
+                  {...register('promoPrice', { valueAsNumber: true })}
+                />
+                {errors.promoPrice && <p className="mt-1 text-xs text-red-500">{errors.promoPrice.message}</p>}
+                {promoPrice > 0 && promoPrice < sellingPrice && (
+                  <p className="mt-1 text-xs text-emerald-600">ส่วนลด ฿{(sellingPrice - promoPrice).toLocaleString()}</p>
+                )}
+              </div>
+            )}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาทุน (Cost Price)</label>
               <input type="number" disabled={readOnly} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />

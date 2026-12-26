@@ -7,6 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { GpuFormFields } from '../../../components/inventory/gpu/GpuFormFields'
 import { Badge } from '../../../components/ui/Badge'
 import { toEditableStatus } from '../../../lib/productStatus'
+import { toPromoEnabled } from '../../../lib/promoPrice'
 import { gpuFormSchema, type GpuFormValues } from '../../../schemas/gpu.schema'
 import { deleteGpu, getGpuDetail, saveGpu } from '../../../services/gpu.service'
 import type { Gpu, GpuStatus } from '../../../types/gpu'
@@ -33,6 +34,8 @@ export function GpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
 
   const {
     register,
+    watch,
+    setValue,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -59,6 +62,8 @@ export function GpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
           model: result.model,
           memorySize: result.memorySize,
           sellingPrice: result.sellingPrice,
+          promoEnabled: toPromoEnabled(result.promoPrice),
+          promoPrice: result.promoPrice ?? 0,
           stock: result.stock,
           status: toEditableStatus(result.status),
           specs: result.specs,
@@ -141,7 +146,7 @@ export function GpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
           </div>
         </div>
 
-        <GpuFormFields readOnly={readOnly} productId={gpuId} register={register} errors={errors} />
+        <GpuFormFields readOnly={readOnly} productId={gpuId} register={register} errors={errors} watch={watch} setValue={setValue} />
 
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button

@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { liquidCoolerService } from './liquid-cooler.service'
 
 export const liquidCoolerRouter = Router()
 
 liquidCoolerRouter.get('/', async (req, res) => {
-  res.json(await liquidCoolerService.list())
+  res.json(await cached(req, 'admin:liquid-cooler', liquidCoolerService.list, ADMIN_STALE_MS))
 })
 
 liquidCoolerRouter.get('/:id', async (req, res) => {

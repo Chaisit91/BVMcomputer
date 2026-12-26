@@ -47,18 +47,12 @@ test.describe('Checkout — nothing is pre-selected', () => {
 })
 
 test.describe('Checkout — payment options', () => {
-  test('credit card and COD are hidden; bank transfer and QR remain', async ({ page }) => {
+  test('only QR is offered; bank transfer, credit card and COD are hidden', async ({ page }) => {
     await openCheckout(page)
-    await expect(page.getByText('โอนผ่านธนาคาร')).toBeVisible()
+    await expect(page.getByText('โอนผ่านธนาคาร')).toHaveCount(0)
     await expect(page.getByText('QR Payment')).toBeVisible()
     await expect(page.getByText('บัตรเครดิต / เดบิต')).toHaveCount(0)
     await expect(page.getByText('เก็บเงินปลายทาง')).toHaveCount(0)
-  })
-
-  test('choosing bank transfer opens the bank list with SCB already selected', async ({ page }) => {
-    await openCheckout(page)
-    await page.getByText('โอนผ่านธนาคาร').click()
-    await expect(page.getByText('ธนาคารไทยพาณิชย์ (SCB)')).toBeVisible()
   })
 
   test('hovering a payment row never selects it', async ({ page }) => {

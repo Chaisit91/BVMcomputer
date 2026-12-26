@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import {
   UNSAFE_LocationContext as LocationContext,
   useLocation,
@@ -14,6 +14,9 @@ const LEAVE_MS = 150;
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Only seen when a page is opened before its code has arrived; keeps the footer from jumping up. */
+const pageLoading = <div data-page-loading="" className="min-h-[80vh] bg-slate-50" />;
 
 /** A page as it was rendered: its routed content and the URL it was opened with. */
 interface PageSnapshot {
@@ -78,7 +81,9 @@ function PageSlot({ outlet, location, navigationType, path, leaving, scrolled = 
       style={leaving ? { transform: `translateY(${-scrolled}px)` } : undefined}
       className={cn('col-start-1 row-start-1 self-start animate-page-in', leaving && 'pointer-events-none')}
     >
-      <LocationContext.Provider value={context}>{outlet}</LocationContext.Provider>
+      <LocationContext.Provider value={context}>
+        <Suspense fallback={pageLoading}>{outlet}</Suspense>
+      </LocationContext.Provider>
     </div>
   );
 }
@@ -154,7 +159,7 @@ export function PageTransition() {
   if (reducedMotion) {
     return (
       <div key={location.pathname} data-live-page="">
-        {outlet}
+        <Suspense fallback={pageLoading}>{outlet}</Suspense>
       </div>
     );
   }

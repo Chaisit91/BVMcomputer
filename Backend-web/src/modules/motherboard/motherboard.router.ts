@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { motherboardService } from './motherboard.service'
 
 export const motherboardRouter = Router()
 
 motherboardRouter.get('/', async (req, res) => {
-  res.json(await motherboardService.list())
+  res.json(await cached(req, 'admin:motherboard', motherboardService.list, ADMIN_STALE_MS))
 })
 
 motherboardRouter.get('/:id', async (req, res) => {

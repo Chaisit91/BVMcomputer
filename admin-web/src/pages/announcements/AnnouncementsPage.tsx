@@ -377,7 +377,7 @@ export function AnnouncementsPage() {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <p className="truncate text-sm font-semibold text-gray-800">{announcement.authorName}</p>
-                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${isFromSuperAdmin ? 'bg-rose-50 text-rose-600' : 'bg-blue-50 text-blue-600'}`}>
+                        <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${isFromSuperAdmin ? 'bg-rose-50 text-rose-600' : 'bg-blue-50 text-blue-600'}`}>
                           {isFromSuperAdmin ? 'ผู้ดูแลระบบ' : 'หัวหน้าแผนก'}
                         </span>
                       </div>
@@ -388,7 +388,7 @@ export function AnnouncementsPage() {
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                      className={`rounded px-2.5 py-1 text-xs font-medium ${
                         announcement.department ? adminRoleMeta[announcement.department].badgeClass : 'bg-purple-50 text-purple-600'
                       }`}
                     >
@@ -407,7 +407,7 @@ export function AnnouncementsPage() {
                   </div>
                 </div>
 
-                <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-gray-700">{announcement.content}</p>
+                <p translate="no" className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-gray-700">{announcement.content}</p>
 
                 {announcement.linkUrl && (
                   <a

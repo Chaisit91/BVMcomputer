@@ -44,7 +44,7 @@ export function HeroBanner() {
               )}
             >
               {slide.imageUrl ? (
-                <img src={slide.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={slide.imageUrl} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               ) : (
                 <>
                   <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />

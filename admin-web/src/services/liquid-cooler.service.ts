@@ -1,4 +1,5 @@
 import { api } from '../lib/api'
+import { toPromoPriceField } from '../lib/promoPrice'
 import type { LiquidCoolerFormValues } from '../schemas/liquid-cooler.schema'
 import type { LiquidCooler } from '../types/liquid-cooler'
 
@@ -6,7 +7,13 @@ import type { LiquidCooler } from '../types/liquid-cooler'
 // strings, not numbers — coerce here so arithmetic/sorting/toLocaleString
 // downstream isn't silently operating on strings.
 function fromApi(row: any): LiquidCooler {
-  return { ...row, sellingPrice: Number(row.sellingPrice), costPrice: Number(row.costPrice) }
+  return { ...row, sellingPrice: Number(row.sellingPrice), costPrice: Number(row.costPrice), promoPrice: row.promoPrice == null ? null : Number(row.promoPrice) }
+}
+
+// A promo is just a non-null promoPrice on the backend; the form has an explicit toggle + number.
+function toApiBody(data: LiquidCoolerFormValues) {
+  const { promoEnabled, promoPrice, ...rest } = data
+  return { ...rest, promoPrice: toPromoPriceField(promoEnabled, promoPrice) }
 }
 
 export function getLiquidCoolers(): Promise<LiquidCooler[]> {
@@ -21,11 +28,11 @@ export function getLiquidCoolerDetail(id: string): Promise<LiquidCooler | null> 
 }
 
 export function saveLiquidCooler(id: string, data: LiquidCoolerFormValues): Promise<void> {
-  return api.put(`/liquid-coolers/${id}`, data).then(() => undefined)
+  return api.put(`/liquid-coolers/${id}`, toApiBody(data)).then(() => undefined)
 }
 
 export function createLiquidCooler(data: LiquidCoolerFormValues): Promise<{ id: string }> {
-  return api.post<LiquidCooler>('/liquid-coolers', data).then((res) => ({ id: res.data.id }))
+  return api.post<LiquidCooler>('/liquid-coolers', toApiBody(data)).then((res) => ({ id: res.data.id }))
 }
 
 export function deleteLiquidCooler(id: string): Promise<void> {

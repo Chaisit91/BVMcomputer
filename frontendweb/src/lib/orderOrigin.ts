@@ -5,7 +5,7 @@ export type OrderOrigin = 'build' | 'upgrade' | 'category' | 'product' | 'search
 
 export function originFromPath(pathname: string): OrderOrigin {
   if (pathname === '/build' || pathname.startsWith('/build/')) return 'build';
-  if (pathname.startsWith('/upgrade-pc')) return 'upgrade';
+  if (pathname.startsWith('/upgrade-pc') || pathname.startsWith('/guides/upgrade')) return 'upgrade';
   if (pathname.startsWith('/category/') || ['/deals', '/popular', '/new-arrivals'].includes(pathname)) return 'category';
   if (pathname.startsWith('/product/')) return 'product';
   if (pathname.startsWith('/search')) return 'search';

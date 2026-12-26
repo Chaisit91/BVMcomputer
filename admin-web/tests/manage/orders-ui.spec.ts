@@ -15,8 +15,8 @@ test.describe('Order management — view and update', () => {
       await expect(page.getByText(order.orderCode)).toBeVisible()
 
       await page.goto(`/manage/orders/${order.id}/edit`)
-      await page.locator('select').nth(1).selectOption('paid') // paymentStatus
-      await page.locator('select').nth(2).selectOption('preparing') // orderStatus — requires paid first
+      await page.locator('select[name="paymentStatus"]').selectOption('paid') // paymentStatus
+      await page.locator('select[name="orderStatus"]').selectOption('preparing') // orderStatus — requires paid first
       await page.getByPlaceholder('-').fill('TRACK-FIXTURE-123')
       await page.getByRole('button', { name: 'บันทึกการเปลี่ยนแปลง' }).click()
 

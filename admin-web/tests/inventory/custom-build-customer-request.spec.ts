@@ -12,7 +12,7 @@ test('staff can open and save a customer request that has no parts picked yet', 
     await expect(page.getByRole('row', { name: new RegExp(orderNo) })).toContainText('฿0')
     await page.goto(`/inventory/custom-build/${build.id}/edit`)
     await expect(page.locator('textarea[name="notes"]')).toHaveValue('งบประมาณ: 25,000 บาท')
-    await expect(page.getByText('NaN')).toHaveCount(0)
+    await expect(page.getByText(/\bNaN\b/)).toHaveCount(0)
     await expect(page.getByText('คำขอจากลูกค้า: PW Request')).toBeVisible()
     await expect(page.getByText(/ลูกค้าไม่ได้เลือกชิ้นส่วนมา/)).toBeVisible()
     await page.locator('select[name="status"]').selectOption('in_progress')

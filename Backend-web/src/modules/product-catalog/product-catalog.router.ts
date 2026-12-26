@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { ValidationError } from '../../lib/errors'
+import { cached } from '../../lib/responseCache'
 import { productCatalogRepository } from './product-catalog.repository'
 
 export const productCatalogRouter = Router()
@@ -7,24 +8,24 @@ export const productCatalogRouter = Router()
 // Registered before the generic "/:category/:id" route below — these are
 // single-segment paths so there's no real ambiguity, but order still
 // documents intent (most-specific/most-used routes read first).
-productCatalogRouter.get('/popular', async (_req, res) => {
-  res.json(await productCatalogRepository.popular())
+productCatalogRouter.get('/popular', async (req, res) => {
+  res.json(await cached(req, 'popular', productCatalogRepository.popular))
 })
 
-productCatalogRouter.get('/best-sellers', async (_req, res) => {
-  res.json(await productCatalogRepository.bestSellers())
+productCatalogRouter.get('/best-sellers', async (req, res) => {
+  res.json(await cached(req, 'best-sellers', productCatalogRepository.bestSellers))
 })
 
-productCatalogRouter.get('/recommendations', async (_req, res) => {
-  res.json(await productCatalogRepository.recommendations())
+productCatalogRouter.get('/recommendations', async (req, res) => {
+  res.json(await cached(req, 'recommendations', productCatalogRepository.recommendations))
 })
 
-productCatalogRouter.get('/recommended-pc-sets', async (_req, res) => {
-  res.json(await productCatalogRepository.recommendedPcSets())
+productCatalogRouter.get('/recommended-pc-sets', async (req, res) => {
+  res.json(await cached(req, 'recommended-pc-sets', productCatalogRepository.recommendedPcSets))
 })
 
-productCatalogRouter.get('/new-arrivals', async (_req, res) => {
-  res.json(await productCatalogRepository.newArrivals())
+productCatalogRouter.get('/new-arrivals', async (req, res) => {
+  res.json(await cached(req, 'new-arrivals', productCatalogRepository.newArrivals))
 })
 
 productCatalogRouter.get('/search', async (req, res) => {
@@ -40,7 +41,7 @@ productCatalogRouter.get('/search', async (req, res) => {
 productCatalogRouter.get('/', async (req, res) => {
   const category = typeof req.query.category === 'string' ? req.query.category : undefined
   if (!category) throw new ValidationError('category query param is required')
-  const result = await productCatalogRepository.listByCategory(category)
+  const result = await cached(req, `list:${category}`, () => productCatalogRepository.listByCategory(category))
   if (result === null) {
     res.status(404).json({ message: 'Unknown category' })
     return
@@ -50,7 +51,9 @@ productCatalogRouter.get('/', async (req, res) => {
 
 // GET /products/:category/:id
 productCatalogRouter.get('/:category/:id', async (req, res) => {
-  const result = await productCatalogRepository.getOne(req.params.category, req.params.id)
+  const result = await cached(req, `one:${req.params.category}:${req.params.id}`, () =>
+    productCatalogRepository.getOne(req.params.category, req.params.id),
+  )
   if (result === null) {
     res.status(404).json({ message: 'Not found' })
     return

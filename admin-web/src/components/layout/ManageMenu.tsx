@@ -34,7 +34,7 @@ export function ManageMenu({ onNavigate, isOpen = true }: { onNavigate?: () => v
   const visibleItems = manageMenuItems.filter((item) => !item.path || canAccess(role, item.path))
 
   return (
-    <div className="w-full rounded-xl border border-white/10 bg-[#0d0e11] p-4 shadow-xl shadow-black/50">
+    <div className="w-full rounded-xl border border-white/10 on-dark bg-chrome p-4 shadow-xl shadow-black/50">
       <p className="mb-3 text-sm font-semibold text-gray-300">เมนูจัดการระบบ</p>
       <div className="space-y-2">
         {visibleItems.map((item, index) => {

@@ -77,7 +77,7 @@ const paymentMethods: {
   feeNote?: string;
   enabled: boolean;
 }[] = [
-  { id: 'bank', icon: BsBank, label: 'โอนผ่านธนาคาร', subtitle: 'ชำระผ่านแอปธนาคาร / Internet Banking', enabled: true },
+  { id: 'bank', icon: BsBank, label: 'โอนผ่านธนาคาร', subtitle: 'ชำระผ่านแอปธนาคาร / Internet Banking', enabled: false },
   { id: 'card', icon: BsCreditCard2Front, label: 'บัตรเครดิต / เดบิต', subtitle: 'Visa, Mastercard, JCB', enabled: false },
   { id: 'qr', icon: BsQrCode, label: 'QR Payment', subtitle: 'สแกน QR ผ่านแอปธนาคาร', enabled: true },
   { id: 'cod', icon: BsCashCoin, label: 'เก็บเงินปลายทาง (COD)', subtitle: 'ชำระเงินเมื่อได้รับสินค้า', feeNote: '+ ฿50', enabled: false },
@@ -198,6 +198,11 @@ function CheckoutContent() {
 
   const shippingAddress = isAuthenticated ? (selectedAddress && toShippingAddress(selectedAddress)) : guestAddress;
   const taxInvoice = isAuthenticated ? (selectedTaxAddress && toCheckoutTaxInvoice(selectedTaxAddress)) : guestTaxInvoice;
+  // Saved details still on their way: confirming now would be taken as "no address" and go nowhere.
+  const loadingDetails =
+    isAuthenticated &&
+    ((!shippingAddress && ['idle', 'loading'].includes(addressState.status)) ||
+      (taxRequested && !taxInvoice && ['idle', 'loading'].includes(taxAddressState.status)));
   // Only point at missing details after the customer has tried to place the order.
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
@@ -790,10 +795,10 @@ function CheckoutContent() {
                   type="submit"
                   form="checkout-form"
                   // Grey and unclickable until a shipping method and a payment method have both been picked.
-                  disabled={!methodsChosen}
+                  disabled={!methodsChosen || loadingDetails}
                   className={cn(
                     'mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors',
-                    methodsChosen ? 'bg-brand text-white hover:bg-brand-dark' : 'cursor-not-allowed bg-slate-200 text-slate-400',
+                    methodsChosen && !loadingDetails ? 'bg-brand text-white hover:bg-brand-dark' : 'cursor-not-allowed bg-slate-200 text-slate-400',
                   )}
                 >
                   {/* Measured from screenshots: centred by flexbox, the icon sat 1.5px below the centre of the

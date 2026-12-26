@@ -265,7 +265,7 @@ test.describe('Account — orders and tracking', () => {
     await expect(page.getByText('ORD-20261114-089').first()).toBeVisible()
     await expect(page.getByText('Intel Core i7-14700K')).toBeVisible()
     await goTo(page, '/account/orders/ORD-20261114-089/tracking')
-    await expect(page.getByText(/TH0123456789A/)).toBeVisible()
+    await expect(page.locator('[data-live-page]').getByText(/TH0123456789A/)).toBeVisible() // not the page fading out
   })
 
   test('an order that is not this customer\'s shows an error state, not a crash', async ({ page }) => {

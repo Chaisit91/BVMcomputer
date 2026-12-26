@@ -29,6 +29,8 @@ export function MotherboardCreatePage() {
       name: '',
       brand: '',
       sellingPrice: undefined,
+      promoEnabled: false,
+      promoPrice: 0,
       costPrice: undefined,
       stock: undefined,
       publishImmediately: true,

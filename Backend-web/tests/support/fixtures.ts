@@ -1,3 +1,4 @@
+import { createClient } from '@supabase/supabase-js'
 import 'dotenv/config'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient, type AdminRole } from '../../generated/prisma'
@@ -76,6 +77,11 @@ export async function deleteFixtureCustomer(id: string) {
   // parent on purpose — losing chat history shouldn't silently delete a
   // customer record elsewhere), so the conversation must go first; its own
   // ChatMessage rows cascade from that delete.
+  const sent = await prisma.chatMessageAttachment.findMany({ where: { message: { conversation: { customerId: id } } }, select: { url: true } })
+  if (sent.length) {
+    const images = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!).storage.from('images')
+    await images.remove(sent.map(({ url }) => decodeURIComponent(url.split('/images/')[1])))
+  }
   await prisma.chatConversation.deleteMany({ where: { customerId: id } })
   await prisma.customer.deleteMany({ where: { id } })
 }

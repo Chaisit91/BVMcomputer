@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Node, mergeAttributes } from '@tiptap/core'
 import { EditorContent, useEditor, type Editor } from '@tiptap/react'
@@ -104,7 +105,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'เริ่ม
       }),
       TableKit.configure({ table: { resizable: false } }),
       Callout,
-      Placeholder.configure({ placeholder }),
+      Placeholder.configure({ placeholder: t(placeholder) }),
     ],
     content: fromStoredHtml(value),
     shouldRerenderOnTransaction: true, // keeps the toolbar's active states in step with the cursor

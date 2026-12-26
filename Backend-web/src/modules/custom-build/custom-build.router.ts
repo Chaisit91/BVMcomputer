@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import multer from 'multer'
 import { uploadImage } from '../../utils/uploadImage'
 import { customBuildService } from './custom-build.service'
@@ -14,7 +15,7 @@ const upload = multer({
 })
 
 customBuildRouter.get('/', async (req, res) => {
-  res.json(await customBuildService.list())
+  res.json(await cached(req, 'admin:custom-build', customBuildService.list, ADMIN_STALE_MS))
 })
 
 customBuildRouter.get('/:id', async (req, res) => {

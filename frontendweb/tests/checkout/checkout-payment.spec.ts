@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { goTo, openCheckout, reachPaymentStage, signIn } from '../support/app'
 
-test.describe('Checkout — bank transfer (SCB)', () => {
+// Bank transfer is switched off for now (`enabled: false` in CheckoutPage's paymentMethods); un-skip when it returns.
+test.describe.skip('Checkout — bank transfer (SCB)', () => {
   test('SCB is the selected bank as soon as bank transfer is chosen, and the card is clickable as a whole', async ({ page }) => {
     await openCheckout(page)
     await page.getByText('โอนผ่านธนาคาร').click()
@@ -32,6 +33,9 @@ test.describe('Checkout — bank transfer (SCB)', () => {
     await expect(page.getByRole('radio', { name: /ธนาคารไทยพาณิชย์/ })).toHaveCount(0)
   })
 
+})
+
+test.describe('Checkout — QR payment', () => {
   test('step 2 shows the QR row (no radio) when QR was chosen', async ({ page }) => {
     await openCheckout(page)
     await reachPaymentStage(page, 'QR Payment')

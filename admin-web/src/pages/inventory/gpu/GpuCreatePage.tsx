@@ -17,6 +17,8 @@ export function GpuCreatePage() {
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<GpuFormValues>({
@@ -29,6 +31,8 @@ export function GpuCreatePage() {
       model: '',
       memorySize: '',
       sellingPrice: undefined,
+      promoEnabled: false,
+      promoPrice: 0,
       stock: undefined,
       status: 'active',
       specs: {},
@@ -72,6 +76,8 @@ export function GpuCreatePage() {
         <GpuFormFields
           register={register}
           errors={errors}
+          watch={watch}
+          setValue={setValue}
           stagedImages={stagedImages}
           onStagedImagesChange={setStagedImages}
           stagedModelAssets={stagedModelAssets}

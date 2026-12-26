@@ -1,3 +1,4 @@
+import { locale } from '../../../i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   FiArrowUp,
@@ -53,7 +54,7 @@ function formatFileSize(bytes: number) {
 }
 
 function formatDay(iso: string) {
-  return new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })
+  return new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 const ACCEPTED_ATTACHMENT_TYPES = 'image/jpeg,image/png,image/webp,image/gif,application/pdf'
@@ -74,7 +75,7 @@ function linkifyContent(content: string) {
         {part}
       </a>
     ) : (
-      <span key={index}>{part}</span>
+      <span key={index} translate="no">{part}</span>
     ),
   )
 }

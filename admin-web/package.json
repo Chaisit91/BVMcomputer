@@ -7,10 +7,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "i18n": "node scripts/i18n-extract.cjs",
     "preview": "vite preview",
     "test": "playwright test"
   },
   "dependencies": {
+    "@fontsource/chakra-petch": "^6.0.0",
+    "@fontsource/ibm-plex-sans-thai": "^6.0.0",
     "@hookform/resolvers": "^5.9.1",
     "@reduxjs/toolkit": "^2.12.0",
     "@tiptap/core": "^3.35.3",

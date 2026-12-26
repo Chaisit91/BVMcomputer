@@ -1,10 +1,11 @@
 import { Router } from 'express'
+import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import { gpuService } from './gpu.service'
 
 export const gpuRouter = Router()
 
 gpuRouter.get('/', async (req, res) => {
-  res.json(await gpuService.list())
+  res.json(await cached(req, 'admin:gpu', gpuService.list, ADMIN_STALE_MS))
 })
 
 gpuRouter.get('/:id', async (req, res) => {

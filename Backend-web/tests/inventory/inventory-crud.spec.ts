@@ -20,8 +20,8 @@ interface CategoryCase {
 }
 
 const categories: CategoryCase[] = [
-  { path: 'motherboards', skuPrefix: 'MB', extraFields: {}, updateField: 'name', updateValue: 'Updated Motherboard' },
-  { path: 'storages', skuPrefix: 'STG', extraFields: {}, updateField: 'name', updateValue: 'Updated Storage' },
+  { path: 'motherboards', skuPrefix: 'MOTHERBOARD', extraFields: {}, updateField: 'name', updateValue: 'Updated Motherboard' },
+  { path: 'storages', skuPrefix: 'STORAGE', extraFields: {}, updateField: 'name', updateValue: 'Updated Storage' },
   {
     path: 'rams',
     skuPrefix: 'RAM',
@@ -45,7 +45,7 @@ const categories: CategoryCase[] = [
   },
   {
     path: 'coolings',
-    skuPrefix: 'COOL',
+    skuPrefix: 'COOLING',
     extraFields: {},
     updateField: 'name',
     updateValue: 'Updated Cooler',
@@ -74,7 +74,7 @@ const categories: CategoryCase[] = [
       graphics: 'Radeon',
       tdpWatts: 120,
       maxTdpWatts: 162,
-      warrantyMonths: 36,
+      warrantyYears: 3,
     },
     updateField: 'cores',
     updateValue: 24,
@@ -95,7 +95,9 @@ test.describe('Inventory categories — CRUD + RBAC (parameterized)', () => {
         expect(createRes.status()).toBe(201)
         const created = await createRes.json()
         createdId = created.id
-        expect(created.sku).toBe(sku)
+        // The shop makes its own code; one sent by the client is ignored.
+        expect(created.sku).toMatch(new RegExp(`^${category.skuPrefix}-`))
+        expect(created.sku).not.toBe(sku)
 
         const getRes = await request.get(`/api/${category.path}/${createdId}`, {
           headers: { Cookie: sessionCookieHeader(manager.id, manager.role) },
@@ -125,11 +127,12 @@ test.describe('Inventory categories — CRUD + RBAC (parameterized)', () => {
       }
     })
 
-    test(`${category.path}: a non-inventory role is forbidden from both reading and writing`, async ({ request }) => {
+    test(`${category.path}: content cannot read it, and sales cannot change it`, async ({ request }) => {
       const staff = await createFixtureAdmin('sales_staff')
+      const content = await createFixtureAdmin('content_moderator')
       try {
         const listRes = await request.get(`/api/${category.path}`, {
-          headers: { Cookie: sessionCookieHeader(staff.id, staff.role) },
+          headers: { Cookie: sessionCookieHeader(content.id, content.role) },
         })
         expect(listRes.status()).toBe(403)
 
@@ -139,6 +142,7 @@ test.describe('Inventory categories — CRUD + RBAC (parameterized)', () => {
         })
         expect(createRes.status()).toBe(403)
       } finally {
+        await deleteFixtureAdmin(content.id)
         await deleteFixtureAdmin(staff.id)
       }
     })

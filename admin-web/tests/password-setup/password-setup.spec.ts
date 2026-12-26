@@ -50,9 +50,7 @@ test.describe('Set password page', () => {
 
   test('an invalid or expired token shows an error instead of letting the form submit silently', async ({ page }) => {
     await page.goto('/set-password?token=not-a-real-token')
-    await page.getByPlaceholder('กรอกรหัสผ่านใหม่', { exact: true }).fill('BrandNewPass123')
-    await page.getByPlaceholder('กรอกรหัสผ่านใหม่อีกครั้ง').fill('BrandNewPass123')
-    await page.getByRole('button', { name: 'ตั้งรหัสผ่าน' }).click()
-    await expect(page.getByRole('alert')).toContainText('ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว')
+    await expect(page.getByText(/ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว/)).toBeVisible()
+    await expect(page.getByPlaceholder('กรอกรหัสผ่านใหม่', { exact: true })).toHaveCount(0) // no form to fill in vain
   })
 })
