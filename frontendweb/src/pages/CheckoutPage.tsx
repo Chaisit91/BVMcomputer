@@ -36,6 +36,7 @@ import { clearCheckoutDraft, saveCheckoutDraft } from '../features/checkout/chec
 import { ACCOUNT_ADDRESS_ROUTES, type CheckoutReturnState } from '../features/checkout/checkoutReturn';
 import { validateCoupon } from '../api/orderApi';
 import { getErrorMessage } from '../api/apiError';
+import { pickOrigin } from '../lib/orderOrigin';
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
 import type {
@@ -372,6 +373,7 @@ function CheckoutContent() {
         // A signed-in customer's address already lives in their account.
         saveAddress: isAuthenticated ? false : saveAddress,
         taxInvoice: taxRequested && taxInvoice ? taxInvoice : undefined,
+        placedFrom: pickOrigin(items),
         },
       }),
     );

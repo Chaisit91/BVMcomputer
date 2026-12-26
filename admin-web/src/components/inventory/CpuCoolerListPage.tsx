@@ -210,42 +210,42 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="whitespace-nowrap text-xs text-gray-400">
-                    <th className="pb-3 pr-4 font-medium">ชื่อสินค้า</th>
+                  <tr className="whitespace-nowrap border-b border-gray-100 text-xs text-gray-400">
+                    <th className="min-w-[260px] pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     {config.columns.map((column) => (
                       <th key={column.title} className="pb-3 pr-4 font-medium">
                         {column.title}
                       </th>
                     ))}
-                    <th className="pb-3 pr-4 font-medium">ราคาเริ่มต้น</th>
-                    <th className="pb-3 pr-4 font-medium">คงเหลือ</th>
+                    <th className="pb-3 pr-4 text-right font-medium">ราคาเริ่มต้น</th>
+                    <th className="pb-3 pr-4 text-right font-medium">คงเหลือ</th>
                     <th className="pb-3 pr-4 font-medium">สถานะ</th>
-                    <th className="pb-3 pr-4 font-medium">จัดการ</th>
+                    <th className="pb-3 font-medium">จัดการ</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {visible.map((row) => (
-                    <tr key={row.id} className="whitespace-nowrap hover:bg-gray-50/80">
-                      <td className="max-w-xs whitespace-normal py-3 pr-4">
-                        <Link to={`${config.basePath}/${row.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
+                    <tr key={row.id} className="align-top hover:bg-gray-50/80">
+                      <td className="min-w-[260px] max-w-sm py-3.5 pr-4">
+                        <Link to={`${config.basePath}/${row.id}`} className="block whitespace-normal break-words font-medium leading-snug text-gray-800 hover:text-rose-500">
                           {row.name}
                         </Link>
-                        <span className="text-xs text-gray-400">{row.sku}</span>
+                        <span className="mt-0.5 block font-mono text-[11px] text-gray-400">{row.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{row.brand}</td>
+                      <td className="whitespace-nowrap py-3.5 pr-4 text-gray-600">{row.brand}</td>
                       {config.columns.map((column) => (
-                        <td key={column.title} className="max-w-[16rem] truncate py-3 pr-4 text-gray-600">
-                          {column.value(row)}
+                        <td key={column.title} className="min-w-[7rem] max-w-[14rem] py-3.5 pr-4 leading-snug text-gray-600">
+                          <span className="block whitespace-normal break-words">{column.value(row) || <span className="text-gray-300">-</span>}</span>
                         </td>
                       ))}
-                      <td className="py-3 pr-4 font-medium text-gray-800">{row.sellingPrice.toLocaleString()} ฿</td>
-                      <td className="py-3 pr-4 text-gray-600">{row.stock} ชิ้น</td>
-                      <td className="py-3 pr-4">
+                      <td className="whitespace-nowrap py-3.5 pr-4 text-right font-medium tabular-nums text-gray-800">{row.sellingPrice.toLocaleString()} ฿</td>
+                      <td className="whitespace-nowrap py-3.5 pr-4 text-right tabular-nums text-gray-600">{row.stock} ชิ้น</td>
+                      <td className="whitespace-nowrap py-3.5 pr-4">
                         <Badge variant={getStockStatus(row.stock).variant}>{getStockStatus(row.stock).label}</Badge>
                       </td>
-                      <td className="py-3 pr-4">
-                        <div className="flex items-center gap-2">
+                      <td className="whitespace-nowrap py-3 text-left">
+                        <div className="flex items-center gap-1">
                           <Link
                             to={`${config.basePath}/${row.id}/edit`}
                             className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"

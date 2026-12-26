@@ -28,7 +28,7 @@ test.describe('Product image upload (the real "รูปภาพสินค้
       // Uploaded images render as a thumbnail <img>, not a filename link.
       await expect(page.getByAltText('cpu-photo.png')).toBeVisible()
 
-      await page.locator('div.group').filter({ has: page.getByAltText('cpu-photo.png') }).getByRole('button').click()
+      await page.locator('div.group').filter({ has: page.getByAltText('cpu-photo.png') }).getByRole('button', { name: 'ลบรูปนี้' }).click()
       await page.getByRole('button', { name: 'ยืนยัน' }).click()
       await expect(page.getByAltText('cpu-photo.png')).toHaveCount(0)
     } finally {

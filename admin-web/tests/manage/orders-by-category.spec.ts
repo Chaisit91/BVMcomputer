@@ -44,3 +44,34 @@ test('orders can be narrowed by where they came from and by part category, with 
     await deleteFixtureAdmin(staff.id)
   }
 })
+
+test('the export button downloads exactly the filtered rows as an Excel-safe CSV', async ({ page, context }) => {
+  test.setTimeout(60_000)
+  const staff = await createFixtureAdmin('sales_staff')
+  const s = Date.now()
+  const make = (code: string, customerName: string, name: string) =>
+    prisma.order.create({
+      data: { orderCode: `PW-${code}-${s}`, customerName, customerPhone: '0', shippingAddress: 'บ้านเลขที่ 1, ซอย "ทดสอบ"', subdistrict: '-', district: '-', province: '-', postalCode: '-', paymentMethod: 'qr', shippingFee: 50, items: { create: [{ name, category: 'cpu', quantity: 2, unitPrice: 1000 }] } },
+    })
+  const [hit, other] = [await make('EXP', '=HYPERLINK("http://x")', 'PW Export CPU'), await make('OTH', 'PW Other', 'PW Other CPU')]
+  try {
+    await loginAs(context, staff.id, staff.role)
+    await page.goto('/manage/orders')
+    await page.getByPlaceholder(/ค้นหาเลขคำสั่งซื้อ/).fill('PW Export')
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /^ส่งออกรายงาน \(1\)/ }).click()])
+    expect(download.suggestedFilename()).toMatch(/^orders-\d{4}-\d{2}-\d{2}\.csv$/)
+    const text = (await (await import('node:fs/promises')).readFile((await download.path())!, 'utf8'))
+    expect(text.charCodeAt(0)).toBe(0xfeff)
+    expect(text).toContain(hit.orderCode)
+    expect(text).not.toContain(other.orderCode)
+    expect(text).toContain(`"'=HYPERLINK(""http://x"")"`) // a customer's name can never run as a formula
+    expect(text).toContain('"บ้านเลขที่ 1, ซอย ""ทดสอบ"" - - - -"') // commas and quotes stay inside one cell
+    expect(text).toContain(',2000,50,0,2050,')
+
+    await page.getByPlaceholder(/ค้นหาเลขคำสั่งซื้อ/).fill('ไม่มีอะไรตรงกับคำนี้แน่นอน')
+    await expect(page.getByRole('button', { name: /^ส่งออกรายงาน \(0\)/ })).toBeDisabled()
+  } finally {
+    await prisma.order.deleteMany({ where: { id: { in: [hit.id, other.id] } } })
+    await deleteFixtureAdmin(staff.id)
+  }
+})

@@ -8,6 +8,7 @@ import { formatDateTime } from '../../../lib/formatDate'
 import { orderFormSchema, type OrderFormValues } from '../../../schemas/order.schema'
 import { getOrderDetail, saveOrder, getOrderTotal } from '../../../services/order.service'
 import { orderStatusMeta, paymentStatusMeta, type Order, type OrderLineItem, type OrderStatus, type PaymentStatus } from '../../../types/order'
+import { ThaiAddressFields } from '../../../components/ui/ThaiAddressFields'
 
 function getItemsTotal(items: OrderLineItem[]) {
   return items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
@@ -60,7 +61,7 @@ export function OrderEditPage() {
     setValue,
     watch,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isSubmitted },
   } = useForm<OrderFormValues>({
     resolver: zodResolver(orderFormSchema),
   })
@@ -186,36 +187,15 @@ export function OrderEditPage() {
                   {errors.shippingAddress && <p className="mt-1 text-xs text-red-500">{errors.shippingAddress.message}</p>}
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      รหัสไปรษณีย์ <span className="text-rose-500">*</span>
-                    </label>
-                    <input type="text" className={inputClass} {...register('postalCode')} />
-                    {errors.postalCode && <p className="mt-1 text-xs text-red-500">{errors.postalCode.message}</p>}
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      จังหวัด <span className="text-rose-500">*</span>
-                    </label>
-                    <input type="text" className={inputClass} {...register('province')} />
-                    {errors.province && <p className="mt-1 text-xs text-red-500">{errors.province.message}</p>}
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      อำเภอ / เขต <span className="text-rose-500">*</span>
-                    </label>
-                    <input type="text" className={inputClass} {...register('district')} />
-                    {errors.district && <p className="mt-1 text-xs text-red-500">{errors.district.message}</p>}
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      ตำบล / แขวง <span className="text-rose-500">*</span>
-                    </label>
-                    <input type="text" className={inputClass} {...register('subdistrict')} />
-                    {errors.subdistrict && <p className="mt-1 text-xs text-red-500">{errors.subdistrict.message}</p>}
-                  </div>
+                  <ThaiAddressFields
+                    required
+                    name="shipping"
+                    value={{ province: watch('province') ?? '', district: watch('district') ?? '', subdistrict: watch('subdistrict') ?? '', postalCode: watch('postalCode') ?? '' }}
+                    errors={{ province: errors.province?.message, district: errors.district?.message, subdistrict: errors.subdistrict?.message, postalCode: errors.postalCode?.message }}
+                    onChange={(next) => {
+                      for (const key of ['province', 'district', 'subdistrict', 'postalCode'] as const) setValue(key, next[key], { shouldDirty: true, shouldValidate: isSubmitted })
+                    }}
+                  />
                 </div>
               </div>
             </div>

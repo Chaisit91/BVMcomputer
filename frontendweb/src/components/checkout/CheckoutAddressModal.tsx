@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { FiMapPin } from 'react-icons/fi';
-import { FormField, SelectInput, TextInput } from '../ui/FormField';
-import { thaiProvinces } from '../../data/thaiProvinces';
+import { FormField, TextInput } from '../ui/FormField';
+import { ThaiAddressFields } from '../ui/ThaiAddressFields';
 import { CheckoutDialog } from './CheckoutDialog';
 import type { ShippingAddress } from '../../types/api';
 
@@ -39,6 +39,7 @@ export function CheckoutAddressModal({ open, address, saveAddress, onClose, onSa
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = useForm<AddressFormValues>({ mode: 'onBlur', reValidateMode: 'onChange', defaultValues: blank });
 
@@ -101,36 +102,7 @@ export function CheckoutAddressModal({ open, address, saveAddress, onClose, onSa
           {...register('address', { validate: (v) => v.trim().length > 0 || REQUIRED })}
         />
       </FormField>
-      <FormField label="จังหวัด" required error={errors.province?.message}>
-        <SelectInput invalid={!!errors.province} {...register('province', { required: 'กรุณาเลือกจังหวัด' })}>
-          <option value="">เลือกจังหวัด</option>
-          {thaiProvinces.map((province) => (
-            <option key={province} value={province}>
-              {province}
-            </option>
-          ))}
-        </SelectInput>
-      </FormField>
-      <FormField label="อำเภอ / เขต" required error={errors.district?.message}>
-        <TextInput placeholder="อำเภอ / เขต" invalid={!!errors.district} {...register('district', { validate: (v) => v.trim().length > 0 || REQUIRED })} />
-      </FormField>
-      <FormField label="ตำบล / แขวง" required error={errors.subdistrict?.message}>
-        <TextInput
-          placeholder="ตำบล / แขวง"
-          invalid={!!errors.subdistrict}
-          {...register('subdistrict', { validate: (v) => v.trim().length > 0 || REQUIRED })}
-        />
-      </FormField>
-      <FormField label="รหัสไปรษณีย์" required error={errors.postalCode?.message}>
-        <TextInput
-          inputMode="numeric"
-          placeholder="10xxx"
-          autoComplete="postal-code"
-          maxLength={5}
-          invalid={!!errors.postalCode}
-          {...register('postalCode', { required: REQUIRED, pattern: { value: /^\d{5}$/, message: 'รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก' } })}
-        />
-      </FormField>
+      <ThaiAddressFields control={control} />
       <label className="flex items-center gap-2 text-sm text-[#2B3445] sm:col-span-2">
         <input type="checkbox" className="h-4 w-4 accent-brand" {...register('saveAddress')} />
         บันทึกที่อยู่นี้สำหรับการสั่งซื้อครั้งถัดไป

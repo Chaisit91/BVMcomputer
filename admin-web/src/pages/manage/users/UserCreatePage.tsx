@@ -7,6 +7,7 @@ import { customerFormSchema, type CustomerFormValues } from '../../../schemas/cu
 import { createCustomer } from '../../../services/customer.service'
 import { createCustomerAddress, type CustomerAddressInput } from '../../../services/customerAddress.service'
 import { createCustomerTaxAddress, type CustomerTaxAddressInput } from '../../../services/customerTaxAddress.service'
+import { ThaiAddressFields } from '../../../components/ui/ThaiAddressFields'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
@@ -213,46 +214,7 @@ export function UserCreatePage() {
                 onChange={(e) => setAddress({ ...address, addressLine: e.target.value })}
               />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ตำบล/แขวง</label>
-              <input
-                type="text"
-                name="address-subdistrict"
-                className={inputClass}
-                value={address.subdistrict}
-                onChange={(e) => setAddress({ ...address, subdistrict: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">อำเภอ/เขต</label>
-              <input
-                type="text"
-                name="address-district"
-                className={inputClass}
-                value={address.district}
-                onChange={(e) => setAddress({ ...address, district: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">จังหวัด</label>
-              <input
-                type="text"
-                name="address-province"
-                className={inputClass}
-                value={address.province}
-                onChange={(e) => setAddress({ ...address, province: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสไปรษณีย์</label>
-              <input
-                type="text"
-                name="address-postalCode"
-                className={inputClass}
-                value={address.postalCode}
-                onChange={(e) => setAddress({ ...address, postalCode: e.target.value })}
-              />
-            </div>
+            <ThaiAddressFields name="address" value={address} onChange={(next) => setAddress({ ...address, ...next })} />
           </div>
         </div>
 
@@ -318,46 +280,7 @@ export function UserCreatePage() {
                 onChange={(e) => setTaxAddress({ ...taxAddress, addressLine: e.target.value })}
               />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">ตำบล/แขวง</label>
-              <input
-                type="text"
-                name="taxAddress-subdistrict"
-                className={inputClass}
-                value={taxAddress.subdistrict}
-                onChange={(e) => setTaxAddress({ ...taxAddress, subdistrict: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">อำเภอ/เขต</label>
-              <input
-                type="text"
-                name="taxAddress-district"
-                className={inputClass}
-                value={taxAddress.district}
-                onChange={(e) => setTaxAddress({ ...taxAddress, district: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">จังหวัด</label>
-              <input
-                type="text"
-                name="taxAddress-province"
-                className={inputClass}
-                value={taxAddress.province}
-                onChange={(e) => setTaxAddress({ ...taxAddress, province: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสไปรษณีย์</label>
-              <input
-                type="text"
-                name="taxAddress-postalCode"
-                className={inputClass}
-                value={taxAddress.postalCode}
-                onChange={(e) => setTaxAddress({ ...taxAddress, postalCode: e.target.value })}
-              />
-            </div>
+            <ThaiAddressFields name="taxAddress" value={taxAddress} onChange={(next) => setTaxAddress({ ...taxAddress, ...next })} />
           </div>
         </div>
 

@@ -23,13 +23,14 @@ export const orderCategories: Record<string, { label: string; icon: IconType }> 
 const position = Object.keys(orderCategories)
 
 /** The part categories in an order, each once, in menu order. */
+/** The menu category one order line belongs to. */
+export function getItemCategory(order: Order, category: string): string {
+  // Builds and upgrades call their CPU cooler slot "cooling"; in the catalog that word means case fans.
+  if (category === 'cooling' && order.source !== 'cart') return 'cpu_cooler'
+  return category in orderCategories ? category : 'other'
+}
+
 export function getOrderCategories(order: Order): string[] {
-  const found = new Set(
-    order.items.map((item) => {
-      // Builds and upgrades call their CPU cooler slot "cooling"; in the catalog that word means case fans.
-      if (item.category === 'cooling' && order.source !== 'cart') return 'cpu_cooler'
-      return item.category in orderCategories ? item.category : 'other'
-    }),
-  )
+  const found = new Set(order.items.map((item) => getItemCategory(order, item.category)))
   return position.filter((key) => found.has(key))
 }

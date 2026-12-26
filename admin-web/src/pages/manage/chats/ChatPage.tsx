@@ -15,8 +15,11 @@ import {
 } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Avatar } from '../../../components/ui/Avatar'
+import { canAccess } from '../../../lib/permissions'
+import { useAppSelector } from '../../../store/hooks'
 import { Badge } from '../../../components/ui/Badge'
 import { formatDateTime } from '../../../lib/formatDate'
+import { inDateRange, type DatePreset } from '../../../lib/dateRange'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { getCustomerDetail } from '../../../services/customer.service'
 import { getConversation, getConversations, getMessages, markConversationRead, sendMessage } from '../../../services/chat.service'
@@ -31,6 +34,11 @@ type SortOrder = 'recent' | 'oldest'
 // Polling, not a websocket — good enough for a small internal team, and the
 // backend has no push transport to hang one off of yet.
 const POLL_INTERVAL_MS = 5000
+
+const quickPeriods: { value: DatePreset; label: string }[] = [
+  { value: 'all', label: 'ทั้งหมด' },
+  { value: 'range', label: 'เลือกช่วงวันที่' },
+]
 
 function getInitials(name: string) {
   const parts = name.trim().split(/\s+/)
@@ -99,6 +107,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 export function ChatPage() {
   const { conversationId } = useParams<{ conversationId?: string }>()
   const navigate = useNavigate()
+  const role = useAppSelector((state) => state.auth.user?.role)
 
   // Left pane: conversation list.
   const [listStatus, setListStatus] = useState<LoadStatus>('loading')
@@ -106,6 +115,9 @@ export function ChatPage() {
   const [search, setSearch] = useState('')
   const [tab, setTab] = useState<FilterTab>('all')
   const [sortOrder, setSortOrder] = useState<SortOrder>('recent')
+  const [period, setPeriod] = useState<DatePreset>('all')
+  const [rangeFrom, setRangeFrom] = useState('')
+  const [rangeTo, setRangeTo] = useState('')
 
   // Center + right pane: selected conversation.
   const [detailStatus, setDetailStatus] = useState<LoadStatus>('loading')
@@ -198,10 +210,20 @@ export function ChatPage() {
     const filtered = conversations
       .filter((c) => tab !== 'unread' || c.unreadCount > 0)
       .filter((c) => matchesSearchText(search, c.customerName, c.customerCode, c.lastMessagePreview))
+      .filter((c) => inDateRange(c.lastMessageAt, period, '', new Date(), { from: rangeFrom, to: rangeTo }))
     const sorted = [...filtered].sort((a, b) => new Date(a.lastMessageAt).getTime() - new Date(b.lastMessageAt).getTime())
     if (sortOrder === 'recent') sorted.reverse()
     return sorted
-  }, [conversations, search, tab, sortOrder])
+  }, [conversations, search, tab, sortOrder, period, rangeFrom, rangeTo])
+
+  const filtering = period !== 'all' || tab !== 'all' || search.trim() !== ''
+  const clearFilters = () => {
+    setPeriod('all')
+    setTab('all')
+    setSearch('')
+    setRangeFrom('')
+    setRangeTo('')
+  }
 
   const handleSend = async () => {
     const content = draft.trim()
@@ -250,6 +272,46 @@ export function ChatPage() {
             </div>
           </div>
 
+          <div className="px-4 pb-3">
+            <div role="group" aria-label="กรองตามช่วงเวลาที่แชทล่าสุด" className="flex flex-wrap gap-1.5">
+              {quickPeriods.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={period === option.value}
+                  onClick={() => setPeriod(option.value)}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    period === option.value ? 'border-rose-500 bg-rose-500 text-white' : 'border-gray-200 bg-white text-gray-600 hover:border-rose-300 hover:text-rose-500'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            {period === 'range' && (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <label className="text-xs text-gray-500">
+                  ตั้งแต่
+                  <input type="date" value={rangeFrom} max={rangeTo || undefined} onChange={(event) => setRangeFrom(event.target.value)} className="mt-0.5 w-full rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-sm text-gray-700 outline-none focus:border-rose-400" />
+                </label>
+                <label className="text-xs text-gray-500">
+                  ถึง
+                  <input type="date" value={rangeTo} min={rangeFrom || undefined} onChange={(event) => setRangeTo(event.target.value)} className="mt-0.5 w-full rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-sm text-gray-700 outline-none focus:border-rose-400" />
+                </label>
+              </div>
+            )}
+            <div className="mt-2 flex items-center justify-between text-xs text-gray-400">
+              <span>
+                แสดง {visibleConversations.length} จาก {conversations.length} แชท
+              </span>
+              {filtering && (
+                <button type="button" onClick={clearFilters} className="font-medium text-rose-500 hover:underline">
+                  ล้างตัวกรอง
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="flex gap-5 border-b border-gray-100 px-4">
             {tabs.map((option) => (
               <button
@@ -274,7 +336,7 @@ export function ChatPage() {
             ) : visibleConversations.length === 0 ? (
               <div className="flex flex-col items-center gap-2 py-16 text-center text-sm text-gray-400">
                 <FiMessageCircle size={28} className="text-gray-300" />
-                {tab === 'all' ? 'ยังไม่มีการสนทนากับลูกค้า' : 'ไม่มีแชทในหมวดนี้'}
+                {tab === 'all' && period === 'all' && !search ? 'ยังไม่มีการสนทนากับลูกค้า' : 'ไม่มีแชทที่ตรงกับตัวกรอง'}
               </div>
             ) : (
               <ul className="divide-y divide-gray-50">
@@ -556,7 +618,9 @@ export function ChatPage() {
               </div>
 
               <div className="mt-5 border-t border-gray-100 pt-4">
-                <p className="mb-3 text-sm font-semibold text-gray-800">ประวัติคำสั่งซื้อ</p>
+                <p className="mb-3 text-sm font-semibold text-gray-800">
+                  ประวัติคำสั่งซื้อ <span className="font-normal text-gray-400">(ล่าสุด 5 รายการ)</span>
+                </p>
                 {!customer || customer.recentOrders.length === 0 ? (
                   <div className="flex flex-col items-center gap-2 py-6 text-center">
                     <FiPackage size={32} className="text-gray-200" />
@@ -565,9 +629,21 @@ export function ChatPage() {
                 ) : (
                   <ul className="space-y-2">
                     {customer.recentOrders.map((order) => (
-                      <li key={order.id} className="flex items-center justify-between gap-2 text-xs">
-                        <span className="truncate text-gray-600">{order.orderCode}</span>
-                        <Badge variant={orderStatusMeta[order.status].variant}>{orderStatusMeta[order.status].label}</Badge>
+                      <li key={order.id} className="rounded-xl border border-gray-100 p-2.5 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                          {canAccess(role, '/manage/orders') ? (
+                            <Link to={`/manage/orders/${order.id}/edit`} className="truncate font-medium text-rose-500 hover:underline">
+                              {order.orderCode}
+                            </Link>
+                          ) : (
+                            <span className="truncate font-medium text-gray-700">{order.orderCode}</span>
+                          )}
+                          <Badge variant={orderStatusMeta[order.status].variant}>{orderStatusMeta[order.status].label}</Badge>
+                        </div>
+                        <div className="mt-1.5 flex items-center justify-between gap-2 text-gray-400">
+                          <span>{formatDateTime(order.orderedAt)}</span>
+                          <span className="font-semibold text-gray-700">฿{order.totalAmount.toLocaleString()}</span>
+                        </div>
                       </li>
                     ))}
                   </ul>

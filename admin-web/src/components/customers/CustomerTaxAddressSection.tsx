@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FiEdit2, FiFileText, FiPlus, FiStar, FiTrash2, FiX } from 'react-icons/fi'
+import { ThaiAddressFields } from '../ui/ThaiAddressFields'
 import { useConfirm } from '../../hooks/useConfirmDialog'
 import {
   createCustomerTaxAddress,
@@ -169,30 +170,7 @@ export function CustomerTaxAddressSection({ customerId }: { customerId: string }
                 onChange={(e) => setForm({ ...form, addressLine: e.target.value })}
               />
               <div className="grid grid-cols-2 gap-2">
-                <input
-                  placeholder="ตำบล/แขวง"
-                  className={inputClass}
-                  value={form.subdistrict}
-                  onChange={(e) => setForm({ ...form, subdistrict: e.target.value })}
-                />
-                <input
-                  placeholder="อำเภอ/เขต"
-                  className={inputClass}
-                  value={form.district}
-                  onChange={(e) => setForm({ ...form, district: e.target.value })}
-                />
-                <input
-                  placeholder="จังหวัด"
-                  className={inputClass}
-                  value={form.province}
-                  onChange={(e) => setForm({ ...form, province: e.target.value })}
-                />
-                <input
-                  placeholder="รหัสไปรษณีย์"
-                  className={inputClass}
-                  value={form.postalCode}
-                  onChange={(e) => setForm({ ...form, postalCode: e.target.value })}
-                />
+                <ThaiAddressFields name="customerTax" value={form} onChange={(next) => setForm({ ...form, ...next })} />
               </div>
               <label className="flex items-center gap-2 text-sm text-gray-600">
                 <input

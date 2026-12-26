@@ -23,6 +23,10 @@ export function getCustomBuilds(): Promise<CustomBuild[]> {
   return api.get<any[]>('/custom-builds').then((res) => res.data.map(fromApi))
 }
 
+export function deleteCustomBuild(id: string): Promise<void> {
+  return api.delete(`/custom-builds/${id}`).then(() => undefined)
+}
+
 export function getCustomBuildDetail(id: string): Promise<CustomBuild | null> {
   return api
     .get<any>(`/custom-builds/${id}`)

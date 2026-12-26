@@ -1,3 +1,4 @@
+import type { OrderOrigin } from '../lib/orderOrigin';
 import type { ProductCategorySlug } from '../data/catalog';
 
 /** Lifecycle of one async request, shared by every slice. */
@@ -67,6 +68,8 @@ export interface CreateOrderRequest {
   saveAddress: boolean;
   /** Present only when the customer ticked "ขอใบกำกับภาษี" at checkout. */
   taxInvoice?: CheckoutTaxInvoice;
+  /** Storefront page the order was placed from (see lib/orderOrigin). */
+  placedFrom?: OrderOrigin;
 }
 
 /** Tax-invoice details entered at checkout (same fields as a saved tax address, minus the default flag). */

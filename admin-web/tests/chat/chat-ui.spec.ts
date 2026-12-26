@@ -49,7 +49,7 @@ test.describe('Customer chat — UI', () => {
       await page.getByPlaceholder('พิมพ์ข้อความตอบลูกค้า...').fill('มีครับ พร้อมส่ง')
       await page.getByLabel('ส่งข้อความ').click()
 
-      await expect(page.getByText('มีครับ พร้อมส่ง')).toBeVisible()
+      await expect(page.locator('section').getByText('มีครับ พร้อมส่ง')).toBeVisible()
       // The admin's real name is shown above their own reply bubble — this
       // is the "who actually answered" traceability, not the chat text itself.
       // Scoped to <main> since the same name also appears in the Topbar's
@@ -77,7 +77,7 @@ test.describe('Customer chat — UI', () => {
       await page.goto(`/manage/chats/${conversation.id}`)
       await page.getByPlaceholder('พิมพ์ข้อความตอบลูกค้า...').fill('ตอบจาก admin2 ครับ')
       await page.getByLabel('ส่งข้อความ').click()
-      await expect(page.getByText('ตอบจาก admin2 ครับ')).toBeVisible()
+      await expect(page.getByText('ตอบจาก admin2 ครับ').first()).toBeVisible() // also shown as the list preview once it refreshes
     } finally {
       await deleteFixtureCustomer(customer.id)
       await deleteFixtureAdmin(admin1.id)

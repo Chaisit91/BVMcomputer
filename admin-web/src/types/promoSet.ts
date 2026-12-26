@@ -25,6 +25,8 @@ export interface PromoSetExtraPart {
 
 export interface PromoSet {
   id: string
+  /** Pictures uploaded for the set, main one first. */
+  images?: { id: string; url: string; altText: string }[]
   code: string
   name: string
   status: PromoSetStatus

@@ -99,6 +99,9 @@ function withTotal(order: any) {
   return { ...order, total: subtotal + Number(order.shippingFee) - Number(order.discount) }
 }
 
+/** Storefront pages an order can be placed from; anything else is stored as empty (unknown). */
+export const ORDER_ORIGINS = ['build', 'upgrade', 'category', 'product', 'search', 'home', 'other'] as const
+
 export const customerOrderRepository = {
   listForCustomer: async (customerId: string) => {
     const orders = await prisma.order.findMany({ where: { customerId }, include, orderBy: { orderedAt: 'desc' } })
@@ -116,6 +119,7 @@ export const customerOrderRepository = {
   // (e.g. walk-in custom-build conversion) still create orders without one.
   create: async (customerId: string, body: any) => {
     const { items, shippingAddress, shippingMethod, paymentMethod, couponCode, taxInvoice } = body
+    const placedFrom = (ORDER_ORIGINS as readonly string[]).includes(body.placedFrom) ? body.placedFrom : ''
     if (!Array.isArray(items) || items.length === 0) throw new ValidationError('items must be a non-empty array')
 
     // Re-priced from the real catalog, never trusted from the client —
@@ -160,6 +164,7 @@ export const customerOrderRepository = {
           shippingFee,
           discount,
           tracksStock: true,
+          placedFrom,
           items: { create: lineItems },
         },
         include,

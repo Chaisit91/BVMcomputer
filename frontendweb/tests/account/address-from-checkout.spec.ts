@@ -18,10 +18,10 @@ test.describe('Add a shipping address from checkout', () => {
     await modal.getByLabel(/ชื่อ-นามสกุลผู้รับ/).fill('ทดสอบ ระบบ')
     await modal.getByPlaceholder('08X-XXX-XXXX').fill('0812345678')
     await modal.getByPlaceholder(/เช่น 36\/134/).fill('99 ถนนทดสอบ')
-    await modal.getByLabel(/แขวง \/ ตำบล/).fill('สีลม')
-    await modal.getByLabel(/เขต \/ อำเภอ/).fill('บางรัก')
-    await modal.locator('select[name="province"]').selectOption({ index: 1 })
-    await modal.getByLabel(/รหัสไปรษณีย์/).fill('10500')
+    await modal.locator('select[name="province"]').selectOption('กรุงเทพมหานคร')
+    await modal.locator('select[name="district"]').selectOption('บางรัก')
+    await modal.locator('select[name="subdistrict"]').selectOption('สีลม')
+    await expect(modal.locator('[name="postalCode"]')).toHaveValue('10500')
     await modal.getByRole('button', { name: 'บันทึกที่อยู่' }).click()
 
     // Saved → straight back to checkout, showing the new address.

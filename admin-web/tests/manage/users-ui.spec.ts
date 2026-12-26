@@ -61,7 +61,9 @@ test.describe('User management — create, list, edit', () => {
       await page.getByPlaceholder('เช่น 081-234-5678').fill('0000000000')
       await page.locator('input[name="address-recipientName"]').fill('Walkin Recipient')
       await page.locator('input[name="address-addressLine"]').fill('99 Walkin Rd')
-      await page.locator('input[name="address-province"]').fill('Bangkok')
+      await page.locator('select[name="address-province"]').selectOption('กรุงเทพมหานคร')
+      await page.locator('select[name="address-district"]').selectOption('บางรัก')
+      await page.locator('select[name="address-subdistrict"]').selectOption('สีลม')
       await page.getByRole('button', { name: 'เพิ่มผู้ใช้งานใหม่' }).click()
 
       await expect(page).toHaveURL(/\/manage\/users$/)

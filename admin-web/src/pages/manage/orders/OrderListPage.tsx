@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { FiDownload, FiEdit2 } from 'react-icons/fi'
+import { FiDownload, FiEdit2, FiMonitor, FiRefreshCw, FiShoppingBag, FiXCircle } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
 import { StatChip } from '../../../components/ui/SummaryCard'
 import { formatDateTime } from '../../../lib/formatDate'
-import { getOrderCategories, orderCategories } from '../../../lib/orderCategory'
+import { downloadCsv } from '../../../lib/csv'
+import { getItemCategory, getOrderCategories, orderCategories } from '../../../lib/orderCategory'
 import { canAccess } from '../../../lib/permissions'
 import { getComputerUpgrades } from '../../../services/computerUpgrade.service'
 import { getCustomBuilds } from '../../../services/customBuild.service'
-import { getOrders, getOrderTotal } from '../../../services/order.service'
+import { useConfirm } from '../../../hooks/useConfirmDialog'
+import { cancelOrder, getOrders, getOrderTotal } from '../../../services/order.service'
 import { useAppSelector } from '../../../store/hooks'
-import { orderSourceMeta, orderStatusMeta, paymentStatusMeta, type Order, type OrderSource, type OrderStatus, type OrderSummary, type PaymentStatus } from '../../../types/order'
+import { orderOriginLabels, orderSourceMeta, orderStatusMeta, paymentStatusMeta, type Order, type OrderSource, type OrderStatus, type OrderSummary, type PaymentStatus } from '../../../types/order'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -48,6 +50,14 @@ export function OrderListPage() {
   const [paymentFilter, setPaymentFilter] = useState<'all' | PaymentStatus>('all')
   const [source, setSource] = useState<'all' | OrderSource>('all')
   const [category, setCategory] = useState('all')
+  const [origin, setOrigin] = useState('all')
+  const confirm = useConfirm()
+
+  const handleCancel = async (order: Order) => {
+    if (!(await confirm(`ยืนยันการยกเลิกคำสั่งซื้อ ${order.orderCode} ของ ${order.customerName}?`))) return
+    await cancelOrder(order.id)
+    setOrders((rows) => rows.map((row) => (row.id === order.id ? { ...row, orderStatus: 'cancelled' } : row)))
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -96,11 +106,38 @@ export function OrderListPage() {
       return (
         matchesSearch &&
         (category === 'all' || getOrderCategories(order).includes(category)) &&
+        (origin === 'all' || (origin === 'unknown' ? order.source === 'cart' && !order.placedFrom : order.placedFrom === origin)) &&
         (statusFilter === 'all' || order.orderStatus === statusFilter) &&
         (paymentFilter === 'all' || order.paymentStatus === paymentFilter)
       )
     })
-  }, [inSource, search, category, statusFilter, paymentFilter])
+  }, [inSource, search, category, origin, statusFilter, paymentFilter])
+
+  const exportCsv = () => {
+    downloadCsv(
+      `orders-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['เลขคำสั่งซื้อ', 'วันที่สั่งซื้อ', 'ที่มา', 'สั่งจากหน้า', 'ลูกค้า', 'เบอร์โทร', 'ที่อยู่จัดส่ง', 'หมวดหมู่', 'สินค้า', 'ยอดสินค้า', 'ค่าจัดส่ง', 'ส่วนลด', 'ยอดที่ต้องจ่าย', 'วิธีชำระเงิน', 'สถานะการชำระเงิน', 'สถานะคำสั่งซื้อ', 'เลขพัสดุ'],
+      visibleOrders.map((order) => [
+        order.orderCode,
+        formatDateTime(order.orderedAt),
+        orderSourceMeta[order.source].label,
+        orderOriginLabels[order.placedFrom] ?? '',
+        order.customerName,
+        order.customerPhone,
+        [order.shippingAddress, order.subdistrict, order.district, order.province, order.postalCode].filter(Boolean).join(' '),
+        getOrderCategories(order).map((key) => orderCategories[key].label).join(', '),
+        order.items.map((item) => `${item.name} x ${item.quantity}`).join('; '),
+        order.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0),
+        order.shippingFee,
+        order.discount,
+        getOrderTotal(order),
+        paymentMethodLabels[order.paymentMethod] ?? order.paymentMethod,
+        paymentStatusMeta[order.paymentStatus].label,
+        orderStatusMeta[order.orderStatus].label,
+        order.trackingNumber,
+      ]),
+    )
+  }
 
   const chooseSource = (next: 'all' | OrderSource) => {
     setSource(next)
@@ -130,10 +167,13 @@ export function OrderListPage() {
         </div>
         <button
           type="button"
-          className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          onClick={exportCsv}
+          disabled={visibleOrders.length === 0}
+          title="ดาวน์โหลดเฉพาะรายการที่กรองอยู่ในตอนนี้"
+          className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <FiDownload size={16} />
-          ส่งออกรายงาน
+          ส่งออกรายงาน ({visibleOrders.length})
         </button>
       </div>
 
@@ -200,6 +240,15 @@ export function OrderListPage() {
             placeholder="ค้นหาเลขคำสั่งซื้อ ชื่อลูกค้า หรือชื่อสินค้า"
             className="min-w-[260px] flex-1 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
+          <select value={origin} onChange={(event) => setOrigin(event.target.value)} aria-label="กรองตามหน้าที่สั่งซื้อ" className={selectClass}>
+            <option value="all">ทุกหน้าที่สั่งซื้อ</option>
+            {Object.entries(orderOriginLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+            <option value="unknown">ไม่ระบุหน้า</option>
+          </select>
           <select value={paymentFilter} onChange={(event) => setPaymentFilter(event.target.value as 'all' | PaymentStatus)} aria-label="กรองการชำระเงิน" className={selectClass}>
             <option value="all">การชำระเงินทั้งหมด</option>
             {(Object.keys(paymentStatusMeta) as PaymentStatus[]).map((value) => (
@@ -225,7 +274,7 @@ export function OrderListPage() {
               <thead>
                 <tr className="whitespace-nowrap text-xs text-gray-400">
                   <th className="pb-3 pr-4 font-medium">คำสั่งซื้อ</th>
-                  <th className="pb-3 pr-4 font-medium">หมวดหมู่และสินค้า</th>
+                  <th className="pb-3 pr-4 font-medium">ที่มา / หมวดหมู่ / สินค้า</th>
                   <th className="pb-3 pr-4 font-medium">ลูกค้า</th>
                   <th className="pb-3 pr-4 text-right font-medium">ยอดที่ต้องจ่าย</th>
                   <th className="pb-3 pr-4 font-medium">การชำระเงิน</th>
@@ -243,27 +292,39 @@ export function OrderListPage() {
                         {order.orderCode}
                       </Link>
                       <p className="mt-0.5 text-xs text-gray-400">{formatDateTime(order.orderedAt)}</p>
-                      <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${orderSourceMeta[order.source].badgeClass}`}>{orderSourceMeta[order.source].label}</span>
                     </td>
-                    <td className="min-w-[300px] py-4 pr-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {getOrderCategories(order).map((key) => {
+                    <td className="min-w-[320px] py-4 pr-4">
+                      {order.source === 'cart' && order.placedFrom && (
+                        <span className="mb-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                          <FiShoppingBag size={13} />
+                          สั่งจาก{orderOriginLabels[order.placedFrom] ?? 'หน้าอื่นๆ'}
+                        </span>
+                      )}
+                      {order.source !== 'cart' && (
+                        <span className="mb-2 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white">
+                          {order.source === 'build' ? <FiMonitor size={13} /> : <FiRefreshCw size={13} />}
+                          {order.source === 'build' ? 'จัดสเปคคอม' : 'อัปเกรดสเปคคอม'}
+                        </span>
+                      )}
+                      <ul className="space-y-1">
+                        {order.items.slice(0, 3).map((item, index) => {
+                          const key = getItemCategory(order, item.category)
                           const { label, icon: Icon } = orderCategories[key]
                           return (
-                            <span
-                              key={key}
-                              className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${key === category ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-600'}`}
-                            >
-                              <Icon size={12} />
-                              {label}
-                            </span>
+                            <li key={index} className="flex items-start gap-2 text-xs">
+                              <span className={`inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 font-medium ${key === category ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                                <Icon size={12} />
+                                {label}
+                              </span>
+                              <span className="line-clamp-1 text-gray-600" title={item.name}>
+                                {item.name} x {item.quantity}
+                              </span>
+                            </li>
                           )
                         })}
-                      </div>
-                      <p className="mt-1.5 line-clamp-1 max-w-md text-xs text-gray-500" title={order.items.map((item) => `${item.name} x ${item.quantity}`).join('\n')}>
-                        {order.items[0] ? `${order.items[0].name} x ${order.items[0].quantity}` : 'ไม่มีสินค้า'}
-                      </p>
-                      {order.items.length > 1 && <p className="text-xs text-gray-400">และอีก {order.items.length - 1} รายการ</p>}
+                      </ul>
+                      {order.items.length === 0 && <p className="text-xs text-gray-400">ไม่มีสินค้า</p>}
+                      {order.items.length > 3 && <p className="mt-1 text-xs text-gray-400">และอีก {order.items.length - 3} รายการ</p>}
                     </td>
                     <td className="py-4 pr-4 text-gray-800">{order.customerName}</td>
                     <td className="whitespace-nowrap py-4 pr-4 text-right font-semibold text-gray-800">฿{getOrderTotal(order).toLocaleString()}</td>
@@ -280,6 +341,11 @@ export function OrderListPage() {
                       <Link to={`/manage/orders/${order.id}/edit`} className="inline-flex rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600" aria-label="แก้ไข">
                         <FiEdit2 size={16} />
                       </Link>
+                      {order.orderStatus !== 'cancelled' && order.orderStatus !== 'completed' && (
+                        <button type="button" onClick={() => handleCancel(order)} className="inline-flex rounded-lg p-1.5 text-gray-400 hover:bg-rose-50 hover:text-rose-500" aria-label={`ยกเลิกคำสั่งซื้อ ${order.orderCode}`}>
+                          <FiXCircle size={16} />
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}

@@ -650,6 +650,9 @@ model Order {
   // True when creating this order took its items out of stock (checkout, custom-build
   // conversion). Orders typed in by an admin don't, so cancelling those must not add stock.
   tracksStock           Boolean         @default(false)
+  // Which storefront page the customer bought from (build, upgrade, category, product, search, home, other); empty for
+  // orders placed before this was recorded and for ones staff created.
+  placedFrom String @default("")
   items                 OrderLineItem[]
   trackingEvents        OrderTrackingEvent[]
   trackingUpdates       OrderTrackingUpdate[]

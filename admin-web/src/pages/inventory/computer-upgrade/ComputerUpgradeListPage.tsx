@@ -5,7 +5,8 @@ import { ComputerUpgradeTable } from '../../../components/inventory/computer-upg
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { stageGroup, stageGroupLabels, type StageGroup } from '../../../lib/requestStage'
 import { matchesSearchText } from '../../../lib/textSearch'
-import { getComputerUpgrades } from '../../../services/computerUpgrade.service'
+import { useConfirm } from '../../../hooks/useConfirmDialog'
+import { deleteComputerUpgrade, getComputerUpgrades } from '../../../services/computerUpgrade.service'
 import { upgradeStage, type ComputerUpgrade } from '../../../types/computerUpgrade'
 
 type LoadStatus = 'loading' | 'error' | 'success'
@@ -20,6 +21,13 @@ export function ComputerUpgradeListPage() {
   const [upgrades, setUpgrades] = useState<ComputerUpgrade[]>([])
   const [search, setSearch] = useState('')
   const [stageFilter, setStageFilter] = useState<StageGroup | 'all'>('all')
+  const confirm = useConfirm()
+
+  const handleDelete = async (upgrade: ComputerUpgrade) => {
+    if (!(await confirm(`ยืนยันการลบรายการอัพเกรดของ ${upgrade.customerName}?`))) return
+    await deleteComputerUpgrade(upgrade.id)
+    setUpgrades((rows) => rows.filter((row) => row.id !== upgrade.id))
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -114,7 +122,7 @@ export function ComputerUpgradeListPage() {
           </select>
         </div>
 
-        <ComputerUpgradeTable upgrades={filteredUpgrades} />
+        <ComputerUpgradeTable upgrades={filteredUpgrades} onDelete={handleDelete} />
 
         <p className="mt-4 text-xs text-gray-400">
           แสดง {filteredUpgrades.length} จาก {upgrades.length} รายการ

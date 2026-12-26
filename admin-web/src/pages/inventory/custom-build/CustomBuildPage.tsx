@@ -5,7 +5,8 @@ import { CustomBuildTable } from '../../../components/inventory/custom-build/Cus
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { stageGroup, stageGroupLabels, type StageGroup } from '../../../lib/requestStage'
 import { matchesSearchText } from '../../../lib/textSearch'
-import { getCustomBuilds } from '../../../services/customBuild.service'
+import { useConfirm } from '../../../hooks/useConfirmDialog'
+import { deleteCustomBuild, getCustomBuilds } from '../../../services/customBuild.service'
 import { buildStage, type CustomBuild } from '../../../types/customBuild'
 
 type LoadStatus = 'loading' | 'error' | 'success'
@@ -20,6 +21,13 @@ export function CustomBuildPage() {
   const [builds, setBuilds] = useState<CustomBuild[]>([])
   const [search, setSearch] = useState('')
   const [stageFilter, setStageFilter] = useState<StageGroup | 'all'>('all')
+  const confirm = useConfirm()
+
+  const handleDelete = async (build: CustomBuild) => {
+    if (!(await confirm(`ยืนยันการลบรายการจัดสเปคของ ${build.customer}?`))) return
+    await deleteCustomBuild(build.id)
+    setBuilds((rows) => rows.filter((row) => row.id !== build.id))
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -114,7 +122,7 @@ export function CustomBuildPage() {
           </select>
         </div>
 
-        <CustomBuildTable builds={filteredBuilds} />
+        <CustomBuildTable builds={filteredBuilds} onDelete={handleDelete} />
 
         <p className="mt-4 text-xs text-gray-400">
           แสดง {filteredBuilds.length} จาก {builds.length} รายการ

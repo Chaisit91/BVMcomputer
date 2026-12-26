@@ -29,6 +29,8 @@ export interface Order {
   updates: { id: string; at: string; description: string; location: string }[]
   /** Bought through the cart, or put together by staff from a build / upgrade request. */
   source: OrderSource
+  /** Storefront page the customer bought from (a key of orderOriginLabels); empty when unknown. */
+  placedFrom: string
   shippingFee: number
   discount: number
   paymentSlipFilename: string
@@ -65,6 +67,17 @@ export const paymentStatusMeta: Record<PaymentStatus, { label: string; variant: 
   paid: { label: 'ชำระแล้ว', variant: 'success' },
   failed: { label: 'ชำระเงินไม่สำเร็จ', variant: 'danger' },
   refunded: { label: 'คืนเงินแล้ว', variant: 'info' },
+}
+
+/** Where on the storefront the customer pressed buy. */
+export const orderOriginLabels: Record<string, string> = {
+  build: 'หน้าจัดสเปคคอม',
+  upgrade: 'หน้าอัปเกรดคอม',
+  category: 'หน้าหมวดสินค้า',
+  product: 'หน้ารายละเอียดสินค้า',
+  search: 'หน้าค้นหา',
+  home: 'หน้าแรก',
+  other: 'หน้าอื่นๆ',
 }
 
 export const orderSourceMeta: Record<OrderSource, { label: string; badgeClass: string }> = {

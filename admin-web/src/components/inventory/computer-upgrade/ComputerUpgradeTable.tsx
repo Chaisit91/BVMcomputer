@@ -1,4 +1,4 @@
-import { FiArrowRight, FiEdit2, FiEye } from 'react-icons/fi'
+import { FiArrowRight, FiEdit2, FiEye, FiTrash2 } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { RequestSourceBadge, RequestStageCell } from '../RequestCells'
 import { formatDateTime } from '../../../lib/formatDate'
@@ -7,7 +7,7 @@ import { upgradeStage, type ComputerUpgrade } from '../../../types/computerUpgra
 
 const columns = ['ลำดับ', 'ชื่อลูกค้า', 'ที่มา', 'ตอนนี้อยู่ขั้นไหน', 'วันที่บันทึก', 'ของเดิม → ของใหม่', 'ตรวจสอบแล้ว', 'การจัดการ']
 
-export function ComputerUpgradeTable({ upgrades }: { upgrades: ComputerUpgrade[] }) {
+export function ComputerUpgradeTable({ upgrades, onDelete }: { upgrades: ComputerUpgrade[]; onDelete: (upgrade: ComputerUpgrade) => void }) {
   if (upgrades.length === 0) {
     return <p className="py-8 text-center text-sm text-gray-400">ไม่พบรายการที่ค้นหา</p>
   }
@@ -79,6 +79,14 @@ export function ComputerUpgradeTable({ upgrades }: { upgrades: ComputerUpgrade[]
                     >
                       <FiEdit2 size={16} />
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() => onDelete(upgrade)}
+                      className="rounded-lg p-1.5 text-gray-400 hover:bg-rose-50 hover:text-rose-500"
+                      aria-label={`ลบรายการของ ${upgrade.customerName}`}
+                    >
+                      <FiTrash2 size={16} />
+                    </button>
                   </div>
                 </td>
               </tr>

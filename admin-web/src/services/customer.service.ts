@@ -15,7 +15,11 @@ function mapOrderFromApi(raw: any): CustomerOrder {
     id: raw.id,
     orderCode: raw.orderCode,
     orderedAt: raw.orderedAt,
-    totalAmount: items.reduce((sum: number, item: { quantity: number; price: number }) => sum + item.quantity * item.price, 0),
+    // Same figure as the orders list: items + shipping − discount.
+    totalAmount:
+      items.reduce((sum: number, item: { quantity: number; price: number }) => sum + item.quantity * item.price, 0) +
+      Number(raw.shippingFee ?? 0) -
+      Number(raw.discount ?? 0),
     status: raw.status,
     items,
   }

@@ -37,7 +37,7 @@ test('the build list says who started a request and follows its order through pa
     await expect(row(made.orderNo)).toHaveCount(0)
 
     await page.goto('/manage/orders')
-    await expect(row(order.orderCode)).toContainText('แอดมินจัดสเปคให้')
+    await expect(row(order.orderCode)).toContainText('จัดสเปคคอม')
   } finally {
     await prisma.customBuild.deleteMany({ where: { id: { in: [asked.id, made.id] } } })
     await prisma.order.delete({ where: { id: order.id } })

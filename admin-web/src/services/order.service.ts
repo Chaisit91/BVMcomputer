@@ -22,6 +22,7 @@ function mapOrderFromApi(raw: any): Order {
     orderStatus: raw.status,
     trackingNumber: raw.trackingNumber ?? '',
     shippingNote: raw.shippingNote ?? '',
+    placedFrom: raw.placedFrom ?? '',
     source: raw.customBuild ? 'build' : raw.computerUpgrade ? 'upgrade' : 'cart',
     shippingFee: Number(raw.shippingFee ?? 0),
     discount: Number(raw.discount ?? 0),
@@ -66,6 +67,11 @@ export function addOrderUpdate(id: string, description: string, location: string
 
 export function deleteOrderUpdate(id: string, updateId: string): Promise<void> {
   return api.delete(`/orders/${id}/updates/${updateId}`).then(() => undefined)
+}
+
+/** Cancels the order; the backend returns the stock it took when the order was placed. */
+export function cancelOrder(id: string): Promise<void> {
+  return api.put(`/orders/${id}`, { status: 'cancelled' }).then(() => undefined)
 }
 
 export function saveOrder(id: string, data: OrderFormValues & { items: OrderLineItem[] }): Promise<void> {

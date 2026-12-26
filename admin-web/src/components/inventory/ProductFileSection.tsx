@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FiBox, FiTrash2, FiUpload } from 'react-icons/fi'
+import { FiBox, FiTrash2, FiUpload, FiX } from 'react-icons/fi'
 import { useConfirm } from '../../hooks/useConfirmDialog'
 
 interface FileItem {
@@ -50,6 +50,7 @@ export function ProductFileSection<T>({
 }: ProductFileSectionProps<T>) {
   const [items, setItems] = useState<FileItem[]>([])
   const [busy, setBusy] = useState(false)
+  const [viewing, setViewing] = useState<{ url: string; label: string } | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const confirm = useConfirm()
   const staging = !productId && onStagedFilesChange !== undefined
@@ -97,6 +98,14 @@ export function ProductFileSection<T>({
     setItems((prev) => prev.filter((i) => i.id !== item.id))
   }
 
+  // Esc closes the full-size viewer.
+  useEffect(() => {
+    if (!viewing) return
+    const close = (event: KeyboardEvent) => event.key === 'Escape' && setViewing(null)
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [viewing])
+
   const nothingYet = staging ? (stagedFiles ?? []).length === 0 : items.length === 0
 
   return (
@@ -117,12 +126,13 @@ export function ProductFileSection<T>({
               {staging
                 ? (stagedFiles ?? []).map((file, index) => (
                     <div key={`${file.name}-${index}`} className="group relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
-                      <img src={URL.createObjectURL(file)} alt={file.name} className="h-full w-full object-cover" />
+                      <Thumb url={URL.createObjectURL(file)} label={file.name} onOpen={setViewing} />
                       {!readOnly && (
                         <button
                           type="button"
                           onClick={() => handleRemoveStaged(file)}
-                          className="absolute right-1 top-1 rounded-full bg-black/60 p-1 text-white opacity-0 group-hover:opacity-100"
+                          aria-label="ลบรูปนี้"
+                          className="absolute right-1 top-1 z-10 rounded-full bg-black/60 p-1 text-white opacity-0 group-hover:opacity-100 focus:opacity-100"
                         >
                           <FiTrash2 size={12} />
                         </button>
@@ -131,12 +141,13 @@ export function ProductFileSection<T>({
                   ))
                 : items.map((item) => (
                     <div key={item.id} className="group relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
-                      <img src={item.url} alt={item.label} className="h-full w-full object-cover" />
+                      <Thumb url={item.url} label={item.label} onOpen={setViewing} />
                       {!readOnly && (
                         <button
                           type="button"
                           onClick={() => handleDelete(item)}
-                          className="absolute right-1 top-1 rounded-full bg-black/60 p-1 text-white opacity-0 group-hover:opacity-100"
+                          aria-label="ลบรูปนี้"
+                          className="absolute right-1 top-1 z-10 rounded-full bg-black/60 p-1 text-white opacity-0 group-hover:opacity-100 focus:opacity-100"
                         >
                           <FiTrash2 size={12} />
                         </button>
@@ -199,6 +210,30 @@ export function ProductFileSection<T>({
           )}
         </>
       )}
+      {viewing && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={viewing.label}
+          onClick={() => setViewing(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <button type="button" onClick={() => setViewing(null)} aria-label="ปิดรูป" className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20">
+            <FiX size={22} />
+          </button>
+          {/* The whole picture, as large as the screen allows — never cropped. */}
+          <img src={viewing.url} alt={viewing.label} onClick={(event) => event.stopPropagation()} className="max-h-[90vh] max-w-[92vw] rounded-lg bg-white object-contain shadow-2xl" />
+        </div>
+      )}
     </section>
+  )
+}
+
+/** A square thumbnail that shows the whole picture (letterboxed) and opens it full size on click. */
+function Thumb({ url, label, onOpen }: { url: string; label: string; onOpen: (image: { url: string; label: string }) => void }) {
+  return (
+    <button type="button" onClick={() => onOpen({ url, label })} aria-label={`ดูรูปขยาย: ${label}`} className="absolute inset-0 cursor-zoom-in">
+      <img src={url} alt={label} className="h-full w-full object-contain p-1" />
+    </button>
   )
 }

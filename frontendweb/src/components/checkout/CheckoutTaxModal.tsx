@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { FiFileText } from 'react-icons/fi';
-import { FormField, SelectInput, TextInput } from '../ui/FormField';
-import { thaiProvinces } from '../../data/thaiProvinces';
+import { FormField, TextInput } from '../ui/FormField';
+import { ThaiAddressFields } from '../ui/ThaiAddressFields';
 import { cn } from '../../lib/cn';
 import { CheckoutDialog } from './CheckoutDialog';
 import type { CheckoutTaxInvoice, TaxPayerType } from '../../types/api';
@@ -132,36 +132,7 @@ export function CheckoutTaxModal({ open, taxInvoice, onClose, onSave }: Checkout
       <FormField label="ที่อยู่" required hint="(เลขที่ หมู่บ้าน ซอย ถนน)" error={errors.addressLine?.message} className="sm:col-span-2">
         <TextInput autoComplete="street-address" invalid={!!errors.addressLine} {...register('addressLine', { validate: filled })} />
       </FormField>
-      <FormField label="แขวง / ตำบล" required error={errors.subdistrict?.message}>
-        <TextInput invalid={!!errors.subdistrict} {...register('subdistrict', { validate: filled })} />
-      </FormField>
-      <FormField label="เขต / อำเภอ" required error={errors.district?.message}>
-        <TextInput invalid={!!errors.district} {...register('district', { validate: filled })} />
-      </FormField>
-      <FormField label="จังหวัด" required error={errors.province?.message}>
-        <SelectInput invalid={!!errors.province} {...register('province', { required: 'กรุณาเลือกจังหวัด' })}>
-          <option value="">เลือกจังหวัด</option>
-          {thaiProvinces.map((province) => (
-            <option key={province} value={province}>
-              {province}
-            </option>
-          ))}
-        </SelectInput>
-      </FormField>
-      <FormField label="รหัสไปรษณีย์" required error={errors.postalCode?.message}>
-        <TextInput
-          inputMode="numeric"
-          autoComplete="postal-code"
-          maxLength={5}
-          invalid={!!errors.postalCode}
-          {...register('postalCode', {
-            validate: (v) => {
-              if (!v.trim()) return REQUIRED;
-              return /^\d{5}$/.test(v.trim()) || 'รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก';
-            },
-          })}
-        />
-      </FormField>
+      <ThaiAddressFields control={control} />
     </CheckoutDialog>
   );
 }

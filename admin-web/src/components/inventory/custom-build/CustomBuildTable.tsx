@@ -1,4 +1,4 @@
-import { FiEdit2, FiEye } from 'react-icons/fi'
+import { FiEdit2, FiEye, FiTrash2 } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { RequestSourceBadge, RequestStageCell } from '../RequestCells'
 import { formatDateTime } from '../../../lib/formatDate'
@@ -24,7 +24,7 @@ const columns = [
   'การจัดการ',
 ]
 
-export function CustomBuildTable({ builds }: { builds: CustomBuild[] }) {
+export function CustomBuildTable({ builds, onDelete }: { builds: CustomBuild[]; onDelete: (build: CustomBuild) => void }) {
   if (builds.length === 0) {
     return <p className="py-8 text-center text-sm text-gray-400">ไม่พบรายการที่ค้นหา</p>
   }
@@ -88,6 +88,14 @@ export function CustomBuildTable({ builds }: { builds: CustomBuild[] }) {
                   >
                     <FiEdit2 size={16} />
                   </Link>
+                  <button
+                    type="button"
+                    onClick={() => onDelete(build)}
+                    className="rounded-lg p-1.5 text-gray-400 hover:bg-rose-50 hover:text-rose-500"
+                    aria-label={`ลบรายการของ ${build.customer}`}
+                  >
+                    <FiTrash2 size={16} />
+                  </button>
                 </div>
               </td>
             </tr>

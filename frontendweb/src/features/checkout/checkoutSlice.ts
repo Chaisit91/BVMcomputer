@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
+import { originFromPath } from '../../lib/orderOrigin';
 import type { CartItem } from '../cart/cartSlice';
 import type { PaymentBankId, PaymentMethodId, ShippingMethodId } from '../../types/api';
 
@@ -76,8 +77,12 @@ const checkoutSlice = createSlice({
       state.draft = draft;
     },
     /** "ซื้อเลย": checkout this one product (at the chosen quantity) on its own, leaving the cart untouched. */
-    startBuyNow: (state, action: PayloadAction<CartItem>) => {
-      state.buyNow = [action.payload];
+    startBuyNow: {
+      reducer: (state, action: PayloadAction<CartItem>) => {
+        state.buyNow = [action.payload];
+      },
+      // "ซื้อเลย" carries the page it was pressed on, unless the caller already set one.
+      prepare: (item: CartItem) => ({ payload: { ...item, origin: item.origin ?? originFromPath(window.location.pathname) } }),
     },
     /** Back to checking out the cart — entering checkout from the cart, or after a buy-now order is placed. */
     clearBuyNow: (state) => {

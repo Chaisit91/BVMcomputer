@@ -58,7 +58,9 @@ async function shape(row: any) {
 
 const include = {
   promoSet: { include: { parts: true, extraParts: true, highlights: true, videoLinks: true } },
-} as const
+  // Main picture first, so the admin cards can show it.
+  images: { orderBy: [{ isPrimary: 'desc' as const }, { sortOrder: 'asc' as const }] },
+}
 
 export const promoSetRepository = {
   findMany: async () => {

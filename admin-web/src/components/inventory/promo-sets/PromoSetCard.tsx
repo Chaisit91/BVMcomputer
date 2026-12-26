@@ -16,16 +16,23 @@ export function PromoSetCard({ set }: { set: PromoSet }) {
   const discountPercent =
     set.regularPrice > 0 ? Math.round(((set.regularPrice - set.promoPrice) / set.regularPrice) * 100) : 0
 
+  const cover = set.images?.[0]
+
   return (
     <div className="overflow-hidden card">
-      <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900">
+      <div className="relative flex h-48 items-center justify-center bg-gray-50">
         <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-rose-500">
           {set.code}
         </span>
         <span className="absolute right-3 top-3">
           <Badge variant={statusMap[set.status].variant}>{statusMap[set.status].label}</Badge>
         </span>
-        <FiMonitor className="text-white/20" size={56} />
+        {cover ? (
+          // contain, not cover: the whole picture shows, never cropped or spilling out of the card.
+          <img src={cover.url} alt={cover.altText || set.name} loading="lazy" className="h-full w-full object-contain p-3" />
+        ) : (
+          <FiMonitor className="text-gray-300" size={56} />
+        )}
       </div>
       <div className="p-4">
         <h3 className="truncate text-sm font-semibold text-gray-900">{set.name}</h3>
