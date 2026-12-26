@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { FiLoader } from 'react-icons/fi';
 import { getBuildModels, type BuildModelPart } from '../../services/build/buildModelService';
 import { assembleBuild } from './assembleBuild';
-import { addDisplayStand, createStage, VIEW_DIRECTION, type StageMode } from './buildStage';
+import { addDisplayStand, createStage, viewDirection, type StageMode } from './buildStage';
 import { getErrorMessage } from '../../api/apiError';
 import type { StepId } from '../../types/build';
 
@@ -83,7 +83,9 @@ export default function Build3DViewer({
       const size = box.getSize(new THREE.Vector3()).length();
       controls.target.copy(center);
       // The showroom fills a whole tab, so the build can sit closer.
-      camera.position.copy(center).add(VIEW_DIRECTION.clone().multiplyScalar(size * (stand ? 1.3 : 1.5)));
+      camera.position.copy(center).add(viewDirection(build).multiplyScalar(size * (stand ? 1.3 : 1.5)));
+      // Don't let the camera go under the stand.
+      if (stand) controls.maxPolarAngle = Math.PI * 0.52;
       controls.minDistance = size * 0.4;
       controls.maxDistance = size * 4;
       controls.update();

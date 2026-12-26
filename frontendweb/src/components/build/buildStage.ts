@@ -10,6 +10,18 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 export const VIEW_DIRECTION = new THREE.Vector3(-0.85, 0.57, 1.08).normalize();
 
 /**
+ * Where to look from for this build: the glass side, or the front for an upright show case
+ * whose board faces the front glass.
+ */
+export function viewDirection(build: THREE.Object3D): THREE.Vector3 {
+  build.updateMatrixWorld(true);
+  const board = build.getObjectByName('Mount_Motherboard');
+  // The board's parts face its own +Z (Blender's -Y).
+  const outward = board && new THREE.Vector3(0, 0, 1).transformDirection(board.matrixWorld);
+  return outward && outward.z > 0.7 ? new THREE.Vector3(-0.5, 0.42, 1.25).normalize() : VIEW_DIRECTION.clone();
+}
+
+/**
  * dark: the in-page view, a dark backdrop so the parts' RGB reads as in a real build.
  * showroom: the full-tab view, transparent (the page draws a white backdrop with the
  * shop logo behind the canvas), with soft shadows for the display stand.
@@ -17,8 +29,10 @@ export const VIEW_DIRECTION = new THREE.Vector3(-0.85, 0.57, 1.08).normalize();
 export type StageMode = 'dark' | 'showroom';
 
 export function createStage(renderer: THREE.WebGLRenderer, mode: StageMode = 'dark') {
-  renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.toneMappingExposure = 1;
+  // AgX greys strong colours and blacks; against the white showroom that reads as faded,
+  // so there the neutral curve (made for product shots) keeps the parts' true colours.
+  renderer.toneMapping = mode === 'showroom' ? THREE.NeutralToneMapping : THREE.AgXToneMapping;
+  renderer.toneMappingExposure = mode === 'showroom' ? 0.8 : 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();

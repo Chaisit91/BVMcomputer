@@ -10,6 +10,7 @@ import { prisma } from '../../src/lib/prisma'
 import { lookMaterials } from '../../src/modules/model-look/modelLook'
 import { hasForm, type ProductForm } from '../../src/modules/model-look/productForm'
 import { productForm } from './productFormCache'
+import { caseShape } from './caseShapes'
 import { productCatalogRepository } from '../../src/modules/product-catalog/product-catalog.repository'
 import { uploadImage } from '../../src/utils/uploadImage'
 
@@ -23,9 +24,11 @@ import { uploadImage } from '../../src/utils/uploadImage'
 // Each is made in the frame of the category's hand-made model, so it mounts the same way
 // in the 3D build viewer; its colours come from the product photo by material name
 // (Product.modelLook — `npm run models:looks -- --category <c>` after this run).
-//   --preview <dir>  also renders a PNG per product into <dir>
+//   --preview <dir>  also renders a PNG per product into <dir>, beside its .glb
 //   --apply          uploads each .glb and adds it as the product's model (…-web.glb),
 //                    replacing one this script made before (never an uploaded model)
+//   --keep <dir>     leaves a copy of each .glb in <dir> (no pictures, so much faster)
+//   --from <dir>     takes the .glb files a --keep or --preview run left in <dir> instead of building again
 //   --force          also products that already have a model of their own
 // What a name doesn't say (a liquid cooler's pump: round or square, screen or RGB) is read
 // from the product's photos by the AI model once and kept in Product.modelLook.form.
@@ -157,7 +160,7 @@ function boardJob(name: string, sheet: Sheet, brand: string) {
   }
 }
 
-function caseJob(name: string, sheet: Sheet, brand: string) {
+function caseJob(name: string, sheet: Sheet, brand: string, photos: ProductForm | null) {
   const n = name.toUpperCase()
   const form = /E-?ATX|\(ATX\)|\bATX\b/.test(n.replace(/M-?ATX|MATX|MICRO/g, '')) ? 'ATX' : /M-?ATX|MATX|MICRO/.test(n) ? 'MATX' : /ITX/.test(n) ? 'ITX' : 'ATX'
   const dimLabel = sheet?.find((r) => /dimension/i.test(r.label))
@@ -175,15 +178,15 @@ function caseJob(name: string, sheet: Sheet, brand: string) {
       w = sorted[0] / 1000; d = sorted[1] / 1000; h = sorted[2] / 1000
     }
   }
-  const minH = form === 'ATX' ? 0.42 : form === 'MATX' ? 0.36 : 0.3
+  const shape = caseShape(name, photos, w >= 0.265)
+  // some specs give height before width: a case is wider than tall only as a show case
+  if (w > h) [w, h] = [h, w]
+  if (shape.dims) [d, w, h] = shape.dims.map((v) => v / 1000)
+  const minH = form === 'ATX' ? 0.38 : form === 'MATX' ? 0.33 : 0.3
   const fanText = (spec(sheet, /fan install|pre-?install|included fan|fan/i) + ' ').toUpperCase()
-  const fanCount = /NOT INCLUDED|NONE|^-/.test(fanText.trim()) ? 0
-    : Number(fanText.match(/X\s*(\d)/)?.[1] ?? fanText.match(/(\d)\s*X/)?.[1] ?? 1)
-  const panoramic = /PANO|PANORAM|Y70|Y60|X50|Y40|O11|AQUA|VISION|HYPERION|GLACIER|VIEW|CRYSTAL|DUAL CHAMBER|FISH ?TANK/.test(n)
-  const front = /FLOW|MESH|AIR/.test(n) ? 'mesh' : panoramic ? 'glass' : /\bTG\b|GLASS/.test(n) ? 'glass' : 'mesh'
   return {
-    form, d: clamp(d, 0.32, 0.52), w: clamp(w, 0.2, 0.32), h: clamp(h, minH, 0.56), front, panoramic,
-    fans: clamp(fanCount, 0, 7), fan_size: /140\s*MM/.test(fanText) ? 0.14 : 0.12, argb: /RGB/.test(fanText + n),
+    form, d: clamp(d, 0.24, 0.66), w: clamp(w, 0.195, 0.43), h: clamp(h, minH, 0.7), shape,
+    argb: /RGB/.test(fanText + n) || photos?.fans_rgb === 'true',
     slots: clamp(Number(spec(sheet, /expansion/i).match(/\d+/)?.[0] ?? (form === 'ATX' ? 7 : form === 'MATX' ? 4 : 2)), 1, 9), brand,
   }
 }
@@ -212,13 +215,7 @@ const count = (v?: string) => Math.max(0, Math.min(4, Number(v) || 0))
 
 /** What the photos showed overrides what the name and specs suggested. */
 function applyForm(kind: string, job: Record<string, unknown>, f: ProductForm) {
-  if (kind === 'case') {
-    Object.assign(job, {
-      front: f.front ?? job.front, panoramic: f.panoramic ? yes(f.panoramic) : job.panoramic,
-      screen: f.screen ?? 'none', rgb_strip: yes(f.rgb_strip), argb: yes(f.fans_rgb) || Boolean(job.argb),
-      fans_front: count(f.fans_front), fans_top: count(f.fans_top), fans_bottom: count(f.fans_bottom), fans_rear: Math.min(1, count(f.fans_rear)),
-    })
-  } else if (kind === 'board') {
+  if (kind === 'board') {
     Object.assign(job, {
       rgb_zones: (f.rgb_zones ?? '').split(',').filter(Boolean), io_screen: yes(f.io_screen), accent: f.accent ?? 'none',
       heatsink_style: f.heatsink_style ?? 'finned', debug_display: yes(f.debug_display), onboard_buttons: yes(f.onboard_buttons),
@@ -239,6 +236,9 @@ async function main() {
   const apply = process.argv.includes('--apply')
   const force = process.argv.includes('--force')
   const previewDir = arg('--preview')
+  const fromDir = arg('--from')
+  const keepDir = arg('--keep') ?? previewDir
+  if (keepDir) fs.mkdirSync(keepDir, { recursive: true })
   const ids = arg('--ids')?.split(',').map((s) => s.trim()).filter(Boolean)
   const limit = Number(arg('--limit')) || undefined
   if (previewDir) fs.mkdirSync(previewDir, { recursive: true })
@@ -270,7 +270,7 @@ async function main() {
     const form = hasForm(category) ? await productForm(p, category) : null
     const params = kind === 'cpu' ? cpuJob(p.name, sheet) : kind === 'ram' ? ramJob(p.name, sheet, brand)
       : kind === 'ssd' ? storageJob(p.name, sheet, brand) : kind === 'psu' ? psuJob(p.name, sheet, brand)
-      : kind === 'board' ? boardJob(p.name, sheet, brand) : kind === 'case' ? caseJob(p.name, sheet, brand)
+      : kind === 'board' ? boardJob(p.name, sheet, brand) : kind === 'case' ? caseJob(p.name, sheet, brand, form)
       : kind === 'aio' ? aioJob(p.name, brand, form) : airJob(p.name, brand)
     if (form) applyForm(kind, params as Record<string, unknown>, form)
     jobs.push({
@@ -291,7 +291,14 @@ async function main() {
     const jobsFile = path.join(dir, `jobs-${i}.json`)
     fs.writeFileSync(jobsFile, JSON.stringify(batch))
     let stdout = ''
-    try {
+    if (fromDir) {
+      for (const job of batch) {
+        const file = path.join(fromDir, `${job.id}.glb`)
+        if (!fs.existsSync(file)) continue
+        fs.copyFileSync(file, job.out as string)
+        stdout += `BUILT ${job.id}\n`
+      }
+    } else try {
       ;({ stdout } = await run(BLENDER, ['-b', '--factory-startup', '--python', GENERATOR, '--', jobsFile, ...(previewDir ? ['--preview'] : [])],
         { maxBuffer: 256 * 1024 * 1024, timeout: 60 * 60_000 }))
     } catch (error) {
@@ -308,6 +315,7 @@ async function main() {
       }
       built++
       const glb = fs.readFileSync(out)
+      if (keepDir && !fromDir) fs.copyFileSync(out, path.join(keepDir, `${id}.glb`))
       const summary = `${(glb.length / 1024).toFixed(0)} KB`
       if (!apply) {
         console.log(`ok   ${summary}  ${name}`)

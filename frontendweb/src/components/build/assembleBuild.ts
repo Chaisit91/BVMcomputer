@@ -6,7 +6,10 @@ import type { StepId } from '../../types/build';
 // Puts the picked parts' 3D models together into one PC (used by Build3DViewer).
 // Each part's .glb is placed on a Mount_* point of the case or motherboard model
 // (added by Backend-web scripts/models/to_web_glb.py):
-//   case        Mount_Motherboard, Mount_PSU, Mount_Radiator
+//   case        Mount_Motherboard, Mount_PSU, Mount_Radiator; newer cases (gen_case.py)
+//               also Fit_PSU and Fit_Radiator / Fit_RadiatorEdge, where the part is
+//               placed by its measured size (fitTo) so it sits centred and touching
+//               the wall whatever its size
 //   motherboard Mount_CPU, Mount_Cooler, Mount_Cooler_Screen, Mount_RAM, Mount_RAM_2,
 //               Mount_PCIe, Mount_M2
 // A part made of pieces (PIECES) has each piece placed on its own mount: RAM sticks
@@ -50,6 +53,47 @@ function placeNode(node: THREE.Object3D, mount: THREE.Matrix4, into: THREE.Objec
   holder.add(node);
   place(holder, new THREE.Matrix4().multiplyMatrices(mount, inFile), into);
 }
+
+/** The box around `node`'s meshes in its file's own frame (hose fittings left out: they stick out one side). */
+function fileBox(scene: THREE.Object3D, node: THREE.Object3D): THREE.Box3 {
+  scene.updateMatrixWorld(true);
+  const toFile = scene.matrixWorld.clone().invert();
+  const box = new THREE.Box3();
+  node.traverse((o) => {
+    if (!(o instanceof THREE.Mesh) || /Barb|Cable/i.test(o.name)) return;
+    o.geometry.computeBoundingBox();
+    box.union(o.geometry.boundingBox!.clone().applyMatrix4(toFile.clone().multiply(o.matrixWorld)));
+  });
+  return box;
+}
+
+/**
+ * Where a part goes on a Fit_* point, by its size: its file's (x, y, z) `anchor` lands on the
+ * point. File axes here are the glTF ones (Blender's x, z, -y).
+ */
+function fitTo(point: THREE.Matrix4, anchor: THREE.Vector3): THREE.Matrix4 {
+  return point.clone().multiply(new THREE.Matrix4().makeTranslation(-anchor.x, -anchor.y, -anchor.z));
+}
+
+/** The radiator's place in the case: centred on Fit_Radiator, or its long edge on Fit_RadiatorEdge. */
+function fitRadiator(caseScene: THREE.Object3D, cooler: THREE.Object3D, radiator: THREE.Object3D): THREE.Matrix4 | null {
+  const centred = fileMatrix(caseScene, 'Fit_Radiator');
+  const point = centred ?? fileMatrix(caseScene, 'Fit_RadiatorEdge');
+  if (!point) return null;
+  const box = fileBox(cooler, radiator);
+  // Blender: length X, fans on -Y and the outer face on +Y, width Z.
+  return fitTo(point, new THREE.Vector3((box.min.x + box.max.x) / 2, centred ? (box.min.y + box.max.y) / 2 : box.max.y, box.min.z));
+}
+
+/** The PSU's place: its AC face on the rear wall, centred, resting on its fan side. */
+function fitPsu(caseScene: THREE.Object3D, psu: THREE.Object3D): THREE.Matrix4 | null {
+  const point = fileMatrix(caseScene, 'Fit_PSU');
+  if (!point) return null;
+  const box = fileBox(psu, psu);
+  // Blender: AC face on -Y (glTF +Z), fan on top. A slimmer SFX unit rests on the same floor.
+  return fitTo(point, new THREE.Vector3((box.min.x + box.max.x) / 2, box.max.y - PSU_HEIGHT, box.max.z - 0.0015));
+}
+const PSU_HEIGHT = 0.089;
 
 /** Recolours a part's model to its product (materials of other names are left as they are). */
 function applyLook(scene: THREE.Object3D, look: BuildModelPart['materials']) {
@@ -124,24 +168,37 @@ export function assembleBuild(models: BuildModels, loaded: Map<string, GLTF>): T
     const scene = sceneOf(part.url);
     if (!slotMount || !scene) continue;
     applyLook(scene, part.materials);
-    const at = mountOf(...slotMount) ?? (slotMount[0] === 'board' ? boardAt.clone() : new THREE.Matrix4());
+    const at = (part.slot === 'psu' && caseScene && fitPsu(caseScene, scene))
+      || (mountOf(...slotMount) ?? (slotMount[0] === 'board' ? boardAt.clone() : new THREE.Matrix4()));
     scene.updateMatrixWorld(true);
     const pieces = (PIECES[part.slot] ?? []).flatMap(([node, host, mount]) => {
       const found = scene.getObjectByName(node);
-      return found ? [{ found, at: mountOf(host, mount) ?? at }] : [];
+      if (!found) return [];
+      const fitted = node === 'Radiator' && caseScene ? fitRadiator(caseScene, scene, found) : null;
+      return [{ found, at: fitted ?? mountOf(host, mount) ?? at }];
     });
     for (const piece of pieces) placeNode(piece.found, piece.at, root);
     // What's left (the whole model, when it has no pieces) goes on the slot's mount.
     place(scene, at, root);
-    if (part.slot === 'cooling') addTubes(root, scene);
+    if (part.slot === 'cooling') addTubes(root, scene, boardAt);
   }
   return root;
 }
 
 /** Liquid-cooler tubes from the pump fittings to the radiator barbs (after both are placed). */
-function addTubes(root: THREE.Group, cooler: THREE.Object3D) {
+function addTubes(root: THREE.Group, cooler: THREE.Object3D, boardAt: THREE.Matrix4) {
   root.updateMatrixWorld(true);
-  const material = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.5 });
+  // Sleeved black, or white on a white cooler (the colour of its radiator's shell).
+  let light = false;
+  root.getObjectByName('Radiator')?.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    for (const m of (Array.isArray(o.material) ? o.material : [o.material]) as THREE.Material[]) {
+      if (m.name === 'AIO_Black' && m instanceof THREE.MeshStandardMaterial) light = m.color.getHSL({ h: 0, s: 0, l: 0 }).l > 0.4;
+    }
+  });
+  const material = new THREE.MeshStandardMaterial({ color: light ? 0xe5e7eb : 0x1b1c1f, roughness: 0.6 });
+  // Away from the board, whichever way the case holds it (its parts face Blender's -Y, glTF +Z).
+  const outward = new THREE.Vector3(0, 0, 1).transformDirection(boardAt);
   for (const i of [1, 2]) {
     const a = cooler.getObjectByName(`Tube_Pump_${i}`) ?? root.getObjectByName(`Tube_Pump_${i}`);
     const b = cooler.getObjectByName(`Tube_Rad_${i}`) ?? root.getObjectByName(`Tube_Rad_${i}`);
@@ -149,7 +206,7 @@ function addTubes(root: THREE.Group, cooler: THREE.Object3D) {
     const start = a.getWorldPosition(new THREE.Vector3());
     const end = b.getWorldPosition(new THREE.Vector3());
     // Bow the tube out toward the glass side so it doesn't cut through the board.
-    const bow = new THREE.Vector3(-0.04, 0, 0);
+    const bow = outward.clone().multiplyScalar(0.045);
     const curve = new THREE.CatmullRomCurve3([
       start,
       start.clone().lerp(end, 0.33).add(bow),

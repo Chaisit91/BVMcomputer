@@ -438,7 +438,7 @@ def render_preview(path, view_dir=(1.0, -1.6, 0.9), hide=()):
     bpy.context.active_object.rotation_euler = (math.radians(40), 0, math.radians(30))
     scene.render.resolution_x, scene.render.resolution_y = 1000, 700
     scene.view_settings.view_transform = 'AgX'
-    bpy.ops.object.camera_add(location=centre + d * size * 1.55)
+    bpy.ops.object.camera_add(location=centre + d * size * 1.8)
     cam = bpy.context.active_object
     cam.rotation_euler = (centre - cam.location).to_track_quat('-Z', 'Y').to_euler()
     cam.data.lens = 50
