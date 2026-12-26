@@ -1,27 +1,25 @@
 import { useEffect, useMemo, useState } from 'react'
-import { FiCheckCircle, FiClipboard, FiClock, FiPlus, FiXCircle } from 'react-icons/fi'
+import { FiCheckCircle, FiClipboard, FiClock, FiPlus, FiTruck } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { CustomBuildTable } from '../../../components/inventory/custom-build/CustomBuildTable'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
+import { stageGroup, stageGroupLabels, type StageGroup } from '../../../lib/requestStage'
 import { matchesSearchText } from '../../../lib/textSearch'
 import { getCustomBuilds } from '../../../services/customBuild.service'
-import type { BuildStatus, CustomBuild } from '../../../types/customBuild'
+import { buildStage, type CustomBuild } from '../../../types/customBuild'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
-const statusOptions: { value: BuildStatus | 'all'; label: string }[] = [
-  { value: 'all', label: 'ทุกสถานะ' },
-  { value: 'pending', label: 'รอดำเนินการ' },
-  { value: 'in_progress', label: 'กำลังดำเนินการ' },
-  { value: 'done', label: 'เสร็จสิ้น' },
-  { value: 'cancelled', label: 'ยกเลิก' },
+const stageOptions: { value: StageGroup | 'all'; label: string }[] = [
+  { value: 'all', label: 'ทุกขั้นตอน' },
+  ...(Object.keys(stageGroupLabels) as StageGroup[]).map((value) => ({ value, label: stageGroupLabels[value] })),
 ]
 
 export function CustomBuildPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [builds, setBuilds] = useState<CustomBuild[]>([])
   const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState<BuildStatus | 'all'>('all')
+  const [stageFilter, setStageFilter] = useState<StageGroup | 'all'>('all')
 
   useEffect(() => {
     let cancelled = false
@@ -42,25 +40,19 @@ export function CustomBuildPage() {
     }
   }, [])
 
-  // No backend /summary endpoint exists — derive counts client-side from the
-  // fetched list, same pattern as DesktopPcListPage.
-  const summary = useMemo(
-    () => ({
-      total: builds.length,
-      pending: builds.filter((b) => b.status === 'pending').length,
-      done: builds.filter((b) => b.status === 'done').length,
-      cancelled: builds.filter((b) => b.status === 'cancelled').length,
-    }),
-    [builds],
-  )
+  const summary = useMemo(() => {
+    const count: Record<StageGroup, number> = { staff: 0, customer: 0, paid: 0, delivered: 0, cancelled: 0 }
+    for (const row of builds) count[stageGroup(buildStage(row))] += 1
+    return count
+  }, [builds])
 
   const filteredBuilds = useMemo(() => {
     return builds.filter((build) => {
-      const matchesStatus = statusFilter === 'all' || build.status === statusFilter
+      const matchesStage = stageFilter === 'all' || stageGroup(buildStage(build)) === stageFilter
       const matchesSearch = matchesSearchText(search, build.customer, build.orderNo)
-      return matchesStatus && matchesSearch
+      return matchesStage && matchesSearch
     })
-  }, [builds, search, statusFilter])
+  }, [builds, search, stageFilter])
 
   if (status === 'loading') {
     return (
@@ -81,7 +73,7 @@ export function CustomBuildPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-gray-900">จัดสเปคคอม</h1>
-          <p className="text-sm text-gray-400">จัดการรายการสเปคและออเดอร์ของลูกค้า</p>
+          <p className="text-sm text-gray-400">แอดมินเลือกชิ้นส่วนและคิดราคาให้ลูกค้าก่อน แล้วลูกค้าจึงชำระเงิน ส่วนที่ลูกค้าเลือกเองและซื้อผ่านตะกร้าจะอยู่ที่หน้าจัดการคำสั่งซื้อ</p>
         </div>
         <Link
           to="/inventory/custom-build/new"
@@ -93,10 +85,10 @@ export function CustomBuildPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <SummaryCard label="สเปคทั้งหมด" value={`${summary.total} รายการ`} icon={<FiClipboard />} tone="rose" />
-        <SummaryCard label="รอดำเนินการ" value={`${summary.pending} รายการ`} icon={<FiClock />} tone="amber" />
-        <SummaryCard label="เสร็จสิ้น" value={`${summary.done} รายการ`} icon={<FiCheckCircle />} tone="emerald" />
-        <SummaryCard label="ยกเลิก" value={`${summary.cancelled} รายการ`} icon={<FiXCircle />} tone="gray" />
+        <SummaryCard label="แอดมินต้องทำ" value={`${summary.staff} รายการ`} icon={<FiClipboard />} tone="rose" />
+        <SummaryCard label="รอลูกค้าชำระเงิน" value={`${summary.customer} รายการ`} icon={<FiClock />} tone="amber" />
+        <SummaryCard label="รอจัดส่ง / กำลังส่ง" value={`${summary.paid} รายการ`} icon={<FiTruck />} tone="rose" />
+        <SummaryCard label="จัดส่งสำเร็จ" value={`${summary.delivered} รายการ`} icon={<FiCheckCircle />} tone="emerald" />
       </div>
 
       <div className="card p-5">
@@ -109,11 +101,12 @@ export function CustomBuildPage() {
             className="flex-1 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
           />
           <select
-            value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value as BuildStatus | 'all')}
+            value={stageFilter}
+            aria-label="กรองตามขั้นตอน"
+            onChange={(event) => setStageFilter(event.target.value as StageGroup | 'all')}
             className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700 outline-none focus:border-rose-400"
           >
-            {statusOptions.map((option) => (
+            {stageOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>

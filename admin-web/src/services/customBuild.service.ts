@@ -1,17 +1,20 @@
 import { api } from '../lib/api'
 import type { CustomBuildCreateFormValues, CustomBuildEditFormValues } from '../schemas/customBuild.schema'
+import { COMPONENT_SLOTS, type ComponentSlot } from '../types/componentSlots'
 import type { CustomBuild, CustomBuildPrices } from '../types/customBuild'
 
 // Backend Decimal fields (`prices.<slot>`, `total`) serialize as strings over
 // JSON — coerce to numbers here so arithmetic/sorting/toLocaleString work.
 function fromApi(raw: any): CustomBuild {
-  const prices = Object.fromEntries(
-    Object.entries(raw.prices ?? {}).map(([slot, price]) => [slot, Number(price)]),
-  ) as unknown as CustomBuildPrices
+  // A customer's request can arrive with some or all parts still unpicked.
+  const perSlot = <T>(pick: (slot: ComponentSlot) => T) => Object.fromEntries(COMPONENT_SLOTS.map((slot) => [slot, pick(slot)]))
+  const prices = perSlot((slot) => Number(raw.prices?.[slot] ?? 0)) as unknown as CustomBuildPrices
   return {
     ...raw,
     customer: raw.customerNameSnapshot,
     prices,
+    components: perSlot((slot) => raw.components?.[slot] ?? '-') as unknown as CustomBuild['components'],
+    componentIds: perSlot((slot) => raw.componentIds?.[slot] ?? '') as CustomBuild['componentIds'],
     total: Number(raw.total),
   }
 }

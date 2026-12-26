@@ -24,6 +24,7 @@ import { coolingRouter } from './modules/cooling/cooling.router'
 import { couponPublicRouter } from './modules/coupon/coupon-public.router'
 import { couponRouter } from './modules/coupon/coupon.router'
 import { customBuildRouter } from './modules/custom-build/custom-build.router'
+import { customerServiceRequestRouter } from './modules/customer-service-request/customer-service-request.router'
 import { customerAddressAdminRouter } from './modules/customer-address/customer-address-admin.router'
 import { customerAddressRouter } from './modules/customer-address/customer-address.router'
 import { customerPaymentMethodAdminRouter } from './modules/customer-payment-method/customer-payment-method-admin.router'
@@ -141,6 +142,7 @@ app.use('/api/public/products', productCatalogRouter)
 app.use('/api/public/deals', dealsRouter)
 app.use('/api/public/orders', customerOrderCreateRouter)
 app.use('/api/public/account/orders', customerOrderHistoryRouter)
+app.use('/api/public/account/service-requests', customerServiceRequestRouter)
 // Must come after every other /api/public/account/* mount above — its own
 // routes are just /profile and /summary, but as the shortest prefix it would
 // otherwise intercept /account/orders, /account/addresses, etc. first.

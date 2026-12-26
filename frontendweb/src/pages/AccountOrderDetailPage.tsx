@@ -4,6 +4,8 @@ import { BsQrCode, BsTruck } from 'react-icons/bs';
 import { FiArrowLeft, FiPackage } from 'react-icons/fi';
 import { AccountLayout } from '../components/account/AccountLayout';
 import { OrderTrackingView } from '../components/account/OrderTrackingView';
+import { CancelButton } from '../components/account/CancelButton';
+import { awaitsPayment, canCancelOrder, formatBaht, summarizeOrderItems } from '../components/account/orderFormat';
 import { RequireLogin } from '../components/account/RequireLogin';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -41,10 +43,10 @@ function OrderDetailContent() {
   const entry = useAppSelector((state) => state.orderHistory.details[orderId]);
 
   useEffect(() => {
-    if (orderId) void dispatch(fetchOrderDetail({ id: orderId }));
+    if (orderId) void dispatch(fetchOrderDetail({ id: orderId, force: true }));
   }, [dispatch, orderId]);
 
-  const order = entry?.status === 'succeeded' ? entry.order : null;
+  const order = entry?.order ?? null;
 
   const renderBody = () => {
     if (entry?.status === 'failed') {
@@ -66,6 +68,22 @@ function OrderDetailContent() {
       <>
         <PaymentDueBanner order={order} />
         <OrderTrackingView order={order} />
+        {canCancelOrder(order) ? (
+          <div className="flex justify-end">
+            <CancelButton
+              kind="order"
+              id={order.id}
+              reference={order.orderNumber}
+              summary={summarizeOrderItems(order.items)}
+              amount={formatBaht(order.total)}
+              onCancelled={() => void dispatch(fetchOrderDetail({ id: orderId, force: true }))}
+            />
+          </div>
+        ) : (
+          (order.status === 'pending' || order.status === 'preparing') && (
+            <p className="text-right text-xs text-slate-500">ต้องการยกเลิก? ชำระเงินหรือเริ่มเตรียมสินค้าแล้ว กรุณาติดต่อแอดมินผ่านแชท</p>
+          )
+        )}
       </>
     );
   };
@@ -79,12 +97,12 @@ function OrderDetailContent() {
 
 /** An order paid by QR that isn't paid yet: a way back to its QR page (opened in its own tab, like at checkout). */
 function PaymentDueBanner({ order }: { order: OrderDetail }) {
-  if (order.paymentMethod !== 'qr' || order.paymentStatus !== 'pending' || (order.status as string) === 'cancelled') return null;
+  if (!awaitsPayment(order)) return null;
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
       <div className="text-sm text-amber-900">
-        <p className="font-semibold">คำสั่งซื้อนี้ยังรอการชำระเงิน</p>
-        <p className="text-xs text-amber-800">สแกน QR พร้อมเพย์เพื่อชำระ แล้วแนบสลิป ร้านจะตรวจสอบและยืนยันให้</p>
+        <p className="font-semibold">{order.slipSent ? 'ได้รับสลิปแล้ว รอแอดมินตรวจสอบ' : 'คำสั่งซื้อนี้ยังรอการชำระเงิน'}</p>
+        <p className="text-xs text-amber-800">{order.slipSent ? 'ร้านกำลังตรวจสอบยอดเงิน หากแนบผิดเปลี่ยนสลิปได้' : 'โอนหรือสแกน QR พร้อมเพย์เพื่อชำระ แล้วแนบสลิป ร้านจะตรวจสอบและยืนยันให้'}</p>
       </div>
       {/* rel="opener" keeps a session-only sign-in (sessionStorage) in the new tab. */}
       <a
@@ -94,7 +112,7 @@ function PaymentDueBanner({ order }: { order: OrderDetail }) {
         className="flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
       >
         <BsQrCode aria-hidden="true" />
-        ชำระเงิน / แนบสลิป
+        {order.slipSent ? 'ดู / เปลี่ยนสลิป' : 'ชำระเงิน / แนบสลิป'}
       </a>
     </div>
   );

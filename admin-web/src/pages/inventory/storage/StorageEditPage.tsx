@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import { useForm } from 'react-hook-form'
 import { FiSave, FiTrash2, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -28,7 +28,7 @@ export function StorageEditPage({ readOnly = false }: { readOnly?: boolean }) {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<StorageFormValues>({
-    resolver: zodResolver(storageFormSchema),
+    resolver: formResolver(storageFormSchema),
   })
 
   useEffect(() => {

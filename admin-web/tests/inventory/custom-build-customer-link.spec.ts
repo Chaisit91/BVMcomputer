@@ -30,7 +30,7 @@ async function seedComponentProducts(suffix: string) {
     prisma.product.create({ data: { ...common, category: 'storage', sku: `PW-STO-${suffix}`, name: `PW Storage ${suffix}` } }),
     prisma.product.create({ data: { ...common, category: 'psu', sku: `PW-PSU-${suffix}`, name: `PW PSU ${suffix}`, psu: { create: {} } } }),
     prisma.product.create({ data: { ...common, category: 'case', sku: `PW-CASE-${suffix}`, name: `PW Case ${suffix}`, case: { create: {} } } }),
-    prisma.product.create({ data: { ...common, category: 'cooling', sku: `PW-COOL-${suffix}`, name: `PW Cooling ${suffix}`, cooling: { create: {} } } }),
+    prisma.product.create({ data: { ...common, category: 'air_cooler', sku: `PW-COOL-${suffix}`, name: `PW Cooling ${suffix}` } }),
   ])
   return { cpu, gpu, motherboard, ram, storage, psu, case: pcCase, cooling }
 }
@@ -38,7 +38,7 @@ async function seedComponentProducts(suffix: string) {
 async function fillAllSlots(page: import('@playwright/test').Page, products: Record<string, { id: string; name: string }>) {
   const labels: Record<string, string> = {
     cpu: 'CPU', gpu: 'GPU', motherboard: 'Mainboard', ram: 'RAM',
-    storage: 'Storage', psu: 'PSU', case: 'Case', cooling: 'Cooling',
+    storage: 'Storage', psu: 'PSU', case: 'Case', cooling: 'CPU Cooler',
   }
   for (const [slot, label] of Object.entries(labels)) {
     await page

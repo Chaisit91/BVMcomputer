@@ -25,6 +25,17 @@ export const getMiniPromoLeft = (): Promise<MiniPromoBanner[]> =>
 export const getMiniPromoRight = (): Promise<MiniPromoBanner[]> =>
   withMockFallback('GET /banners?type=mini_promo_right', () => apiGet<MiniPromoBanner[]>('/banners', { type: 'mini_promo_right' }), () => []);
 
+// The two side-by-side image banners between คอมเซ็ตแนะนำ and สินค้ามาใหม่, plus the full-width
+// banner between สินค้าขายดี and บทความและรีวิว — same admin-managed, no-mock-fallback pattern.
+export const getImageBannerLeft = (): Promise<PromoBanner[]> =>
+  withMockFallback('GET /banners?type=image_banner_left', () => apiGet<PromoBanner[]>('/banners', { type: 'image_banner_left' }), () => []);
+
+export const getImageBannerRight = (): Promise<PromoBanner[]> =>
+  withMockFallback('GET /banners?type=image_banner_right', () => apiGet<PromoBanner[]>('/banners', { type: 'image_banner_right' }), () => []);
+
+export const getWideBanner = (): Promise<PromoBanner[]> =>
+  withMockFallback('GET /banners?type=wide_banner', () => apiGet<PromoBanner[]>('/banners', { type: 'wide_banner' }), () => []);
+
 export const getRecommendedPcSets = (): Promise<Product[]> =>
   withMockFallback('GET /products/recommended-pc-sets', () => apiGet<Product[]>('/products/recommended-pc-sets'), () => mockProducts);
 

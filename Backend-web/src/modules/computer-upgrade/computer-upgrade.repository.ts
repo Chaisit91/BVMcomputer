@@ -1,7 +1,10 @@
+import { createOrderFromBundle, requestOrderSelect, toRequestOrder, type BundleOrderInput } from '../../lib/bundleOrder'
+import { ValidationError } from '../../lib/errors'
 import { ComputerUpgrade, ComputerUpgradeItem } from './computer-upgrade.model'
 
 const include = {
   customer: { select: { id: true, fullName: true } },
+  order: { select: requestOrderSelect },
   items: {
     include: {
       newProduct: { select: { id: true, name: true, sku: true } },
@@ -22,9 +25,10 @@ function shapeItem(item: any) {
 
 function shape(row: any) {
   if (!row) return row
-  const { customer, items, ...own } = row
+  const { customer, items, order, ...own } = row
   return {
     ...own,
+    order: toRequestOrder(order),
     customerName: customer?.fullName ?? own.customerNameSnapshot,
     items: items.map(shapeItem),
   }
@@ -102,6 +106,25 @@ export const computerUpgradeRepository = {
   countVerifiedToday: (adminId: string) => {
     const startOfToday = new Date(new Date().setHours(0, 0, 0, 0))
     return ComputerUpgradeItem.count({ where: { verifiedById: adminId, verifiedAt: { gte: startOfToday } } })
+  },
+
+  // Only the slots staff chose a new product (and quote) for become order lines.
+  convertToOrder: async (id: string, input: BundleOrderInput) => {
+    const upgrade = await ComputerUpgrade.findUnique({ where: { id }, include: { items: { include: { newProduct: { select: { id: true, name: true } } } } } })
+    if (!upgrade) return null
+    if (upgrade.orderId) throw new ValidationError('รายการอัปเกรดนี้ถูกแปลงเป็นคำสั่งซื้อไปแล้ว')
+    const lines = upgrade.items
+      .filter((item) => item.newProduct && item.newProductPrice != null)
+      .map((item) => ({ productId: item.newProduct!.id, name: item.newProduct!.name, category: item.slot, unitPrice: item.newProductPrice }))
+    if (lines.length === 0) throw new ValidationError('ยังไม่ได้เลือกสินค้าอัปเกรดพร้อมราคาในรายการนี้')
+    return createOrderFromBundle({
+      customerId: upgrade.customerId,
+      customerNameSnapshot: upgrade.customerNameSnapshot,
+      input: { ...input, customerPhone: input.customerPhone || upgrade.customerPhone },
+      lines,
+      link: async (tx, orderId) => (await tx.computerUpgrade.updateMany({ where: { id, orderId: null }, data: { orderId, status: 'completed' } })).count,
+      alreadyConvertedMessage: 'รายการอัปเกรดนี้ถูกแปลงเป็นคำสั่งซื้อไปแล้ว',
+    })
   },
 
   setItemPhoto: async (upgradeId: string, slot: string, photoUrl: string) => {

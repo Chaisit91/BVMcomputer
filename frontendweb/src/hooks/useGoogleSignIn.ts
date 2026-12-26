@@ -11,10 +11,7 @@ declare global {
       accounts: {
         id: {
           initialize: (config: { client_id: string; callback: (response: { credential: string }) => void }) => void;
-          renderButton: (
-            parent: HTMLElement,
-            options: { theme: string; size: string; shape: string; text: string; width: number },
-          ) => void;
+          renderButton: (parent: HTMLElement, options: Record<string, unknown>) => void;
         };
       };
     };
@@ -52,7 +49,8 @@ export function useGoogleSignIn(onSuccess?: () => void) {
   const rendered = useRef(false);
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) {
+    const clientId = GOOGLE_CLIENT_ID;
+    if (!clientId) {
       console.warn('[google-signin] VITE_GOOGLE_CLIENT_ID is not set — Google sign-in is unavailable.');
       return;
     }
@@ -62,7 +60,7 @@ export function useGoogleSignIn(onSuccess?: () => void) {
     loadGsiScript().then(() => {
       if (cancelled || !window.google || !containerRef.current) return;
       window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
+        client_id: clientId,
         callback: async (response) => {
           const result = await dispatch(loginWithGoogle(response.credential));
           if (loginWithGoogle.fulfilled.match(result)) onSuccess?.();

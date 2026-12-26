@@ -110,7 +110,10 @@ export function ComputerUpgradeCreatePage() {
                     <ProductPicker
                       category={COMPONENT_SLOT_TO_API_CATEGORY[slot]}
                       value={items[index]?.newProductId ?? ''}
-                      onChange={(productId) => setValue(`items.${index}.newProductId`, productId)}
+                      onChange={(productId, price) => {
+                          setValue(`items.${index}.newProductId`, productId)
+                          setValue(`items.${index}.newProductPrice`, price)
+                        }}
                       className={inputClass}
                     />
                   </div>

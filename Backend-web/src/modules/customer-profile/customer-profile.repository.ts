@@ -55,8 +55,8 @@ export const customerProfileRepository = {
     const [orders, wishlist, shipping, pendingPayment] = await Promise.all([
       prisma.order.count({ where: { customerId } }),
       prisma.customerWishlistItem.count({ where: { customerId } }),
-      prisma.customerAddress.count({ where: { customerId } }),
-      prisma.order.count({ where: { customerId, status: 'pending' } }),
+      prisma.order.count({ where: { customerId, status: 'shipping' } }),
+      prisma.order.count({ where: { customerId, paymentStatus: 'pending', status: { not: 'cancelled' } } }),
     ])
     return { orders, wishlist, shipping, pendingPayment }
   },

@@ -26,6 +26,7 @@ import { getComputerUpgrades, getMyUpgradeVerificationsToday } from '../../servi
 import { getOrders } from '../../services/order.service'
 import { getMyChatRepliesToday, getUnreadChatSummary } from '../../services/chat.service'
 import { getBanners } from '../../services/banner.service'
+import { formatDateTime } from '../../lib/formatDate'
 import { getTeam } from '../../services/admin.service'
 
 // Banners expiring within this many days still show "active" — this is the
@@ -257,7 +258,7 @@ export function DepartmentOverviewPage() {
               <li key={banner.id} className="flex items-center justify-between py-3">
                 <p className="text-sm font-medium text-gray-800">{banner.name}</p>
                 <Link to="/manage/banners" className="text-xs font-medium text-rose-500 hover:text-rose-600">
-                  หมดอายุ {banner.endDate}
+                  หมดอายุ {formatDateTime(banner.endDate)}
                 </Link>
               </li>
             ))}

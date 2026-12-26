@@ -2,6 +2,7 @@ import { api } from '../lib/api'
 import type { ComputerUpgradeFormValues } from '../schemas/computerUpgrade.schema'
 import type { ComponentSlot } from '../types/componentSlots'
 import type { ComputerUpgrade } from '../types/computerUpgrade'
+import type { ConvertToOrderInput, ConvertToOrderResult } from './customBuild.service'
 
 // Backend Decimal fields (`items[].newProductPrice`) serialize as strings —
 // coerce to numbers here so arithmetic/sorting/toLocaleString work.
@@ -41,6 +42,10 @@ export function saveComputerUpgrade(id: string, data: ComputerUpgradeFormValues)
 
 export function createComputerUpgrade(data: ComputerUpgradeFormValues): Promise<{ id: string }> {
   return api.post<{ id: string }>('/computer-upgrades', toApiBody(data)).then((res) => ({ id: res.data.id }))
+}
+
+export function convertComputerUpgradeToOrder(id: string, input: ConvertToOrderInput): Promise<ConvertToOrderResult> {
+  return api.post<ConvertToOrderResult>(`/computer-upgrades/${id}/convert-to-order`, input).then((res) => res.data)
 }
 
 export function deleteComputerUpgrade(id: string): Promise<void> {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { FaFacebookF, FaTwitter } from 'react-icons/fa';
 import { FiCalendar, FiChevronRight, FiEye, FiFileText, FiLink2 } from 'react-icons/fi';
-import { getArticleDetail, getArticles } from '../api/articleApi';
+import { getArticleDetail, getArticles, recordArticleView } from '../api/articleApi';
 import { Container } from '../components/ui/Container';
 import type { Article, ArticleDetail } from '../data/articles';
 
@@ -56,6 +56,7 @@ export function ArticleDetailPage() {
         }
         setArticle(result);
         setStatus('success');
+        recordArticleView(slug);
       })
       .catch(() => {
         if (!cancelled) setStatus('error');

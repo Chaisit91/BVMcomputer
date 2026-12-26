@@ -22,9 +22,22 @@ const pricesSchema = z.object({
   cooling: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
 })
 
+// Editing allows empty slots: a customer can send a request before any part is picked,
+// and staff still need to save its status and progress.
+const partialComponentsSchema = z.object({
+  cpu: z.string(),
+  gpu: z.string(),
+  motherboard: z.string(),
+  ram: z.string(),
+  storage: z.string(),
+  psu: z.string(),
+  case: z.string(),
+  cooling: z.string(),
+})
+
 export const customBuildEditSchema = z.object({
   status: z.enum(['pending', 'in_progress', 'done', 'cancelled']),
-  components: componentsSchema,
+  components: partialComponentsSchema,
   prices: pricesSchema,
   notes: z.string(),
 })

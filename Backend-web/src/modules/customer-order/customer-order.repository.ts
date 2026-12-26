@@ -1,5 +1,6 @@
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
+import { CANCELLED_TEXT, moveStock } from '../order/order.repository'
 import { couponService } from '../coupon/coupon.service'
 import { generateSku } from '../product/product.model'
 import { maskPromptpayId, promptpayPayload, shopPromptpay } from '../../lib/promptpay'
@@ -15,16 +16,14 @@ const SLIP_PAYMENT_METHODS = new Set(['qr', 'bank'])
 const SHIPPING_FEE: Record<string, number> = { standard: 0, express: 50 }
 const COD_FEE = 50
 
-// Our OrderStatus has no equivalent of frontendweb's 'to_ship'/'shipping'/
-// 'delivered' union, and `cancelled` has no slot in it at all — mapped
-// through rather than widening their type ourselves (an unrecognized string
-// is safer for them to handle explicitly than a silently wrong one of the
-// three they do expect).
+// `status` keeps the original contract the mobile app is built against
+// ('to_ship' covers both pending and preparing); `stage` tells the two apart.
 function toPublicStatus(status: string): string {
-  if (status === 'pending' || status === 'preparing') return 'to_ship'
-  if (status === 'shipping') return 'shipping'
-  if (status === 'completed') return 'delivered'
-  return status // 'cancelled' — not in frontendweb's OrderStatus union yet
+  return status === 'pending' || status === 'preparing' ? 'to_ship' : toStage(status)
+}
+
+function toStage(status: string): string {
+  return status === 'completed' ? 'delivered' : status
 }
 
 function toOrderItem(line: { name: string; quantity: number; unitPrice: unknown; product: { images: { url: string }[] } | null }) {
@@ -42,9 +41,25 @@ function toSummary(order: any) {
     orderNumber: order.orderCode,
     placedAt: order.orderedAt.toISOString(),
     status: toPublicStatus(order.status),
+    stage: toStage(order.status),
+    paymentMethod: order.paymentMethod,
+    paymentStatus: order.paymentStatus,
+    slipSent: order.paymentSlipFilename !== '',
+    // Set when staff put this order together from the customer's request.
+    source: order.customBuild ? 'build' : order.computerUpgrade ? 'upgrade' : undefined,
     items: order.items.map(toOrderItem),
     total: Number(order.total),
   }
+}
+
+// Everything that happened to the order, newest first. Placing it and sending the slip are
+// already timestamped on the order itself; the rest is written when staff change it.
+function customerHistory(order: any) {
+  const own = [{ at: order.orderedAt, description: 'ร้านได้รับคำสั่งซื้อแล้ว', location: '' }]
+  if (order.paymentSlipUploadedAt) own.push({ at: order.paymentSlipUploadedAt, description: 'ได้รับสลิปโอนเงินแล้ว รอร้านตรวจสอบ', location: '' })
+  return [...own, ...order.trackingUpdates]
+    .sort((a: any, b: any) => b.at.getTime() - a.at.getTime())
+    .map((u: any) => ({ at: u.at.toISOString(), description: u.description, location: u.location || null }))
 }
 
 function toDetail(order: any) {
@@ -55,13 +70,10 @@ function toDetail(order: any) {
     discount: Number(order.discount),
     carrier: order.carrierName ? { name: order.carrierName, phone: order.carrierPhone } : null,
     trackingNumber: order.trackingNumber || undefined,
+    shippingNote: order.shippingNote || undefined,
     trackingEvents: order.trackingEvents.map((e: any) => ({ step: e.step, at: e.at.toISOString() })),
-    trackingUpdates: order.trackingUpdates
-      .sort((a: any, b: any) => b.at.getTime() - a.at.getTime())
-      .map((u: any) => ({ at: u.at.toISOString(), description: u.description, location: u.location })),
+    trackingUpdates: customerHistory(order),
     estimatedDeliveryBy: order.estimatedDeliveryBy?.toISOString() ?? null,
-    paymentMethod: order.paymentMethod,
-    paymentStatus: order.paymentStatus,
     shippingAddress: {
       recipientName: order.customerName,
       phone: order.customerPhone,
@@ -76,6 +88,8 @@ const include = {
   items: { include: { product: { include: { images: { take: 1, orderBy: { isPrimary: 'desc' as const } } } } } },
   trackingEvents: true,
   trackingUpdates: true,
+  customBuild: { select: { id: true } },
+  computerUpgrade: { select: { id: true } },
 }
 
 // `total` isn't a stored column — every order row needs it computed the same
@@ -145,6 +159,7 @@ export const customerOrderRepository = {
           paymentMethod,
           shippingFee,
           discount,
+          tracksStock: true,
           items: { create: lineItems },
         },
         include,
@@ -190,6 +205,27 @@ export const customerOrderRepository = {
     return { orderId: order.id, orderNumber: order.orderCode, status: 'pending', total, paymentMethod: order.paymentMethod }
   },
 
+  // The customer may back out only while no money is involved and nobody has started packing;
+  // after that staff have to handle it (refund, parcel). Null when the order isn't theirs.
+  cancel: (customerId: string, id: string) =>
+    prisma.$transaction(
+      async (tx) => {
+        // Locked so it can't race a second click or staff editing the same order.
+        await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`
+        const order = await tx.order.findFirst({ where: { id, customerId }, include: { items: true } })
+        if (!order) return null
+        if (order.status === 'cancelled') return { id, status: 'cancelled' }
+        if (order.paymentStatus !== 'pending' || order.paymentSlipFilename) {
+          throw new ValidationError('คำสั่งซื้อนี้ชำระเงินหรือส่งสลิปแล้ว กรุณาติดต่อแอดมินผ่านแชทเพื่อยกเลิก')
+        }
+        if (order.status !== 'pending') throw new ValidationError('ร้านเริ่มเตรียมสินค้าแล้ว กรุณาติดต่อแอดมินผ่านแชทเพื่อยกเลิก')
+        if (order.tracksStock) await moveStock(tx, order.items, [])
+        await tx.order.update({ where: { id }, data: { status: 'cancelled', trackingUpdates: { create: { at: new Date(), description: CANCELLED_TEXT } } } })
+        return { id, status: 'cancelled' }
+      },
+      { timeout: 15_000 },
+    ),
+
   // What the QR payment page needs: the amount, a PromptPay payload for exactly
   // that amount, and where the slip stands. Null when the order isn't theirs.
   paymentInfo: async (customerId: string, id: string) => {
@@ -226,7 +262,12 @@ export const customerOrderRepository = {
     const contentType = file.mimetype.startsWith('image/') ? file.mimetype : `image/${ext === 'jpg' ? 'jpeg' : ext}`
     const url = await uploadImage(`payment-slips/${order.id}/${Date.now()}.${ext}`, file.buffer, contentType)
     const uploadedAt = new Date()
-    await prisma.order.update({ where: { id: order.id }, data: { paymentSlipFilename: url, paymentSlipUploadedAt: uploadedAt } })
+    // Checked again here: the order may have been cancelled while the file was uploading.
+    const saved = await prisma.order.updateMany({
+      where: { id: order.id, status: { not: 'cancelled' } },
+      data: { paymentSlipFilename: url, paymentSlipUploadedAt: uploadedAt },
+    })
+    if (saved.count === 0) throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกแล้ว')
     return { url, uploadedAt: uploadedAt.toISOString() }
   },
 }

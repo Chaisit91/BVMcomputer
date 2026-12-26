@@ -1,21 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { GOOGLE_CLIENT_ID } from '../../api/config';
 
-// Minimal shape of the bits of Google Identity Services this component uses —
-// not worth a full @types package for one button.
-declare global {
-  interface Window {
-    google?: {
-      accounts: {
-        id: {
-          initialize: (config: { client_id: string; callback: (response: { credential: string }) => void }) => void;
-          renderButton: (parent: HTMLElement, options: Record<string, unknown>) => void;
-        };
-      };
-    };
-  }
-}
-
 const SCRIPT_SRC = 'https://accounts.google.com/gsi/client';
 
 function loadGsiScript(): Promise<void> {
@@ -44,13 +29,14 @@ export function GoogleSignInButton({ onCredential }: GoogleSignInButtonProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) return;
+    const clientId = GOOGLE_CLIENT_ID;
+    if (!clientId) return;
     let cancelled = false;
 
     loadGsiScript().then(() => {
       if (cancelled || !containerRef.current || !window.google) return;
       window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
+        client_id: clientId,
         callback: (response) => onCredential(response.credential),
       });
       window.google.accounts.id.renderButton(containerRef.current, {

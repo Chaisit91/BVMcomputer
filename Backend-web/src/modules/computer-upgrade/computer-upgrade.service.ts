@@ -5,6 +5,7 @@ export const computerUpgradeService = {
   getById: (id: string) => computerUpgradeRepository.findById(id),
   create: (data: any) => computerUpgradeRepository.create(data),
   update: (id: string, data: any) => computerUpgradeRepository.update(id, data),
+  convertToOrder: (id: string, input: any) => computerUpgradeRepository.convertToOrder(id, input ?? {}),
   remove: (id: string) => computerUpgradeRepository.remove(id),
   setItemPhoto: (upgradeId: string, slot: string, photoUrl: string) =>
     computerUpgradeRepository.setItemPhoto(upgradeId, slot, photoUrl),

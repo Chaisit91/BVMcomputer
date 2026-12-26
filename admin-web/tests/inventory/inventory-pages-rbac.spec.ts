@@ -17,7 +17,6 @@ const categories = [
   { path: '/inventory/case', heading: 'เคสคอมพิวเตอร์ (Computer Case)' },
   { path: '/inventory/psu', heading: 'พาวเวอร์ซัพพลาย (Power Supply)' },
   { path: '/inventory/cooling', heading: 'ชุดระบายความร้อน (Cooling System)' },
-  { path: '/inventory/desktop-pc', heading: 'คอมพิวเตอร์ตั้งโต๊ะ' },
   { path: '/inventory/promo-sets', heading: 'คอมพิวเตอร์เซ็ตโปรโมชั่น' },
   { path: '/inventory/custom-build', heading: 'จัดสเปคคอม' },
   { path: '/inventory/computer-upgrade', heading: 'จัดการอัพเกรดคอมพิวเตอร์' },

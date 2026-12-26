@@ -22,14 +22,19 @@ function mapOrderFromApi(raw: any): Order {
     orderStatus: raw.status,
     trackingNumber: raw.trackingNumber ?? '',
     shippingNote: raw.shippingNote ?? '',
+    source: raw.customBuild ? 'build' : raw.computerUpgrade ? 'upgrade' : 'cart',
+    shippingFee: Number(raw.shippingFee ?? 0),
+    discount: Number(raw.discount ?? 0),
     paymentSlipFilename: raw.paymentSlipFilename ?? '',
     paymentSlipUploadedAt: raw.paymentSlipUploadedAt ?? '',
     carrierName: raw.carrierName ?? '',
     carrierPhone: raw.carrierPhone ?? '',
     estimatedDeliveryBy: raw.estimatedDeliveryBy ? raw.estimatedDeliveryBy.split('T')[0] : '',
     trackingSteps: (raw.trackingEvents ?? []).map((e: any) => e.step),
+    updates: [...(raw.trackingUpdates ?? [])].sort((a: any, b: any) => b.at.localeCompare(a.at)),
     items: (raw.items ?? []).map(
       (item: any): OrderLineItem => ({
+        productId: item.productId ?? null,
         name: item.name,
         category: item.category,
         quantity: item.quantity,
@@ -39,8 +44,9 @@ function mapOrderFromApi(raw: any): Order {
   }
 }
 
-export function getOrderTotal(order: Order): number {
-  return order.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
+/** What the customer actually pays, i.e. the amount a transfer slip must show. */
+export function getOrderTotal(order: Pick<Order, 'items' | 'shippingFee' | 'discount'>): number {
+  return order.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0) + order.shippingFee - order.discount
 }
 
 export function getOrders(): Promise<Order[]> {
@@ -52,6 +58,14 @@ export function getOrderDetail(id: string): Promise<Order | null> {
     .get(`/orders/${id}`)
     .then((res) => mapOrderFromApi(res.data))
     .catch(() => null)
+}
+
+export function addOrderUpdate(id: string, description: string, location: string): Promise<Order['updates'][number]> {
+  return api.post(`/orders/${id}/updates`, { description, location }).then((res) => res.data)
+}
+
+export function deleteOrderUpdate(id: string, updateId: string): Promise<void> {
+  return api.delete(`/orders/${id}/updates/${updateId}`).then(() => undefined)
 }
 
 export function saveOrder(id: string, data: OrderFormValues & { items: OrderLineItem[] }): Promise<void> {

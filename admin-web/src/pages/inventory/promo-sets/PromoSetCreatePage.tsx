@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiX } from 'react-icons/fi'
@@ -45,7 +45,7 @@ export function PromoSetCreatePage() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<PromoSetFormValues>({
-    resolver: zodResolver(promoSetFormSchema),
+    resolver: formResolver(promoSetFormSchema),
     defaultValues: {
       name: '',
       // Generated server-side on create (see promo-set.repository.ts) — this

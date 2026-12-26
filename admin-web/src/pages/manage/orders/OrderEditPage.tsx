@@ -3,9 +3,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { FiCheck, FiCreditCard, FiDownload, FiEye, FiImage, FiShoppingBag, FiTrash2, FiUser } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { OrderUpdatesCard } from '../../../components/OrderUpdatesCard'
 import { formatDateTime } from '../../../lib/formatDate'
 import { orderFormSchema, type OrderFormValues } from '../../../schemas/order.schema'
-import { getOrderDetail, saveOrder } from '../../../services/order.service'
+import { getOrderDetail, saveOrder, getOrderTotal } from '../../../services/order.service'
 import { orderStatusMeta, paymentStatusMeta, type Order, type OrderLineItem, type OrderStatus, type PaymentStatus } from '../../../types/order'
 
 function getItemsTotal(items: OrderLineItem[]) {
@@ -294,7 +295,7 @@ export function OrderEditPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">หมายเหตุสำหรับการจัดส่ง</label>
+                  <label className="mb-1.5 block text-sm font-medium text-gray-700">หมายเหตุสำหรับการจัดส่ง</label><p className="mb-1.5 text-xs text-gray-400">ลูกค้าจะเห็นข้อความนี้ในหน้าติดตามคำสั่งซื้อ</p>
                   <textarea rows={3} className={inputClass} {...register('shippingNote')} />
                 </div>
 
@@ -425,8 +426,12 @@ export function OrderEditPage() {
             </div>
           )}
           <div className="mt-4 flex items-center justify-end gap-3 border-t border-gray-100 pt-4">
-            <span className="text-sm font-medium text-gray-600">ยอดรวมทั้งหมด (Grand Total):</span>
-            <span className="text-lg font-bold text-rose-500">{getItemsTotal(items).toLocaleString()}</span>
+            <span className="text-xs text-gray-400">
+              สินค้า {getItemsTotal(items).toLocaleString()} + ค่าส่ง {detail.shippingFee.toLocaleString()}
+              {detail.discount > 0 && ` - ส่วนลด ${detail.discount.toLocaleString()}`}
+            </span>
+            <span className="text-sm font-medium text-gray-600">ยอดที่ลูกค้าต้องจ่าย:</span>
+            <span className="text-lg font-bold text-rose-500">{getOrderTotal({ ...detail, items }).toLocaleString()}</span>
           </div>
         </div>
 
@@ -447,6 +452,8 @@ export function OrderEditPage() {
           </button>
         </div>
       </form>
+
+      <OrderUpdatesCard orderId={orderId} initial={detail.updates} />
     </main>
   )
 }

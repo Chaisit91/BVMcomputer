@@ -3,12 +3,22 @@ import { z } from 'zod'
 export const bannerFormSchema = z
   .object({
     name: z.string().min(1, 'กรุณากรอกชื่อแบนเนอร์'),
-    type: z.enum(['hero', 'promo', 'popup', 'mini_promo_left', 'mini_promo_right', 'category_hero']),
+    type: z.enum([
+      'hero',
+      'promo',
+      'popup',
+      'mini_promo_left',
+      'mini_promo_right',
+      'category_hero',
+      'image_banner_left',
+      'image_banner_right',
+      'wide_banner',
+    ]),
     targetLink: z.string(),
-    startDate: z.string().min(1, 'กรุณาระบุวันเริ่มต้น'),
+    startDate: z.string().min(1, 'กรุณาระบุวันและเวลาเริ่มต้น'),
     // Required in the database (every banner has a defined campaign window) — must be validated
     // here too, or a blank field silently 400s on submit with nothing shown to the user.
-    endDate: z.string().min(1, 'กรุณาระบุวันสิ้นสุด'),
+    endDate: z.string().min(1, 'กรุณาระบุวันและเวลาสิ้นสุด'),
     active: z.boolean(),
     // Storefront card copy — shown on the promo card before/instead of an image.
     tag: z.string(),
@@ -26,6 +36,10 @@ export const bannerFormSchema = z
   .refine((data) => data.type !== 'category_hero' || data.categorySlug !== '', {
     message: 'กรุณาเลือกหน้าเพจ',
     path: ['categorySlug'],
+  })
+  .refine((data) => !data.startDate || !data.endDate || new Date(data.endDate) > new Date(data.startDate), {
+    message: 'เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น',
+    path: ['endDate'],
   })
 
 export type BannerFormValues = z.infer<typeof bannerFormSchema>

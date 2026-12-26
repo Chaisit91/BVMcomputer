@@ -4,7 +4,7 @@ import { BsTruck } from 'react-icons/bs';
 import { FiBox, FiCalendar, FiCheck, FiChevronUp, FiClipboard, FiClock, FiMapPin, FiPackage, FiPhone, FiTruck } from 'react-icons/fi';
 import { cn } from '../../lib/cn';
 import { OrderThumbnail } from './OrderThumbnail';
-import { TRACKING_STEPS, formatDeliveredAt, formatDeliveryEstimate, formatOrderDate, formatUpdateTime, latestTrackingIndex } from './orderFormat';
+import { TRACKING_STEPS, formatBaht, formatDeliveredAt, formatDeliveryEstimate, formatOrderDate, formatUpdateTime, latestTrackingIndex } from './orderFormat';
 import type { OrderDetail } from '../../types/api';
 
 const cardClass = 'rounded-2xl border border-slate-200 bg-white shadow-card';
@@ -21,16 +21,16 @@ export function OrderTrackingView({ order }: { order: OrderDetail }) {
     <>
       <StatusCard order={order} latestIndex={latestIndex} deliveredAt={deliveredAt} tone={tone} />
       <ParcelCard order={order} />
+      {order.shippingNote && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
+          <FiClipboard size={20} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+          <div>
+            <p className="text-sm font-semibold text-amber-900">หมายเหตุการจัดส่งจากทีมงาน</p>
+            <p className="mt-0.5 whitespace-pre-wrap text-sm text-amber-800">{order.shippingNote}</p>
+          </div>
+        </div>
+      )}
 
-      {/*
-        Two rows × two columns (60/40). Each row stretches both cells to the taller one, so
-        row 1 (milestones | address) shares top and bottom edges.
-        Row 2: the update history alone sets the row height. From lg up the items card is taken out
-        of flow at the top of its (stretched) cell, so it adds nothing to the row height; it is only
-        as tall as its items, capped at the cell (`max-h-full`). Once capped, only its list scrolls —
-        the heading stays put. Pure CSS, so the cap follows the history as it grows.
-        DOM order = mobile order: milestones, address, history, items (natural height on mobile).
-      */}
       <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card icon={FiTruck} title="สถานะการจัดส่ง" centerBody>
           <StepTimeline reached={reached} latestIndex={latestIndex} tone={tone} />
@@ -54,28 +54,60 @@ export function OrderTrackingView({ order }: { order: OrderDetail }) {
           <UpdateHistory order={order} tone={tone} />
         </Card>
 
-        <div className="min-w-0 lg:relative">
+        <div className="min-w-0">
           <CollapsibleCard
             icon={FiBox}
             title="รายการสินค้าในกล่อง"
             count={order.items.length}
-            className="lg:absolute lg:inset-x-0 lg:top-0 lg:max-h-full"
-            scrollBody
           >
             {/* First/last rows trim their edge padding (same look as the old -my-2), so the list never reports phantom overflow. */}
             <ul className="flex flex-col divide-y divide-slate-100">
               {order.items.map((item, index) => (
                 <li key={`${item.name}-${index}`} className="flex items-center gap-3 py-2.5 first:pt-0.5 last:pb-0.5">
                   <OrderThumbnail src={item.imageUrl} alt={item.name} className="h-14 w-14" />
-                  <p className="min-w-0 flex-1 text-sm text-[#2B3445]">{item.name}</p>
-                  <p className="shrink-0 text-sm font-semibold text-ink">x {item.quantity}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-[#2B3445]">{item.name}</p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {formatBaht(item.unitPrice)} x {item.quantity}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-sm font-semibold text-ink">{formatBaht(item.unitPrice * item.quantity)}</p>
                 </li>
               ))}
             </ul>
+            <PriceSummary order={order} />
           </CollapsibleCard>
         </div>
       </div>
     </>
+  );
+}
+
+const PAYMENT_METHODS: Record<string, string> = { qr: 'พร้อมเพย์ QR', bank: 'โอนผ่านธนาคาร', cod: 'เก็บเงินปลายทาง', card: 'บัตรเครดิต/เดบิต' };
+const PAYMENT_STATUS: Record<string, string> = { pending: 'รอชำระเงิน', paid: 'ชำระแล้ว', failed: 'ชำระไม่สำเร็จ', refunded: 'คืนเงินแล้ว' };
+
+/** What the customer pays and whether the shop has confirmed it, under the item list. */
+function PriceSummary({ order }: { order: OrderDetail }) {
+  const rows: [string, string][] = [
+    ['ยอดสินค้า', formatBaht(order.subtotal)],
+    ['ค่าจัดส่ง', order.shippingFee > 0 ? formatBaht(order.shippingFee) : 'ฟรี'],
+  ];
+  if (order.discount > 0) rows.push(['ส่วนลด', `-${formatBaht(order.discount)}`]);
+  if (order.paymentMethod) rows.push(['ชำระโดย', PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod]);
+  if (order.paymentStatus) rows.push(['สถานะการชำระเงิน', order.paymentStatus === 'pending' && order.slipSent ? 'รอร้านตรวจสลิป' : PAYMENT_STATUS[order.paymentStatus]]);
+  return (
+    <dl className="mt-3 flex flex-col gap-1.5 border-t border-slate-100 pt-3 text-sm">
+      {rows.map(([label, value]) => (
+        <div key={label} className="flex justify-between gap-3">
+          <dt className="text-[#596579]">{label}</dt>
+          <dd className="text-right text-ink">{value}</dd>
+        </div>
+      ))}
+      <div className="flex justify-between gap-3 text-base font-bold">
+        <dt className="text-ink">ยอดรวมสุทธิ</dt>
+        <dd className="text-brand">{formatBaht(order.total)}</dd>
+      </div>
+    </dl>
   );
 }
 
@@ -85,6 +117,15 @@ const TONES = {
   delivered: { solid: 'bg-emerald-600', border: 'border-emerald-600', text: 'text-emerald-700', soft: 'bg-emerald-50', ring: 'ring-emerald-100' },
 } as const;
 type Tone = (typeof TONES)[keyof typeof TONES];
+
+/** Shown until the carrier reports its first milestone. */
+const STATUS_TEXT: Record<OrderDetail['status'], string> = {
+  pending: 'รอแอดมินตรวจสอบคำสั่งซื้อ',
+  preparing: 'กำลังเตรียมสินค้า',
+  shipping: 'กำลังนำส่งพัสดุ',
+  delivered: 'จัดส่งสำเร็จ',
+  cancelled: 'คำสั่งซื้อถูกยกเลิกแล้ว',
+};
 
 function StatusCard({
   order,
@@ -97,14 +138,17 @@ function StatusCard({
   deliveredAt: string | null;
   tone: Tone;
 }) {
-  const current = latestIndex >= 0 ? TRACKING_STEPS[latestIndex].status : 'รอบริษัทขนส่งเข้ารับพัสดุ (Preparing)';
-  const delivered = deliveredAt !== null;
+  const cancelled = order.status === 'cancelled';
+  const delivered = !cancelled && (deliveredAt !== null || order.status === 'delivered');
+  const current = cancelled || latestIndex < 0 ? STATUS_TEXT[order.status] : TRACKING_STEPS[latestIndex].status;
 
   let dateLabel = 'วันที่คาดว่าจะได้รับ';
   let dateText = 'จะแจ้งให้ทราบเมื่อบริษัทขนส่งประเมินวันจัดส่ง';
-  if (delivered) {
+  if (cancelled) {
+    dateText = '-';
+  } else if (delivered) {
     dateLabel = 'วันที่จัดส่งสำเร็จ';
-    dateText = formatDeliveredAt(deliveredAt);
+    dateText = deliveredAt ? formatDeliveredAt(deliveredAt) : '-';
   } else if (order.estimatedDeliveryBy) {
     dateText = formatDeliveryEstimate(order.estimatedDeliveryBy);
   }
@@ -300,7 +344,7 @@ function StepTimeline({ reached, latestIndex, tone }: { reached: Map<string, str
         const isLatest = index === latestIndex;
         const isCurrent = isLatest && step !== 'delivered';
         const isDelivered = isLatest && step === 'delivered';
-        const done = at !== undefined;
+        const done = index <= latestIndex;
         return (
           <li key={step} className="relative flex flex-col items-center text-center" aria-current={isLatest ? 'step' : undefined}>
             {index > 0 && (
@@ -327,7 +371,7 @@ function StepTimeline({ reached, latestIndex, tone }: { reached: Map<string, str
               )}
             </span>
             <p className={cn('mt-2 text-xs font-semibold sm:text-sm', isCurrent || isDelivered ? tone.text : done ? 'text-ink' : 'text-[#596579]')}>{label}</p>
-            <p className="mt-0.5 text-[11px] text-[#596579] sm:text-xs">{at ? formatOrderDate(at) : 'รอการยืนยัน'}</p>
+            <p className="mt-0.5 text-[11px] text-[#596579] sm:text-xs">{at ? formatOrderDate(at) : index < latestIndex ? 'ผ่านแล้ว' : 'รอการยืนยัน'}</p>
           </li>
         );
       })}

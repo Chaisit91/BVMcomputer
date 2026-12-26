@@ -40,7 +40,7 @@ test.describe('Customer checkout and order history (public API)', () => {
     const api = await playwrightRequest.newContext()
     let orderId: string | undefined
     try {
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
 
       const checkoutRes = await api.post(ORDERS_BASE, {
         data: {
@@ -68,7 +68,8 @@ test.describe('Customer checkout and order history (public API)', () => {
 
       const detailRes = await api.get(`${HISTORY_BASE}/${orderId}`)
       const detail = await detailRes.json()
-      expect(detail.status).toBe('to_ship') // our 'pending' maps to frontendweb's 'to_ship'
+      expect(detail.status).toBe('to_ship') // the mobile app's contract: pending + preparing
+      expect(detail.stage).toBe('pending') // the storefront tells the two apart by this
       expect(detail.items[0]).toMatchObject({ name: 'PW Fixture Checkout CPU', quantity: 2, unitPrice: 5000 })
       expect(detail.shippingAddress.recipientName).toBe('PW Fixture Buyer')
     } finally {
@@ -103,8 +104,8 @@ test.describe('Customer checkout and order history (public API)', () => {
     const apiB = await playwrightRequest.newContext()
     let orderId: string | undefined
     try {
-      await apiA.post(`${AUTH_BASE}/register`, { data: { email: emailA, password: 'supersecret123', name: 'A' } })
-      await apiB.post(`${AUTH_BASE}/register`, { data: { email: emailB, password: 'supersecret123', name: 'B' } })
+      await apiA.post(`${AUTH_BASE}/register`, { data: { email: emailA, password: 'supersecret123', phone: '0800000000', name: 'A' } })
+      await apiB.post(`${AUTH_BASE}/register`, { data: { email: emailB, password: 'supersecret123', phone: '0800000000', name: 'B' } })
 
       const checkoutRes = await apiA.post(ORDERS_BASE, {
         data: {
@@ -150,7 +151,7 @@ test.describe('Customer checkout and order history (public API)', () => {
     })
     try {
       const api = await playwrightRequest.newContext()
-      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', name: 'PW Fixture' } })
+      await api.post(`${AUTH_BASE}/register`, { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Fixture' } })
       const res = await api.post(ORDERS_BASE, {
         data: {
           items: [{ productId: product.id, category: 'cpu', quantity: 1, unitPrice: 1000 }],

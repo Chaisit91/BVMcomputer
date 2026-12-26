@@ -1,3 +1,4 @@
+import { getRequestStage, type RequestOrder } from '../lib/requestStage'
 import type { ComponentSlot } from './componentSlots'
 
 export type ComputerUpgradeStatus = 'pending_review' | 'in_progress' | 'completed' | 'cancelled'
@@ -27,6 +28,9 @@ export interface ComputerUpgrade {
   customerNameSnapshot: string
   customerName: string
   status: ComputerUpgradeStatus
+  orderId: string | null
+  order: RequestOrder | null
+  requestedByCustomer: boolean
   notes: string
   createdAt: string
   updatedAt: string
@@ -39,3 +43,10 @@ export const computerUpgradeStatusMeta: Record<ComputerUpgradeStatus, { label: s
   completed: { label: 'เสร็จสิ้น', badgeClass: 'bg-emerald-50 text-emerald-600' },
   cancelled: { label: 'ยกเลิก', badgeClass: 'bg-gray-100 text-gray-500' },
 }
+
+export const upgradeStage = (upgrade: ComputerUpgrade) =>
+  getRequestStage({
+    cancelled: upgrade.status === 'cancelled',
+    ready: upgrade.items.some((item) => item.newProductId && Number(item.newProductPrice) > 0),
+    order: upgrade.order,
+  })

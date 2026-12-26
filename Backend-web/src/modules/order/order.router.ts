@@ -24,6 +24,21 @@ orderRouter.put('/:id', async (req, res) => {
   res.json(await orderService.update(req.params.id, req.body))
 })
 
+// Extra lines staff write for the customer, e.g. a delay or where the parcel is.
+orderRouter.post('/:id/updates', async (req, res) => {
+  const update = await orderService.addUpdate(req.params.id, req.body)
+  if (!update) {
+    res.status(404).json({ message: 'Not found' })
+    return
+  }
+  res.status(201).json(update)
+})
+
+orderRouter.delete('/:id/updates/:updateId', async (req, res) => {
+  await orderService.removeUpdate(req.params.id, req.params.updateId)
+  res.status(204).send()
+})
+
 orderRouter.delete('/:id', async (req, res) => {
   await orderService.remove(req.params.id)
   res.status(204).send()

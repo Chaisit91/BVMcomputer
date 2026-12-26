@@ -3,16 +3,26 @@ import { deriveBannerStatus } from '../lib/bannerStatus'
 import type { BannerFormValues } from '../schemas/banner.schema'
 import type { Banner } from '../types/banner'
 
-// startDate/endDate come back as full ISO DateTimes; the form works with bare
-// yyyy-mm-dd (native <input type="date"> value), so truncate on the way in.
+// The API speaks UTC ISO timestamps; <input type="datetime-local"> wants yyyy-mm-ddThh:mm
+// in the admin's own time zone.
+function toLocalInput(iso: string | null): string {
+  if (!iso) return ''
+  const date = new Date(iso)
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
+}
+
+function toApi(data: BannerFormValues) {
+  return { ...data, startDate: new Date(data.startDate).toISOString(), endDate: new Date(data.endDate).toISOString() }
+}
+
 function mapBannerFromApi(raw: any): Banner {
   return {
     id: raw.id,
     name: raw.name,
     type: raw.type,
     targetLink: raw.targetLink,
-    startDate: raw.startDate ? raw.startDate.split('T')[0] : '',
-    endDate: raw.endDate ? raw.endDate.split('T')[0] : '',
+    startDate: toLocalInput(raw.startDate),
+    endDate: toLocalInput(raw.endDate),
     active: raw.active,
     status: deriveBannerStatus(raw.active, raw.endDate),
     tag: raw.tag,
@@ -41,11 +51,11 @@ export function getBannerDetail(id: string): Promise<Banner | null> {
 }
 
 export function saveBanner(id: string, data: BannerFormValues): Promise<void> {
-  return api.put(`/banners/${id}`, data).then(() => undefined)
+  return api.put(`/banners/${id}`, toApi(data)).then(() => undefined)
 }
 
 export function createBanner(data: BannerFormValues): Promise<{ id: string }> {
-  return api.post('/banners', data).then((res) => ({ id: res.data.id }))
+  return api.post('/banners', toApi(data)).then((res) => ({ id: res.data.id }))
 }
 
 export function updateBannerActive(id: string, active: boolean): Promise<void> {

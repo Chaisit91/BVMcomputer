@@ -38,3 +38,8 @@ articlePublicRouter.get('/:slug', async (req, res) => {
   }
   res.json({ ...toPublicSummary(article), content: article.content })
 })
+
+articlePublicRouter.post('/:slug/view', async (req, res) => {
+  await articleRepository.addView(req.params.slug)
+  res.status(204).send()
+})

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiSave, FiX } from 'react-icons/fi'
@@ -26,11 +26,11 @@ export function CpuCreatePage() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<CpuFormValues>({
-    resolver: zodResolver(cpuFormSchema),
+    resolver: formResolver(cpuFormSchema),
     defaultValues: {
       sku: '',
       name: '',
-      brand: '',
+      brand: undefined,
       series: '',
       processorNumber: '',
       socket: '',

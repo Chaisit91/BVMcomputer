@@ -20,6 +20,9 @@ async function createFixtureProduct(overrides: Record<string, unknown> = {}) {
       category: 'case',
       sellingPrice: 1000,
       status: 'active',
+      // The homepage feeds only ever show in-stock products (findHomeRows requires stock > 0) —
+      // without this, every fixture here defaults to 0 and silently never matches any of them.
+      stock: 10,
       ...overrides,
     },
   })

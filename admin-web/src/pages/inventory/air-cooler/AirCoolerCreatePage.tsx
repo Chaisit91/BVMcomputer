@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiSave, FiX } from 'react-icons/fi'
@@ -23,7 +23,7 @@ export function AirCoolerCreatePage() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<AirCoolerFormValues>({
-    resolver: zodResolver(airCoolerFormSchema),
+    resolver: formResolver(airCoolerFormSchema),
     defaultValues: {
       sku: '',
       name: '',

@@ -15,9 +15,8 @@ test.describe('Banner management — create, list, edit', () => {
       await page.goto('/manage/banners/new')
 
       await page.getByPlaceholder('เช่น โปรโมชั่น Summer Sale 2024').fill(name)
-      await page.getByPlaceholder('เช่น /promotion/summer').fill('https://example.com')
-      await page.locator('input[type="date"]').first().fill('2026-01-01')
-      await page.locator('input[type="date"]').nth(1).fill('2026-12-31')
+      await page.locator('#banner-start').fill('01/01/2026 09:00')
+      await page.locator('#banner-end').fill('31/12/2026 18:00')
       await page.getByRole('button', { name: 'เพิ่มแบนเนอร์ใหม่' }).click()
 
       await expect(page).toHaveURL(/\/manage\/banners$/)

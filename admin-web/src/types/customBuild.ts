@@ -1,3 +1,4 @@
+import { getRequestStage, type RequestOrder } from '../lib/requestStage'
 import type { ComponentSlot } from './componentSlots'
 
 // Matches backend BuildStatus exactly (prisma/schema.prisma) — no reconciling needed here.
@@ -49,6 +50,11 @@ export interface CustomBuild {
   // Set once "แปลงเป็นคำสั่งซื้อ" has run — lets the edit page show the
   // resulting order instead of offering to convert a second time.
   orderId: string | null
+  order: RequestOrder | null
+  requestedByCustomer: boolean
   createdAt: string
   updatedAt: string
 }
+
+export const buildStage = (build: CustomBuild) =>
+  getRequestStage({ cancelled: build.status === 'cancelled', ready: build.total > 0, order: build.order })

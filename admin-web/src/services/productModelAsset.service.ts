@@ -20,6 +20,6 @@ export function uploadModelAssets(productId: string, files: File[]) {
   return api.post<ProductModelAsset[]>(`/products/${productId}/model-assets`, form).then((res) => res.data)
 }
 
-export function deleteModelAsset(productId: string, assetId: string) {
-  return api.delete(`/products/${productId}/model-assets/${assetId}`)
+export function deleteModelAsset(productId: string, assetId: string): Promise<void> {
+  return api.delete(`/products/${productId}/model-assets/${assetId}`).then(() => undefined)
 }

@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiUpload } from 'react-icons/fi'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { DateTimeField } from '../../../components/ui/DateTimeField'
+import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
 import { createBanner, uploadBannerImage } from '../../../services/banner.service'
@@ -17,6 +19,9 @@ const typeOptions = [
   { value: 'mini_promo_left', label: 'สไลด์กล่องซ้าย — โปรโมชั่นชิ้นส่วนคอม' },
   { value: 'mini_promo_right', label: 'สไลด์กล่องขวา — โปรโมชั่นคอมพร้อมใช้' },
   { value: 'category_hero', label: 'แบนเนอร์หัวหน้าเพจ (หมวดหมู่สินค้า / จัดสเปค / อัปเกรด)' },
+  { value: 'image_banner_left', label: 'กล่องภาพซ้าย — ระหว่างคอมเซ็ตแนะนำกับสินค้ามาใหม่' },
+  { value: 'image_banner_right', label: 'กล่องภาพขวา — ระหว่างคอมเซ็ตแนะนำกับสินค้ามาใหม่' },
+  { value: 'wide_banner', label: 'แบนเนอร์เต็มความกว้าง — ระหว่างสินค้าขายดีกับบทความและรีวิว' },
 ]
 
 const MINI_PROMO_TYPES = ['mini_promo_left', 'mini_promo_right']
@@ -58,9 +63,9 @@ export function BannerCreatePage() {
     watch,
     setValue,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isSubmitted },
   } = useForm<BannerFormValues>({
-    resolver: zodResolver(bannerFormSchema),
+    resolver: formResolver(bannerFormSchema),
     defaultValues: {
       name: '',
       type: initialType as BannerFormValues['type'],
@@ -80,9 +85,10 @@ export function BannerCreatePage() {
 
   const name = watch('name')
   const active = watch('active')
+  const startDate = watch('startDate')
+  const sortOrder = watch('sortOrder')
+  const endDate = watch('endDate')
   const type = watch('type')
-  const tag = watch('tag')
-  const previewTone = watch('previewTone')
   const isMiniPromo = MINI_PROMO_TYPES.includes(type)
   const isCategoryHero = type === 'category_hero'
   const stagedImageUrl = stagedImage ? URL.createObjectURL(stagedImage) : null
@@ -133,43 +139,11 @@ export function BannerCreatePage() {
                     ))}
                   </select>
                 </div>
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">ลิงก์ปลายทาง</label>
-                  <input type="text" placeholder="เช่น /promotion/summer" className={inputClass} {...register('targetLink')} />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">ป้ายข้อความ (Tag)</label>
-                    <input type="text" placeholder="เช่น ลดสูงสุด 40%" className={inputClass} {...register('tag')} />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">สีป้าย (Tag Color)</label>
-                    <select className={inputClass} {...register('tagColor')}>
-                      <option value="">ไม่มี</option>
-                      <option value="red">แดง</option>
-                      <option value="yellow">เหลือง</option>
-                    </select>
-                  </div>
-                </div>
                 {isMiniPromo && (
-                  <div className="rounded-xl border border-rose-100 bg-rose-50/50 p-3">
-                    <p className="mb-3 text-xs font-medium text-rose-500">
-                      ช่องสำหรับ{typeOptions.find((option) => option.value === type)?.label} เท่านั้น
-                    </p>
-                    <div className="space-y-3">
-                      <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-700">คำบรรยายใต้หัวข้อ (Subtitle)</label>
-                        <input type="text" placeholder="เช่น เล่นเกมลื่น ทำงานกราฟิกได้เต็มที่" className={inputClass} {...register('subtitle')} />
-                      </div>
-                      <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-700">ข้อความลิงก์ (CTA)</label>
-                        <input type="text" placeholder="เช่น ดูการ์ดจอ" className={inputClass} {...register('linkLabel')} />
-                      </div>
-                      <div>
-                        <label className="mb-1.5 block text-sm font-medium text-gray-700">ลำดับสไลด์ (เรียงจากน้อยไปมาก)</label>
-                        <input type="number" className={inputClass} {...register('sortOrder')} />
-                      </div>
-                    </div>
+                  <div className="rounded-xl border border-rose-100 bg-rose-50/50 p-4">
+                    <label className="mb-1 block text-sm font-medium text-gray-700">ลำดับการแสดงในสไลด์</label>
+                    <p className="mb-3 text-xs text-gray-500">เลขน้อยแสดงก่อน — 0 หรือ 1 คือภาพแรกของสไลด์ เลขเท่ากันจะเรียงตามวันที่เริ่มแสดง</p>
+                    <OrderStepper value={Number(sortOrder) || 0} onChange={(v) => setValue('sortOrder', v)} />
                   </div>
                 )}
                 {isCategoryHero && (
@@ -192,31 +166,19 @@ export function BannerCreatePage() {
                     </div>
                   </div>
                 )}
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">โทนสีพื้นหลัง (ใช้ตอนยังไม่มีรูปภาพ)</label>
-                  <input
-                    type="text"
-                    placeholder="เช่น from-brand-dark via-ink to-ink-light"
-                    className={inputClass}
-                    {...register('previewTone')}
-                  />
-                  <p className="mt-1 text-xs text-gray-400">
-                    ใช้ไล่สีพื้นหลังแบบ CSS gradient แสดงแทนรูปภาพ ถ้ายังไม่ได้อัปโหลดรูป
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      วันเริ่มต้น <span className="text-rose-500">*</span>
+                    <label htmlFor="banner-start" className="mb-1.5 block text-sm font-medium text-gray-700">
+                      วันและเวลาเริ่มต้น <span className="text-rose-500">*</span>
                     </label>
-                    <input type="date" className={inputClass} {...register('startDate')} />
+                    <DateTimeField id="banner-start" value={startDate} onChange={(v) => setValue('startDate', v, { shouldValidate: isSubmitted })} defaultTime={[0, 0]} invalid={Boolean(errors.startDate)} />
                     {errors.startDate && <p className="mt-1 text-xs text-red-500">{errors.startDate.message}</p>}
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                      วันสิ้นสุด <span className="text-rose-500">*</span>
+                    <label htmlFor="banner-end" className="mb-1.5 block text-sm font-medium text-gray-700">
+                      วันและเวลาสิ้นสุด <span className="text-rose-500">*</span>
                     </label>
-                    <input type="date" className={inputClass} {...register('endDate')} />
+                    <DateTimeField id="banner-end" value={endDate} onChange={(v) => setValue('endDate', v, { shouldValidate: isSubmitted })} defaultTime={[23, 59]} invalid={Boolean(errors.endDate)} />
                     {errors.endDate && <p className="mt-1 text-xs text-red-500">{errors.endDate.message}</p>}
                   </div>
                 </div>
@@ -274,21 +236,16 @@ export function BannerCreatePage() {
             จะแสดงเป็น: {typeOptions.find((option) => option.value === type)?.label}
           </p>
           <div
-            className={`relative flex h-40 items-end overflow-hidden rounded-2xl bg-gradient-to-br px-6 py-4 ${previewTone || 'from-gray-700 to-gray-900'}`}
+            className="relative flex h-40 items-end overflow-hidden rounded-2xl bg-gradient-to-br from-gray-700 to-gray-900 px-6 py-4"
           >
             {stagedImageUrl && <img src={stagedImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             <div className="relative">
-              {tag && (
-                <span className="mb-1 inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                  {tag}
-                </span>
-              )}
               <p className="text-lg font-bold text-white">{name || 'ชื่อแบนเนอร์'}</p>
             </div>
           </div>
-          {!stagedImageUrl && !previewTone && (
-            <p className="mt-2 text-xs text-gray-400">ยังไม่ได้อัปโหลดรูปหรือใส่โทนสีพื้นหลัง — ตัวอย่างนี้ใช้สีเทาเริ่มต้นแทนไปก่อน</p>
+          {!stagedImageUrl && (
+            <p className="mt-2 text-xs text-gray-400">ยังไม่ได้อัปโหลดรูป — ตัวอย่างนี้ใช้สีเทาแทนไปก่อน</p>
           )}
         </div>
 

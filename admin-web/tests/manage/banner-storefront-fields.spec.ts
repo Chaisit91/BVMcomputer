@@ -7,11 +7,8 @@ const TINY_PNG = Buffer.from(
   'base64',
 )
 
-// Covers the fields added so Backend-web's public banner feed matches
-// frontendweb's PromoBanner contract (tag/tagColor/gradient/href/title),
-// plus the real image upload that replaced the old dead placeholder.
-test.describe('Banner — storefront-facing fields (tag/tagColor/gradient) and image upload', () => {
-  test('tag/tagColor/previewTone round-trip through the form, and the public feed exposes them as title/tag/tagColor/gradient/href', async ({
+test.describe('Banner — schedule with time, and image upload', () => {
+  test('start/end times round-trip through create and edit, and values no longer on the form survive an edit', async ({
     page,
     context,
   }) => {
@@ -24,12 +21,9 @@ test.describe('Banner — storefront-facing fields (tag/tagColor/gradient) and i
 
       await page.getByPlaceholder('เช่น โปรโมชั่น Summer Sale 2024').fill(name)
       await page.locator('select[name="type"]').selectOption('promo')
-      await page.getByPlaceholder('เช่น /promotion/summer').fill('https://example.com/promo')
-      await page.getByPlaceholder('เช่น ลดสูงสุด 40%').fill('ลดสูงสุด 40%')
-      await page.locator('select[name="tagColor"]').selectOption('red')
-      await page.getByPlaceholder('เช่น from-brand-dark via-ink to-ink-light').fill('from-brand-dark via-ink to-ink-light')
-      await page.locator('input[type="date"]').first().fill('2020-01-01')
-      await page.locator('input[type="date"]').nth(1).fill('2030-12-31')
+      await expect(page.getByText(/ลิงก์ปลายทาง|Tag|โทนสีพื้นหลัง/)).toHaveCount(0)
+      await page.locator('#banner-start').fill('01/01/2020 09:30')
+      await page.locator('#banner-end').fill('31/12/2030 18:45')
 
       await page.locator('input[type="file"]').setInputFiles({ name: 'promo.png', mimeType: 'image/png', buffer: TINY_PNG })
       await page.getByRole('button', { name: 'เพิ่มแบนเนอร์ใหม่' }).click()
@@ -37,23 +31,26 @@ test.describe('Banner — storefront-facing fields (tag/tagColor/gradient) and i
 
       const created = await prisma.banner.findFirstOrThrow({ where: { name } })
       bannerId = created.id
-      expect(created.tag).toBe('ลดสูงสุด 40%')
-      expect(created.tagColor).toBe('red')
-      expect(created.previewTone).toBe('from-brand-dark via-ink to-ink-light')
+      expect(created.startDate).toEqual(new Date('2020-01-01T09:30'))
+      expect(created.endDate).toEqual(new Date('2030-12-31T18:45'))
       expect(created.imageUrl).not.toBe('')
 
       const api = await playwrightRequest.newContext()
       const res = await api.get('http://localhost:8080/api/public/banners?type=promo')
       const promos = await res.json()
       const match = promos.find((p: any) => p.id === created.id)
-      expect(match).toMatchObject({
-        title: name,
-        tag: 'ลดสูงสุด 40%',
-        tagColor: 'red',
-        gradient: 'from-brand-dark via-ink to-ink-light',
-        href: 'https://example.com/promo',
-      })
+      expect(match).toMatchObject({ title: name })
       expect(match.imageUrl).not.toBe('')
+
+      await prisma.banner.update({ where: { id: created.id }, data: { targetLink: '/keep-me' } })
+      await page.goto(`/manage/banners/${created.id}/edit`)
+      await expect(page.locator('#banner-end')).toHaveValue('31/12/2573 18:45')
+      await page.locator('#banner-end').fill('31/12/2030 20:00')
+      await page.getByRole('button', { name: 'บันทึกการเปลี่ยนแปลง' }).click()
+      await expect(page).toHaveURL(/\/manage\/banners$/)
+      const edited = await prisma.banner.findUniqueOrThrow({ where: { id: created.id } })
+      expect(edited.endDate).toEqual(new Date('2030-12-31T20:00'))
+      expect(edited.targetLink).toBe('/keep-me')
     } finally {
       if (bannerId) await prisma.banner.deleteMany({ where: { id: bannerId } })
       await deleteFixtureAdmin(moderator.id)

@@ -7,6 +7,7 @@ import { Badge } from '../../../components/ui/Badge'
 import { StatChip } from '../../../components/ui/SummaryCard'
 import { Toggle } from '../../../components/ui/Toggle'
 import { deriveBannerStatus } from '../../../lib/bannerStatus'
+import { formatDateTime } from '../../../lib/formatDate'
 import { deleteBanner, getBanners, updateBannerActive } from '../../../services/banner.service'
 import type { Banner, BannerStatus, BannerSummary, BannerType } from '../../../types/banner'
 
@@ -39,6 +40,9 @@ const typeLabels: Record<BannerType, string> = {
   mini_promo_left: 'สไลด์กล่องซ้าย — ชิ้นส่วนคอม',
   mini_promo_right: 'สไลด์กล่องขวา — คอมพร้อมใช้',
   category_hero: 'แบนเนอร์หัวหน้าเพจ',
+  image_banner_left: 'กล่องภาพซ้าย',
+  image_banner_right: 'กล่องภาพขวา',
+  wide_banner: 'แบนเนอร์เต็มความกว้าง',
 }
 
 /**
@@ -96,6 +100,24 @@ const bannerGroups: BannerGroup[] = [
     newType: 'category_hero',
     showTypeColumn: true,
   },
+  {
+    key: 'image_banner',
+    title: 'กล่องภาพซ้าย-ขวา',
+    icon: FiGrid,
+    location: 'แสดงเป็นภาพ 2 กล่องวางคู่กันบนหน้าแรก ระหว่าง "คอมเซ็ตแนะนำ" กับ "สินค้ามาใหม่"',
+    types: ['image_banner_left', 'image_banner_right'],
+    newType: 'image_banner_left',
+    showTypeColumn: true,
+  },
+  {
+    key: 'wide_banner',
+    title: 'แบนเนอร์เต็มความกว้าง',
+    icon: FiMonitor,
+    location: 'แสดงเต็มความกว้างบนหน้าแรก ระหว่าง "สินค้าขายดี" กับ "บทความและรีวิว"',
+    types: ['wide_banner'],
+    newType: 'wide_banner',
+    showTypeColumn: false,
+  },
   // "popup" (Popup โปรโมชั่น) intentionally left out — not wired to frontendweb yet; re-add
   // here once that feature actually exists.
 ]
@@ -106,12 +128,6 @@ const statusFilterOptions: { value: 'all' | BannerStatus; label: string }[] = [
   { value: 'inactive', label: 'หยุดแสดง' },
   { value: 'expired', label: 'หมดอายุ' },
 ]
-
-function formatDisplayDate(isoDate: string) {
-  if (!isoDate) return '-'
-  const [year, month, day] = isoDate.split('-')
-  return `${day}/${month}/${year}`
-}
 
 export function BannerListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
@@ -297,13 +313,16 @@ export function BannerListPage() {
                           </td>
                         )}
                         <td className="py-3 pr-4 text-blue-500">{banner.targetLink}</td>
-                        <td className="py-3 pr-4 text-gray-600">{formatDisplayDate(banner.startDate)}</td>
-                        <td className="py-3 pr-4 text-gray-600">{formatDisplayDate(banner.endDate)}</td>
+                        <td className="py-3 pr-4 text-gray-600">{formatDateTime(banner.startDate)}</td>
+                        <td className="py-3 pr-4 text-gray-600">{formatDateTime(banner.endDate)}</td>
                         <td className="py-3 pr-4">
                           {banner.status === 'expired' ? (
                             <Badge variant="neutral">หมดอายุ</Badge>
                           ) : (
-                            <Toggle checked={banner.status === 'active'} onChange={() => toggleActive(banner)} />
+                            <div className="flex items-center gap-2">
+                              <Toggle checked={banner.status === 'active'} onChange={() => toggleActive(banner)} />
+                              {banner.active && new Date(banner.startDate) > new Date() && <Badge variant="warning">รอถึงเวลา</Badge>}
+                            </div>
                           )}
                         </td>
                         <td className="py-3 pr-4">

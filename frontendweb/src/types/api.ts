@@ -41,6 +41,9 @@ export interface LoginResponse {
 export type ShippingMethodId = 'standard' | 'express';
 export type PaymentMethodId = 'bank' | 'card' | 'qr' | 'cod';
 
+/** Bank chosen under "โอนผ่านธนาคาร" (paymentMethod 'bank'). */
+export type PaymentBankId = 'scb';
+
 export interface ShippingAddress {
   fullName: string;
   phone: string;
@@ -59,6 +62,8 @@ export interface CreateOrderRequest {
   couponCode?: string;
   /** paymentMethod 'card' only: id of the saved account card (GET /account/payment-methods) to charge. */
   savedCardId?: string;
+  /** paymentMethod 'bank' only: which bank the customer will transfer from / pay through. */
+  bank?: PaymentBankId;
   saveAddress: boolean;
   /** Present only when the customer ticked "ขอใบกำกับภาษี" at checkout. */
   taxInvoice?: CheckoutTaxInvoice;
@@ -222,8 +227,12 @@ export interface AddPaymentMethodRequest {
   makeDefault: boolean;
 }
 
-/** Where an order is in fulfilment. The tabs on "คำสั่งซื้อของฉัน" filter by this. */
-export type OrderStatus = 'to_ship' | 'shipping' | 'delivered';
+/** Where an order is in fulfilment. */
+export type OrderStatus = 'pending' | 'preparing' | 'shipping' | 'delivered' | 'cancelled';
+
+/** The tabs on "คำสั่งซื้อของฉัน" filter by this — pending/preparing both fall under 'to_ship'
+ * (same tab, different label — see OrderStatusBadge). */
+export type OrderStatusGroup = 'to_ship' | 'shipping' | 'delivered' | 'cancelled';
 
 /** One line of an order, as it was when the customer bought it (prices don't follow later catalog changes). */
 export interface OrderItem {
@@ -245,7 +254,59 @@ export interface OrderSummary {
   items: OrderItem[];
   /** Net amount actually charged — from the backend, never re-added on the client. */
   total: number;
+  paymentMethod?: string;
+  paymentStatus?: PaymentStatus;
+  /** A transfer slip was uploaded and is waiting for staff to check it. */
+  slipSent?: boolean;
+  /** Staff put this order together from the customer's build / upgrade request. */
+  source?: 'build' | 'upgrade';
 }
+
+export type ServiceRequestStatus = 'pending' | 'in_progress' | 'done' | 'cancelled';
+
+export interface ServiceRequestItem {
+  slot: string;
+  /** Upgrades only: what the customer said is in the machine now. */
+  oldItem: string | null;
+  wantsUpgrade: boolean;
+  /** The chosen part; null while an upgrade is still being reviewed or the part stays as it is. */
+  product: { id: string; name: string; price: number; imageUrl?: string; categorySlug: string | null } | null;
+}
+
+/** A custom build or upgrade request handled by staff (GET /account/service-requests). */
+export interface ServiceRequest {
+  id: string;
+  type: 'build' | 'upgrade';
+  reference: string;
+  /** What the customer wrote when asking, one fact per line; empty when staff created it. */
+  request: string;
+  createdAt: string;
+  status: ServiceRequestStatus;
+  items: ServiceRequestItem[];
+  total: number;
+  /** Set once staff have turned the build into an order. */
+  order: {
+    id: string;
+    orderNumber: string;
+    stage: OrderStatus;
+    paymentStatus: PaymentStatus;
+    paymentMethod: string;
+    /** A transfer slip was uploaded and is waiting for staff to check it. */
+    slipSent: boolean;
+  } | null;
+}
+
+interface ServiceRequestContact {
+  phone: string;
+  usage: string;
+  budget: number;
+  notes: string;
+}
+
+/** Body of POST /account/service-requests. */
+export type CreateServiceRequest =
+  | (ServiceRequestContact & { type: 'build'; /** slot -> product id */ parts: Record<string, string> })
+  | (ServiceRequestContact & { type: 'upgrade'; /** slot -> what is installed now */ currentParts: Record<string, string> });
 
 /** Carrier milestones, in order: accepted into the carrier's system → in transit → out for delivery → delivered. */
 export type OrderTrackingStep = 'picked_up' | 'in_transit' | 'out_for_delivery' | 'delivered';
@@ -279,6 +340,8 @@ export interface OrderDetail extends OrderSummary {
   /** Delivery company and parcel number, once the parcel has been handed over. */
   carrier: OrderCarrier | null;
   trackingNumber: string | null;
+  /** Staff's note for this delivery (e.g. call before arriving); empty when there is none. */
+  shippingNote?: string;
   /** Milestones reached so far, oldest first. */
   trackingEvents: OrderTrackingEvent[];
   /** Carrier updates, newest first. */
@@ -287,6 +350,4 @@ export interface OrderDetail extends OrderSummary {
   estimatedDeliveryBy: string | null;
   /** Delivery address as printed on the parcel, when the backend includes it. */
   shippingAddress: { recipientName: string; phone: string; address: string } | null;
-  paymentMethod?: string;
-  paymentStatus?: PaymentStatus;
 }

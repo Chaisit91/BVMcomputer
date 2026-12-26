@@ -43,6 +43,15 @@ customerOrderHistoryRouter.get('/:id/payment', async (req: CustomerAuthenticated
   res.json(info)
 })
 
+customerOrderHistoryRouter.post('/:id/cancel', async (req: CustomerAuthenticatedRequest, res) => {
+  const result = await customerOrderRepository.cancel(req.customer!.id, req.params.id as string)
+  if (!result) {
+    res.status(404).json({ message: 'Not found' })
+    return
+  }
+  res.json(result)
+})
+
 customerOrderHistoryRouter.post('/:id/slip', slipUpload.single('slip'), async (req: CustomerAuthenticatedRequest, res) => {
   if (!req.file) {
     res.status(400).json({ message: 'กรุณาแนบรูปสลิป (ไฟล์รูปภาพ ไม่เกิน 10 MB)' })

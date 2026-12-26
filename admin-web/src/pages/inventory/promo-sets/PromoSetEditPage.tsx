@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import { useForm } from 'react-hook-form'
 import { FiPlus, FiSave, FiTrash2, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -68,7 +68,7 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<PromoSetFormValues>({
-    resolver: zodResolver(promoSetFormSchema),
+    resolver: formResolver(promoSetFormSchema),
   })
 
   useEffect(() => {

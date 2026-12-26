@@ -14,6 +14,7 @@ test.describe('Custom build — convert to order (no-login payment path)', () =>
         sku: `PW-CONV-${suffix}`,
         name: `PW Conv CPU ${suffix}`,
         sellingPrice: 1000,
+        stock: 3,
         status: 'active',
         cpu: {
           create: {
@@ -39,10 +40,10 @@ test.describe('Custom build — convert to order (no-login payment path)', () =>
       await loginAs(context, admin.id, admin.role)
       await page.goto(`/inventory/custom-build/${build.id}/edit`)
 
-      await page.getByRole('button', { name: 'แปลงเป็นคำสั่งซื้อ' }).click()
-      await page.getByRole('button', { name: 'ยืนยันแปลงเป็นคำสั่งซื้อ' }).click()
+      await page.getByRole('button', { name: 'สร้างคำสั่งซื้อให้ลูกค้า' }).click()
+      await page.getByRole('button', { name: 'ยืนยันสร้างคำสั่งซื้อ' }).click()
 
-      await expect(page.getByText('แปลงเป็นคำสั่งซื้อสำเร็จ')).toBeVisible()
+      await expect(page.getByText('สร้างคำสั่งซื้อสำเร็จ')).toBeVisible()
       await expect(page.locator('span.text-rose-500', { hasText: '฿1,500' })).toBeVisible()
 
       const updatedBuild = await prisma.customBuild.findUniqueOrThrow({ where: { id: build.id } })
@@ -54,11 +55,12 @@ test.describe('Custom build — convert to order (no-login payment path)', () =>
       expect(order.customerPhone).toBe(customer.phone)
       expect(order.items).toHaveLength(1)
       expect(Number(order.items[0].unitPrice)).toBe(1500)
+      expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).stock).toBe(2)
 
       // reload — the page should now offer a link to the order, not the convert button again
       await page.goto(`/inventory/custom-build/${build.id}/edit`)
-      await expect(page.getByText('สเปคนี้ถูกแปลงเป็นคำสั่งซื้อแล้ว')).toBeVisible()
-      await expect(page.getByRole('button', { name: 'แปลงเป็นคำสั่งซื้อ' })).toHaveCount(0)
+      await expect(page.getByText(/^สร้างคำสั่งซื้อแล้ว ลูกค้าเห็น/)).toBeVisible()
+      await expect(page.getByRole('button', { name: 'สร้างคำสั่งซื้อให้ลูกค้า' })).toHaveCount(0)
     } finally {
       if (orderId) await prisma.order.delete({ where: { id: orderId } })
       await prisma.customBuild.deleteMany({ where: { id: build.id } })

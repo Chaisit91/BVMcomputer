@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import * as orderHistoryApi from '../../api/orderHistoryApi';
 import { getErrorMessage, toApiError } from '../../api/apiError';
 import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
-import type { AccountDataSource, OrderDetail, OrderSummary, RequestStatus } from '../../types/api';
+import type { AccountDataSource, OrderDetail, OrderSummary, RequestStatus, ServiceRequest } from '../../types/api';
 
 interface OrderDetailEntry {
   status: RequestStatus;
@@ -19,6 +19,9 @@ interface OrderHistoryState {
   source: AccountDataSource | null;
   /** Full orders already opened, by id — each loads on its own. */
   details: Record<string, OrderDetailEntry>;
+  /** Custom builds and upgrade requests, loaded separately so one failing never hides the other. */
+  requests: ServiceRequest[];
+  requestsStatus: RequestStatus;
 }
 
 const initialState: OrderHistoryState = {
@@ -27,6 +30,8 @@ const initialState: OrderHistoryState = {
   error: null,
   source: null,
   details: {},
+  requests: [],
+  requestsStatus: 'idle',
 };
 
 type ThunkConfig = { state: { orderHistory: OrderHistoryState }; rejectValue: string };
@@ -47,6 +52,12 @@ export const fetchOrders = createAsyncThunk<orderHistoryApi.OrderListResult, { f
       return Boolean(arg?.force) || status === 'idle';
     },
   },
+);
+
+export const fetchServiceRequests = createAsyncThunk<ServiceRequest[], void, { state: ThunkConfig['state'] }>(
+  'orderHistory/fetchRequests',
+  () => orderHistoryApi.getServiceRequests(),
+  { condition: (_, { getState }) => getState().orderHistory.requestsStatus !== 'loading' },
 );
 
 export const fetchOrderDetail = createAsyncThunk<
@@ -91,6 +102,16 @@ const orderHistorySlice = createSlice({
       .addCase(fetchOrders.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.payload ?? 'โหลดคำสั่งซื้อไม่สำเร็จ';
+      })
+      .addCase(fetchServiceRequests.pending, (state) => {
+        state.requestsStatus = 'loading';
+      })
+      .addCase(fetchServiceRequests.fulfilled, (state, action) => {
+        state.requestsStatus = 'succeeded';
+        state.requests = action.payload;
+      })
+      .addCase(fetchServiceRequests.rejected, (state) => {
+        state.requestsStatus = 'failed';
       })
       .addCase(fetchOrderDetail.pending, (state, action) => {
         const { id } = action.meta.arg;

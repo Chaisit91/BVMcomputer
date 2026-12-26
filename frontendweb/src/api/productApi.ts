@@ -16,8 +16,8 @@ const INVISIBLE_CHARS = /[\u200B-\u200F\u202A-\u202E\uFEFF]/g;
 function normalizeText(value: string): string {
   return value.replace(INVISIBLE_CHARS, '').trim();
 }
-function normalizeProduct<T>(product: T): T {
-  const normalized: Record<string, unknown> = { ...product };
+function normalizeProduct<T extends object>(product: T): T {
+  const normalized = { ...product } as Record<string, unknown>;
   for (const [key, value] of Object.entries(normalized)) {
     if (typeof value === 'string') normalized[key] = normalizeText(value);
   }

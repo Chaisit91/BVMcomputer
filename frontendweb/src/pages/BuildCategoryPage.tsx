@@ -7,6 +7,7 @@ import { Container } from '../components/ui/Container';
 import { BuildHeroBanner } from '../components/build/BuildHeroBanner';
 import { BuildOptionCard } from '../components/build/BuildOptionCard';
 import { BuildSearchFilter } from '../components/build/BuildSearchFilter';
+import { AdminHelpButton } from '../components/shared/AdminHelpButton';
 import { BuildAdvisorChat } from '../components/build/BuildAdvisorChat';
 import { BuildSummarySidebar, type BuildSummaryRow } from '../components/build/BuildSummarySidebar';
 import { BuildCartPreviewModal, type BuildCartPreviewItem } from '../components/build/BuildCartPreviewModal';
@@ -660,14 +661,23 @@ export function BuildCategoryPage() {
 
             <div className="min-w-0 flex-1">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                <p className="text-sm text-slate-600">ไม่แน่ใจว่าควรเลือกอะไร? บอก AI ว่าจะใช้คอมทำอะไร แล้วให้ช่วยคัดชิ้นส่วนที่เหมาะให้</p>
-                <BuildAdvisorChat
-                  selected={pickedIds}
-                  onApply={(proposal) => {
-                    setAdvisorFilter(proposal);
-                    setPageState({ step: activeStep, page: 1 });
-                  }}
-                />
+                <p className="text-sm text-slate-600">ไม่แน่ใจว่าควรเลือกอะไร? ให้ AI ช่วยคัดชิ้นส่วน หรือส่งให้แอดมินจัดสเปคและคิดราคาให้</p>
+                <div className="flex flex-wrap gap-2">
+                  <AdminHelpButton
+                    type="build"
+                    parts={summaryRows.flatMap((row) => {
+                      const productId = pickedIds[row.id as StepId];
+                      return productId && row.selectedName ? [{ slot: row.id, productId, name: row.selectedName }] : [];
+                    })}
+                  />
+                  <BuildAdvisorChat
+                    selected={pickedIds}
+                    onApply={(proposal) => {
+                      setAdvisorFilter(proposal);
+                      setPageState({ step: activeStep, page: 1 });
+                    }}
+                  />
+                </div>
               </div>
 
               {catalogStatus === 'succeeded' && (

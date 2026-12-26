@@ -4,7 +4,17 @@ import { bannerRepository } from './banner.repository'
 
 export const bannerPublicRouter = Router()
 
-const VALID_TYPES: BannerType[] = ['hero', 'promo', 'popup', 'mini_promo_left', 'mini_promo_right', 'category_hero']
+const VALID_TYPES: BannerType[] = [
+  'hero',
+  'promo',
+  'popup',
+  'mini_promo_left',
+  'mini_promo_right',
+  'category_hero',
+  'image_banner_left',
+  'image_banner_right',
+  'wide_banner',
+]
 
 bannerPublicRouter.get('/', async (req, res) => {
   const type = VALID_TYPES.includes(req.query.type as BannerType) ? (req.query.type as BannerType) : undefined

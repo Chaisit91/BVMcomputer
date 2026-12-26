@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -25,7 +25,7 @@ export function CaseCreatePage() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<CaseFormValues>({
-    resolver: zodResolver(caseFormSchema),
+    resolver: formResolver(caseFormSchema),
     defaultValues: {
       sku: '',
       name: '',

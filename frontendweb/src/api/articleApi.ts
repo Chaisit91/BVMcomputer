@@ -1,5 +1,5 @@
 import { ApiError } from './apiError';
-import { apiGet, withMockFallback } from './request';
+import { apiGet, apiPost, withMockFallback } from './request';
 import { articles as mockArticles, getMockArticleDetail } from '../data/articles';
 import type { Article, ArticleDetail } from '../data/articles';
 
@@ -19,4 +19,16 @@ export async function getArticleDetail(slug: string): Promise<ArticleDetail | nu
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   }
+}
+
+/** Counts one view per article per browser session, so a refresh doesn't inflate the number. */
+export function recordArticleView(slug: string): void {
+  const key = `bvm.viewed.${slug}`;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // Storage blocked: still count the visit.
+  }
+  void withMockFallback(`POST /articles/${slug}/view`, () => apiPost<void>(`/articles/${slug}/view`), () => undefined).catch(() => {});
 }

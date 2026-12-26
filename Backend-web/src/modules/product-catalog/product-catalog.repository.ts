@@ -357,7 +357,14 @@ export const productCatalogRepository = {
   // "สินค้ายอดนิยม": products the admin marked hot/bestseller, then the most-ordered, then
   // discounted items across categories.
   popular: async () => {
-    const [picked, all] = await Promise.all([findHomeRows({ badge: { in: ['bestseller', 'hot'] } }), findHomeRows({})])
+    // The fill candidates only need to be "recent enough to plausibly rank well" — scanning the
+    // entire catalog (unbounded) to rank by soldCount/discount got slow once the catalog grew, so
+    // this caps the candidate pool instead of fetching every active product with full includes.
+    const FILL_CANDIDATE_POOL = 100
+    const [picked, all] = await Promise.all([
+      findHomeRows({ badge: { in: ['bestseller', 'hot'] } }),
+      findHomeRows({}, FILL_CANDIDATE_POOL),
+    ])
     const fill = [...all].sort((a, b) => soldCount(b) - soldCount(a) || discountRatio(b) - discountRatio(a))
     return topUp(picked, fill).map(homeCard)
   },
@@ -365,9 +372,14 @@ export const productCatalogRepository = {
   // "สินค้าขายดี": only products that have really sold, ranked by units ordered (every order
   // except cancelled ones counts) — nothing made up; empty until the first order.
   bestSellers: async () => {
+    // Already filtered to products with a real sale, so this is naturally much smaller than the
+    // whole catalog — still capped for the same reason as popular()/specialDeals() above, so it
+    // can't grow unbounded as order history piles up over time.
     const rows = await prisma.product.findMany({
       where: { status: 'active', orderLineItems: { some: { order: { status: { not: 'cancelled' } } } } },
       include: productInclude,
+      orderBy: { createdAt: 'desc' },
+      take: 300,
     })
     return rows
       .map((row) => ({ row, sold: soldCount(row) }))
@@ -379,9 +391,11 @@ export const productCatalogRepository = {
 
   specialDeals: async () => {
     // Admin "sale" picks first, then the biggest discounts in the shop, mixed across categories.
+    // Same bounded-candidate-pool reasoning as popular() above — only the most recent 100
+    // discounted products are considered as fill, instead of every one that's ever had a promo price.
     const [picked, discounted] = await Promise.all([
       findHomeRows({ badge: 'sale', promoPrice: { not: null } }),
-      findHomeRows({ promoPrice: { not: null } }),
+      findHomeRows({ promoPrice: { not: null } }, 100),
     ])
     const rows = topUp(picked, [...discounted].sort((a, b) => discountRatio(b) - discountRatio(a)))
     return rows.map((row) => {

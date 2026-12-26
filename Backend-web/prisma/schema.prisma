@@ -135,6 +135,11 @@ enum BannerType {
   // The hero banner shown at the top of every product category page (CPU, GPU, ...) plus the
   // build and upgrade-advisor pages — one per page, picked by `categorySlug` below.
   category_hero
+  // The homepage's two side-by-side static image banners, between คอมเซ็ตแนะนำ and สินค้ามาใหม่.
+  image_banner_left
+  image_banner_right
+  // The homepage's single full-width banner between สินค้าขายดี and บทความและรีวิว.
+  wide_banner
 }
 
 enum AdminRole {
@@ -210,6 +215,9 @@ model Product {
   @@index([category])
   @@index([status])
   @@index([createdAt])
+  // Covers the homepage feeds' exact query shape (WHERE status = 'active' ORDER BY createdAt
+  // DESC LIMIT N) with one index instead of two separate ones Postgres has to bitmap-and together.
+  @@index([status, createdAt])
 }
 
 // ---------- EAV spec system ----------
@@ -639,12 +647,16 @@ model Order {
   // Snapshot of the coupon discount applied at checkout — never recomputed
   // from the live Coupon row, which could change or expire after the fact.
   discount              Decimal         @default(0) @db.Decimal(10, 2)
+  // True when creating this order took its items out of stock (checkout, custom-build
+  // conversion). Orders typed in by an admin don't, so cancelling those must not add stock.
+  tracksStock           Boolean         @default(false)
   items                 OrderLineItem[]
   trackingEvents        OrderTrackingEvent[]
   trackingUpdates       OrderTrackingUpdate[]
   // Back-reference only — the FK (orderId) lives on CustomBuild, set when
   // "แปลงเป็นคำสั่งซื้อ" creates this Order from that build.
   customBuild           CustomBuild?
+  computerUpgrade       ComputerUpgrade?
   createdAt             DateTime        @default(now())
   updatedAt             DateTime        @updatedAt
 
@@ -726,6 +738,10 @@ model CustomBuild {
   // account still pay (admin hands them the order code + bank details
   // directly, no login/frontendweb needed) and stops a second click from
   // creating a duplicate Order for the same build.
+  // Sent by the customer from the storefront, as opposed to typed in by staff.
+  requestedByCustomer  Boolean     @default(false)
+  // The customer's own words, shown back to them. `notes` is staff-only and gets edited.
+  customerRequest      String      @default("")
   orderId              String?     @unique
   order                Order?      @relation(fields: [orderId], references: [id])
   createdAt            DateTime    @default(now())
@@ -769,6 +785,13 @@ model ComputerUpgrade {
   customerPhone        String                @default("")
   status               ComputerUpgradeStatus @default(pending_review)
   notes                String                @default("")
+  // Set once staff turn the quote into a payable Order (same idea as CustomBuild.orderId).
+  // Sent by the customer from the storefront, as opposed to typed in by staff.
+  requestedByCustomer  Boolean     @default(false)
+  // The customer's own words, shown back to them. `notes` is staff-only and gets edited.
+  customerRequest      String      @default("")
+  orderId              String?               @unique
+  order                Order?                @relation(fields: [orderId], references: [id])
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 

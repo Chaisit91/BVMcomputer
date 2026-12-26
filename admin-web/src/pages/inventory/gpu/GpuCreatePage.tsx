@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { formResolver } from '../../../lib/formResolver'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -20,7 +20,7 @@ export function GpuCreatePage() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<GpuFormValues>({
-    resolver: zodResolver(gpuFormSchema),
+    resolver: formResolver(gpuFormSchema),
     defaultValues: {
       sku: '',
       name: '',

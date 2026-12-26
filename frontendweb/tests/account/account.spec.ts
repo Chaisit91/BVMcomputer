@@ -208,7 +208,7 @@ test.describe('Account — payment methods (saved cards)', () => {
     await expect(page.getByText(/1111/)).toBeVisible()
     // The full number is never shown or kept.
     await expect(page.getByText('4111 1111 1111 1111')).toHaveCount(0)
-    const stored = await page.evaluate(() => localStorage.getItem('maxcom.payment-methods.mock-user') ?? '')
+    const stored = await page.evaluate(() => localStorage.getItem('bvmcomputer.payment-methods.mock-user') ?? '')
     expect(stored).not.toContain('4111111111111111')
     expect(stored).not.toContain('"cvv"')
   })

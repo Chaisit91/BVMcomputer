@@ -75,7 +75,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
           return (
             <Link
               key={slide.id}
-              to={slide.href}
+              to={slide.href || '#'}
               inert={!active}
               aria-hidden={!active}
               className={cn(
@@ -109,11 +109,13 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                     </span>
                   ))}
                 </h3>
-                <p className="mt-1 line-clamp-1 text-sm text-white/75 xl:line-clamp-2">{slide.subtitle}</p>
-                <span className="mt-2 inline-flex items-center gap-0.5 text-sm font-semibold text-white xl:mt-3">
-                  {slide.linkLabel}
-                  <FiChevronRight size={15} aria-hidden="true" />
-                </span>
+                {slide.subtitle && <p className="mt-1 line-clamp-1 text-sm text-white/75 xl:line-clamp-2">{slide.subtitle}</p>}
+                {slide.linkLabel && (
+                  <span className="mt-2 inline-flex items-center gap-0.5 text-sm font-semibold text-white xl:mt-3">
+                    {slide.linkLabel}
+                    <FiChevronRight size={15} aria-hidden="true" />
+                  </span>
+                )}
               </div>
             </Link>
           );

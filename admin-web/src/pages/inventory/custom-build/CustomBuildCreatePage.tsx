@@ -99,7 +99,10 @@ export function CustomBuildCreatePage() {
                   <ProductPicker
                     category={COMPONENT_SLOT_TO_API_CATEGORY[slot]}
                     value={watch(`components.${slot}`)}
-                    onChange={(productId) => setValue(`components.${slot}`, productId)}
+                    onChange={(productId, price) => {
+                      setValue(`components.${slot}`, productId)
+                      setValue(`prices.${slot}`, price)
+                    }}
                     className={inputClass}
                   />
                   {errors.components?.[slot] && (

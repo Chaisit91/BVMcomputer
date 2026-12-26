@@ -7,13 +7,10 @@ export const articleRepository = {
   // Public storefront read: published only, newest first.
   findPublished: () => Article.findMany({ where: { status: 'published' }, orderBy: { publishedAt: 'desc' } }),
 
-  // Public storefront read: one article by slug, and a view-count bump — not
-  // meant to be precise under concurrent hits, just a rough popularity signal.
-  findPublishedBySlug: async (slug: string) => {
-    const article = await Article.findFirst({ where: { slug, status: 'published' } })
-    if (!article) return null
-    return Article.update({ where: { id: article.id }, data: { views: { increment: 1 } } })
-  },
+  findPublishedBySlug: (slug: string) => Article.findFirst({ where: { slug, status: 'published' } }),
+
+  // Separate from the read so refetches don't count — the storefront calls it once per visit.
+  addView: (slug: string) => Article.updateMany({ where: { slug, status: 'published' }, data: { views: { increment: 1 } } }),
 
   create: (data: any) => {
     assertValidArticleInput(data)

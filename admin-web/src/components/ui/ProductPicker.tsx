@@ -5,10 +5,16 @@ interface CatalogProduct {
   id: string
   name: string
   sku?: string
+  sellingPrice?: string | number
+  promoPrice?: string | number | null
+  stock?: number
 }
 
-// Module-scoped so navigating between multiple component slots (or re-opening
-// a create/edit form) on the same category doesn't re-fetch every time.
+/** What the storefront charges today: the promo price when there is one (same rule as checkout). */
+const currentPrice = (product?: CatalogProduct) => Number(product?.promoPrice || product?.sellingPrice || 0)
+
+// Shows the last list straight away when a form is reopened; it is still refetched
+// each time, because prices and stock picked from an old list would be wrong.
 const cache = new Map<string, CatalogProduct[]>()
 
 export function ProductPicker({
@@ -20,7 +26,8 @@ export function ProductPicker({
 }: {
   category: string
   value: string
-  onChange: (productId: string) => void
+  /** `price` is the product's current shop price (0 when cleared). */
+  onChange: (productId: string, price: number) => void
   className?: string
   disabled?: boolean
   // Kept for backwards compatibility with existing form callers.
@@ -30,10 +37,10 @@ export function ProductPicker({
   const [status, setStatus] = useState<'loading' | 'error' | 'success'>(cache.has(category) ? 'success' : 'loading')
 
   useEffect(() => {
-    if (cache.has(category)) {
-      setOptions(cache.get(category)!)
+    const cached = cache.get(category)
+    if (cached) {
+      setOptions(cached)
       setStatus('success')
-      return
     }
 
     let cancelled = false
@@ -48,7 +55,7 @@ export function ProductPicker({
         setStatus('success')
       })
       .catch(() => {
-        if (!cancelled) setStatus('error')
+        if (!cancelled && !cached) setStatus('error')
       })
 
     return () => {
@@ -63,7 +70,7 @@ export function ProductPicker({
   return (
     <select
       value={value}
-      onChange={(event) => onChange(event.target.value)}
+      onChange={(event) => onChange(event.target.value, currentPrice(options.find((product) => product.id === event.target.value)))}
       disabled={disabled || status === 'loading'}
       className={className}
     >
@@ -71,6 +78,8 @@ export function ProductPicker({
       {options.map((product) => (
         <option key={product.id} value={product.id}>
           {product.sku ? `${product.name} (${product.sku})` : product.name}
+          {currentPrice(product) > 0 && ` — ฿${currentPrice(product).toLocaleString()}`}
+          {product.stock === 0 && ' (สินค้าหมด)'}
         </option>
       ))}
     </select>

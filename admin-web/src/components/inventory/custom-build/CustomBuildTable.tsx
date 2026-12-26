@@ -1,21 +1,16 @@
 import { FiEdit2, FiEye } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
-import { Badge } from '../../ui/Badge'
+import { RequestSourceBadge, RequestStageCell } from '../RequestCells'
 import { formatDateTime } from '../../../lib/formatDate'
-import type { BuildStatus, CustomBuild } from '../../../types/customBuild'
-
-const statusMap: Record<BuildStatus, { label: string; variant: 'success' | 'warning' | 'info' | 'danger' }> = {
-  done: { label: 'เสร็จสิ้น', variant: 'success' },
-  pending: { label: 'รอดำเนินการ', variant: 'warning' },
-  in_progress: { label: 'กำลังดำเนินการ', variant: 'info' },
-  cancelled: { label: 'ยกเลิก', variant: 'danger' },
-}
+import { buildStage, type CustomBuild } from '../../../types/customBuild'
 
 const columns = [
   'ลำดับ',
   'รูป AI',
   'เลขออเดอร์',
   'ชื่อลูกค้า',
+  'ที่มา',
+  'ตอนนี้อยู่ขั้นไหน',
   'วันที่บันทึก',
   'ซีพียู',
   'การ์ดจอ',
@@ -26,7 +21,6 @@ const columns = [
   'เคส',
   'ชุดระบายความร้อน',
   'ราคารวม',
-  'สถานะ',
   'การจัดการ',
 ]
 
@@ -62,6 +56,12 @@ export function CustomBuildTable({ builds }: { builds: CustomBuild[] }) {
               </td>
               <td className="py-3 pr-4 font-medium text-gray-800">{build.orderNo}</td>
               <td className="py-3 pr-4 text-gray-600">{build.customer}</td>
+              <td className="py-3 pr-4">
+                <RequestSourceBadge fromCustomer={build.requestedByCustomer} />
+              </td>
+              <td className="py-3 pr-4">
+                <RequestStageCell stage={buildStage(build)} order={build.order} editPath={`/inventory/custom-build/${build.id}/edit`} />
+              </td>
               <td className="py-3 pr-4 text-gray-400">{formatDateTime(build.createdAt)}</td>
               <td className="py-3 pr-4 text-gray-600">{build.components.cpu}</td>
               <td className="py-3 pr-4 text-gray-600">{build.components.gpu}</td>
@@ -72,9 +72,6 @@ export function CustomBuildTable({ builds }: { builds: CustomBuild[] }) {
               <td className="py-3 pr-4 text-gray-600">{build.components.case}</td>
               <td className="py-3 pr-4 text-gray-600">{build.components.cooling}</td>
               <td className="py-3 pr-4 font-medium text-gray-800">฿{build.total.toLocaleString()}</td>
-              <td className="py-3 pr-4">
-                <Badge variant={statusMap[build.status].variant}>{statusMap[build.status].label}</Badge>
-              </td>
               <td className="py-3 pr-4">
                 <div className="flex items-center gap-2">
                   <Link

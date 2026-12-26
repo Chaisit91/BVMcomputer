@@ -45,6 +45,15 @@ computerUpgradeRouter.delete('/:id', async (req, res) => {
   res.status(204).send()
 })
 
+computerUpgradeRouter.post('/:id/convert-to-order', async (req, res) => {
+  const result = await computerUpgradeService.convertToOrder(String(req.params.id), req.body)
+  if (!result) {
+    res.status(404).json({ message: 'Not found' })
+    return
+  }
+  res.status(201).json(result)
+})
+
 computerUpgradeRouter.post('/:id/items/:slot/photo', upload.single('photo'), async (req, res) => {
   if (!req.file) {
     res.status(400).json({ message: 'ต้องแนบไฟล์รูปภาพ (photo)' })

@@ -1,6 +1,6 @@
-import { apiGet, mockDelay, withMockFallback } from './request';
+import { apiGet, apiPost, mockDelay, withMockFallback } from './request';
 import { ApiError } from './apiError';
-import type { AccountDataSource, OrderDetail, OrderSummary } from '../types/api';
+import type { AccountDataSource, CreateServiceRequest, OrderDetail, OrderStatus, OrderSummary, ServiceRequest } from '../types/api';
 
 /*
  * Order-history endpoints (require the signed-in customer's session/token):
@@ -99,10 +99,25 @@ const toSummary = ({ id, orderNumber, placedAt, status, items, total }: OrderDet
   total,
 });
 
+// The API's own `status` merges pending and preparing (the mobile app relies on that); `stage` keeps them apart.
+const withStage = <T extends OrderSummary>({ stage, ...order }: T & { stage: OrderStatus }) => ({ ...order, status: stage }) as unknown as T;
+
+/** GET /account/service-requests — builds and upgrades staff are handling for this customer. */
+export const getServiceRequests = (): Promise<ServiceRequest[]> =>
+  withMockFallback('GET /account/service-requests', () => apiGet<ServiceRequest[]>('/account/service-requests'), () => []);
+
+/** Deliberately no mock fallback: a request that never reached staff must not look sent. */
+export const createServiceRequest = (body: CreateServiceRequest): Promise<{ id: string; reference: string }> =>
+  apiPost('/account/service-requests', body);
+
+/** No mock fallback either: only the shop can say an order is really cancelled. */
+export const cancelOrder = (id: string) => apiPost(`/account/orders/${encodeURIComponent(id)}/cancel`);
+export const cancelServiceRequest = (id: string) => apiPost(`/account/service-requests/${encodeURIComponent(id)}/cancel`);
+
 export function getOrders(): Promise<OrderListResult> {
   return withMockFallback<OrderListResult>(
     'GET /account/orders',
-    async () => ({ orders: await apiGet<OrderSummary[]>('/account/orders'), source: 'live' }),
+    async () => ({ orders: (await apiGet<(OrderSummary & { stage: OrderStatus })[]>('/account/orders')).map(withStage), source: 'live' }),
     async () => {
       await mockDelay();
       return { orders: DEMO_ORDERS.map(toSummary), source: 'demo' };
@@ -113,7 +128,7 @@ export function getOrders(): Promise<OrderListResult> {
 export function getOrder(id: string): Promise<OrderDetailResult> {
   return withMockFallback<OrderDetailResult>(
     'GET /account/orders/:id',
-    async () => ({ order: await apiGet<OrderDetail>(`/account/orders/${encodeURIComponent(id)}`), source: 'live' }),
+    async () => ({ order: withStage(await apiGet<OrderDetail & { stage: OrderStatus }>(`/account/orders/${encodeURIComponent(id)}`)), source: 'live' }),
     async () => {
       await mockDelay();
       const order = DEMO_ORDERS.find((o) => o.id === id);

@@ -1,7 +1,9 @@
 export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'
+export type OrderSource = 'cart' | 'build' | 'upgrade'
 export type OrderStatus = 'pending' | 'preparing' | 'shipping' | 'completed' | 'cancelled'
 
 export interface OrderLineItem {
+  productId: string | null
   name: string
   category: string
   quantity: number
@@ -24,6 +26,11 @@ export interface Order {
   orderStatus: OrderStatus
   trackingNumber: string
   shippingNote: string
+  updates: { id: string; at: string; description: string; location: string }[]
+  /** Bought through the cart, or put together by staff from a build / upgrade request. */
+  source: OrderSource
+  shippingFee: number
+  discount: number
   paymentSlipFilename: string
   paymentSlipUploadedAt: string
   carrierName: string
@@ -58,4 +65,10 @@ export const paymentStatusMeta: Record<PaymentStatus, { label: string; variant: 
   paid: { label: 'ชำระแล้ว', variant: 'success' },
   failed: { label: 'ชำระเงินไม่สำเร็จ', variant: 'danger' },
   refunded: { label: 'คืนเงินแล้ว', variant: 'info' },
+}
+
+export const orderSourceMeta: Record<OrderSource, { label: string; badgeClass: string }> = {
+  cart: { label: 'ลูกค้าซื้อเอง', badgeClass: 'bg-gray-100 text-gray-600' },
+  build: { label: 'แอดมินจัดสเปคให้', badgeClass: 'bg-indigo-50 text-indigo-600' },
+  upgrade: { label: 'แอดมินอัพเกรดให้', badgeClass: 'bg-indigo-50 text-indigo-600' },
 }

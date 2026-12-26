@@ -1,18 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BsBoxSeamFill } from 'react-icons/bs';
 import { FiPackage } from 'react-icons/fi';
 import { AccountLayout } from '../components/account/AccountLayout';
 import { OrderCard } from '../components/account/OrderCard';
 import { RequireLogin } from '../components/account/RequireLogin';
-import { ORDER_STATUS_TABS, isOrderStatus } from '../components/account/orderFormat';
+import { ServiceRequestCard } from '../components/account/ServiceRequestCard';
+import { ORDER_STATUS_TABS, isOrderStatusGroup, statusGroup } from '../components/account/orderFormat';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ErrorState } from '../components/ui/ErrorState';
 import { Skeleton } from '../components/ui/Skeleton';
+import { Toast } from '../components/ui/Toast';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { cn } from '../lib/cn';
-import { fetchOrders } from '../features/orderHistory/orderHistorySlice';
-import type { OrderStatus } from '../types/api';
+import { fetchOrders, fetchServiceRequests } from '../features/orderHistory/orderHistorySlice';
+import type { OrderStatusGroup } from '../types/api';
 
 /** "รายการของฉัน › คำสั่งซื้อ" — order history, filterable by delivery status. */
 export function AccountOrdersPage() {
@@ -25,25 +27,38 @@ export function AccountOrdersPage() {
 
 function OrdersContent() {
   const dispatch = useAppDispatch();
-  const { orders, status, error } = useAppSelector((state) => state.orderHistory);
+  const { orders, status, error, requests: allRequests, requestsStatus } = useAppSelector((state) => state.orderHistory);
+  // One place per item: a request that became an order is already in the order list, where it can be paid.
+  const requests = allRequests.filter((request) => !request.order);
   // The tab lives in the URL (?status=shipping) so Back from an order returns to the same tab.
   const [searchParams, setSearchParams] = useSearchParams();
   const statusParam = searchParams.get('status');
-  const activeTab: OrderStatus | 'all' = isOrderStatus(statusParam) ? statusParam : 'all';
+  const activeTab: OrderStatusGroup | 'all' = isOrderStatusGroup(statusParam) ? statusParam : 'all';
 
   useEffect(() => {
-    void dispatch(fetchOrders());
+    // Always refetch: staff change these statuses while the customer has the site open.
+    void dispatch(fetchOrders({ force: true }));
+    void dispatch(fetchServiceRequests());
   }, [dispatch]);
 
-  const loaded = status === 'succeeded';
-  const countOf = (tab: OrderStatus | 'all') => (tab === 'all' ? orders.length : orders.filter((order) => order.status === tab).length);
-  const visible = activeTab === 'all' ? orders : orders.filter((order) => order.status === activeTab);
-  const tabs: { key: OrderStatus | 'all'; label: string }[] = [
+  const [notice, setNotice] = useState<string | null>(null);
+  const handleCancelled = (message: string) => {
+    setNotice(message);
+    void dispatch(fetchOrders({ force: true }));
+    void dispatch(fetchServiceRequests());
+  };
+
+  const loaded = status === 'succeeded' || orders.length > 0;
+  const showRequests = activeTab === 'all' && (requests.length > 0 || requestsStatus === 'failed');
+  const countOf = (tab: OrderStatusGroup | 'all') =>
+    tab === 'all' ? orders.length : orders.filter((order) => statusGroup(order.status) === tab).length;
+  const visible = activeTab === 'all' ? orders : orders.filter((order) => statusGroup(order.status) === activeTab);
+  const tabs: { key: OrderStatusGroup | 'all'; label: string }[] = [
     { key: 'all', label: 'ทั้งหมด' },
     ...ORDER_STATUS_TABS.map(({ status: key, label }) => ({ key, label })),
   ];
 
-  const selectTab = (key: OrderStatus | 'all') =>
+  const selectTab = (key: OrderStatusGroup | 'all') =>
     setSearchParams(key === 'all' ? {} : { status: key }, { replace: true, preventScrollReset: true });
 
   const renderBody = () => {
@@ -57,6 +72,7 @@ function OrdersContent() {
       );
     }
     if (orders.length === 0) {
+      if (activeTab === 'all' && requests.length > 0) return null;
       return (
         <EmptyState
           icon={FiPackage}
@@ -79,7 +95,7 @@ function OrdersContent() {
     return (
       <div className="flex flex-col gap-4">
         {visible.map((order) => (
-          <OrderCard key={order.id} order={order} />
+          <OrderCard key={order.id} order={order} onCancelled={() => handleCancelled('ยกเลิกคำสั่งซื้อแล้ว')} />
         ))}
       </div>
     );
@@ -110,6 +126,26 @@ function OrdersContent() {
       </div>
 
       {renderBody()}
+
+      {showRequests && (
+        <section aria-labelledby="service-requests-title" className="flex flex-col gap-4">
+          <div>
+            <h2 id="service-requests-title" className="text-lg font-bold text-ink">
+              คำขอให้แอดมินช่วยจัดสเปค/อัปเกรด
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              รายการที่แอดมินกำลังจัดให้ ยังไม่ต้องชำระเงิน เมื่อได้ราคาแล้วจะย้ายไปอยู่ในคำสั่งซื้อพร้อมปุ่มชำระเงิน
+            </p>
+          </div>
+          {requestsStatus === 'failed' ? (
+            <ErrorState message="โหลดรายการจัดสเปคและอัปเกรดไม่สำเร็จ" onRetry={() => void dispatch(fetchServiceRequests())} />
+          ) : (
+            requests.map((request) => <ServiceRequestCard key={request.id} request={request} onCancelled={() => handleCancelled('ยกเลิกคำขอแล้ว')} />)
+          )}
+        </section>
+      )}
+
+      {notice && <Toast message={notice} onDismiss={() => setNotice(null)} />}
     </AccountLayout>
   );
 }

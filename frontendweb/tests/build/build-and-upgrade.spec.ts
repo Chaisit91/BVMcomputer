@@ -240,7 +240,7 @@ test.describe('PC build (จัดสเปคคอม)', () => {
     await page.getByRole('button', { name: /^เพิ่ม .* ลงในจัดสเปค$/ }).first().click()
     await page.getByRole('button', { name: 'แชร์สเปค' }).click()
     const copied = await page.evaluate(() => navigator.clipboard.readText())
-    expect(copied).toContain('สเปคคอมจาก MAXCOM')
+    expect(copied).toContain('สเปคคอมจาก BVM COMPUTER')
     expect(copied).toContain('ราคารวมสุทธิ')
   })
 

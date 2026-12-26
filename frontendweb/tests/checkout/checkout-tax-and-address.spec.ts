@@ -31,7 +31,7 @@ test.describe('Checkout — shipping address card', () => {
 
     await expect(shippingCard(page)).toContainText('สมมติ คนที่สอง')
     // The account's own default address is untouched.
-    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('maxcom.addresses.mock-user') ?? '[]'))
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('bvmcomputer.addresses.mock-user') ?? '[]'))
     expect(stored.find((a: { isDefault: boolean }) => a.isDefault).recipientName).toBe('ทดสอบ ระบบ')
   })
 

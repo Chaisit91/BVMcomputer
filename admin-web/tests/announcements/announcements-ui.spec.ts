@@ -20,9 +20,9 @@ test.describe('Announcements — composing', () => {
       await page.getByRole('button', { name: 'ประกาศ', exact: true }).click()
 
       // .border-l-4 (the sender-type accent) exists only on each card's own
-      // div, never on an ancestor wrapper — unlike a plain tag+hasText
+      // article, never on an ancestor wrapper — unlike a plain tag+hasText
       // filter, which would also match the whole list's containing div.
-      const card = page.locator('div.border-l-4').filter({ hasText: content })
+      const card = page.locator('article.border-l-4').filter({ hasText: content })
       await expect(card.getByText('ผู้ดูแลระบบ')).toBeVisible()
       await expect(card.getByText('ถึง: ทุกแผนก')).toBeVisible()
     } finally {
@@ -57,7 +57,7 @@ test.describe('Announcements — composing', () => {
       await page.getByPlaceholder('เขียนประกาศ...').fill(content)
       await page.getByRole('button', { name: 'ประกาศ', exact: true }).click()
 
-      const card = page.locator('div.border-l-4').filter({ hasText: content })
+      const card = page.locator('article.border-l-4').filter({ hasText: content })
       await expect(card.getByText('หัวหน้าแผนก')).toBeVisible()
       await expect(card.getByText('ถึง: ผู้จัดการคลังสินค้า')).toBeVisible()
     } finally {
@@ -106,7 +106,7 @@ test.describe('Announcements — delete button visibility', () => {
       await page.goto('/announcements')
       await page.getByPlaceholder('เขียนประกาศ...').fill(content)
       await page.getByRole('button', { name: 'ประกาศ', exact: true }).click()
-      const ownCard = page.locator('div.border-l-4').filter({ hasText: content })
+      const ownCard = page.locator('article.border-l-4').filter({ hasText: content })
       await expect(ownCard.getByLabel('ลบประกาศ')).toBeVisible()
 
       await loginAs(context, unrelatedStaff.id, unrelatedStaff.role)

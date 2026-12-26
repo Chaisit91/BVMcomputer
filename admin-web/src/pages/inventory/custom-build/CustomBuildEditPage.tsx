@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
-import { FiCreditCard, FiImage, FiSave, FiUpload, FiX } from 'react-icons/fi'
+import { FiImage, FiSave, FiUpload, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
+import { CustomerRequestCard } from '../../../components/inventory/CustomerRequestCard'
+import { RequestOrderPanel } from '../../../components/inventory/RequestOrderPanel'
 import { ProductPicker } from '../../../components/ui/ProductPicker'
 import { customBuildEditSchema, type CustomBuildEditFormValues } from '../../../schemas/customBuild.schema'
 import {
@@ -12,7 +14,7 @@ import {
   getCustomBuildDetail,
   saveCustomBuild,
   uploadAiPreviewImage,
-  type ConvertToOrderResult,
+  type ConvertToOrderInput,
 } from '../../../services/customBuild.service'
 import { COMPONENT_SLOTS, COMPONENT_SLOT_LABELS, COMPONENT_SLOT_TO_API_CATEGORY } from '../../../types/componentSlots'
 import type { BuildStatus, CustomBuild } from '../../../types/customBuild'
@@ -42,24 +44,12 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
   const [uploadError, setUploadError] = useState('')
   const imageInputRef = useRef<HTMLInputElement>(null)
 
-  const [convertOpen, setConvertOpen] = useState(false)
-  const [converting, setConverting] = useState(false)
-  const [convertError, setConvertError] = useState('')
-  const [convertResult, setConvertResult] = useState<ConvertToOrderResult | null>(null)
-  const [convertForm, setConvertForm] = useState({
-    customerPhone: '',
-    shippingAddress: '',
-    subdistrict: '',
-    district: '',
-    province: '',
-    postalCode: '',
-    paymentMethod: 'bank',
-  })
-
   const {
     register,
     handleSubmit,
     watch,
+    getValues,
+    trigger,
     setValue,
     reset,
     formState: { errors, isSubmitting },
@@ -100,6 +90,14 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
     ? Object.values(watchedPrices).reduce((sum: number, price) => sum + (Number(price) || 0), 0)
     : 0
 
+  const watchedComponents = watch('components')
+
+  const saveAndConvert = async (input: ConvertToOrderInput) => {
+    if (!(await trigger())) throw new Error('กรอกข้อมูลในหน้านี้ให้ถูกต้องก่อน')
+    await saveCustomBuild(orderId, getValues())
+    return convertCustomBuildToOrder(orderId, input)
+  }
+
   const onSubmit = async (values: CustomBuildEditFormValues) => {
     await saveCustomBuild(orderId, values)
     navigate('/inventory/custom-build')
@@ -131,21 +129,6 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
       setUploadError(serverMessage ?? 'อัปโหลดรูปไม่สำเร็จ กรุณาลองใหม่')
     } finally {
       setUploadingImage(false)
-    }
-  }
-
-  const handleConvertToOrder = async () => {
-    setConverting(true)
-    setConvertError('')
-    try {
-      const result = await convertCustomBuildToOrder(orderId, convertForm)
-      setConvertResult(result)
-      setDetail((prev) => (prev ? { ...prev, orderId: result.orderId } : prev))
-    } catch (err) {
-      const serverMessage = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
-      setConvertError(serverMessage ?? 'แปลงเป็นคำสั่งซื้อไม่สำเร็จ กรุณาลองใหม่')
-    } finally {
-      setConverting(false)
     }
   }
 
@@ -214,6 +197,30 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
           </div>
         </div>
 
+        {detail.requestedByCustomer && (
+          <CustomerRequestCard
+            customer={detail.customer}
+            notes={detail.notes}
+            hint={
+              Object.values(detail.componentIds).some(Boolean)
+                ? 'ชิ้นส่วนที่บันทึกไว้แสดงในช่องด้านล่าง เลือกส่วนที่ยังว่างให้ครบตามงบและการใช้งาน'
+                : 'ลูกค้าไม่ได้เลือกชิ้นส่วนมา ช่องด้านล่างจึงว่าง ให้แอดมินเลือกให้ตามงบและการใช้งาน'
+            }
+          />
+        )}
+
+        <RequestOrderPanel
+          orderId={detail.orderId}
+          cancelled={detail.status === 'cancelled'}
+          ready={total > 0 && Object.values(watchedComponents ?? {}).some(Boolean)}
+          readOnly={readOnly}
+          onConvert={saveAndConvert}
+          onDone={(result) => {
+            setDetail((prev) => (prev ? { ...prev, orderId: result.orderId, status: 'done' } : prev))
+            setValue('status', 'done')
+          }}
+        />
+
         <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
           <section className="card p-5 xl:col-span-2">
             <h2 className="mb-4 border-b border-gray-100 pb-3 text-sm font-semibold text-gray-800">
@@ -226,7 +233,10 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
                   <ProductPicker
                     category={COMPONENT_SLOT_TO_API_CATEGORY[slot]}
                     value={watch(`components.${slot}`)}
-                    onChange={(productId) => setValue(`components.${slot}`, productId)}
+                    onChange={(productId, price) => {
+                      setValue(`components.${slot}`, productId)
+                      setValue(`prices.${slot}`, price)
+                    }}
                     disabled={readOnly}
                     className={inputClass}
                     selectedLabel={detail.components[slot]}
@@ -247,6 +257,7 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             <h2 className="mb-4 text-sm font-semibold text-gray-800">
               {readOnly ? 'ราคาอุปกรณ์รายชิ้น' : 'แก้ไขราคาอุปกรณ์รายชิ้น'}
             </h2>
+            {!readOnly && <p className="-mt-3 mb-4 text-xs text-gray-400">ขึ้นตามราคาขายของสินค้าที่เลือก แก้ได้ถ้าต้องการลดให้ลูกค้า</p>}
             <div className="space-y-3">
               {COMPONENT_SLOTS.map((slot) => (
                 <div key={slot} className="flex items-center justify-between gap-3">
@@ -308,32 +319,6 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
           </div>
         </section>
 
-        <section className="mt-6 card p-5">
-          <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold text-gray-800">
-            <FiCreditCard className="text-gray-400" />
-            การชำระเงิน
-          </h2>
-          {detail.orderId ? (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-gray-500">สเปคนี้ถูกแปลงเป็นคำสั่งซื้อแล้ว</p>
-              <Link to={`/manage/orders/${detail.orderId}/edit`} className="btn-secondary">
-                ไปที่คำสั่งซื้อ →
-              </Link>
-            </div>
-          ) : (
-            <>
-              <p className="mb-4 text-xs text-gray-400">
-                กรณีลูกค้าไม่ได้สมัครสมาชิก/ล็อกอินหน้าบ้าน — แปลงสเปคนี้เป็นคำสั่งซื้อจริงเพื่อให้ลูกค้าโอนเงินได้โดยไม่ต้องใช้เว็บเลย
-              </p>
-              {!readOnly && (
-                <button type="button" onClick={() => setConvertOpen(true)} className="btn-secondary">
-                  แปลงเป็นคำสั่งซื้อ
-                </button>
-              )}
-            </>
-          )}
-        </section>
-
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button
             type="button"
@@ -356,85 +341,6 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
         </div>
       </form>
 
-      {convertOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !converting && setConvertOpen(false)}>
-          <div onClick={(event) => event.stopPropagation()} className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
-            {convertResult ? (
-              <>
-                <h2 className="mb-1 text-base font-semibold text-gray-900">แปลงเป็นคำสั่งซื้อสำเร็จ</h2>
-                <p className="mb-4 text-xs text-gray-400">ส่งรหัสคำสั่งซื้อและยอดนี้ให้ลูกค้าเพื่อโอนเงินได้เลย</p>
-                <div className="space-y-2 rounded-xl border border-gray-100 bg-gray-50 p-4">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">รหัสคำสั่งซื้อ</span>
-                    <span className="font-semibold text-gray-900">{convertResult.orderCode}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">ยอดที่ต้องชำระ</span>
-                    <span className="font-semibold text-rose-500">฿{convertResult.total.toLocaleString()}</span>
-                  </div>
-                </div>
-                <div className="mt-5 flex gap-3">
-                  <Link to={`/manage/orders/${convertResult.orderId}/edit`} className="btn-primary flex-1 justify-center">
-                    ไปที่คำสั่งซื้อ
-                  </Link>
-                  <button type="button" onClick={() => setConvertOpen(false)} className="btn-secondary">
-                    ปิด
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <h2 className="mb-1 text-base font-semibold text-gray-900">แปลงเป็นคำสั่งซื้อ</h2>
-                <p className="mb-4 text-xs text-gray-400">
-                  เว้นว่างได้ — ระบบจะดึงเบอร์โทร/ที่อยู่เริ่มต้นของลูกค้าให้อัตโนมัติถ้าผูกบัญชีไว้แล้ว
-                </p>
-                {convertError && <p className="mb-3 text-xs text-red-500">{convertError}</p>}
-                <div className="space-y-3">
-                  <div>
-                    <label className="mb-1 block text-xs text-gray-500">เบอร์โทรลูกค้า</label>
-                    <input
-                      type="text"
-                      value={convertForm.customerPhone}
-                      onChange={(e) => setConvertForm({ ...convertForm, customerPhone: e.target.value })}
-                      className="w-full rounded-lg border border-gray-200 px-2 py-1.5 text-sm outline-none focus:border-rose-400"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs text-gray-500">ที่อยู่ / วิธีรับสินค้า</label>
-                    <input
-                      type="text"
-                      placeholder="เช่น รับที่ร้าน หรือที่อยู่จัดส่ง"
-                      value={convertForm.shippingAddress}
-                      onChange={(e) => setConvertForm({ ...convertForm, shippingAddress: e.target.value })}
-                      className="w-full rounded-lg border border-gray-200 px-2 py-1.5 text-sm outline-none focus:border-rose-400"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs text-gray-500">วิธีชำระเงิน</label>
-                    <select
-                      value={convertForm.paymentMethod}
-                      onChange={(e) => setConvertForm({ ...convertForm, paymentMethod: e.target.value })}
-                      className="w-full rounded-lg border border-gray-200 px-2 py-1.5 text-sm outline-none focus:border-rose-400"
-                    >
-                      <option value="bank">โอนผ่านธนาคาร</option>
-                      <option value="qr">พร้อมเพย์ / สแกนจ่าย</option>
-                      <option value="cod">เก็บเงินปลายทาง</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="mt-5 flex gap-3">
-                  <button type="button" disabled={converting} onClick={handleConvertToOrder} className="btn-primary flex-1 justify-center">
-                    {converting ? 'กำลังสร้าง...' : 'ยืนยันแปลงเป็นคำสั่งซื้อ'}
-                  </button>
-                  <button type="button" disabled={converting} onClick={() => setConvertOpen(false)} className="btn-secondary">
-                    ยกเลิก
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      )}
     </main>
   )
 }

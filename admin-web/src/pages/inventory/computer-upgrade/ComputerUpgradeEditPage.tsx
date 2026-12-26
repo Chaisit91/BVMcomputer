@@ -5,16 +5,20 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { FiArrowRight, FiCheckCircle, FiMonitor, FiRefreshCw, FiSave, FiTrash2, FiUpload, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { CustomerRequestCard } from '../../../components/inventory/CustomerRequestCard'
+import { RequestOrderPanel } from '../../../components/inventory/RequestOrderPanel'
 import { ProductPicker } from '../../../components/ui/ProductPicker'
 import { formatDateTime } from '../../../lib/formatDate'
 import { computerUpgradeFormSchema, type ComputerUpgradeFormValues } from '../../../schemas/computerUpgrade.schema'
 import {
+  convertComputerUpgradeToOrder,
   deleteComputerUpgrade,
   getComputerUpgradeDetail,
   saveComputerUpgrade,
   uploadOldItemPhoto,
   verifyOldItem,
 } from '../../../services/computerUpgrade.service'
+import type { ConvertToOrderInput } from '../../../services/customBuild.service'
 import { COMPONENT_SLOTS, COMPONENT_SLOT_LABELS, COMPONENT_SLOT_TO_API_CATEGORY, type ComponentSlot } from '../../../types/componentSlots'
 import { computerUpgradeStatusMeta, type ComputerUpgrade, type ComputerUpgradeStatus } from '../../../types/computerUpgrade'
 
@@ -44,6 +48,8 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
     register,
     handleSubmit,
     watch,
+    getValues,
+    trigger,
     setValue,
     reset,
     formState: { errors, isSubmitting },
@@ -88,6 +94,12 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
   }, [upgradeId])
 
   const items = watch('items')
+
+  const saveAndConvert = async (input: ConvertToOrderInput) => {
+    if (!(await trigger())) throw new Error('กรอกข้อมูลในหน้านี้ให้ถูกต้องก่อน')
+    await saveComputerUpgrade(upgradeId, getValues())
+    return convertComputerUpgradeToOrder(upgradeId, input)
+  }
 
   const onSubmit = async (values: ComputerUpgradeFormValues) => {
     await saveComputerUpgrade(upgradeId, values)
@@ -172,6 +184,22 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
         <div>
           <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
         </div>
+
+        {detail.requestedByCustomer && (
+          <CustomerRequestCard customer={detail.customerName} notes={detail.notes} hint="ของเดิมที่ลูกค้าแจ้งอยู่ในแต่ละชิ้นด้านล่าง เลือกสินค้าใหม่เฉพาะชิ้นที่จะเปลี่ยน" />
+        )}
+
+        <RequestOrderPanel
+          orderId={detail.orderId}
+          cancelled={detail.status === 'cancelled'}
+          ready={Boolean(items?.some((item) => item.newProductId && Number(item.newProductPrice) > 0))}
+          readOnly={readOnly}
+          onConvert={saveAndConvert}
+          onDone={(result) => {
+            setDetail((prev) => (prev ? { ...prev, orderId: result.orderId, status: 'completed' } : prev))
+            setValue('status', 'completed')
+          }}
+        />
 
         <section className="mt-6 card p-5">
           <h2 className="mb-4 text-sm font-semibold text-gray-800">ข้อมูลลูกค้า</h2>
@@ -351,7 +379,10 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
                       <ProductPicker
                         category={COMPONENT_SLOT_TO_API_CATEGORY[slot]}
                         value={items?.[index]?.newProductId ?? ''}
-                        onChange={(productId) => setValue(`items.${index}.newProductId`, productId)}
+                        onChange={(productId, price) => {
+                          setValue(`items.${index}.newProductId`, productId)
+                          setValue(`items.${index}.newProductPrice`, price)
+                        }}
                         disabled={readOnly}
                         className={inputClass}
                         selectedLabel={existing?.newProductName ?? undefined}
@@ -410,6 +441,7 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
           )}
         </div>
       </form>
+
     </main>
   )
 }

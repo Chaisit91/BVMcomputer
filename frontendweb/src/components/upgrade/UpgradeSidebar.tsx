@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 import { FiChevronDown } from 'react-icons/fi';
+import { useAppSelector } from '../../app/hooks';
+import { specFields } from '../../data/upgradeSpecFields';
 import { cn } from '../../lib/cn';
+import { AdminHelpButton } from '../shared/AdminHelpButton';
 import { SpecCheckHelpCard } from './SpecCheckHelpCard';
 
 const faqItems = [
@@ -9,7 +12,7 @@ const faqItems = [
   { question: 'ระบบตรวจสอบความเข้ากันได้อย่างไร?', answer: 'ตรวจสอบ Socket, ประเภทแรม, ขนาดเมนบอร์ด, กำลังไฟ และพื้นที่ในเคส เพื่อให้แน่ใจว่าชิ้นส่วนที่แนะนำใช้งานร่วมกันได้จริง' },
   { question: 'จำเป็นต้องอัปเกรดหลายชิ้นส่วนไหม?', answer: 'ไม่จำเป็นครับ ระบบจะแนะนำเฉพาะชิ้นส่วนที่คุ้มค่าที่สุดตามงบและการใช้งานของคุณ อาจเป็นแค่ชิ้นเดียวก็ได้' },
   { question: 'สามารถเลือกเฉพาะบางชิ้นส่วนได้หรือไม่?', answer: 'ได้ครับ คุณเลือกได้ว่าจะอัปเกรดชิ้นไหนบ้างจากคำแนะนำ ไม่จำเป็นต้องซื้อทั้งหมด' },
-  { question: 'ข้อมูลของฉันปลอดภัยหรือไม่?', answer: 'ข้อมูลสเปคที่กรอกใช้เพื่อการวิเคราะห์เท่านั้น ไม่มีการบันทึกหรือเปิดเผยข้อมูลส่วนตัวของคุณ' },
+  { question: 'ข้อมูลของฉันปลอดภัยหรือไม่?', answer: 'ข้อมูลสเปคที่กรอกใช้เพื่อการวิเคราะห์เท่านั้น จะบันทึกและส่งถึงทีมงานก็ต่อเมื่อคุณกดส่งคำขอให้แอดมิน' },
 ];
 
 const checkItems = [
@@ -22,10 +25,26 @@ const checkItems = [
 ];
 
 export function UpgradeSidebar() {
+  const { currentSpec, budget, usage } = useAppSelector((state) => state.upgrade);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
 
   return (
     <div className="flex flex-col gap-3 lg:self-start">
+      <div className="rounded-2xl border border-brand/20 bg-red-50/60 p-5">
+        <h2 className="text-sm font-bold text-ink">ไม่รู้สเปคเครื่อง หรือไม่แน่ใจ?</h2>
+        <p className="mb-3 mt-1 text-xs leading-relaxed text-slate-600">ส่งให้แอดมินดูและเสนอชิ้นส่วนพร้อมราคาให้ กรอกสเปคไม่ครบก็ส่งได้</p>
+        <AdminHelpButton
+          type="upgrade"
+          parts={specFields.flatMap(({ key }) => {
+            const product = currentSpec[key];
+            return product ? [{ slot: key, productId: product.productId, name: product.name }] : [];
+          })}
+          defaultBudget={budget}
+          defaultUsage={usage}
+          className="w-full"
+        />
+      </div>
+
       <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
         <div className="mb-1 flex items-center justify-between">
           <h2 className="text-sm font-bold text-ink">คำถามที่พบบ่อย</h2>

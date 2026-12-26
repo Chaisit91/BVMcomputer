@@ -2,10 +2,10 @@ import { CustomBuild, CustomBuildComponent } from './custom-build.model'
 import { getProductName } from '../../lib/productLookup'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
-import { generateSku } from '../product/product.model'
+import { createOrderFromBundle, requestOrderSelect, toRequestOrder } from '../../lib/bundleOrder'
 
 async function shape(row: any) {
-  const { components, ...own } = row
+  const { components, order, ...own } = row
   const shapedComponents: Record<string, string> = {}
   // Raw slot -> productId, alongside the resolved-name `components` above —
   // the edit form needs the actual id to preselect each ProductPicker dropdown.
@@ -17,17 +17,17 @@ async function shape(row: any) {
     prices[c.slot] = Number(c.price)
   }
   const total = Object.values(prices).reduce((sum, price) => sum + price, 0)
-  return { ...own, components: shapedComponents, componentIds, prices, total }
+  return { ...own, order: toRequestOrder(order), components: shapedComponents, componentIds, prices, total }
 }
 
 export const customBuildRepository = {
   findMany: async () => {
-    const rows = await CustomBuild.findMany({ include: { components: true } })
+    const rows = await CustomBuild.findMany({ include: { components: true, order: { select: requestOrderSelect } }, orderBy: { createdAt: 'desc' } })
     return Promise.all(rows.map(shape))
   },
 
   findById: async (id: string) => {
-    const row = await CustomBuild.findUnique({ where: { id }, include: { components: true } })
+    const row = await CustomBuild.findUnique({ where: { id }, include: { components: true, order: { select: requestOrderSelect } } })
     return row ? shape(row) : null
   },
 
@@ -39,7 +39,7 @@ export const customBuildRepository = {
       data: {
         ...own,
         components: {
-          create: Object.entries(components ?? {}).map(([slot, productId]) => ({
+          create: Object.entries(components ?? {}).filter(([, productId]) => productId).map(([slot, productId]) => ({
             slot,
             productId,
             price: prices?.[slot] ?? 0,
@@ -57,7 +57,7 @@ export const customBuildRepository = {
     if (components) {
       await CustomBuildComponent.deleteMany({ where: { customBuildId: id } })
       await CustomBuildComponent.createMany({
-        data: Object.entries(components).map(([slot, productId]) => ({
+        data: Object.entries(components).filter(([, productId]) => productId).map(([slot, productId]) => ({
           customBuildId: id,
           slot,
           productId,
@@ -96,48 +96,16 @@ export const customBuildRepository = {
     if (build.orderId) throw new ValidationError('สเปคนี้ถูกแปลงเป็นคำสั่งซื้อไปแล้ว')
     if (build.components.length === 0) throw new ValidationError('สเปคนี้ยังไม่มีสินค้าที่เลือกไว้')
 
-    let customerName = build.customerNameSnapshot
-    let customerPhone = input.customerPhone ?? ''
-    let defaultAddress: { addressLine: string; subdistrict: string; district: string; province: string; postalCode: string } | null = null
-    if (build.customerId) {
-      const customer = await prisma.customer.findUnique({
-        where: { id: build.customerId },
-        include: { addresses: { where: { isDefault: true }, take: 1 } },
-      })
-      if (customer) {
-        customerName = customer.fullName
-        customerPhone = input.customerPhone || customer.phone
-        defaultAddress = customer.addresses[0] ?? null
-      }
-    }
-
-    const items = await Promise.all(
-      build.components.map(async (c) => ({
-        productId: c.productId,
-        name: await getProductName(c.productId),
-        category: c.slot,
-        quantity: 1,
-        unitPrice: c.price,
-      })),
+    const lines = await Promise.all(
+      build.components.map(async (c) => ({ productId: c.productId, name: await getProductName(c.productId), category: c.slot, unitPrice: c.price })),
     )
-
-    const order = await prisma.order.create({
-      data: {
-        orderCode: generateSku('ORD'),
-        customerId: build.customerId,
-        customerName,
-        customerPhone,
-        shippingAddress: input.shippingAddress || defaultAddress?.addressLine || '',
-        subdistrict: input.subdistrict || defaultAddress?.subdistrict || '',
-        district: input.district || defaultAddress?.district || '',
-        province: input.province || defaultAddress?.province || '',
-        postalCode: input.postalCode || defaultAddress?.postalCode || '',
-        paymentMethod: input.paymentMethod ?? 'bank',
-        items: { create: items },
-      },
+    return createOrderFromBundle({
+      customerId: build.customerId,
+      customerNameSnapshot: build.customerNameSnapshot,
+      input,
+      lines,
+      link: async (tx, orderId) => (await tx.customBuild.updateMany({ where: { id, orderId: null }, data: { orderId, status: 'done' } })).count,
+      alreadyConvertedMessage: 'สเปคนี้ถูกแปลงเป็นคำสั่งซื้อไปแล้ว',
     })
-
-    await CustomBuild.update({ where: { id }, data: { orderId: order.id } })
-    return { orderId: order.id, orderCode: order.orderCode, total: items.reduce((sum, i) => sum + Number(i.unitPrice), 0) }
   },
 }

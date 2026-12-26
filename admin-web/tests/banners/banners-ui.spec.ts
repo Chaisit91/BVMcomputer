@@ -52,11 +52,15 @@ test.describe('จัดการโฆษณาและแบนเนอร�
 
       const uniqueName = `ทดสอบไม่มีวันสิ้นสุด ${Date.now()}`
       await page.locator('input[placeholder*="Summer Sale"]').fill(uniqueName)
-      await page.locator('input[type="date"]').first().fill('2026-01-01') // startDate only
+      await page.locator('#banner-start').fill('01/01/2026 09:30') // startDate only
       await page.getByRole('button', { name: 'เพิ่มแบนเนอร์ใหม่' }).click()
 
-      await expect(page.getByText('กรุณาระบุวันสิ้นสุด')).toBeVisible()
+      await expect(page.getByText('กรุณาระบุวันและเวลาสิ้นสุด')).toBeVisible()
       await expect(page).toHaveURL(/\/manage\/banners\/new/) // never navigated away — nothing silently "succeeded"
+
+      await page.locator('#banner-end').fill('01/01/2026 09:00')
+      await page.getByRole('button', { name: 'เพิ่มแบนเนอร์ใหม่' }).click()
+      await expect(page.getByText('เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น')).toBeVisible()
 
       const created = await prisma.banner.findFirst({ where: { name: uniqueName } })
       expect(created).toBeNull() // nothing was created server-side either

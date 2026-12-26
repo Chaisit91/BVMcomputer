@@ -20,6 +20,6 @@ export function uploadProductImages(productId: string, files: File[]) {
   return api.post<ProductImage[]>(`/products/${productId}/images`, form).then((res) => res.data)
 }
 
-export function deleteProductImage(productId: string, imageId: string) {
-  return api.delete(`/products/${productId}/images/${imageId}`)
+export function deleteProductImage(productId: string, imageId: string): Promise<void> {
+  return api.delete(`/products/${productId}/images/${imageId}`).then(() => undefined)
 }

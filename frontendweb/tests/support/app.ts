@@ -45,13 +45,13 @@ const TAX = {
 export async function seedAddress(page: Page, extra: Record<string, unknown>[] = []) {
   await page.evaluate(
     ([address, more]) =>
-      localStorage.setItem('maxcom.addresses.mock-user', JSON.stringify([address, ...(more as object[])])),
+      localStorage.setItem('bvmcomputer.addresses.mock-user', JSON.stringify([address, ...(more as object[])])),
     [ADDRESS, extra] as const,
   )
 }
 
 export async function seedTaxAddress(page: Page) {
-  await page.evaluate((tax) => localStorage.setItem('maxcom.tax-addresses.mock-user', JSON.stringify([tax])), TAX)
+  await page.evaluate((tax) => localStorage.setItem('bvmcomputer.tax-addresses.mock-user', JSON.stringify([tax])), TAX)
 }
 
 export const SECOND_ADDRESS = {

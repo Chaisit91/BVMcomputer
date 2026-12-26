@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Register page', () => {
   test('shows the form, the footer and no service-icon strip', async ({ page }) => {
     await page.goto('/register')
-    await expect(page.getByRole('heading', { name: 'สร้างบัญชี MAXCOM' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'สร้างบัญชี BVM COMPUTER' })).toBeVisible()
     await expect(page.getByPlaceholder('กรอกชื่อ')).toBeVisible()
     await expect(page.getByPlaceholder('กรอกนามสกุล')).toBeVisible()
     await expect(page.getByPlaceholder('08X-XXX-XXXX')).toBeVisible()

@@ -20,6 +20,7 @@ computerUpgradePublicRouter.post('/', async (req: CustomerAuthenticatedRequest, 
     customerPhone: data.customerPhone,
     notes: data.notes,
     status: 'pending_review',
+    requestedByCustomer: true,
     items: data.items.map((item) => ({
       slot: item.slot,
       oldItemDescription: item.oldItemDescription,

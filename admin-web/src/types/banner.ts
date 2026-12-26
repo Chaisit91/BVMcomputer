@@ -1,4 +1,13 @@
-export type BannerType = 'hero' | 'promo' | 'popup' | 'mini_promo_left' | 'mini_promo_right' | 'category_hero'
+export type BannerType =
+  | 'hero'
+  | 'promo'
+  | 'popup'
+  | 'mini_promo_left'
+  | 'mini_promo_right'
+  | 'category_hero'
+  | 'image_banner_left'
+  | 'image_banner_right'
+  | 'wide_banner'
 export type BannerStatus = 'active' | 'inactive' | 'expired'
 
 export interface Banner {
