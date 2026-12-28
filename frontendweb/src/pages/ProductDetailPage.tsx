@@ -86,7 +86,7 @@ export function ProductDetailPage() {
             title="ไม่พบสินค้าที่คุณค้นหา"
             description="สินค้านี้อาจถูกนำออกจากระบบแล้ว ลองค้นหาสินค้าอื่นหรือกลับไปหน้าหมวดสินค้า"
             action={
-              <Link to="/" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark">
+              <Link to="/" className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark">
                 กลับหน้าแรก
               </Link>
             }
@@ -232,7 +232,7 @@ export function ProductDetailPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-4">
-                <div className="flex items-center rounded-full border border-slate-200">
+                <div className="flex items-center rounded-md border border-slate-300 bg-white">
                   <button
                     type="button"
                     aria-label="ลดจำนวน"
@@ -267,7 +267,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-slate-200 text-sm font-semibold text-ink transition-colors hover:bg-slate-50"
+                  className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white sm:flex-1 text-sm font-semibold text-ink transition-colors hover:bg-slate-50"
                 >
                   <FiShoppingCart size={16} aria-hidden="true" />
                   เพิ่มลงตะกร้า
@@ -275,7 +275,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleBuyNow}
-                  className="flex h-12 flex-1 items-center justify-center rounded-full border border-brand bg-brand text-sm font-semibold text-white transition-colors hover:border-brand-dark hover:bg-brand-dark"
+                  className="flex h-12 shrink-0 items-center justify-center rounded-md sm:flex-1 border border-brand bg-brand text-sm font-semibold text-white transition-colors hover:border-brand-dark hover:bg-brand-dark"
                 >
                   ซื้อเลย
                 </button>
@@ -285,7 +285,7 @@ export function ProductDetailPage() {
                 {product.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"
+                    className="rounded-md bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"
                   >
                     #{tag}
                   </span>
@@ -385,8 +385,8 @@ function ProductDetailSkeleton() {
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="mt-4 h-10 w-40" />
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <Skeleton className="h-12 flex-1 rounded-full" />
-              <Skeleton className="h-12 flex-1 rounded-full" />
+              <Skeleton className="h-12 flex-1 rounded-md" />
+              <Skeleton className="h-12 flex-1 rounded-md" />
             </div>
             <Skeleton className="mt-4 h-24 w-full rounded-xl" />
           </div>

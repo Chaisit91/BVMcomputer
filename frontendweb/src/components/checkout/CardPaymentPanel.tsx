@@ -29,7 +29,7 @@ function CardTileContent({ card, checked, showCheck = true }: { card: PaymentMet
     <>
       <span className="flex min-h-[20px] items-center justify-between gap-2">
         {card.isDefault ? (
-          <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">บัตรหลัก</span>
+          <span className="rounded-md bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">บัตรหลัก</span>
         ) : (
           <span />
         )}
@@ -47,7 +47,7 @@ function CardTileContent({ card, checked, showCheck = true }: { card: PaymentMet
         <CardBrandLogo brand={card.brand} className="h-9 w-[56px]" />
         <span className="min-w-0">
           <span className="block font-semibold tracking-wider text-ink">•••• •••• •••• {card.last4}</span>
-          <span className="block truncate text-xs uppercase text-[#596579]">{card.holderName}</span>
+          <span className="block truncate text-xs uppercase text-slate-600">{card.holderName}</span>
         </span>
       </span>
     </>
@@ -77,7 +77,7 @@ export function CardPaymentPanel({
     if (readOnly) {
       const card = cards.find((c) => c.id === selectedCardId);
       // Step 1 won't move on without a card, so this only shows if the card vanished meanwhile.
-      if (!card) return <p className="text-sm text-[#7D879C]">ไม่พบบัตรที่เลือก กรุณากลับไปขั้นตอนตรวจสอบคำสั่งซื้อ</p>;
+      if (!card) return <p className="text-sm text-slate-400">ไม่พบบัตรที่เลือก กรุณากลับไปขั้นตอนตรวจสอบคำสั่งซื้อ</p>;
       return (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {/* Read-only: light-grey border, no selection check — nothing here can be changed. */}
@@ -90,8 +90,8 @@ export function CardPaymentPanel({
     // Saved cards belong to an account — a guest gets a pointer to sign in instead of an add button.
     if (!isAuthenticated) {
       return (
-        <p className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#596579]">
-          <FiInfo size={16} className="mt-0.5 shrink-0 text-[#7D879C]" aria-hidden="true" />
+        <p className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">
+          <FiInfo size={16} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
           เข้าสู่ระบบก่อน เพื่อเพิ่มหรือเลือกบัตรเครดิตที่บันทึกไว้ในบัญชีของคุณ
         </p>
       );
@@ -114,7 +114,7 @@ export function CardPaymentPanel({
           <button
             type="button"
             onClick={onRetry}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#2B3445] hover:border-brand/40 hover:text-brand"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-brand/40 hover:text-brand"
           >
             <FiRefreshCw size={13} aria-hidden="true" />
             ลองใหม่
@@ -129,7 +129,7 @@ export function CardPaymentPanel({
             <FiPlus size={20} aria-hidden="true" />
           </span>
           <p className="mt-2 text-sm font-semibold text-ink">ยังไม่มีบัตรเครดิตที่บันทึกไว้</p>
-          <p className="mt-0.5 text-xs text-[#596579]">เพิ่มบัตรเพื่อใช้ชำระเงิน</p>
+          <p className="mt-0.5 text-xs text-slate-600">เพิ่มบัตรเพื่อใช้ชำระเงิน</p>
           <button
             type="button"
             onClick={onAddCard}
@@ -167,7 +167,7 @@ export function CardPaymentPanel({
         <button
           type="button"
           onClick={onAddCard}
-          className="flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#2B3445] transition-colors hover:border-brand hover:text-brand"
+          className="flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-brand hover:text-brand"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-current">
             <FiPlus size={16} aria-hidden="true" />
@@ -183,7 +183,7 @@ export function CardPaymentPanel({
       <p className="mb-2.5 text-sm font-semibold text-ink">{readOnly ? 'บัตรที่ใช้ชำระเงิน' : 'เลือกบัตรเครดิตของคุณ'}</p>
       {renderBody()}
       {isAuthenticated && source === 'demo' && (
-        <p className="mt-2.5 text-[11px] text-[#7D879C]">
+        <p className="mt-2.5 text-[11px] text-slate-400">
           โหมดทดสอบ: บัตรถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น (เฉพาะ 4 หลักท้าย) ยังไม่ได้เชื่อมต่อระบบชำระเงินจริง
         </p>
       )}

@@ -23,7 +23,7 @@ export function UpgradeSummaryPage() {
           </p>
           <Link
             to="/upgrade-pc/analyze"
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
           >
             <FiArrowLeft size={15} aria-hidden="true" />
             กลับไปดูผลวิเคราะห์

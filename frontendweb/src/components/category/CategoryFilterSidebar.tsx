@@ -160,7 +160,7 @@ export function CategoryFilterSidebar<F extends BaseCategoryFilters>({
               aria-pressed={view === 'grid'}
               onClick={() => onViewChange('grid')}
               className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                view === 'grid' ? 'border-brand bg-brand/10 text-brand' : 'border-slate-200 text-[#2B3445] hover:bg-slate-50'
+                view === 'grid' ? 'border-brand bg-brand/10 text-brand' : 'border-slate-200 text-slate-800 hover:bg-slate-50'
               }`}
             >
               <FiGrid size={15} aria-hidden="true" />
@@ -171,7 +171,7 @@ export function CategoryFilterSidebar<F extends BaseCategoryFilters>({
               aria-pressed={view === 'list'}
               onClick={() => onViewChange('list')}
               className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                view === 'list' ? 'border-brand bg-brand/10 text-brand' : 'border-slate-200 text-[#2B3445] hover:bg-slate-50'
+                view === 'list' ? 'border-brand bg-brand/10 text-brand' : 'border-slate-200 text-slate-800 hover:bg-slate-50'
               }`}
             >
               <FiList size={15} aria-hidden="true" />

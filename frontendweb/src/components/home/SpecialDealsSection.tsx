@@ -23,10 +23,10 @@ export function SpecialDealsSection() {
       <Container>
         <SectionHeader
           icon={BoltGradientIcon}
-          iconClassName="animate-bolt-pulse drop-shadow-[0_0_6px_rgba(220,38,38,0.45)] motion-reduce:animate-none"
+          iconClassName="animate-bolt-pulse motion-reduce:animate-none"
           title={
             <>
-              Special <span className="bg-gradient-to-r from-[#DC2626] to-[#F97316] bg-clip-text text-transparent">deals</span>
+              Special <span className="text-brand">deals</span>
             </>
           }
           badge="HOT"

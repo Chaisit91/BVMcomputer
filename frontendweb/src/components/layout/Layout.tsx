@@ -25,7 +25,7 @@ export function Layout() {
     // page that is fading out (`aria-hidden`) doesn't count.
     <div
       id="top"
-      className="flex min-h-screen flex-col bg-white [&:has(main_[data-live-page]_[data-page-loading])_footer]:invisible [&:has(main_[data-live-page]_[data-page-loading])_footer]:opacity-0 [&:has(main_[data-live-page]_[data-page-loading])_footer]:transition-none [&_footer]:transition-[opacity,visibility] [&_footer]:duration-200"
+      className="flex min-h-screen flex-col bg-slate-50 [&:has(main_[data-live-page]_[data-page-loading])_footer]:invisible [&:has(main_[data-live-page]_[data-page-loading])_footer]:opacity-0 [&:has(main_[data-live-page]_[data-page-loading])_footer]:transition-none [&_footer]:transition-[opacity,visibility] [&_footer]:duration-200"
     >
       <StickyHeader />
 

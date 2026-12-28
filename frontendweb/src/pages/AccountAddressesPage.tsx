@@ -106,7 +106,7 @@ function AddressesContent() {
     if (addresses.length === 0) {
       return (
         <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-5 py-6 text-sm text-slate-500 shadow-card">
-          <FiMapPin size={20} className="shrink-0 text-[#7D879C]" aria-hidden="true" />
+          <FiMapPin size={20} className="shrink-0 text-slate-400" aria-hidden="true" />
           ยังไม่มีที่อยู่สำหรับจัดส่ง กดปุ่ม “เพิ่มที่อยู่” ด้านบนเพื่อเพิ่มที่อยู่แรกของคุณ
         </div>
       );

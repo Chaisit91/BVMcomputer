@@ -25,7 +25,7 @@ export function AccountLayout({ title, icon: Icon, description, actions, childre
           <AccountSidebar />
 
           <div className="min-w-0">
-            <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+            <div className="section-rule mb-5 flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2.5">
                   <Icon size={24} className="shrink-0 text-brand" aria-hidden="true" />

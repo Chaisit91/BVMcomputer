@@ -66,7 +66,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
       }}
     >
       <div
-        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-[18px] bg-zinc-900 shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[365px]"
+        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-xl bg-chrome shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[365px]"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -99,7 +99,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                 )}
               >
                 {slide.tag && (
-                  <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
+                  <span className="inline-block rounded-md bg-brand px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
                     {slide.tag}
                   </span>
                 )}

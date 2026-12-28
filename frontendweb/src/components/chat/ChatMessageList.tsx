@@ -110,7 +110,7 @@ export function ChatMessageList({ messages, onRetry, openKey }: ChatMessageListP
         <button
           type="button"
           onClick={() => scrollToBottom('smooth')}
-          className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white shadow-card"
+          className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-md bg-ink px-3 py-1.5 text-xs font-semibold text-white shadow-card"
         >
           <FiArrowDown size={12} aria-hidden="true" />
           ข้อความใหม่

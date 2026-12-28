@@ -56,13 +56,13 @@ export function PaymentMethodCard({ method, busy, onSetDefault, onDelete }: Paym
 
       {/* Mobile: number and bank sit under the name, aligned with it. */}
       <div className="col-start-3 md:col-start-auto">
-        <p className="whitespace-nowrap text-sm tracking-wide text-[#2B3445]">XXXX-XXXX-XXXX-{method.last4}</p>
+        <p className="whitespace-nowrap text-sm tracking-wide text-slate-800">XXXX-XXXX-XXXX-{method.last4}</p>
         {expired && <p className="text-xs font-semibold text-brand">บัตรหมดอายุแล้ว ({expiry})</p>}
       </div>
 
       <div className="col-start-3 min-w-0 md:col-start-auto">
         {method.bankName ? (
-          <p className="line-clamp-2 text-sm uppercase text-[#2B3445]" title={method.bankName}>
+          <p className="line-clamp-2 text-sm uppercase text-slate-800" title={method.bankName}>
             {method.bankName}
           </p>
         ) : (

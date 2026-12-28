@@ -82,7 +82,7 @@ export function CartPage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold text-ink">ตะกร้าสินค้า</h1>
-            <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-white">
               {items.reduce((sum, item) => sum + item.quantity, 0)} รายการ
             </span>
           </div>
@@ -97,7 +97,7 @@ export function CartPage() {
             <p className="text-sm text-slate-400">เลือกซื้อสินค้าที่ถูกใจแล้วมาเจอกันตรงนี้</p>
             <Link
               to="/"
-              className="mt-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              className="mt-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
               เลือกซื้อสินค้าต่อ
             </Link>
@@ -166,7 +166,7 @@ export function CartPage() {
                           {formatTHB(product.price)}
                         </span>
 
-                        <div className="flex shrink-0 items-center gap-2 rounded-full border border-slate-200 px-1 py-1">
+                        <div className="flex shrink-0 items-center gap-2 rounded-md border border-slate-200 px-1 py-1">
                           <button
                             type="button"
                             aria-label="ลดจำนวน"
@@ -254,7 +254,7 @@ export function CartPage() {
                     dispatch(clearBuyNow());
                     navigate('/checkout');
                   }}
-                  className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   ดำเนินการสั่งซื้อ →
                 </button>

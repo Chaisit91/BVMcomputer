@@ -87,7 +87,7 @@ export function CheckoutTaxModal({ open, taxInvoice, onClose, onSave }: Checkout
                 key={type.value}
                 className={cn(
                   'flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-colors',
-                  checked ? 'border-brand bg-red-50 text-brand' : 'border-slate-200 text-[#2B3445] hover:border-slate-300',
+                  checked ? 'border-brand bg-red-50 text-brand' : 'border-slate-200 text-slate-800 hover:border-slate-300',
                 )}
               >
                 <input type="radio" value={type.value} className="h-4 w-4 accent-brand" {...register('payerType')} />

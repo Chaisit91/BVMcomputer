@@ -39,7 +39,7 @@ const categories: CategoryFeatureItem[] = homepageCategories.flatMap((category) 
 
 export function CategorySection() {
   return (
-    <section className="bg-[#F8FAFC] py-10" aria-labelledby="home-categories-title">
+    <section className="bg-slate-50 py-10" aria-labelledby="home-categories-title">
       <Container>
         <SectionHeader icon={CategoryGridMark} title="หมวดหมู่สินค้า" titleId="home-categories-title" />
 

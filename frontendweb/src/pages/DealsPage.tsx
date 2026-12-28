@@ -34,12 +34,12 @@ export function DealsPage() {
   return (
     <section className="bg-slate-50 pb-16 pt-8">
       <Container>
-        <div className="mb-5 flex items-center gap-3">
-          <BoltGradientIcon className="h-[27px] w-[27px] shrink-0 animate-bolt-pulse drop-shadow-[0_3px_8px_rgba(220,38,38,0.35)] motion-reduce:animate-none" />
-          <h1 className="flex items-center gap-1.5 text-[23px] font-extrabold tracking-tight text-[#18181B]">
+        <div className="section-rule mb-5 flex items-center gap-3">
+          <BoltGradientIcon className="h-[27px] w-[27px] shrink-0 animate-bolt-pulse motion-reduce:animate-none" />
+          <h1 className="flex items-center gap-1.5 text-[23px] font-extrabold tracking-tight text-ink">
             Special
-            <span className="bg-gradient-to-r from-[#DC2626] to-[#F97316] bg-clip-text text-transparent">deals</span>
-            <span className="ml-1.5 rounded-md bg-[#DC2626] px-2 py-0.5 text-[10.5px] font-bold leading-4 tracking-normal text-white">
+            <span className="text-brand">deals</span>
+            <span className="ml-1.5 rounded-md bg-brand px-2 py-0.5 text-[10.5px] font-bold leading-4 tracking-normal text-white">
               HOT
             </span>
           </h1>

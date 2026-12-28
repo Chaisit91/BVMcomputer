@@ -54,7 +54,7 @@ export function CheckoutDialog({ open, onClose, icon: Icon, title, description, 
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-11 items-center justify-center rounded-xl border border-slate-200 px-6 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50"
+                className="flex h-11 items-center justify-center rounded-xl border border-slate-200 px-6 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
               >
                 ยกเลิก
               </button>

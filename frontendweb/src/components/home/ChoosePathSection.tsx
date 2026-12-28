@@ -17,8 +17,8 @@ interface PathCardConfig {
   ctaLabel: string;
   to: string;
   accent: string;
-  cardGradient: string;
-  glow: string;
+  /** CTA button fill (white text on it). */
+  button: string;
   parts: CategoryIconKey[];
   backdropIcon: IconType;
 }
@@ -31,9 +31,8 @@ const pathCards: PathCardConfig[] = [
     description: 'เลือกสเปคได้ตามงบและการใช้งาน ประกอบคอมในแบบของคุณได้ง่ายๆ',
     ctaLabel: 'เริ่มจัดสเปคเลย',
     to: '/build',
-    accent: '#e6001a',
-    cardGradient: 'from-[#2a0a0f] via-[#1a0709] to-[#0b0304]',
-    glow: 'bg-brand/25',
+    accent: 'rgb(var(--red-300))',
+    button: 'rgb(var(--brand))',
     parts: ['case', 'gpu', 'cpu', 'motherboard', 'ram', 'psu'],
     backdropIcon: PiComputerTowerFill,
   },
@@ -46,9 +45,8 @@ const pathCards: PathCardConfig[] = [
     // TODO(backend): no upgrade-advisor system yet — this mock route just gets the
     // CTA somewhere real (a page, not a dead link) until that feature is built.
     to: '/upgrade-pc',
-    accent: '#38bdf8',
-    cardGradient: 'from-[#08202e] via-[#071722] to-[#040c12]',
-    glow: 'bg-sky-400/20',
+    accent: 'rgb(var(--sky-ink))',
+    button: 'rgb(var(--sky-button))',
     parts: ['gpu', 'cpu', 'ram', 'storage', 'psu', 'motherboard'],
     backdropIcon: FiTrendingUp,
   },
@@ -63,10 +61,10 @@ export function ChoosePathSection() {
           icon={WrenchScrewdriverIcon}
           title="บริการจัดสเปคและอัปเกรด"
           action={
-            <p className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-zinc-500">
+            <p className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-slate-500">
               ไม่แน่ใจว่าจะเลือกแบบไหน?
               {/* TODO(build-page): no buying-advice page yet — inert for now, matching other unbuilt nav links. */}
-              <a href="#guide" className="font-semibold text-[#DC2626] hover:underline">
+              <a href="#guide" className="font-semibold text-brand hover:underline">
                 ดูคำแนะนำ →
               </a>
             </p>
@@ -78,20 +76,12 @@ export function ChoosePathSection() {
             <Link
               key={card.id}
               to={card.to}
-              className={cn(
-                'group relative flex min-h-[220px] items-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br p-5 transition-colors duration-300 hover:border-white/25 sm:min-h-[240px] sm:p-6',
-                card.cardGradient,
-              )}
+              className="blueprint group relative flex min-h-[220px] items-center overflow-hidden rounded-2xl p-5 transition-shadow duration-300 hover:shadow-card sm:min-h-[240px] sm:p-6"
             >
-              <span
-                className={cn('pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full blur-[80px]', card.glow)}
-                aria-hidden="true"
-              />
-
               <div className="relative flex w-full items-center justify-between gap-4">
                 <div className="max-w-[230px] sm:max-w-[260px]">
                   <span
-                    className="inline-block rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider"
+                    className="inline-block rounded-md bg-white/10 px-3 py-1 text-[10px] font-bold"
                     style={{ color: card.accent }}
                   >
                     {card.badge}
@@ -99,8 +89,8 @@ export function ChoosePathSection() {
                   <h3 className="mt-2.5 text-xl font-extrabold leading-tight text-white sm:text-2xl">{card.heading}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">{card.description}</p>
                   <span
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white transition-colors sm:text-sm"
-                    style={{ background: card.accent }}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-semibold text-white transition-colors sm:text-sm"
+                    style={{ background: card.button }}
                   >
                     {card.ctaLabel}
                     <FiArrowRight aria-hidden="true" />
@@ -136,10 +126,10 @@ function ComponentShowcase({
             <span
               key={key}
               className={cn(
-                'flex h-11 w-11 items-center justify-center rounded-xl border bg-white/[0.05] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5',
+                'flex h-11 w-11 items-center justify-center rounded-xl border bg-chrome transition-transform duration-300 group-hover:-translate-y-0.5',
                 index % 2 === 1 && 'translate-y-2.5',
               )}
-              style={{ borderColor: `${accent}40`, boxShadow: `0 0 14px -5px ${accent}` }}
+              style={{ borderColor: accent }}
             >
               <Icon size={19} style={{ color: accent }} aria-hidden="true" />
             </span>

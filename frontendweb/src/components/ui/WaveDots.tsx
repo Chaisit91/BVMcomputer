@@ -21,7 +21,7 @@ const SIZES = {
     button:
       "relative flex h-6 items-center outline-none after:absolute after:-inset-x-[5px] after:inset-y-0 after:content-[''] focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-white [@media(pointer:coarse)]:-my-2 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:after:-inset-x-3",
     dot: 'h-[11px]',
-    active: 'w-[30px] bg-[#DC2626] shadow-[0_0_12px_rgba(220,38,38,0.75)]',
+    active: 'w-[30px] bg-brand shadow-[0_0_12px_rgba(220,38,38,0.75)]',
     idle: 'w-[11px]',
     tones: ['bg-white', 'bg-white/80', 'bg-white/65'],
   },
@@ -31,7 +31,7 @@ const SIZES = {
     button:
       "relative flex h-5 items-center outline-none after:absolute after:-inset-x-1 after:inset-y-0 after:content-[''] focus-visible:[&>span]:ring-2 focus-visible:[&>span]:ring-white [@media(pointer:coarse)]:-my-2.5 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:after:-inset-x-2.5",
     dot: 'h-[6px]',
-    active: 'w-[24px] bg-[#DC2626] shadow-[0_0_10px_rgba(220,38,38,0.6)]',
+    active: 'w-[24px] bg-brand shadow-[0_0_10px_rgba(220,38,38,0.6)]',
     idle: 'w-[6px]',
     tones: ['bg-white', 'bg-white/75', 'bg-white/55'],
   },

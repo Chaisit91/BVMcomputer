@@ -21,19 +21,19 @@ export function ServiceBadges({ bgClassName = 'bg-slate-50' }: ServiceBadgesProp
           {serviceBadges.map((badge) => (
             <div
               key={badge.id}
-              className="group relative flex h-full min-h-[94px] items-center gap-4 rounded-[14px] border border-[#F1F5F9] bg-white px-6 py-5 transition-all duration-300 ease-out motion-reduce:transition-colors [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[#FEE2E2] [@media(hover:hover)]:hover:shadow-lg motion-reduce:[@media(hover:hover)]:hover:translate-y-0"
+              className="group relative flex h-full min-h-[94px] items-center gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 transition duration-300 ease-out motion-reduce:transition-colors [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-red-100 [@media(hover:hover)]:hover:shadow-lg motion-reduce:[@media(hover:hover)]:hover:translate-y-0"
             >
               <span className="absolute right-3.5 top-3.5 flex h-1.5 w-1.5" aria-hidden="true">
-                <span className="absolute inset-0 rounded-full bg-[#DC2626] opacity-0 [@media(hover:hover)]:group-hover:animate-[status-ripple_1.6s_ease-out_infinite] motion-reduce:[@media(hover:hover)]:group-hover:animate-none" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-zinc-300 transition-colors duration-300 [@media(hover:hover)]:group-hover:bg-[#DC2626]" />
+                <span className="absolute inset-0 rounded-full bg-brand opacity-0 [@media(hover:hover)]:group-hover:animate-[status-ripple_1.6s_ease-out_infinite] motion-reduce:[@media(hover:hover)]:group-hover:animate-none" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-slate-300 transition-colors duration-300 [@media(hover:hover)]:group-hover:bg-brand" />
               </span>
               <badge.icon
-                className="block h-[38px] w-[38px] shrink-0 text-zinc-600 transition-[color,transform] duration-300 ease-out [@media(hover:hover)]:group-hover:-rotate-6 [@media(hover:hover)]:group-hover:scale-110 [@media(hover:hover)]:group-hover:text-[#DC2626] motion-reduce:[@media(hover:hover)]:group-hover:transform-none"
+                className="block h-[38px] w-[38px] shrink-0 text-slate-600 transition-[color,transform] duration-300 ease-out [@media(hover:hover)]:group-hover:-rotate-6 [@media(hover:hover)]:group-hover:scale-110 [@media(hover:hover)]:group-hover:text-brand motion-reduce:[@media(hover:hover)]:group-hover:transform-none"
                 aria-hidden="true"
               />
               <div className="flex min-w-0 flex-col gap-[3px]">
-                <p className="truncate text-[16px] font-semibold leading-tight text-[#18181B]">{badge.title}</p>
-                <p className="truncate text-[13px] font-normal leading-tight text-[#71717A]">{badge.subtitle}</p>
+                <p className="truncate text-[16px] font-semibold leading-tight text-ink">{badge.title}</p>
+                <p className="truncate text-[13px] font-normal leading-tight text-slate-500">{badge.subtitle}</p>
               </div>
             </div>
           ))}

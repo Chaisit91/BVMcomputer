@@ -103,7 +103,7 @@ export function CheckoutAddressModal({ open, address, saveAddress, onClose, onSa
         />
       </FormField>
       <ThaiAddressFields control={control} />
-      <label className="flex items-center gap-2 text-sm text-[#2B3445] sm:col-span-2">
+      <label className="flex items-center gap-2 text-sm text-slate-800 sm:col-span-2">
         <input type="checkbox" className="h-4 w-4 accent-brand" {...register('saveAddress')} />
         บันทึกที่อยู่นี้สำหรับการสั่งซื้อครั้งถัดไป
       </label>

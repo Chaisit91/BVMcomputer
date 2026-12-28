@@ -101,7 +101,7 @@ export function SpecShareDialog({ options, isDemo, onCancel, onConfirm }: SpecSh
           <button
             type="button"
             onClick={onCancel}
-            className="h-11 flex-1 rounded-full border border-slate-200 text-sm font-semibold text-ink hover:bg-slate-50"
+            className="h-11 flex-1 rounded-md border border-slate-200 text-sm font-semibold text-ink hover:bg-slate-50"
           >
             ยกเลิก
           </button>
@@ -110,7 +110,7 @@ export function SpecShareDialog({ options, isDemo, onCancel, onConfirm }: SpecSh
             disabled={selectedItems.length === 0}
             onClick={() => onConfirm(selectedItems)}
             className={cn(
-              'h-11 flex-1 rounded-full text-sm font-semibold text-white transition-colors',
+              'h-11 flex-1 rounded-md text-sm font-semibold text-white transition-colors',
               selectedItems.length === 0 ? 'cursor-not-allowed bg-slate-200 text-slate-400' : 'bg-brand hover:bg-brand-dark',
             )}
           >

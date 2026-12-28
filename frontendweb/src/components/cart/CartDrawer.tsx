@@ -65,7 +65,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={() => dispatch(clearCart())}
-                  className="whitespace-nowrap rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-dark"
+                  className="whitespace-nowrap rounded-md bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-dark"
                 >
                   ล้างตะกร้า
                 </button>
@@ -125,7 +125,7 @@ export function CartDrawer() {
 
                         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                           <span className="text-sm font-bold text-brand">{formatTHB(product.price)}</span>
-                          <div className="flex items-center gap-2 rounded-full border border-slate-200 px-1 py-1">
+                          <div className="flex items-center gap-2 rounded-md border border-slate-200 px-1 py-1">
                             <button
                               type="button"
                               aria-label="ลดจำนวน"
@@ -220,14 +220,14 @@ export function CartDrawer() {
                     dispatch(clearBuyNow());
                     dispatch(closeCart());
                   }}
-                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
                 >
                   ดำเนินการสั่งซื้อ →
                 </Link>
                 <Link
                   to="/cart"
                   onClick={() => dispatch(closeCart())}
-                  className="flex h-10 w-full items-center justify-center rounded-full border border-brand text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
+                  className="flex h-10 w-full items-center justify-center rounded-md border border-brand text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
                 >
                   ดูตะกร้าสินค้าทั้งหมด
                 </Link>

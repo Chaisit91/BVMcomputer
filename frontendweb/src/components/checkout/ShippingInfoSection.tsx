@@ -35,14 +35,14 @@ export interface AccountAddressBook {
 
 const shippingLines = (address: SavedAddress): ReactNode[] => [
   <span key="name" className="font-semibold text-ink">
-    {address.recipientName} <span className="font-normal text-[#596579]">({formatPhone(address.phone)})</span>
+    {address.recipientName} <span className="font-normal text-slate-600">({formatPhone(address.phone)})</span>
   </span>,
   formatAddress(address),
 ];
 
 const taxLines = (tax: CheckoutTaxInvoice): ReactNode[] => [
   <span key="name" className="font-semibold text-ink">
-    {tax.name} <span className="font-normal text-[#596579]">({tax.payerType === 'company' ? 'นิติบุคคล' : 'บุคคลธรรมดา'})</span>
+    {tax.name} <span className="font-normal text-slate-600">({tax.payerType === 'company' ? 'นิติบุคคล' : 'บุคคลธรรมดา'})</span>
   </span>,
   `เลขประจำตัวผู้เสียภาษี ${tax.taxId}`,
   formatAddress(tax),
@@ -89,7 +89,7 @@ interface ShippingInfoSectionProps {
 /** Guest shipping address in the card's two-line format (same as the step-1 guest card). */
 const guestShippingLines = (address: ShippingAddress): ReactNode[] => [
   <span key="name" className="font-semibold text-ink">
-    {address.fullName} <span className="font-normal text-[#596579]">({formatPhone(address.phone)})</span>
+    {address.fullName} <span className="font-normal text-slate-600">({formatPhone(address.phone)})</span>
   </span>,
   formatAddress({ ...address, addressLine: address.address }),
 ];
@@ -147,7 +147,7 @@ export function ShippingInfoSection({
       : taxInvoice && taxLines(taxInvoice);
     // Step 1 won't move on without these, so this only shows if the data vanished meanwhile.
     const notAvailable = (
-      <p className="mt-3 text-sm text-[#7D879C]">ไม่พบข้อมูล กรุณากลับไปขั้นตอนตรวจสอบคำสั่งซื้อ</p>
+      <p className="mt-3 text-sm text-slate-400">ไม่พบข้อมูล กรุณากลับไปขั้นตอนตรวจสอบคำสั่งซื้อ</p>
     );
     return (
       <div className={cardGridClass(taxRequested, Boolean(shippingDetails), Boolean(taxDetails))}>
@@ -246,7 +246,7 @@ export function ShippingInfoSection({
             <FilledDetails
               lines={[
                 <span key="name" className="font-semibold text-ink">
-                  {address.fullName} <span className="font-normal text-[#596579]">({formatPhone(address.phone)})</span>
+                  {address.fullName} <span className="font-normal text-slate-600">({formatPhone(address.phone)})</span>
                 </span>,
                 formatAddress({ ...address, addressLine: address.address }),
               ]}
@@ -319,7 +319,7 @@ function SavedListBody<T>({ list, empty, lines }: { list: SavedList<T>; empty: R
         <button
           type="button"
           onClick={list.onRetry}
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#2B3445] hover:border-brand/40 hover:text-brand"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-brand/40 hover:text-brand"
         >
           <FiRefreshCw size={13} aria-hidden="true" />
           ลองใหม่
@@ -346,7 +346,7 @@ function EditIconButton({ label, onClick }: { label: string; onClick: () => void
             aria-label={label}
             // 36px hit area for touch; -my/-mr keep the header row at the title's height and the
             // glyph lined up with the card's right padding.
-            className="-my-1.5 -mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#2B3445] outline-none transition-colors hover:text-brand focus-visible:text-brand focus-visible:ring-2 focus-visible:ring-brand/30"
+            className="-my-1.5 -mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-800 outline-none transition-colors hover:text-brand focus-visible:text-brand focus-visible:ring-2 focus-visible:ring-brand/30"
           >
             <FiEdit2 size={19} aria-hidden="true" />
           </button>
@@ -380,7 +380,7 @@ function TaxRequestToggle({
   return (
     <div className="mt-4">
       <div className="flex items-center gap-2">
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#2B3445]">
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-800">
           <input
             type="checkbox"
             checked={taxRequested}
@@ -395,13 +395,13 @@ function TaxRequestToggle({
           aria-expanded={showTaxNote}
           aria-controls="tax-invoice-note"
           aria-label="ข้อมูลเกี่ยวกับใบกำกับภาษี"
-          className="flex h-7 w-7 items-center justify-center rounded-full text-[#7D879C] transition-colors hover:bg-slate-100 hover:text-brand"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-brand"
         >
           <FiInfo size={17} aria-hidden="true" />
         </button>
       </div>
       {showTaxNote && (
-        <p id="tax-invoice-note" className="mt-1.5 text-xs text-[#596579]">
+        <p id="tax-invoice-note" className="mt-1.5 text-xs text-slate-600">
           ติ๊กเลือกเมื่อต้องการใบกำกับภาษีเต็มรูปแบบในนามบุคคลธรรมดาหรือนิติบุคคล แล้วกรอกข้อมูลผู้เสียภาษีในการ์ดที่แสดงขึ้นมา
         </p>
       )}
@@ -464,7 +464,7 @@ function EmptyDetails({
     <div className="flex flex-1 flex-col items-center justify-center px-2 pb-2 pt-4 text-center">
       {illustration}
       <p className="mt-3 text-base font-bold text-ink">{title}</p>
-      <p className="mt-1 text-sm text-[#596579]">{description}</p>
+      <p className="mt-1 text-sm text-slate-600">{description}</p>
       <button
         type="button"
         onClick={onAction}
@@ -486,7 +486,7 @@ function EmptyDetails({
 /** Filled card body — just the saved details; the edit pencil lives in the card header. */
 function FilledDetails({ lines }: { lines: ReactNode[] }) {
   return (
-    <div className="mt-3 flex min-w-0 flex-col gap-1 text-sm text-[#2B3445]">
+    <div className="mt-3 flex min-w-0 flex-col gap-1 text-sm text-slate-800">
       {lines.map((line, index) => (
         <p key={index} className="break-words">
           {line}

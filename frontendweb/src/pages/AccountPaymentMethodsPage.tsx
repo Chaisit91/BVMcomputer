@@ -87,7 +87,7 @@ function PaymentMethodsContent() {
     if (methods.length === 0) {
       return (
         <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-5 py-6 text-sm text-slate-500 shadow-card">
-          <FiCreditCard size={20} className="shrink-0 text-[#7D879C]" aria-hidden="true" />
+          <FiCreditCard size={20} className="shrink-0 text-slate-400" aria-hidden="true" />
           ยังไม่มีบัตรที่บันทึกไว้ กดปุ่ม “เพิ่มบัตร” ด้านบนเพื่อเพิ่มบัตรใบแรกของคุณ
         </div>
       );

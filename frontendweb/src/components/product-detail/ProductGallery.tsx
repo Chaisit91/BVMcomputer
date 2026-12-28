@@ -105,7 +105,7 @@ export function ProductGallery({ imageUrls, fallbackIcon: Icon, productName }: P
           <Icon size={140} className="text-slate-200" aria-hidden="true" />
         )}
         {count > 1 && (
-          <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-slate-900/60 px-2.5 py-0.5 text-xs text-white">
+          <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-md bg-chrome/60 px-2.5 py-0.5 text-xs text-white">
             {activeIndex + 1} / {count}
           </span>
         )}

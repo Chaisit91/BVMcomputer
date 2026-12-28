@@ -1,26 +1,34 @@
+// Every colour and font comes from src/tokens.css, so the whole shop is themed in one place.
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const slate = Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => [step, token(`slate-${step}`)]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{html,js,jsx,ts,tsx}'],
   theme: {
+    // Drafted corners: nearly square. `full` stays for avatars, switches, dots and counters.
+    borderRadius: { none: '0', sm: '2px', DEFAULT: '2px', md: '2px', lg: '3px', xl: '3px', '2xl': '4px', '3xl': '4px', full: '9999px' },
     extend: {
       colors: {
-        brand: {
-          DEFAULT: '#e2001a',
-          light: '#ff2d3f',
-          dark: '#b3000f',
-        },
-        ink: {
-          DEFAULT: '#0b1220',
-          light: '#141d33',
-          lighter: '#1c2742',
-        },
+        brand: { DEFAULT: token('brand'), light: token('brand-light'), dark: token('brand-dark') },
+        ink: { DEFAULT: token('ink'), light: token('ink-light') },
+        slate,
+        red: { 50: token('red-50'), 100: token('red-100'), 200: token('red-200'), 300: token('red-300'), 400: token('red-400'), 500: token('brand'), 600: token('brand'), 700: token('brand-dark') },
+        chrome: { DEFAULT: token('chrome'), deep: token('chrome-deep') },
+        line: token('line-soft'),
+        row: { DEFAULT: token('row'), hover: token('row-hover') },
       },
       fontFamily: {
-        sans: ['"Noto Sans Thai"', 'system-ui', '"Segoe UI"', 'sans-serif'],
+        sans: ['var(--font-body)'],
+        display: ['var(--font-display)'],
       },
       boxShadow: {
-        card: '0 4px 20px -4px rgba(11, 18, 32, 0.12)',
+        // Lines do the separating; shadows are only a hint of lift.
+        sm: '0 1px 0 rgb(var(--ink) / 0.05)',
+        card: '0 1px 0 rgb(var(--ink) / 0.06), 0 10px 20px -14px rgb(var(--ink) / 0.35)',
       },
+      // Borders separate the sheets, so the faintest step is drawn one step stronger.
+      borderColor: { slate: { 100: slate[200] } },
       // Enter/exit animations for Radix dialogs (driven by data-[state=open|closed]).
       // Radix keeps the element mounted until the exit animation ends.
       keyframes: {

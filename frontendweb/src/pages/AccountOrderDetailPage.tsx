@@ -30,7 +30,7 @@ export function AccountOrderDetailPage() {
 const backLink = (
   <Link
     to="/account/orders"
-    className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50"
+    className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
   >
     <FiArrowLeft size={16} aria-hidden="true" />
     กลับไปคำสั่งซื้อ
@@ -109,7 +109,7 @@ function PaymentDueBanner({ order }: { order: OrderDetail }) {
         href={`/payment/qr/${encodeURIComponent(order.id)}`}
         target="_blank"
         rel="opener"
-        className="flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+        className="flex items-center gap-1.5 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
       >
         <BsQrCode aria-hidden="true" />
         {order.slipSent ? 'ดู / เปลี่ยนสลิป' : 'ชำระเงิน / แนบสลิป'}

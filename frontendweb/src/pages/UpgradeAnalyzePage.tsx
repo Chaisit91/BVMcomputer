@@ -141,7 +141,7 @@ export function UpgradeAnalyzePage() {
             <p className="text-sm text-slate-400">กรุณากรอกสเปคคอมปัจจุบันและเลือกชิ้นส่วนที่ต้องการอัปเกรดก่อน</p>
             <Link
               to="/upgrade-pc"
-              className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
               <FiArrowLeft size={15} aria-hidden="true" />
               เริ่มกรอกสเปค
@@ -161,7 +161,7 @@ export function UpgradeAnalyzePage() {
               </div>
               <Link
                 to="/upgrade-pc/select"
-                className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+                className="flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
               >
                 <FiArrowLeft size={15} aria-hidden="true" />
                 กลับไปแก้ไข

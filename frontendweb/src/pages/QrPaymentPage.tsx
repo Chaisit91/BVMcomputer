@@ -201,7 +201,7 @@ function QrCard({ info }: { info: OrderPaymentInfo }) {
             <button
               type="button"
               onClick={saveQr}
-              className="mt-4 flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-slate-50"
+              className="mt-4 flex items-center gap-1.5 rounded-md border border-slate-200 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-slate-50"
             >
               <FiDownload size={14} aria-hidden="true" />
               บันทึกรูป QR
@@ -312,7 +312,7 @@ function SlipCard({ info, onUploaded }: { info: OrderPaymentInfo; onUploaded: (s
                 type="button"
                 onClick={() => void send()}
                 disabled={uploading}
-                className="flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded-md bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
               >
                 {uploading ? <Spinner size={14} /> : <FiUploadCloud size={14} aria-hidden="true" />}
                 {uploading ? 'กำลังส่ง…' : 'ส่งสลิป'}
@@ -321,7 +321,7 @@ function SlipCard({ info, onUploaded }: { info: OrderPaymentInfo; onUploaded: (s
                 type="button"
                 onClick={() => setFile(null)}
                 disabled={uploading}
-                className="flex items-center gap-1 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-60"
+                className="flex items-center gap-1 rounded-md border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-60"
               >
                 <FiX size={14} aria-hidden="true" />
                 ยกเลิก
@@ -356,7 +356,7 @@ function OrdersLink({ orderId }: { orderId?: string }) {
   return (
     <Link
       to={orderId ? `/account/orders/${orderId}` : '/account/orders'}
-      className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+      className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
     >
       {orderId ? 'ดูคำสั่งซื้อ' : 'ไปที่คำสั่งซื้อของฉัน'}
     </Link>

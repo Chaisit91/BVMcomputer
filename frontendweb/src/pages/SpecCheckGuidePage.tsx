@@ -83,7 +83,7 @@ function PosterCard({ poster, single, onOpen }: { poster: GuidePoster; single: b
         className="group relative block w-full cursor-zoom-in bg-slate-50 outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <img src={poster.imageUrl} alt={label} loading="lazy" className="block h-auto w-full" />
-        <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-md bg-ink/70 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <FiMaximize2 size={13} aria-hidden="true" />
           ดูภาพขยาย
         </span>
@@ -171,7 +171,7 @@ function PosterLightbox({
               >
                 <FiChevronRight size={24} aria-hidden="true" />
               </button>
-              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
+              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-md bg-white/15 px-3 py-1 text-xs font-semibold text-white">
                 {(index ?? 0) + 1} / {posters.length}
               </p>
             </>
@@ -185,7 +185,7 @@ function PosterLightbox({
 function TextGuide() {
   return (
     <>
-      <section aria-labelledby="spec-shortcuts-title" className="rounded-2xl bg-gradient-to-br from-brand to-red-700 p-5 text-white shadow-card sm:p-6">
+      <section aria-labelledby="spec-shortcuts-title" className="rounded-2xl blueprint p-5 text-white shadow-card sm:p-6">
         <h2 id="spec-shortcuts-title" className="text-lg font-bold">ทางลัดที่ใช้บ่อย (Windows)</h2>
         <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {specCheckShortcuts.map((shortcut) => (

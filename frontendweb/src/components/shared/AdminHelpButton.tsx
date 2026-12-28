@@ -129,7 +129,7 @@ export function AdminHelpButton({ type, parts, defaultBudget = '', defaultUsage 
             {sentReference ? (
               <div className="mt-5 text-center">
                 <FiCheckCircle size={48} className="mx-auto text-emerald-600" aria-hidden="true" />
-                <p className="mt-3 text-sm text-[#2B3445]">ติดตามสถานะได้ที่หน้าคำสั่งซื้อของฉัน เมื่อทีมงานทำเสร็จจะมีปุ่มให้ชำระเงินที่หน้านั้น</p>
+                <p className="mt-3 text-sm text-slate-800">ติดตามสถานะได้ที่หน้าคำสั่งซื้อของฉัน เมื่อทีมงานทำเสร็จจะมีปุ่มให้ชำระเงินที่หน้านั้น</p>
                 <Link to="/account/orders" className="mt-5 inline-flex h-11 items-center rounded-xl bg-brand px-6 text-sm font-semibold text-white hover:bg-brand-dark">
                   ดูสถานะคำขอ
                 </Link>

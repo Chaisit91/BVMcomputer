@@ -95,14 +95,14 @@ export const ChatPanel = forwardRef<HTMLTextAreaElement, ChatPanelProps>(
           // Phones: (almost) full screen. sm+: a floating window in the bottom-right corner, capped to the viewport.
           'fixed inset-x-0 top-0 z-40 flex h-[100dvh] flex-col overflow-hidden bg-white shadow-2xl',
           'sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[min(620px,calc(100dvh-3rem))] sm:w-[380px] sm:rounded-2xl sm:border sm:border-slate-100',
-          'origin-bottom-right transition-all duration-200 ease-out motion-reduce:transition-none',
+          'origin-bottom-right transition duration-200 ease-out motion-reduce:transition-none',
           visible ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-4 scale-95 opacity-0',
         )}
       >
         {/* Header */}
         <div className="flex shrink-0 items-center gap-3 bg-brand px-4 py-3 text-white">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-lg font-extrabold text-brand" aria-hidden="true">
-            M
+            B
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold">BVM COMPUTER Support</p>
@@ -158,7 +158,7 @@ export const ChatPanel = forwardRef<HTMLTextAreaElement, ChatPanelProps>(
               type="button"
               onClick={onOpenShare}
               disabled={!isReady}
-              className="shrink-0 rounded-full border border-brand px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
+              className="shrink-0 rounded-md border border-brand px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
             >
               ส่งข้อมูลให้แอดมิน
             </button>

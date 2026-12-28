@@ -21,7 +21,7 @@ export function OrderStatusBadge({ order }: { order: OrderSummary }) {
   const style = beforeShipping && awaitsPayment(order) ? (order.slipSent ? slipSent : unpaid) : statusStyles[order.status];
   const { label, icon: Icon, className } = style;
   return (
-    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold', className)}>
+    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold', className)}>
       <Icon size={14} aria-hidden="true" />
       {label}
     </span>

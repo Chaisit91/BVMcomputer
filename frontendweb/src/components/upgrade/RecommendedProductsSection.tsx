@@ -105,7 +105,7 @@ export function RecommendedProductsSection({
               aria-pressed={isActive}
               onClick={() => setActiveKey(tab.key)}
               className={cn(
-                'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                'rounded-md border px-3.5 py-1.5 text-sm font-medium transition-colors',
                 isActive ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-ink hover:border-brand hover:text-brand',
               )}
             >

@@ -15,7 +15,7 @@ export function InfoPageLayout({ title, icon: Icon, description, children }: Inf
   return (
     <section className="bg-slate-50 pb-16 pt-6">
       <Container>
-        <div className="mb-5">
+        <div className="section-rule mb-5">
           <div className="flex items-center gap-2.5">
             <Icon size={24} className="shrink-0 text-brand" aria-hidden="true" />
             <h1 className="m-0 translate-y-[2px] text-2xl font-bold leading-[1.4] text-ink">{title}</h1>

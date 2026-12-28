@@ -27,16 +27,16 @@ export function SectionHeading({ eyebrow, title, titleId, icon: Icon, viewAllHre
   );
 
   return (
-    <div className={`mb-5 flex justify-between gap-4 ${eyebrow ? 'items-end' : 'items-center'}`}>
+    <div className={`section-rule mb-5 flex justify-between gap-4 ${eyebrow ? 'items-end' : 'items-center'}`}>
       <div className="flex items-center gap-3">
         {Icon ? (
-          <Icon className="h-6 w-6 shrink-0 text-[#DC2626]" />
+          <Icon className="h-6 w-6 shrink-0 text-brand" />
         ) : (
           <span className="h-6 w-1.5 rounded-full bg-brand" aria-hidden="true" />
         )}
         <div>
-          <h2 id={titleId} className="text-xl font-bold text-[#18181B]">{title}</h2>
-          {eyebrow && <p className="text-xs font-medium tracking-wide text-slate-400">{eyebrow}</p>}
+          <h2 id={titleId} className="text-xl font-bold text-ink">{title}</h2>
+          {eyebrow && <p className="text-xs font-medium text-slate-400">{eyebrow}</p>}
         </div>
       </div>
       {viewAllTo ? (

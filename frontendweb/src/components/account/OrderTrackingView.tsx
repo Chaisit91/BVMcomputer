@@ -40,13 +40,13 @@ export function OrderTrackingView({ order }: { order: OrderDetail }) {
             {order.shippingAddress ? (
               <div className="text-sm">
                 <p className="font-semibold text-ink">ที่อยู่จัดส่ง</p>
-                <p className="mt-1 text-[#2B3445]">
-                  {order.shippingAddress.recipientName} <span className="text-[#596579]">({order.shippingAddress.phone})</span>
+                <p className="mt-1 text-slate-800">
+                  {order.shippingAddress.recipientName} <span className="text-slate-600">({order.shippingAddress.phone})</span>
                 </p>
-                <p className="mt-0.5 text-[#596579]">{order.shippingAddress.address}</p>
+                <p className="mt-0.5 text-slate-600">{order.shippingAddress.address}</p>
               </div>
             ) : (
-              <p className="text-sm text-[#596579]">ไม่มีข้อมูลที่อยู่จัดส่งในคำสั่งซื้อนี้</p>
+              <p className="text-sm text-slate-600">ไม่มีข้อมูลที่อยู่จัดส่งในคำสั่งซื้อนี้</p>
             )}
           </CollapsibleCard>
 
@@ -66,7 +66,7 @@ export function OrderTrackingView({ order }: { order: OrderDetail }) {
                 <li key={`${item.name}-${index}`} className="flex items-center gap-3 py-2.5 first:pt-0.5 last:pb-0.5">
                   <OrderThumbnail src={item.imageUrl} alt={item.name} className="h-14 w-14" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm text-[#2B3445]">{item.name}</p>
+                    <p className="text-sm text-slate-800">{item.name}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {formatBaht(item.unitPrice)} x {item.quantity}
                     </p>
@@ -99,7 +99,7 @@ function PriceSummary({ order }: { order: OrderDetail }) {
     <dl className="mt-3 flex flex-col gap-1.5 border-t border-slate-100 pt-3 text-sm">
       {rows.map(([label, value]) => (
         <div key={label} className="flex justify-between gap-3">
-          <dt className="text-[#596579]">{label}</dt>
+          <dt className="text-slate-600">{label}</dt>
           <dd className="text-right text-ink">{value}</dd>
         </div>
       ))}
@@ -160,7 +160,7 @@ function StatusCard({
           {delivered ? <FiCheck size={28} strokeWidth={3} aria-hidden="true" /> : <BsTruck size={26} aria-hidden="true" />}
         </span>
         <div className="min-w-0">
-          <p className="text-sm text-[#596579]">สถานะปัจจุบัน</p>
+          <p className="text-sm text-slate-600">สถานะปัจจุบัน</p>
           <p className="text-lg font-bold leading-snug text-ink sm:text-xl">{current}</p>
         </div>
       </div>
@@ -172,7 +172,7 @@ function StatusCard({
           <FiCalendar size={28} aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-[#596579]">{dateLabel}</p>
+          <p className="text-sm text-slate-600">{dateLabel}</p>
           <p className={cn('mt-1 inline-block rounded-lg px-3 py-1.5 text-base font-bold text-ink sm:text-lg', tone.soft)}>{dateText}</p>
         </div>
       </div>
@@ -193,7 +193,7 @@ function ParcelCard({ order }: { order: OrderDetail }) {
             <CopyButton value={order.trackingNumber} />
           </span>
         ) : (
-          <span className="font-normal text-[#596579]">ยังไม่มีเลขพัสดุ</span>
+          <span className="font-normal text-slate-600">ยังไม่มีเลขพัสดุ</span>
         )}
       </InfoItem>
       <InfoItem icon={FiTruck} label="บริษัทขนส่ง">
@@ -201,14 +201,14 @@ function ParcelCard({ order }: { order: OrderDetail }) {
           <span>
             {order.carrier.name}
             {order.carrier.phone && (
-              <a href={`tel:${order.carrier.phone}`} className="group ml-1.5 inline-flex items-center gap-1 font-normal text-[#596579] hover:text-brand">
+              <a href={`tel:${order.carrier.phone}`} className="group ml-1.5 inline-flex items-center gap-1 font-normal text-slate-600 hover:text-brand">
                 <FiPhone size={13} className="text-slate-500 group-hover:text-brand" aria-hidden="true" />
                 โทร. {order.carrier.phone}
               </a>
             )}
           </span>
         ) : (
-          <span className="font-normal text-[#596579]">ยังไม่ได้ส่งมอบให้ขนส่ง</span>
+          <span className="font-normal text-slate-600">ยังไม่ได้ส่งมอบให้ขนส่ง</span>
         )}
       </InfoItem>
     </div>
@@ -222,7 +222,7 @@ function InfoItem({ icon: Icon, label, children }: { icon: IconType; label: stri
         <Icon size={24} aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <p className="text-xs text-[#596579]">{label}</p>
+        <p className="text-xs text-slate-600">{label}</p>
         <div className="text-sm font-bold text-ink sm:text-base">{children}</div>
       </div>
     </div>
@@ -252,7 +252,7 @@ function CopyButton({ value }: { value: string }) {
     <button
       type="button"
       onClick={() => void copy()}
-      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#2B3445] transition-colors hover:border-brand/40 hover:text-brand"
+      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-brand/40 hover:text-brand"
     >
       {state === 'copied' ? <FiCheck size={14} className="text-emerald-600" aria-hidden="true" /> : <FiClipboard size={14} aria-hidden="true" />}
       <span aria-live="polite">{state === 'copied' ? 'คัดลอกแล้ว' : state === 'failed' ? 'คัดลอกไม่สำเร็จ' : 'คัดลอกเลขพัสดุ'}</span>
@@ -318,9 +318,9 @@ function CollapsibleCard({
           <Icon size={18} className="shrink-0 text-brand" aria-hidden="true" />
           <span className="flex-1">
             {title}
-            {count !== undefined && <span className="ml-1.5 font-normal text-[#596579]">({count} รายการ)</span>}
+            {count !== undefined && <span className="ml-1.5 font-normal text-slate-600">({count} รายการ)</span>}
           </span>
-          <FiChevronUp size={18} className={cn('shrink-0 text-[#7D879C] transition-transform', !open && 'rotate-180')} aria-hidden="true" />
+          <FiChevronUp size={18} className={cn('shrink-0 text-slate-400 transition-transform', !open && 'rotate-180')} aria-hidden="true" />
         </button>
       </h2>
       {open && (
@@ -370,8 +370,8 @@ function StepTimeline({ reached, latestIndex, tone }: { reached: Map<string, str
                 </span>
               )}
             </span>
-            <p className={cn('mt-2 text-xs font-semibold sm:text-sm', isCurrent || isDelivered ? tone.text : done ? 'text-ink' : 'text-[#596579]')}>{label}</p>
-            <p className="mt-0.5 text-[11px] text-[#596579] sm:text-xs">{at ? formatOrderDate(at) : index < latestIndex ? 'ผ่านแล้ว' : 'รอการยืนยัน'}</p>
+            <p className={cn('mt-2 text-xs font-semibold sm:text-sm', isCurrent || isDelivered ? tone.text : done ? 'text-ink' : 'text-slate-600')}>{label}</p>
+            <p className="mt-0.5 text-[11px] text-slate-600 sm:text-xs">{at ? formatOrderDate(at) : index < latestIndex ? 'ผ่านแล้ว' : 'รอการยืนยัน'}</p>
           </li>
         );
       })}
@@ -387,7 +387,7 @@ function StepTimeline({ reached, latestIndex, tone }: { reached: Map<string, str
  */
 function UpdateHistory({ order, tone }: { order: OrderDetail; tone: Tone }) {
   if (order.trackingUpdates.length === 0) {
-    return <p className="text-sm text-[#596579]">ยังไม่มีการอัปเดตจากบริษัทขนส่ง</p>;
+    return <p className="text-sm text-slate-600">ยังไม่มีการอัปเดตจากบริษัทขนส่ง</p>;
   }
   const updates = [...order.trackingUpdates].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const latestIndex = updates.length - 1;
@@ -406,10 +406,10 @@ function UpdateHistory({ order, tone }: { order: OrderDetail; tone: Tone }) {
               aria-hidden="true"
             />
             <div className={cn('min-w-0 flex-1 rounded-xl px-3 py-2', latest && tone.soft)}>
-              <p className={cn('text-xs font-semibold sm:text-sm', latest ? tone.text : 'text-[#596579]')}>{formatUpdateTime(update.at)}</p>
+              <p className={cn('text-xs font-semibold sm:text-sm', latest ? tone.text : 'text-slate-600')}>{formatUpdateTime(update.at)}</p>
               <p className="text-sm font-semibold text-ink">{update.description}</p>
               {update.location && (
-                <p className="mt-0.5 flex items-center gap-1 text-xs text-[#596579] sm:text-sm">
+                <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-600 sm:text-sm">
                   <FiMapPin size={13} className="shrink-0 text-slate-500" aria-hidden="true" />
                   สถานที่: {update.location}
                 </p>

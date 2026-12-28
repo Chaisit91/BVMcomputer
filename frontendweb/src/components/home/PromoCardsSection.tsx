@@ -103,7 +103,7 @@ export function PromoCardsSection() {
                     inert={!onScreen}
                     aria-hidden={!onScreen}
                     className={cn(
-                      'group relative flex aspect-[414/241] min-h-[156px] shrink-0 basis-[calc((100%-(var(--visible)-1)*var(--gap))/var(--visible))] items-end overflow-hidden rounded-2xl border border-transparent bg-gradient-to-br px-6 py-5 lg:aspect-auto lg:h-[241px] shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_32px_-12px_rgba(15,23,42,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/40 focus-visible:ring-offset-2',
+                      'group relative flex aspect-[414/241] min-h-[156px] shrink-0 basis-[calc((100%-(var(--visible)-1)*var(--gap))/var(--visible))] items-end overflow-hidden rounded-2xl border border-transparent bg-gradient-to-br px-6 py-5 lg:aspect-auto lg:h-[241px] shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_32px_-12px_rgba(15,23,42,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2',
                       banner.gradient,
                     )}
                   >
@@ -114,7 +114,7 @@ export function PromoCardsSection() {
 
                     <div className="relative flex min-w-0 flex-1 flex-col items-start">
                       {banner.tag && (
-                        <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white">
+                        <span className="rounded-md bg-white/15 px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white">
                           {banner.tag}
                         </span>
                       )}

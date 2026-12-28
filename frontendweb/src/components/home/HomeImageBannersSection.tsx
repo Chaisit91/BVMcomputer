@@ -18,7 +18,7 @@ function ImageBanner({ banner }: { banner: PromoBanner }) {
     />
   ) : (
     // No image uploaded yet in webadmin: fall back to the admin-set gradient (or a plain one).
-    <span className={cn('absolute inset-0 bg-gradient-to-r', banner.gradient || 'from-[#18181B] via-[#27272A] to-[#450A0A]')} aria-hidden="true" />
+    <span className={cn('absolute inset-0 bg-gradient-to-r', banner.gradient || 'from-chrome-deep via-chrome to-ink-light')} aria-hidden="true" />
   );
 
   return banner.href ? (

@@ -77,7 +77,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                 ) : (
                   <>
                     <div>
-                      <div className="sticky top-0 z-10 hidden rounded-lg bg-[#111827] px-4 py-3 text-xs font-semibold text-white sm:grid sm:grid-cols-[64px_1fr_70px_70px_110px] sm:items-center sm:gap-3">
+                      <div className="sticky top-0 z-10 hidden rounded-lg bg-chrome px-4 py-3 text-xs font-semibold text-white sm:grid sm:grid-cols-[64px_1fr_70px_70px_110px] sm:items-center sm:gap-3">
                         <span>
                           สินค้า
                           <span className="block text-[11px] font-normal text-slate-400">Product</span>
@@ -106,7 +106,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                           return (
                             <li
                               key={item.categoryId}
-                              className="flex flex-col gap-2 rounded-md bg-[#F8F9FA] px-4 py-2.5 sm:grid sm:grid-cols-[64px_1fr_70px_70px_110px] sm:items-center sm:gap-3"
+                              className="flex flex-col gap-2 rounded-md bg-slate-50 px-4 py-2.5 sm:grid sm:grid-cols-[64px_1fr_70px_70px_110px] sm:items-center sm:gap-3"
                             >
                               <div className="flex items-center gap-3 sm:contents">
                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1">
@@ -139,7 +139,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                       </ul>
                     </div>
 
-                    <div className="ml-auto mt-4 w-full rounded-[10px] border border-slate-200 bg-[#FAFAFA] p-4 sm:w-80">
+                    <div className="ml-auto mt-4 w-full rounded-xl border border-slate-200 bg-slate-50 p-4 sm:w-80">
                       <h3 className="text-sm font-bold text-ink">สรุปคำสั่งซื้อ</h3>
                       <p className="text-xs text-slate-400">รายการทั้งหมด {items.length} รายการ</p>
 

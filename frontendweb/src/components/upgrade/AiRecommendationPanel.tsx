@@ -89,7 +89,7 @@ export function AiRecommendationPanel({
               aria-pressed={isActive}
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
+                'rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
                 isActive ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-ink hover:border-brand hover:text-brand',
               )}
             >

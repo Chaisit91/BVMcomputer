@@ -49,7 +49,7 @@ export function CategoryProductCard<K extends ProductCategorySlug>({ slug, produ
           {config.originalPrice ? (
             <PriceTag price={product.price} originalPrice={config.originalPrice(product)} size="sm" />
           ) : (
-            <span className="text-base font-bold text-brand">{formatTHB(product.price)}</span>
+            <span className="font-display text-base font-bold tabular-nums text-brand">{formatTHB(product.price)}</span>
           )}
           <button
             type="button"

@@ -29,7 +29,7 @@ export function BestSellersSection() {
           action={
             <Link
               to="/popular"
-              className="group/all flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-[#DC2626]"
+              className="group/all flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand"
             >
               ดูทั้งหมด
               <FiArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1" />

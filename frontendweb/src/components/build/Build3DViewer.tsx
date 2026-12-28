@@ -115,11 +115,11 @@ export default function Build3DViewer({
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className={`relative min-h-[360px] flex-1 overflow-hidden ${showroom ? '' : 'rounded-xl bg-[#111827]'}`}>
+      <div className={`relative min-h-[360px] flex-1 overflow-hidden ${showroom ? '' : 'rounded-xl bg-chrome'}`}>
         <div ref={mountRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
         {status.state !== 'ready' && (
           <div
-            className={`absolute inset-0 flex flex-col items-center justify-center gap-2 text-center ${showroom ? '' : 'bg-[#111827]'}`}
+            className={`absolute inset-0 flex flex-col items-center justify-center gap-2 text-center ${showroom ? '' : 'bg-chrome'}`}
           >
             {status.state === 'loading' && (
               <>

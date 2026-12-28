@@ -225,7 +225,7 @@ export function RegisterPage() {
                 <button
                   type="submit"
                   disabled={!acceptTerms || isSubmitting}
-                  className="flex h-[46px] w-full items-center justify-center gap-2 rounded-full bg-brand sm:col-span-2 text-base font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand"
+                  className="flex h-[46px] w-full items-center justify-center gap-2 rounded-md bg-brand sm:col-span-2 text-base font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-brand"
                 >
                   {isSubmitting && <Spinner />}
                   {isSubmitting ? 'กำลังสมัครสมาชิก...' : 'สมัครสมาชิก'}

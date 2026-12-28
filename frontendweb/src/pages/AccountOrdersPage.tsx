@@ -81,7 +81,7 @@ function OrdersContent() {
           action={
             <Link
               to="/"
-              className="inline-flex h-11 items-center rounded-full bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              className="inline-flex h-11 items-center rounded-md bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
               เลือกซื้อสินค้า
             </Link>
@@ -114,8 +114,8 @@ function OrdersContent() {
               aria-selected={active}
               onClick={() => selectTab(key)}
               className={cn(
-                'flex h-11 shrink-0 items-center whitespace-nowrap rounded-full px-5 text-sm font-semibold transition-colors',
-                active ? 'bg-brand text-white shadow-sm' : 'border border-slate-200 bg-white text-[#2B3445] hover:border-brand/40 hover:text-brand',
+                'flex h-11 shrink-0 items-center whitespace-nowrap rounded-md px-5 text-sm font-semibold transition-colors',
+                active ? 'bg-brand text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-800 hover:border-brand/40 hover:text-brand',
               )}
             >
               {label}

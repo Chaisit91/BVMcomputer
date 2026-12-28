@@ -48,8 +48,8 @@ export function AddressCard({ address, busy, onSetDefault, onEdit, onDelete }: A
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <p className="text-base font-bold text-ink">{address.recipientName}</p>
-          <p className="flex items-center gap-1.5 text-sm text-[#2B3445]">
-            <FiPhone size={14} className="text-[#7D879C]" aria-hidden="true" />
+          <p className="flex items-center gap-1.5 text-sm text-slate-800">
+            <FiPhone size={14} className="text-slate-400" aria-hidden="true" />
             {formatPhone(address.phone)}
           </p>
         </div>

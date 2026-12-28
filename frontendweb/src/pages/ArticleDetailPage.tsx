@@ -124,7 +124,7 @@ export function ArticleDetailPage() {
                 type="button"
                 aria-label="คัดลอกลิงก์"
                 onClick={() => void navigator.clipboard?.writeText(window.location.href)}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-brand hover:text-brand"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:border-brand hover:text-brand"
               >
                 <FiLink2 size={14} aria-hidden="true" />
               </button>
@@ -133,7 +133,7 @@ export function ArticleDetailPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="แชร์ไป Facebook"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-brand hover:text-brand"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:border-brand hover:text-brand"
               >
                 <FaFacebookF size={13} aria-hidden="true" />
               </a>
@@ -142,7 +142,7 @@ export function ArticleDetailPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="แชร์ไป Twitter"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-brand hover:text-brand"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:border-brand hover:text-brand"
               >
                 <FaTwitter size={13} aria-hidden="true" />
               </a>

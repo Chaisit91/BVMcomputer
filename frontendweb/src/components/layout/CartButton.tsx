@@ -14,7 +14,7 @@ const STEP = 'cubic-bezier(0.33, 1, 0.68, 1)';
 /** Rings + glow lifetime: the second ring ends at 130ms delay + 900ms, the glow at 800ms. */
 const WAVE_MS = 1100;
 /** Temporary highlight during the bounce only (never left on the button). */
-const HIGHLIGHT = { backgroundColor: '#FEF2F2', boxShadow: 'inset 0 0 0 1.5px #DC2626' };
+const HIGHLIGHT = { backgroundColor: 'rgb(var(--red-50))', boxShadow: 'inset 0 0 0 1.5px rgb(var(--brand))' };
 /** Soft multi-layer red glow around the thin ring line (mostly outward, a little inward). It fades with the ring. */
 const RING_GLOW = '0 0 6px rgba(220, 38, 38, 0.6), 0 0 14px rgba(220, 38, 38, 0.35), inset 0 0 6px rgba(220, 38, 38, 0.25)';
 
@@ -132,7 +132,7 @@ export function CartButton() {
         type="button"
         onClick={() => dispatch(toggleCart())}
         aria-label={`ตะกร้าสินค้า ${count} ชิ้น`}
-        className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#F3F5F8] text-ink transition-colors hover:bg-slate-200"
+        className="relative flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-ink transition-colors hover:bg-slate-200"
       >
         <HeaderIconLabel icon={<FiShoppingCart size={20} aria-hidden="true" className="-translate-x-px translate-y-px" />} label="ตะกร้าสินค้า" badge={count} />
       </button>

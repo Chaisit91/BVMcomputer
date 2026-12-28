@@ -38,7 +38,7 @@ export function AccountSidebar() {
       <nav aria-label="เมนูบัญชีของฉัน" className="flex flex-col gap-5">
         {navGroups.map((group) => (
           <div key={group.title}>
-            <p className="mb-1.5 px-3 text-xs font-semibold text-[#7D879C]">{group.title}</p>
+            <p className="mb-1.5 px-3 text-xs font-semibold text-slate-400">{group.title}</p>
             <ul className="flex flex-col gap-0.5">
               {group.items.map(({ label, icon: Icon, to }) => (
                 <li key={label}>
@@ -46,21 +46,21 @@ export function AccountSidebar() {
                     <NavLink
                       to={to}
                       className={({ isActive }) =>
-                        cn(itemClass, isActive ? 'bg-red-50 text-brand' : 'group text-[#2B3445] hover:bg-slate-50 hover:text-brand')
+                        cn(itemClass, isActive ? 'bg-red-50 text-brand' : 'group text-slate-800 hover:bg-slate-50 hover:text-brand')
                       }
                     >
                       {({ isActive }) => (
                         <>
                           {isActive && <span className="absolute -left-5 top-2 h-7 w-1 rounded-r-full bg-brand" aria-hidden="true" />}
-                          <Icon size={18} aria-hidden="true" className={isActive ? undefined : 'text-[#7D879C] group-hover:text-brand'} />
+                          <Icon size={18} aria-hidden="true" className={isActive ? undefined : 'text-slate-400 group-hover:text-brand'} />
                           {label}
                         </>
                       )}
                     </NavLink>
                   ) : (
                     // TODO(build-page): no page yet — listed so the account structure is complete, but not clickable.
-                    <span aria-disabled="true" className={cn(itemClass, 'cursor-not-allowed text-[#2B3445]')}>
-                      <Icon size={18} aria-hidden="true" className="text-[#7D879C]" />
+                    <span aria-disabled="true" className={cn(itemClass, 'cursor-not-allowed text-slate-800')}>
+                      <Icon size={18} aria-hidden="true" className="text-slate-400" />
                       {label}
                     </span>
                   )}

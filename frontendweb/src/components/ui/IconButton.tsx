@@ -16,7 +16,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       aria-label={label}
       title={label}
       className={cn(
-        'relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors',
+        'relative inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors',
         variant === 'light' ? 'text-ink hover:bg-slate-100' : 'text-white hover:bg-white/10',
         className,
       )}

@@ -23,12 +23,12 @@ export function FavoriteButton({ category, productId, productName }: FavoriteBut
         e.stopPropagation();
         toggle();
       }}
-      className="absolute right-2.5 top-2.5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)] transition-all duration-200 hover:bg-slate-50"
+      className="absolute right-2.5 top-2.5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)] transition duration-200 hover:bg-slate-50"
     >
       {isWishlisted ? (
         <BsHeartFill size={19} className="text-brand" aria-hidden="true" />
       ) : (
-        <FiHeart size={20} strokeWidth={1.6} className="text-[#172033]" aria-hidden="true" />
+        <FiHeart size={20} strokeWidth={1.6} className="text-ink" aria-hidden="true" />
       )}
     </button>
   );

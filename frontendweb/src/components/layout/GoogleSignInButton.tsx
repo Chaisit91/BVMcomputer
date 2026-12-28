@@ -44,7 +44,7 @@ export function GoogleSignInButton({ onCredential }: GoogleSignInButtonProps) {
         theme: 'outline',
         size: 'large',
         text: 'continue_with',
-        shape: 'pill',
+        shape: 'rectangular',
         logo_alignment: 'center',
         width: 320,
       });
@@ -60,7 +60,7 @@ export function GoogleSignInButton({ onCredential }: GoogleSignInButtonProps) {
 
   if (!GOOGLE_CLIENT_ID) {
     return (
-      <p className="rounded-full border border-dashed border-slate-200 px-4 py-3 text-center text-xs text-slate-400">
+      <p className="rounded-md border border-dashed border-slate-200 px-4 py-3 text-center text-xs text-slate-400">
         ยังไม่ได้ตั้งค่า Google Sign-In (VITE_GOOGLE_CLIENT_ID)
       </p>
     );

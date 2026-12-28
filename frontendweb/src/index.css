@@ -1,3 +1,5 @@
+@import './tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,7 +16,9 @@ body,
 
 body {
   margin: 0;
-  font-family: 'Noto Sans Thai', system-ui, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
+  background: rgb(var(--slate-50));
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,10 +46,10 @@ body {
 .auth-input:-webkit-autofill:focus,
 .auth-input:-webkit-autofill:active,
 .auth-input:autofill {
-  -webkit-box-shadow: 0 0 0 1000px #eaf2ff inset;
-  box-shadow: 0 0 0 1000px #eaf2ff inset;
-  -webkit-text-fill-color: #253047;
-  caret-color: #253047;
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--autofill)) inset;
+  box-shadow: 0 0 0 1000px rgb(var(--autofill)) inset;
+  -webkit-text-fill-color: rgb(var(--ink));
+  caret-color: rgb(var(--ink));
   /* Some browsers draw their own dark focus ring on an autofilled field —
      this isn't `:focus`, so Tailwind's `focus:outline-none` never catches it. */
   outline: none;
@@ -58,7 +62,7 @@ body {
    class — driven by validation state — always wins, autofilled or not. */
 .auth-input-wrap:has(.auth-input:-webkit-autofill),
 .auth-input-wrap:has(.auth-input:autofill) {
-  background-color: #eaf2ff;
+  background-color: rgb(var(--autofill));
 }
 
 /*
@@ -81,9 +85,9 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid #e2001a;
-  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.25);
+  background: rgb(var(--sheet));
+  border: 2px solid rgb(var(--brand));
+  box-shadow: 0 1px 2px rgb(var(--ink) / 0.25);
   cursor: pointer;
 }
 
@@ -92,9 +96,9 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid #e2001a;
-  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.25);
+  background: rgb(var(--sheet));
+  border: 2px solid rgb(var(--brand));
+  box-shadow: 0 1px 2px rgb(var(--ink) / 0.25);
   cursor: pointer;
 }
 
@@ -112,4 +116,80 @@ body {
 @keyframes status-ripple {
   0% { transform: scale(0.8); opacity: 0.65; }
   100% { transform: scale(4); opacity: 0; }
+}
+
+/* ---- Blueprint system ---- */
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  :where(a, button, [role='button'], summary, input, select, textarea):focus-visible {
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Prussian-blue drawing sheet: the ground of hero banners and other dark panels. */
+  .blueprint,
+  .blueprint-light {
+    --grid: rgb(255 255 255 / 0.07);
+    background-color: rgb(var(--chrome));
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .blueprint-light {
+    --grid: rgb(var(--focus) / 0.07);
+    background-color: rgb(var(--sheet));
+  }
+
+  /* Ruled line under a section heading; the red part draws itself as the section scrolls in. */
+  .section-rule {
+    position: relative;
+    border-bottom: 1px solid rgb(var(--slate-200));
+    padding-bottom: 0.75rem;
+  }
+
+  .section-rule::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 72px;
+    height: 2px;
+    background: rgb(var(--brand));
+    transform-origin: left;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .section-rule::after {
+        animation: rule-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 260%;
+      }
+    }
+  }
+}
+
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

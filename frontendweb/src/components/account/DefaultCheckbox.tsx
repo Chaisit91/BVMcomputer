@@ -21,7 +21,7 @@ export function DefaultCheckbox({ locked, label, lockedHint, registration, class
     <label
       className={cn(
         'flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm',
-        locked ? 'cursor-not-allowed text-slate-500' : 'cursor-pointer text-[#2B3445]',
+        locked ? 'cursor-not-allowed text-slate-500' : 'cursor-pointer text-slate-800',
         className,
       )}
     >

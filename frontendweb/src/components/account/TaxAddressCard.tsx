@@ -52,7 +52,7 @@ export function TaxAddressCard({ address, busy, onSetDefault, onEdit, onDelete }
         {/* The taxpayer ID isn't shown in the list — it's still saved and appears when editing. */}
         <p className="flex flex-wrap items-center gap-2">
           <span className="text-base font-bold text-ink">{address.name}</span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-[#7D879C]">
+          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-400">
             {address.payerType === 'company' ? 'นิติบุคคล' : 'บุคคลธรรมดา'}
           </span>
         </p>

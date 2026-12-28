@@ -136,7 +136,7 @@ export function BuildSummarySidebar({
               /* One container per category, three states told apart by background only (no movement, no scale):
                  - resting: flat grey
                  - open category (props.active, kept until another is opened): white + a soft grey glow centred on it (no offset), so it shows evenly on every side; while the pointer is on it the glow eases down to ~40% (never zero, so the edge stays readable; no border) over a slower 450ms ease-in-out, and eases back on leave
-                 - hover on a grey row (CSS only, never changes which category is open): the grey softens a touch (#F8F8FA, still
+                 - hover on a grey row (CSS only, never changes which category is open): the grey softens a touch (row-hover, still
                    clearly grey, never white) and gains a soft centred glow, 450ms ease-in-out, then eases back to flat grey */
               <div
                 key={row.id}
@@ -145,7 +145,7 @@ export function BuildSummarySidebar({
                   'rounded-lg transition-[background-color,box-shadow] duration-[250ms] ease-out',
                   row.active
                     ? 'bg-white shadow-[0_0_16px_rgba(15,23,42,0.13),0_0_3px_rgba(15,23,42,0.07)] duration-[450ms] ease-in-out hover:shadow-[0_0_16px_rgba(15,23,42,0.052),0_0_3px_rgba(15,23,42,0.028)]'
-                    : 'bg-[#F4F5F7] duration-[450ms] ease-in-out hover:bg-[#F8F8FA] hover:shadow-[0_0_14px_rgba(15,23,42,0.1),0_0_3px_rgba(15,23,42,0.05)]',
+                    : 'bg-row duration-[450ms] ease-in-out hover:bg-row-hover hover:shadow-[0_0_14px_rgba(15,23,42,0.1),0_0_3px_rgba(15,23,42,0.05)]',
                 )}
               >
                 <button
@@ -160,7 +160,7 @@ export function BuildSummarySidebar({
                 >
                   {/* A picked category shows its name only (the card below carries the photo); an empty one keeps its icon. */}
                   {!picked && <row.icon size={22} className="shrink-0 text-slate-700" aria-hidden="true" />}
-                  <span className={cn('truncate font-semibold text-[#111827]', picked ? 'text-[13px] leading-[18px]' : 'text-sm leading-5')}>{row.label}</span>
+                  <span className={cn('truncate font-semibold text-ink', picked ? 'text-[13px] leading-[18px]' : 'text-sm leading-5')}>{row.label}</span>
                 </button>
 
                 {picked && (

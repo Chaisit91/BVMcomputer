@@ -65,7 +65,7 @@ export function RegisterModal({ onRegistered, onSwitchToLogin }: RegisterModalPr
         <div className="relative max-h-[90vh] overflow-y-auto px-6 pb-6 pt-8">
           <Dialog.Close
             aria-label="ปิด"
-            className="absolute right-4 top-4 rounded-full p-1 text-slate-400 outline-none hover:bg-slate-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
+            className="absolute right-4 top-4 rounded-md p-1 text-slate-400 outline-none hover:bg-slate-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
           >
             <FiX size={18} aria-hidden="true" />
           </Dialog.Close>
@@ -75,71 +75,71 @@ export function RegisterModal({ onRegistered, onSwitchToLogin }: RegisterModalPr
           <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3" noValidate>
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.name ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiUser size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiUser size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type="text"
                 placeholder="ชื่อ-นามสกุล"
                 autoComplete="name"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('name', { required: true })}
               />
             </div>
 
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.email ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiMail size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiMail size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type="email"
                 placeholder="อีเมล"
                 autoComplete="email"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('email', { required: true, pattern: EMAIL_PATTERN })}
               />
             </div>
 
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.phone ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiPhone size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiPhone size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type="tel"
                 placeholder="เบอร์โทรศัพท์"
                 autoComplete="tel"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('phone', { required: true, pattern: PHONE_PATTERN })}
               />
             </div>
 
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.password ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiLock size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiLock size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)"
                 autoComplete="new-password"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('password', { required: true, minLength: 8 })}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
                 aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#7C8DA6] transition-colors hover:bg-slate-100"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-400 transition-colors hover:bg-slate-100"
               >
                 {showPassword ? <FiEyeOff size={16} aria-hidden="true" /> : <FiEye size={16} aria-hidden="true" />}
               </button>
@@ -147,16 +147,16 @@ export function RegisterModal({ onRegistered, onSwitchToLogin }: RegisterModalPr
 
             <div
               className={cn(
-                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[50px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.confirmPassword ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiLock size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiLock size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="ยืนยันรหัสผ่าน"
                 autoComplete="new-password"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('confirmPassword', { required: true, validate: (value) => value === password || 'รหัสผ่านไม่ตรงกัน' })}
               />
             </div>
@@ -181,7 +181,7 @@ export function RegisterModal({ onRegistered, onSwitchToLogin }: RegisterModalPr
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-1 flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
+              className="mt-1 flex h-[50px] w-full items-center justify-center gap-2 rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting && <Spinner />}
               {isSubmitting ? 'กำลังสมัครสมาชิก...' : 'สมัครสมาชิก'}

@@ -67,7 +67,7 @@ export function BuildShowroomPage() {
         <button
           type="button"
           onClick={() => window.close()}
-          className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-ink backdrop-blur transition-colors hover:bg-slate-50"
+          className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-ink backdrop-blur transition-colors hover:bg-slate-50"
         >
           <FiX size={16} aria-hidden="true" />
           ปิดแท็บนี้
@@ -90,7 +90,7 @@ export function BuildShowroomPage() {
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
             <p className="text-sm text-slate-500">ไม่มีชิ้นส่วนที่เลือก</p>
-            <Link to="/build" className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
+            <Link to="/build" className="rounded-md bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
               ไปหน้าจัดสเปค
             </Link>
           </div>

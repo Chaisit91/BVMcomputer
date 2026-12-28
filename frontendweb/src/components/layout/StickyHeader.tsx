@@ -31,7 +31,7 @@ export function StickyHeader() {
     <div
       aria-hidden={!visible}
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b border-black/[0.04] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.07)] transition-transform duration-300 ease-out',
+        'fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white shadow-card transition-transform duration-300 ease-out',
         visible ? 'translate-y-0' : '-translate-y-full',
         // Hidden above the viewport its shadow would still spill a grey band onto the top of the page.
         !visible && 'pointer-events-none shadow-none',
@@ -54,7 +54,7 @@ export function StickyHeader() {
               type="button"
               aria-label="หมวดหมู่สินค้า"
               tabIndex={visible ? 0 : -1}
-              className="flex shrink-0 items-center gap-0.5 rounded-lg bg-[#F3F5F8] px-2.5 py-2 text-ink transition-colors hover:bg-slate-200"
+              className="flex shrink-0 items-center gap-0.5 rounded-lg bg-slate-100 px-2.5 py-2 text-ink transition-colors hover:bg-slate-200"
             >
               <FiGrid size={18} aria-hidden="true" />
               <FiChevronDown size={14} className="text-slate-400" aria-hidden="true" />

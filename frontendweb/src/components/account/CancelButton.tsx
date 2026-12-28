@@ -77,7 +77,7 @@ export function CancelButton({ kind, id, reference, summary, amount, onCancelled
             {/* First in the DOM, so it takes focus: pressing Enter by accident keeps the order. */}
             <Dialog.Close
               disabled={busy}
-              className="flex h-11 items-center justify-center rounded-xl border border-slate-200 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50 disabled:opacity-50"
+              className="flex h-11 items-center justify-center rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-50"
             >
               ไม่ยกเลิก
             </Dialog.Close>
