@@ -10,10 +10,17 @@ export function formatDate(iso: string): string {
   return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+export function formatDateTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return `${formatDate(iso)} ${d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', hour12: false })} น.`;
+}
+
 export const ORDER_STATUS_LABEL: Record<string, string> = {
-  to_ship: 'รอจัดส่ง',
-  shipping: 'กำลังจัดส่ง',
-  delivered: 'จัดส่งแล้ว',
+  pending: 'รอแอดมินตรวจสอบ',
+  preparing: 'กำลังเตรียมสินค้า',
+  shipping: 'กำลังนำส่งพัสดุ',
+  delivered: 'จัดส่งสำเร็จ',
   cancelled: 'ยกเลิกแล้ว',
 };
 

@@ -1,8 +1,9 @@
 import { Link, router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { Button, colors, Field, styles } from '../components/ui';
 import { useAuth } from '../state/auth';
+import { Text } from '../components/text';
 
 export default function LoginScreen() {
   const { login } = useAuth();

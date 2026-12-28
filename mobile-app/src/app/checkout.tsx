@@ -1,13 +1,15 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { Pressable } from '../components/motion';
+import { Icon } from '../components/Icon';
 import { Button, Card, colors, Field, styles } from '../components/ui';
 import { api } from '../lib/api';
 import { formatBaht } from '../lib/format';
 import type { PaymentMethodId, ShippingAddress, ShippingMethodId } from '../lib/types';
 import { useAuth } from '../state/auth';
 import { useCart } from '../state/cart';
+import { Text, TextInput } from '../components/text';
 
 // Same fees the backend charges (customer-order.repository.ts) — the backend's total is still the one charged.
 const SHIPPING: { id: ShippingMethodId; label: string; note: string; fee: number }[] = [
@@ -49,6 +51,11 @@ export default function CheckoutScreen() {
   const [payment, setPayment] = useState<PaymentMethodId>('qr');
   const [saveAddress, setSaveAddress] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [couponInput, setCouponInput] = useState('');
+  const [couponError, setCouponError] = useState<string>();
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
+  /** The code that was accepted, and for which subtotal (a changed cart needs a new check). */
+  const [coupon, setCoupon] = useState<{ code: string; discount: number; subtotal: number } | null>(null);
 
   // Start from the customer's default saved address, if they have one.
   useEffect(() => {
@@ -76,7 +83,28 @@ export default function CheckoutScreen() {
   if (cart.items.length === 0) return <Redirect href="/cart" />;
 
   const fee = (SHIPPING.find((s) => s.id === shipping)?.fee ?? 0) + (PAYMENTS.find((p) => p.id === payment)?.fee ?? 0);
-  const total = cart.subtotal + fee;
+  const applied = coupon && coupon.subtotal === cart.subtotal ? coupon : null;
+  const discount = applied?.discount ?? 0;
+  const total = Math.max(0, cart.subtotal - discount) + fee;
+
+  const applyCoupon = async () => {
+    const code = couponInput.trim();
+    if (!code) return;
+    setCheckingCoupon(true);
+    setCouponError(undefined);
+    try {
+      const result = await api.validateCoupon(code, cart.subtotal);
+      if (result.valid) setCoupon({ code, discount: result.discount, subtotal: cart.subtotal });
+      else {
+        setCoupon(null);
+        setCouponError(result.message || 'ใช้โค้ดนี้ไม่ได้');
+      }
+    } catch (e) {
+      setCouponError(e instanceof Error ? e.message : 'ตรวจสอบโค้ดไม่สำเร็จ');
+    } finally {
+      setCheckingCoupon(false);
+    }
+  };
 
   const submit = async () => {
     const found = validate(address);
@@ -93,6 +121,7 @@ export default function CheckoutScreen() {
         shippingMethod: shipping,
         paymentMethod: payment,
         saveAddress,
+        ...(applied ? { couponCode: applied.code } : {}),
       });
       cart.clear();
       if (payment === 'qr') {
@@ -126,7 +155,7 @@ export default function CheckoutScreen() {
             />
           ))}
           <Pressable style={[styles.row, { gap: 8 }]} onPress={() => setSaveAddress((v) => !v)}>
-            <Ionicons name={saveAddress ? 'checkbox' : 'square-outline'} size={22} color={colors.primary} />
+            <Icon name={saveAddress ? 'checkSquare' : 'square'} size={22} color={colors.primary} />
             <Text style={{ color: colors.text }}>บันทึกที่อยู่นี้ไว้ใช้ครั้งหน้า</Text>
           </Pressable>
         </Card>
@@ -146,6 +175,36 @@ export default function CheckoutScreen() {
         </Card>
 
         <Card>
+          <Text style={[styles.h2, { marginBottom: 12 }]}>โค้ดส่วนลด</Text>
+          {applied ? (
+            <View style={[styles.row, { justifyContent: 'space-between' }]}>
+              <Text style={{ color: colors.success, fontWeight: '600' }}>
+                {applied.code} ลด {formatBaht(applied.discount)}
+              </Text>
+              <Pressable hitSlop={8} onPress={() => setCoupon(null)}>
+                <Text style={{ color: colors.muted, textDecorationLine: 'underline' }}>ไม่ใช้โค้ดนี้</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <>
+              <View style={[styles.row, { gap: 8 }]}>
+                <TextInput
+                  value={couponInput}
+                  onChangeText={setCouponInput}
+                  placeholder="กรอกโค้ดส่วนลด"
+                  placeholderTextColor={colors.muted}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                  style={[styles.input, { flex: 1 }]}
+                />
+                <Button title="ใช้โค้ด" variant="outline" loading={checkingCoupon} disabled={!couponInput.trim()} onPress={() => void applyCoupon()} />
+              </View>
+              {couponError ? <Text style={styles.error}>{couponError}</Text> : null}
+            </>
+          )}
+        </Card>
+
+        <Card>
           <Text style={[styles.h2, { marginBottom: 12 }]}>สรุปคำสั่งซื้อ</Text>
           {cart.items.map((i) => (
             <View key={i.productId} style={[styles.row, { justifyContent: 'space-between', gap: 12, marginBottom: 6 }]}>
@@ -157,6 +216,7 @@ export default function CheckoutScreen() {
           ))}
           <View style={{ height: 1, backgroundColor: colors.border, marginVertical: 8 }} />
           <SummaryRow label="ค่าสินค้า" value={formatBaht(cart.subtotal)} />
+          {discount ? <SummaryRow label="ส่วนลด" value={`-${formatBaht(discount)}`} /> : null}
           <SummaryRow label="ค่าจัดส่งและค่าธรรมเนียม" value={fee ? formatBaht(fee) : 'ฟรี'} />
           <View style={[styles.row, { justifyContent: 'space-between', marginTop: 6 }]}>
             <Text style={[styles.h2, { fontSize: 16 }]}>ยอดรวม</Text>
@@ -187,7 +247,7 @@ function Option({ active, label, note, right, onPress }: { active: boolean; labe
         },
       ]}
     >
-      <Ionicons name={active ? 'radio-button-on' : 'radio-button-off'} size={20} color={colors.primary} />
+      <Icon name={active ? 'radioOn' : 'radioOff'} size={20} color={colors.primary} />
       <View style={{ flex: 1 }}>
         <Text style={{ color: colors.text, fontWeight: '600' }}>{label}</Text>
         <Text style={styles.muted}>{note}</Text>

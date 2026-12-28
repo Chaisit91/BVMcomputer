@@ -1,14 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type TextInputProps,
-  type ViewStyle,
-} from 'react-native';
+import { StyleSheet, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { Dots, Pressable, Skeleton, type SkeletonKind } from './motion';
+import { Text, TextInput } from './text';
 
 /** Same palette as the storefront (frontendweb/tailwind.config.js): brand red + ink navy. */
 export const colors = {
@@ -60,7 +53,7 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'outline' ? colors.primary : '#fff'} />
+        <Dots color={variant === 'outline' ? colors.primary : '#fff'} size={7} />
       ) : (
         <Text style={[styles.buttonText, variant === 'outline' && { color: colors.primary }]}>{title}</Text>
       )}
@@ -86,10 +79,12 @@ export function Card({ children, style }: { children: ReactNode; style?: ViewSty
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-export function Loading({ label }: { label?: string }) {
+/** `kind` draws the shape of what is coming; without it, three dots. */
+export function Loading({ label, kind, columns }: { label?: string; kind?: SkeletonKind; columns?: number }) {
+  if (kind) return <Skeleton kind={kind} columns={columns} style={{ flex: 1, paddingTop: 16 }} />;
   return (
     <View style={styles.center}>
-      <ActivityIndicator size="large" color={colors.primary} />
+      <Dots color={colors.primary} size={11} />
       {label ? <Text style={[styles.muted, { marginTop: 8 }]}>{label}</Text> : null}
     </View>
   );

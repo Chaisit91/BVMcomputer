@@ -1,23 +1,13 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-  useWindowDimensions,
-  type ScrollViewInstance,
-} from 'react-native';
+import { FlatList, KeyboardAvoidingView, Platform, ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { Appear, Dots, Pressable } from '../../components/motion';
+import { Icon } from '../../components/Icon';
 import { ProductCard } from '../../components/ProductCard';
 import { colors, styles } from '../../components/ui';
 import { api } from '../../lib/api';
 import { formatBaht } from '../../lib/format';
 import type { AdvisorAnswer, AdvisorMessage, AdvisorSlot, ProductSummary } from '../../lib/types';
+import { Text, TextInput } from '../../components/text';
 
 const SLOTS: { slot: AdvisorSlot; label: string; catalog: string[] }[] = [
   { slot: 'cpu', label: 'ซีพียู', catalog: ['cpu'] },
@@ -113,13 +103,13 @@ export default function AdvisorScreen() {
           </View>
         ) : (
           <Pressable onPress={reset} style={[styles.row, { alignSelf: 'flex-end', gap: 4 }]}>
-            <Ionicons name="refresh" size={14} color={colors.muted} />
+            <Icon name="refresh-cw" size={14} color={colors.muted} />
             <Text style={styles.muted}>เริ่มใหม่</Text>
           </Pressable>
         )}
 
         {messages.map((m, i) => (
-          <View
+          <Appear
             key={i}
             style={{
               alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
@@ -132,19 +122,19 @@ export default function AdvisorScreen() {
             }}
           >
             <Text style={{ color: m.role === 'user' ? '#fff' : colors.text, lineHeight: 21 }}>{m.content}</Text>
-          </View>
+          </Appear>
         ))}
 
         {thinking ? (
           <View style={[styles.row, { gap: 8, padding: 8 }]}>
-            <ActivityIndicator color={colors.primary} />
+            <Dots color={colors.primary} />
             <Text style={styles.muted}>AI กำลังคัดสเปค อาจใช้เวลาสักครู่…</Text>
           </View>
         ) : null}
         {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
 
         {picked?.slots.length ? (
-          <View style={{ gap: 12, marginTop: 8 }}>
+          <Appear style={{ gap: 12, marginTop: 8 }}>
             <View style={[styles.card, { backgroundColor: colors.primarySoft }]}>
               <Text style={[styles.h2, { color: colors.primaryDark }]}>ชิ้นส่วนที่ AI คัดให้</Text>
               <Text style={{ color: colors.primaryDark }}>
@@ -170,7 +160,7 @@ export default function AdvisorScreen() {
                 />
               </View>
             ))}
-          </View>
+          </Appear>
         ) : null}
       </ScrollView>
 
@@ -197,7 +187,7 @@ export default function AdvisorScreen() {
             opacity: thinking || !input.trim() ? 0.4 : 1,
           }}
         >
-          <Ionicons name="send" size={18} color="#fff" />
+          <Icon name="send" size={18} color="#fff" />
         </Pressable>
       </View>
     </KeyboardAvoidingView>

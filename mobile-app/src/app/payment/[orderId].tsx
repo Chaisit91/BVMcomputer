@@ -1,15 +1,17 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Alert, RefreshControl, ScrollView, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
+import { Appear } from '../../components/motion';
+import { Icon } from '../../components/Icon';
 import { Button, Card, colors, ErrorState, Loading, styles, useLoad } from '../../components/ui';
 import { api } from '../../lib/api';
 import { formatBaht, formatDate } from '../../lib/format';
 import { useAuth } from '../../state/auth';
+import { Text } from '../../components/text';
 
 const POLL_MS = 15_000;
 /** Longest side of the slip after shrinking — still sharp enough to read every digit. */
@@ -84,7 +86,7 @@ export default function PaymentScreen() {
     const paid = info.paymentStatus === 'paid';
     return (
       <View style={[styles.center, { gap: 16 }]}>
-        <Ionicons name={paid ? 'checkmark-circle' : 'close-circle'} size={72} color={paid ? colors.success : colors.danger} />
+        <Icon name={paid ? 'checkCircle' : 'xCircle'} size={72} color={paid ? colors.success : colors.danger} />
         <Text style={styles.h1}>{paid ? 'ชำระเงินเรียบร้อยแล้ว' : 'คำสั่งซื้อนี้ถูกยกเลิกแล้ว'}</Text>
         {header}
         <Button title="ดูคำสั่งซื้อ" onPress={() => router.replace(`/orders/${orderId}`)} />
@@ -93,6 +95,7 @@ export default function PaymentScreen() {
   }
 
   return (
+    <Appear style={{ flex: 1 }}>
     <ScrollView
       style={styles.screen}
       contentContainerStyle={{ padding: 16, gap: 16 }}
@@ -125,17 +128,17 @@ export default function PaymentScreen() {
         {info.slip ? (
           <View style={{ gap: 8 }}>
             <View style={[styles.row, { gap: 6 }]}>
-              <Ionicons name="time-outline" size={18} color={colors.warning} />
+              <Icon name="clock" size={18} color={colors.warning} />
               <Text style={{ color: colors.warning, flex: 1 }}>
                 ส่งสลิปแล้ว{info.slip.uploadedAt ? ` (${formatDate(info.slip.uploadedAt)})` : ''} รอร้านตรวจสอบ
               </Text>
             </View>
-            <Image source={{ uri: info.slip.url }} style={{ width: '100%', height: 260, borderRadius: 8 }} contentFit="contain" />
+            <Image source={{ uri: info.slip.url }} style={{ width: '100%', height: 260, borderRadius: 8 }} contentFit="contain" transition={250} />
           </View>
         ) : null}
 
         {picked ? (
-          <Image source={{ uri: picked.uri }} style={{ width: '100%', height: 260, borderRadius: 8 }} contentFit="contain" />
+          <Image source={{ uri: picked.uri }} style={{ width: '100%', height: 260, borderRadius: 8 }} contentFit="contain" transition={250} />
         ) : null}
 
         {picked ? (
@@ -148,5 +151,6 @@ export default function PaymentScreen() {
         )}
       </Card>
     </ScrollView>
+    </Appear>
   );
 }

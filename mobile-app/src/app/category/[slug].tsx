@@ -1,13 +1,16 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { CATEGORY_ICONS } from '../../components/categoryIcons';
+import { FlatList, ScrollView, View } from 'react-native';
+import { Appear, Pressable } from '../../components/motion';
+import { CategoryIcon } from '../../components/categoryIcons';
+import { GRID_GAP, GRID_PADDING, useGrid } from '../../components/grid';
 import { ProductCard } from '../../components/ProductCard';
+import { SearchBar } from '../../components/SearchBar';
 import { colors, Empty, ErrorState, Loading, styles, useLoad } from '../../components/ui';
 import { api } from '../../lib/api';
 import { CATEGORY_INFO } from '../../lib/catalog';
+import { Text } from '../../components/text';
 
 type Sort = 'popular' | 'low' | 'high';
 const SORTS: { id: Sort; label: string }[] = [
@@ -19,6 +22,7 @@ const SORTS: { id: Sort; label: string }[] = [
 export default function CategoryScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const info = CATEGORY_INFO[slug];
+  const { columns, cardWidth } = useGrid();
   const [sort, setSort] = useState<Sort>('popular');
   const [brand, setBrand] = useState<string | null>(null);
   const [inStockOnly, setInStockOnly] = useState(false);
@@ -51,8 +55,8 @@ export default function CategoryScreen() {
         end={{ x: 1, y: 1 }}
         style={{ borderRadius: 16, padding: 18, overflow: 'hidden' }}
       >
-        <Ionicons
-          name={CATEGORY_ICONS[slug] ?? 'pricetag-outline'}
+        <CategoryIcon
+          slug={slug}
           size={110}
           color="rgba(255,255,255,0.12)"
           style={{ position: 'absolute', right: -6, bottom: -10 }}
@@ -69,17 +73,7 @@ export default function CategoryScreen() {
         ) : null}
       </LinearGradient>
 
-      <View style={[styles.row, { gap: 8, height: 42, borderRadius: 999, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 14, backgroundColor: '#fff' }]}>
-        <Ionicons name="search" size={16} color={colors.muted} />
-        <TextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder={`ค้นหาใน${info?.title ?? 'หมวดนี้'}`}
-          placeholderTextColor={colors.muted}
-          style={{ flex: 1, fontSize: 15, color: colors.text }}
-          clearButtonMode="while-editing"
-        />
-      </View>
+      <SearchBar value={query} onChangeText={setQuery} placeholder={`ค้นหาใน${info?.title ?? 'หมวดนี้'}`} />
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
         {SORTS.map((s) => (
@@ -104,23 +98,27 @@ export default function CategoryScreen() {
     <View style={styles.screen}>
       <Stack.Screen options={{ title: info?.title ?? 'สินค้า' }} />
       {loading && !data ? (
-        <Loading />
+        <Loading kind="grid" columns={columns} />
       ) : error && !data ? (
         <ErrorState message={error} onRetry={reload} />
       ) : (
+        <Appear style={{ flex: 1 }}>
         <FlatList
           data={list}
           keyExtractor={(p) => p.id}
-          numColumns={2}
-          contentContainerStyle={{ padding: 16, gap: 12 }}
-          columnWrapperStyle={{ gap: 12 }}
+          key={columns}
+          numColumns={columns}
+          contentContainerStyle={{ padding: GRID_PADDING, gap: GRID_GAP }}
+          keyboardShouldPersistTaps="handled"
+          columnWrapperStyle={{ gap: GRID_GAP }}
           onRefresh={reload}
           refreshing={loading}
           keyboardDismissMode="on-drag"
           ListHeaderComponent={header}
           ListEmptyComponent={<Empty message="ไม่พบสินค้า" />}
-          renderItem={({ item }) => <ProductCard product={item} category={slug} />}
+          renderItem={({ item }) => <ProductCard product={item} category={slug} width={cardWidth} />}
         />
+        </Appear>
       )}
     </View>
   );

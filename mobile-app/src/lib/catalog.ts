@@ -87,13 +87,6 @@ export const CATEGORY_INFO: Record<string, CategoryInfo> = {
     description: 'พัดลมระบายความร้อนสำหรับเคส เพิ่มการไหลเวียนอากาศ เงียบ และมีไฟ ARGB ให้เลือก ประกันศูนย์ไทย',
     cardSpec: (p) => join(p.type, p.fanSize),
   },
-  'desktop-pc': {
-    title: 'คอมพิวเตอร์ตั้งโต๊ะ',
-    tag: 'DESKTOP PC',
-    subtitle: 'Ready to Play, Ready to Work',
-    description: 'คอมพิวเตอร์ตั้งโต๊ะประกอบพร้อมใช้งาน เลือกสเปคที่เหมาะกับคุณ ทั้งเล่นเกม ทำงาน และสร้างสรรค์ผลงาน ของแท้ ประกันศูนย์ไทย',
-    cardSpec: (p) => join(p.cpu, p.gpu),
-  },
   'pc-sets': {
     title: 'คอมพิวเตอร์เซตโปรโมชั่น',
     tag: 'PROMOTION',

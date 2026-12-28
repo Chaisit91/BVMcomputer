@@ -1,11 +1,13 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { FlatList, View } from 'react-native';
+import { Pressable } from '../../components/motion';
+import { Icon } from '../../components/Icon';
 import { Button, colors, Empty, styles } from '../../components/ui';
 import { formatBaht } from '../../lib/format';
 import { useAuth } from '../../state/auth';
 import { useCart } from '../../state/cart';
+import { Text } from '../../components/text';
 
 export default function CartScreen() {
   const cart = useCart();
@@ -31,7 +33,7 @@ export default function CartScreen() {
               <Image
                 source={item.imageUrl ? { uri: item.imageUrl } : null}
                 style={{ width: 72, height: 72, borderRadius: 8, backgroundColor: colors.bg }}
-                contentFit="contain"
+                contentFit="contain" transition={250}
               />
             </Pressable>
             <View style={{ flex: 1, gap: 6 }}>
@@ -41,12 +43,12 @@ export default function CartScreen() {
               <Text style={styles.price}>{formatBaht(item.price)}</Text>
               <View style={[styles.row, { justifyContent: 'space-between' }]}>
                 <View style={[styles.row, { gap: 4 }]}>
-                  <QtyButton icon="remove" disabled={item.quantity <= 1} onPress={() => cart.setQuantity(item.productId, item.quantity - 1)} />
+                  <QtyButton icon="minus" disabled={item.quantity <= 1} onPress={() => cart.setQuantity(item.productId, item.quantity - 1)} />
                   <Text style={{ minWidth: 28, textAlign: 'center', fontSize: 16 }}>{item.quantity}</Text>
-                  <QtyButton icon="add" onPress={() => cart.setQuantity(item.productId, item.quantity + 1)} />
+                  <QtyButton icon="plus" onPress={() => cart.setQuantity(item.productId, item.quantity + 1)} />
                 </View>
                 <Pressable hitSlop={8} onPress={() => cart.remove(item.productId)}>
-                  <Ionicons name="trash-outline" size={20} color={colors.danger} />
+                  <Icon name="trash-2" size={20} color={colors.danger} />
                 </Pressable>
               </View>
             </View>
@@ -67,7 +69,7 @@ export default function CartScreen() {
   );
 }
 
-function QtyButton({ icon, onPress, disabled }: { icon: 'add' | 'remove'; onPress: () => void; disabled?: boolean }) {
+function QtyButton({ icon, onPress, disabled }: { icon: 'plus' | 'minus'; onPress: () => void; disabled?: boolean }) {
   return (
     <Pressable
       onPress={disabled ? undefined : onPress}
@@ -82,7 +84,7 @@ function QtyButton({ icon, onPress, disabled }: { icon: 'add' | 'remove'; onPres
         opacity: disabled ? 0.4 : 1,
       }}
     >
-      <Ionicons name={icon} size={16} color={colors.text} />
+      <Icon name={icon} size={16} color={colors.text} />
     </Pressable>
   );
 }
