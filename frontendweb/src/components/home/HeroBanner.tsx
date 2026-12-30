@@ -37,8 +37,9 @@ export function HeroBanner() {
               aria-hidden={index !== activeIndex}
               tabIndex={index === activeIndex ? undefined : -1}
               className={cn(
-                // Fixed height, about 22% taller than the original 325px (phone) / 372px (640px and up).
-                'block h-[396px] bg-gradient-to-br transition-opacity duration-700 sm:h-[456px]',
+                // 3:1 on every screen — the shape banner artwork is designed at (e.g. 2400×800), so an
+                // uploaded image is shown whole instead of having its top and bottom cut off.
+                'block aspect-[3/1] bg-gradient-to-br transition-opacity duration-700',
                 slide.gradient,
                 index === activeIndex ? 'relative opacity-100' : 'pointer-events-none absolute inset-0 opacity-0',
               )}
@@ -61,7 +62,7 @@ export function HeroBanner() {
               activeIndex={activeIndex}
               onSelect={setActiveIndex}
               label={(index) => `ไปที่แบนเนอร์ที่ ${index + 1}`}
-              className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2"
+              className="absolute bottom-1.5 left-1/2 z-10 -translate-x-1/2"
             />
           )}
         </div>

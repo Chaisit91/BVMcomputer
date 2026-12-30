@@ -129,7 +129,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
           activeIndex={index}
           onSelect={goTo}
           label={(i) => `${label} แคมเปญที่ ${i + 1}`}
-          className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2"
+          className="absolute bottom-1.5 left-1/2 z-20 -translate-x-1/2"
         />
       </div>
     </div>

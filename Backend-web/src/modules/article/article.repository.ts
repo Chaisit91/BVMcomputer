@@ -1,7 +1,10 @@
 import { Article, assertValidArticleInput, generateSlug } from './article.model'
 
 export const articleRepository = {
-  findMany: () => Article.findMany({ orderBy: { createdAt: 'desc' } }),
+  // Admin list: drafts (no publish date yet) first, then by publish date newest first —
+  // the same date the table shows and the same order as the storefront. Ties fall back to creation time.
+  findMany: () =>
+    Article.findMany({ orderBy: [{ publishedAt: { sort: 'desc', nulls: 'first' } }, { createdAt: 'desc' }] }),
   findById: (id: string) => Article.findUnique({ where: { id } }),
 
   // Public storefront read: published only, newest first.

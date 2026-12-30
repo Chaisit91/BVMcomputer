@@ -11,9 +11,12 @@ import { EmptyState } from '../components/ui/EmptyState';
 import type { Article } from '../data/articles';
 
 type LoadStatus = 'loading' | 'error' | 'success';
-const PAGE_SIZE = 9;
+const FEATURED_COUNT = 3;
+const GRID_COUNT = 9;
+/** Each page: 3 featured posts on top + 9 cards below. */
+const PAGE_SIZE = FEATURED_COUNT + GRID_COUNT;
 
-/** "บทความ" — news, tips and know-how: 3 featured posts, then the rest paginated below. */
+/** "บทความ" — news, tips and know-how. Every page leads with its own first 3 posts as featured, then a grid of the rest. */
 export function ArticlesPage() {
   const [status, setStatus] = useState<LoadStatus>('loading');
   const [articles, setArticles] = useState<Article[]>([]);
@@ -35,14 +38,14 @@ export function ArticlesPage() {
     };
   }, []);
 
-  const featured = articles.slice(0, 3);
-  const rest = articles.slice(3);
-  const totalPages = Math.max(1, Math.ceil(rest.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const pageArticles = useMemo(
-    () => rest.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
-    [rest, currentPage],
+  const pageItems = useMemo(
+    () => articles.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [articles, currentPage],
   );
+  const featured = pageItems.slice(0, FEATURED_COUNT);
+  const pageArticles = pageItems.slice(FEATURED_COUNT);
 
   return (
     <InfoPageLayout
@@ -75,29 +78,33 @@ export function ArticlesPage() {
       {status === 'success' && articles.length > 0 && (
         <>
           {featured.length > 0 && (
-            <div className="grid grid-cols-1 gap-3 sm:aspect-[21/9] sm:grid-cols-2 sm:grid-rows-2">
-              <ArticleFeaturedCard article={featured[0]} className="aspect-[4/3] sm:row-span-2 sm:aspect-auto" />
-              <div className="grid grid-cols-1 gap-3 sm:row-span-2 sm:grid-rows-2">
+            // Desktop: big post on the left (3/5), two stacked on the right (2/5), whole block 5:2.
+            // Tablet: big post full width, the other two side by side. Mobile: one per row.
+            <div className="grid grid-cols-1 gap-3 lg:aspect-[5/2] lg:grid-cols-[3fr_2fr] lg:grid-rows-[minmax(0,1fr)]">
+              <ArticleFeaturedCard article={featured[0]} className="aspect-[16/9] lg:aspect-auto" />
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[repeat(2,minmax(0,1fr))]">
                 {featured.slice(1).map((article) => (
-                  <ArticleFeaturedCard key={article.id} article={article} className="aspect-[16/9] sm:aspect-auto" />
+                  <ArticleFeaturedCard key={article.id} article={article} className="aspect-[16/9] lg:aspect-auto" />
                 ))}
               </div>
             </div>
           )}
 
-          {rest.length > 0 && (
-            <>
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {pageArticles.map((article) => (
-                  <ArticleCard key={article.id} article={article} />
-                ))}
-              </div>
+          {pageArticles.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {pageArticles.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          )}
 
+          {pageItems.length > 0 && (
+            <>
               <ProductPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
                 pageSize={PAGE_SIZE}
-                totalItems={rest.length}
+                totalItems={articles.length}
                 onPageChange={setPage}
                 variant="outline"
               />
