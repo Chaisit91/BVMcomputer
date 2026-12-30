@@ -132,7 +132,11 @@ export interface UserProfile {
   memberSince?: string;
 }
 
-export type UpdateProfileRequest = Pick<UserProfile, 'firstName' | 'lastName' | 'phone' | 'birthDate' | 'gender'>;
+/** birthDate / gender: null clears the saved value. */
+export type UpdateProfileRequest = Pick<UserProfile, 'firstName' | 'lastName' | 'phone'> & {
+  birthDate: string | null;
+  gender: Gender | null;
+};
 
 /**
  * - live: read from / saved to the backend.
@@ -353,4 +357,6 @@ export interface OrderDetail extends OrderSummary {
   estimatedDeliveryBy: string | null;
   /** Delivery address as printed on the parcel, when the backend includes it. */
   shippingAddress: { recipientName: string; phone: string; address: string } | null;
+  /** Tax invoice asked for at checkout; null or missing when not asked for. */
+  taxInvoice?: CheckoutTaxInvoice | null;
 }

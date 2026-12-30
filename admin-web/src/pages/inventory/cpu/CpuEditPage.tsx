@@ -73,13 +73,15 @@ export function CpuEditPage({ readOnly = false }: { readOnly?: boolean }) {
           warrantyYears: result.warrantyYears,
           specs: result.specs ?? {},
           sellingPrice: result.sellingPrice,
-          costPrice: result.costPrice ?? 0,
+          costPrice: result.costPrice,
           promoEnabled: toPromoEnabled(result.promoPrice),
           promoPrice: result.promoPrice ?? 0,
           stock: result.stock,
           status: toEditableStatus(result.status),
           publishImmediately: result.publishImmediately,
           description: result.description,
+          badge: result.badge,
+          isRecommended: result.isRecommended,
         })
         setStatus('success')
       })

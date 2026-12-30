@@ -9,7 +9,7 @@ export interface AuthenticatedRequest extends Request {
 export const SESSION_COOKIE = 'bvm_session'
 
 const findAdmin = (id: string) =>
-  prisma.adminAccount.findUnique({ where: { id }, select: { sessionsInvalidatedAt: true, isTeamLead: true, lastActiveAt: true } })
+  prisma.adminAccount.findUnique({ where: { id }, select: { sessionsInvalidatedAt: true, role: true, status: true, isTeamLead: true, lastActiveAt: true } })
 
 // One page asks for several things at once, and each request needs this row: looked up once, kept 15 s.
 // ponytail: per-process; with several backend instances a force-logout reaches the others within 15 s.
@@ -47,8 +47,8 @@ export async function authMiddleware(req: AuthenticatedRequest, res: Response, n
   const admin = await currentAdmin(req, payload.id)
 
   // A force-logout sets sessionsInvalidatedAt — any token issued before that
-  // moment is rejected even though its signature is still valid. So is a deleted account's.
-  if (!admin || (admin.sessionsInvalidatedAt && payload.iat * 1000 < admin.sessionsInvalidatedAt.getTime())) {
+  // moment is rejected even though its signature is still valid. So is a deleted or switched-off account's.
+  if (!admin || admin.status !== 'active' || (admin.sessionsInvalidatedAt && payload.iat * 1000 < admin.sessionsInvalidatedAt.getTime())) {
     res.status(401).json({ message: 'Session revoked' })
     return
   }
@@ -61,6 +61,7 @@ export async function authMiddleware(req: AuthenticatedRequest, res: Response, n
     prisma.adminAccount.update({ where: { id: payload.id }, data: { lastActiveAt: admin.lastActiveAt } }).catch(() => {})
   }
 
-  req.user = { ...payload, isTeamLead: admin.isTeamLead }
+  // The role as it is now, not as it was when the token was signed.
+  req.user = { ...payload, role: admin.role, isTeamLead: admin.isTeamLead }
   next()
 }

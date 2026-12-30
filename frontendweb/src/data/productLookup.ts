@@ -1,3 +1,4 @@
+import { joinFilled } from '../lib/format';
 import type { CpuProduct } from './cpuProducts';
 import type { GpuProduct } from './gpuProducts';
 import type { MotherboardProduct } from './motherboardProducts';
@@ -40,6 +41,8 @@ export interface ProductDetailData {
   originalPrice?: number;
   badge?: string;
   inStock: boolean;
+  /** Units left; absent in mock data. */
+  stock?: number;
   imageUrl?: string;
   /** Every photo, primary first (the backend's product page response); absent in mock data. */
   imageUrls?: string[];
@@ -172,7 +175,7 @@ function buildCpuDetail(p: CpuProduct, catalog: CpuProduct[]): ProductDetailData
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.cores}C/${item.threads}T · ${item.clock}`,
+        shortDetail: joinFilled(' · ', `${item.cores}C/${item.threads}T`, item.clock),
       })),
   };
 }
@@ -198,7 +201,7 @@ function buildGpuDetail(p: GpuProduct, catalog: GpuProduct[]): ProductDetailData
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.memorySize} · ${item.boostClock}`,
+        shortDetail: joinFilled(' · ', item.memorySize, item.boostClock),
       })),
   };
 }
@@ -234,7 +237,7 @@ function buildMotherboardDetail(p: MotherboardProduct, catalog: MotherboardProdu
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.chipset} · ${item.socket}`,
+        shortDetail: joinFilled(' · ', item.chipset, item.socket),
       })),
   };
 }
@@ -259,7 +262,7 @@ function buildRamDetail(p: RamProduct, catalog: RamProduct[]): ProductDetailData
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.capacity} · ${item.speed}`,
+        shortDetail: joinFilled(' · ', item.capacity, item.speed),
       })),
   };
 }
@@ -283,7 +286,7 @@ function buildStorageDetail(p: StorageProduct, catalog: StorageProduct[]): Produ
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.capacity} · ${item.type}`,
+        shortDetail: joinFilled(' · ', item.capacity, item.type),
       })),
   };
 }
@@ -307,7 +310,7 @@ function buildPsuDetail(p: PsuProduct, catalog: PsuProduct[]): ProductDetailData
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.wattage} · ${item.certification}`,
+        shortDetail: joinFilled(' · ', item.wattage, item.certification),
       })),
   };
 }
@@ -331,7 +334,7 @@ function buildCaseDetail(p: CaseProduct, catalog: CaseProduct[]): ProductDetailD
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.caseType} · ${item.formFactor}`,
+        shortDetail: joinFilled(' · ', item.caseType, item.formFactor),
       })),
   };
 }
@@ -356,7 +359,7 @@ const coolingDetail = (slug: 'air-cooler' | 'liquid-cooler' | 'cooling') => (p: 
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.type} · ${item.fanSize}`,
+        shortDetail: joinFilled(' · ', item.type, item.fanSize),
       })),
   };
 };
@@ -381,7 +384,7 @@ function buildDesktopPcDetail(p: DesktopPcProduct, catalog: DesktopPcProduct[]):
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.cpu} · ${item.gpu}`,
+        shortDetail: joinFilled(' · ', item.cpu, item.gpu),
       })),
   };
 }
@@ -407,7 +410,7 @@ function buildPcSetDetail(p: PcSetProduct, catalog: PcSetProduct[]): ProductDeta
         name: item.name,
         price: item.price,
         imageUrl: item.imageUrl,
-        shortDetail: `${item.cpu} · ${item.gpu}`,
+        shortDetail: joinFilled(' · ', item.cpu, item.gpu),
       })),
   };
 }
@@ -449,9 +452,9 @@ export function buildProductDetail<K extends ProductCategorySlug>(
   const detail = detailBuilders[categorySlug](product, catalog);
   // The backend sends the category's whole spec sheet, in order (Backend-web
   // src/lib/specCatalog.ts); the hand-built rows above remain for mock data.
-  const { specSheet, imageUrls } = product as { specSheet?: SpecRow[]; imageUrls?: string[] };
-  const specRows = specSheet?.length ? specSheet : detail.specRows;
+  const { specSheet, imageUrls, stock } = product as { specSheet?: SpecRow[]; imageUrls?: string[]; stock?: number };
+  const specRows = (specSheet?.length ? specSheet : detail.specRows).filter((row) => row.value);
   // A field like brand/usageType can be blank on real admin-entered data —
   // drop it here instead of rendering a bare "#" pill for an empty tag.
-  return { ...detail, specRows, imageUrls: imageUrls?.length ? imageUrls : undefined, tags: detail.tags.filter(Boolean) };
+  return { ...detail, stock, specRows, imageUrls: imageUrls?.length ? imageUrls : undefined, tags: detail.tags.filter(Boolean) };
 }

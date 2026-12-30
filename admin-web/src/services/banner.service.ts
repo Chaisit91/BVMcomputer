@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toLocalInput } from '../lib/localDateTime'
 import { deriveBannerStatus } from '../lib/bannerStatus'
 import type { BannerFormValues } from '../schemas/banner.schema'
@@ -40,7 +40,7 @@ export function getBannerDetail(id: string): Promise<Banner | null> {
   return api
     .get(`/banners/${id}`)
     .then((res) => mapBannerFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveBanner(id: string, data: BannerFormValues): Promise<void> {

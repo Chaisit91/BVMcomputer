@@ -127,25 +127,6 @@ export function AdminCreatePage() {
         <div>
           <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
             <FiUser className="text-rose-500" />
-            รูปโปรไฟล์
-          </h2>
-          <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-gray-200 text-gray-300">
-              <FiUser size={22} />
-            </span>
-            <div>
-              <p className="text-sm font-medium text-gray-800">อัปโหลดรูปโปรไฟล์</p>
-              <p className="text-xs text-gray-400">ไม่บังคับ • JPG/PNG • ขนาดไม่เกิน 2MB</p>
-              <button type="button" className="mt-1 text-sm font-medium text-rose-500 hover:underline">
-                อัปโหลดรูป
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-100 pt-6">
-          <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
-            <FiUser className="text-rose-500" />
             ข้อมูลส่วนตัว
           </h2>
           <div className="space-y-4">

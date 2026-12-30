@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { deriveCouponStatus } from '../lib/couponStatus'
 import { toLocalInput } from '../lib/localDateTime'
 import type { CouponFormValues } from '../schemas/coupon.schema'
@@ -40,7 +40,7 @@ export function getCouponDetail(id: string): Promise<Coupon | null> {
   return api
     .get(`/coupons/${id}`)
     .then((res) => mapCouponFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function createCoupon(data: CouponFormValues): Promise<{ id: string }> {

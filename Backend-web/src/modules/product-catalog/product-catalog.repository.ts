@@ -3,6 +3,7 @@ import { catalogCategoryToIconKey, catalogCategoryToSlug, slugToCatalogCategory 
 import { formatClockRange, formatMb, formatWarrantyMonths, formatWatts } from '../../lib/formatSpec'
 import { toCategoryBadge, toHomeBadge } from '../../lib/publicBadge'
 import { SPEC_CATALOG } from '../../lib/specCatalog'
+import { parseSocketList } from '../compatibility/partFacts'
 import type { CatalogCategory, PartCategory } from '../../../generated/prisma'
 
 // ---- shared bits every category transform needs ----
@@ -91,7 +92,7 @@ function subtypeInclude(category: CatalogCategory) {
     gpu: own('gpu'),
     ram: own('ram'),
     desktopPc: (category === 'desktop_pc' ? { include: { components: bundleParts } } : undefined) as { include: { components: typeof bundleParts } },
-    promoSet: (category === 'promo_set' ? { include: { parts: bundleParts } } : undefined) as { include: { parts: typeof bundleParts } },
+    promoSet: (category === 'promo_set' ? { include: { parts: bundleParts, extraParts: true } } : undefined) as { include: { parts: typeof bundleParts; extraParts: true } },
   }
 }
 
@@ -103,15 +104,16 @@ function findRawByCategory(category: CatalogCategory) {
   })
 }
 
-function bundleComponents(parts: { slot: PartCategory; product: { name: string; brand: string | null } }[]) {
+// Parts the shop doesn't sell on their own are kept as text (label + name), so they still show on the set.
+function bundleComponents(parts: { slot: PartCategory; product: { name: string; brand: string | null } }[], extras: { name: string; value: string }[] = []) {
   const bySlot = Object.fromEntries(parts.map((p) => [p.slot, p.product]))
   const cpu = bySlot.cpu
-  const gpu = bySlot.gpu
+  const extra = (label: string) => extras.find((part) => part.name.trim() === label)?.value.trim()
   return {
     cpuPlatform: cpu?.brand === 'AMD' ? 'AMD' : 'Intel',
     cpu: cpu?.name ?? '',
-    gpu: gpu?.name ?? 'Integrated Graphics',
-    ram: bySlot.ram?.name ?? '',
+    gpu: bySlot.gpu?.name ?? extra('การ์ดจอ') ?? 'กราฟิกในตัว CPU',
+    ram: bySlot.ram?.name ?? extra('แรม') ?? '',
   }
 }
 
@@ -122,13 +124,9 @@ function bundleComponents(parts: { slot: PartCategory; product: { name: string; 
 // ("Intel® LGA-1700\nAMD AM5" -> "LGA1700, AM5").
 function cpuCooler(row: any) {
   const specs = specMap(row)
-  const sockets = (specs.cpuSocket ?? '')
-    .split(/[\n,/]+/)
-    .map((line: string) => line.replace(/intel®?|amd|socket/gi, '').replace(/[\s-]/g, '').toUpperCase())
-    .filter(Boolean)
   return {
     ...commonFields(row),
-    socket: [...new Set(sockets)].join(', '),
+    socket: parseSocketList(specs.cpuSocket).join(', '),
     type: specs.coolerType ?? '',
     fanSize: specs.fanDimensions ?? '',
   }
@@ -241,7 +239,7 @@ const transforms: Record<CatalogCategory, (row: any) => Record<string, unknown>>
     ...commonFields(row),
     originalPrice: Number(row.sellingPrice),
     usageType: row.promoSet.usageType ?? '',
-    ...bundleComponents(row.promoSet.parts),
+    ...bundleComponents(row.promoSet.parts, row.promoSet.extraParts),
   }),
 }
 
@@ -302,6 +300,34 @@ function homeCard(row: HomeRow) {
   }
 }
 
+const CATEGORY_WORDS: [CatalogCategory[], string[]][] = [
+  [['cpu'], ['cpu', 'ซีพียู', 'หน่วยประมวลผล']],
+  [['gpu'], ['gpu', 'vga', 'การ์ดจอ', 'การ์ดแสดงผล']],
+  [['motherboard'], ['motherboard', 'mainboard', 'เมนบอร์ด', 'มาเธอร์บอร์ด']],
+  [['ram'], ['ram', 'แรม', 'หน่วยความจำ']],
+  [['storage'], ['ssd', 'hdd', 'storage', 'harddisk', 'ฮาร์ดดิสก์', 'สตอเรจ', 'เอสเอสดี']],
+  [['psu'], ['psu', 'พาวเวอร์ซัพพลาย', 'พาวเวอร์', 'เพาเวอร์ซัพพลาย', 'อุปกรณ์จ่ายไฟ']],
+  [['case'], ['case', 'เคส']],
+  [['cooling'], ['fan', 'พัดลม', 'พัดลมเคส']],
+  [['air_cooler'], ['ซิงค์ลม', 'ฮีตซิงก์']],
+  [['liquid_cooler'], ['ชุดน้ำ', 'ชุดน้ำปิด', 'aio']],
+  [['air_cooler', 'liquid_cooler'], ['cooler', 'ชุดระบายความร้อน']],
+  [['promo_set', 'desktop_pc'], ['คอมเซ็ต', 'คอมเซต', 'คอมประกอบ']],
+]
+const categoriesNamed = (word: string) => CATEGORY_WORDS.filter(([, names]) => names.includes(word.toLowerCase())).flatMap(([categories]) => categories)
+
+/** Units ordered per product, most first; cancelled orders don't count. */
+async function mostOrdered(take: number) {
+  const rows = await prisma.orderLineItem.groupBy({
+    by: ['productId'],
+    where: { productId: { not: null }, product: { status: 'active' }, order: { status: { not: 'cancelled' } } },
+    _sum: { quantity: true },
+    orderBy: { _sum: { quantity: 'desc' } },
+    take,
+  })
+  return rows.map((row) => row.productId!)
+}
+
 export const productCatalogRepository = {
   listByCategory: async (slug: string) => {
     const category = slugToCatalogCategory(slug)
@@ -326,18 +352,39 @@ export const productCatalogRepository = {
       }),
     ])
     if (!row) return null
-    return { ...transforms[category](row), specSheet: specSheet(row), imageUrls: images.map((image) => image.url) }
+    return { ...transforms[category](row), stock: Math.max(0, row.stock), specSheet: specSheet(row), imageUrls: images.map((image) => image.url) }
   },
 
+  // Every word must be found, in any order, in the name or brand — or be the everyday name of the product's category.
   search: async (query: string) => {
-    const rows = await prisma.product.findMany({
+    const words = query.split(/\s+/).filter(Boolean).slice(0, 10)
+    const found = await prisma.product.findMany({
       where: {
         status: 'active',
-        OR: [{ name: { contains: query, mode: 'insensitive' } }, { brand: { contains: query, mode: 'insensitive' } }],
+        AND: words.map((word) => {
+          // % and _ are wildcards to the database; here they are just characters.
+          const contains = word.replace(/[\\%_]/g, '\\$&')
+          const categories = categoriesNamed(word)
+          return {
+            OR: [
+              { name: { contains, mode: 'insensitive' as const } },
+              { brand: { contains, mode: 'insensitive' as const } },
+              ...(categories.length ? [{ category: { in: categories } }] : []),
+            ],
+          }
+        }),
       },
       include: productInclude,
-      take: 50,
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+      take: 500,
     })
+    // What can be bought first, single parts before whole sets that merely contain them, then what sells.
+    const isSet = (row: (typeof found)[number]) => row.category === 'promo_set' || row.category === 'desktop_pc'
+    const rows = found
+      .map((row) => ({ row, sold: soldCount(row) }))
+      .sort((a, b) => Number(b.row.stock > 0) - Number(a.row.stock > 0) || Number(isSet(a.row)) - Number(isSet(b.row)) || b.sold - a.sold)
+      .slice(0, 200)
+      .map(({ row }) => row)
     return rows.map((row) => ({
       id: row.id,
       categorySlug: catalogCategoryToSlug(row.category),
@@ -358,26 +405,20 @@ export const productCatalogRepository = {
     // entire catalog (unbounded) to rank by soldCount/discount got slow once the catalog grew, so
     // this caps the candidate pool instead of fetching every active product with full includes.
     const FILL_CANDIDATE_POOL = 100
-    const [picked, all] = await Promise.all([
+    const [picked, ordered, recent] = await Promise.all([
       findHomeRows({ badge: { in: ['bestseller', 'hot'] } }),
+      // However long ago they were added, the most-ordered are always candidates.
+      mostOrdered(FILL_CANDIDATE_POOL).then((ids) => findHomeRows({ id: { in: ids } })),
       findHomeRows({}, FILL_CANDIDATE_POOL),
     ])
-    const fill = [...all].sort((a, b) => soldCount(b) - soldCount(a) || discountRatio(b) - discountRatio(a))
+    const fill = [...new Map([...ordered, ...recent].map((row) => [row.id, row])).values()].sort((a, b) => soldCount(b) - soldCount(a) || discountRatio(b) - discountRatio(a))
     return topUp(picked, fill).map(homeCard)
   },
 
   // "สินค้าขายดี": only products that have really sold, ranked by units ordered (every order
   // except cancelled ones counts) — nothing made up; empty until the first order.
   bestSellers: async () => {
-    // Already filtered to products with a real sale, so this is naturally much smaller than the
-    // whole catalog — still capped for the same reason as popular()/specialDeals() above, so it
-    // can't grow unbounded as order history piles up over time.
-    const rows = await prisma.product.findMany({
-      where: { status: 'active', orderLineItems: { some: { order: { status: { not: 'cancelled' } } } } },
-      include: productInclude,
-      orderBy: { createdAt: 'desc' },
-      take: 300,
-    })
+    const rows = await prisma.product.findMany({ where: { id: { in: await mostOrdered(HOME_LIST_SIZE * 2) } }, include: productInclude })
     return rows
       .map((row) => ({ row, sold: soldCount(row) }))
       .filter((r) => r.sold > 0)
@@ -483,5 +524,15 @@ export const productCatalogRepository = {
       rating: undefined,
       reviewCount: undefined,
     }))
+  },
+
+  // POST /products/cart-check — today's price and stock for what sits in a customer's cart.
+  cartCheck: async (ids: string[]) => {
+    const rows = await prisma.product.findMany({ where: { id: { in: ids } }, select: { id: true, status: true, stock: true, sellingPrice: true, promoPrice: true } })
+    const byId = new Map(rows.map((row) => [row.id, row]))
+    return ids.map((id) => {
+      const row = byId.get(id)
+      return { id, available: row?.status === 'active', price: Number(row?.promoPrice ?? row?.sellingPrice ?? 0), stock: Math.max(0, row?.stock ?? 0) }
+    })
   },
 }

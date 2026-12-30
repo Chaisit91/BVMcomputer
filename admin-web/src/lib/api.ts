@@ -11,6 +11,12 @@ export const api = axios.create({
   withCredentials: true,
 })
 
+/** For detail pages: 404 means "not found"; any other failure stays an error. */
+export function nullIfNotFound(error: unknown): null {
+  if (axios.isAxiosError(error) && error.response?.status === 404) return null
+  throw error
+}
+
 let refreshPromise: Promise<unknown> | null = null
 
 api.interceptors.response.use(

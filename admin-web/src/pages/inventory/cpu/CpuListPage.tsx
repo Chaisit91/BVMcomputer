@@ -26,7 +26,7 @@ type LoadStatus = 'loading' | 'error' | 'success'
 
 function getStockStatusLabel(stock: number) {
   if (stock === 0) return 'สินค้าหมด'
-  if (stock <= 20) return 'ใกล้หมด (≤20)'
+  if (stock <= 5) return 'ใกล้หมด (≤5)'
   return 'มีสินค้า'
 }
 
@@ -155,7 +155,7 @@ export function CpuListPage() {
     () => ({
       total: cpus.length,
       totalStock: cpus.reduce((sum, cpu) => sum + cpu.stock, 0),
-      lowStock: cpus.filter((cpu) => cpu.stock > 0 && cpu.stock <= 20).length,
+      lowStock: cpus.filter((cpu) => cpu.stock > 0 && cpu.stock <= 5).length,
       outOfStock: cpus.filter((cpu) => cpu.stock === 0).length,
     }),
     [cpus],
@@ -416,8 +416,8 @@ export function CpuListPage() {
                             สินค้าหมด
                           </span>
                         ) : (
-                          <span className={`flex items-center gap-1.5 ${cpu.stock <= 20 ? 'text-amber-500' : 'text-emerald-500'}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${cpu.stock <= 20 ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+                          <span className={`flex items-center gap-1.5 ${cpu.stock <= 5 ? 'text-amber-500' : 'text-emerald-500'}`}>
+                            <span className={`h-1.5 w-1.5 rounded-full ${cpu.stock <= 5 ? 'bg-amber-500' : 'bg-emerald-500'}`} />
                             {cpu.stock} ชิ้น
                           </span>
                         )}

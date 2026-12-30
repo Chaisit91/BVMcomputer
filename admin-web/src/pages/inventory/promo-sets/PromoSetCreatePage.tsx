@@ -302,6 +302,7 @@ export function PromoSetCreatePage() {
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาเต็ม (฿) *</label>
                   <input type="number" className={inputClass} {...register('regularPrice', { valueAsNumber: true })} />
+                  {errors.regularPrice && <p className="mt-1 text-xs text-red-500">{errors.regularPrice.message}</p>}
                 </div>
 
                 <Toggle
@@ -321,6 +322,7 @@ export function PromoSetCreatePage() {
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือ (ชิ้น) *</label>
                   <input type="number" className={inputClass} {...register('stock', { valueAsNumber: true })} />
+                  {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
                 </div>
 
                 <div className="rounded-xl bg-gray-50 p-3 text-sm">

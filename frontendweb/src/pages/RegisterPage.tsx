@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { FiAlertCircle, FiCalendar, FiLock, FiMail, FiPhone, FiUser } from 'react-icons/fi';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { clearRegisterError, registerUser, requestLogin } from '../features/auth/authSlice';
@@ -29,13 +29,16 @@ const linkClass = 'font-semibold text-brand transition-colors hover:text-brand-d
 /**
  * "สร้างบัญชี BVM COMPUTER" — sign-up page. One centred card with the form, same pill-field style as the
  * login dialog. Submitting calls the existing auth flow (registerUser → POST /auth/register); on success the
- * customer is signed in exactly as after a login and sent to the home page.
+ * customer is signed in exactly as after a login and sent back to where they came from.
  */
 export function RegisterPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { isAuthenticated, registerError } = useAppSelector((state) => state.auth);
-  const googleButtonRef = useGoogleSignIn(() => navigate('/'));
+  // Back to the page the login dialog was opened on (e.g. checkout), or home.
+  const from = (useLocation().state as { from?: string } | null)?.from;
+  const returnTo = from && !from.startsWith('/register') ? from : '/';
+  const googleButtonRef = useGoogleSignIn(() => navigate(returnTo));
 
   const {
     register,
@@ -81,7 +84,7 @@ export function RegisterPage() {
   });
 
   // Signed in (just registered, or already had a session) → nothing to do here.
-  if (isAuthenticated) return <Navigate to="/" replace />;
+  if (isAuthenticated) return <Navigate to={returnTo} replace />;
 
   return (
     <section className="bg-slate-50 px-4 py-6 sm:py-8 lg:py-10">

@@ -15,6 +15,8 @@ export type CheckStatus = 'pass' | 'fail' | 'unknown'
 export interface RuleCheck {
   code: string
   status: CheckStatus
+  /** A pass only because the shop has no data to check with: say so, don't call it confirmed. */
+  skipped?: true
   /** The two parts checked, in the rule's order. */
   parts: [ShopPartCategory, ShopPartCategory]
   title: string
@@ -40,6 +42,7 @@ function missing(field: string, ...parts: { part: PartFacts; value: unknown }[])
   const names = parts.filter((p) => p.value === undefined).map((p) => `${PART_LABELS[p.part.category]} (${p.part.name})`)
   return {
     status: 'pass' as const,
+    skipped: true as const,
     detail: `ไม่มีข้อมูล ${field} ของ ${names.join(' และ ')} จึงข้ามการตรวจข้อนี้`,
   }
 }
@@ -146,6 +149,30 @@ const RULES: Rule[] = [
         status: 'fail',
         detail: `เมนบอร์ดรองรับ ${board.memoryType} แต่แรมเป็น ${ram.memoryType}`,
         fix: `เลือกแรม ${board.memoryType}`,
+        replace: 'ram',
+      }
+    },
+  },
+  {
+    code: 'memory_form',
+    parts: ['motherboard', 'ram'],
+    title: 'แบบของแรมกับเมนบอร์ด',
+    run(_board, ram) {
+      // Every board in the shop is a desktop board.
+      if (!ram.notebookRam) return null
+      return { status: 'fail', detail: 'แรมนี้เป็นแรมโน้ตบุ๊ก (SO-DIMM) ใส่เมนบอร์ดคอมตั้งโต๊ะไม่ได้', fix: 'เลือกแรมสำหรับคอมตั้งโต๊ะ', replace: 'ram' }
+    },
+  },
+  {
+    code: 'memory_slots',
+    parts: ['motherboard', 'ram'],
+    title: 'จำนวนช่องแรม',
+    run(board, ram) {
+      if (!board.ramSlots || !ram.ramSticks || ram.ramSticks <= board.ramSlots) return null
+      return {
+        status: 'fail',
+        detail: `แรมชุดนี้มี ${ram.ramSticks} แถว แต่เมนบอร์ดมี ${board.ramSlots} ช่อง`,
+        fix: `เลือกแรมไม่เกิน ${board.ramSlots} แถว`,
         replace: 'ram',
       }
     },

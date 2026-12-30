@@ -9,12 +9,14 @@ import { BoltGradientIcon } from '../ui/SectionIcons';
 import { SpecialDealCard } from './SpecialDealCard';
 
 export function SpecialDealsSection() {
-  const { specialDeals, status } = useAppSelector((state) => state.home);
-  const [secondsElapsed, setSecondsElapsed] = useState(0);
+  const { specialDeals, specialDealsAt, status } = useAppSelector((state) => state.home);
+  const [now, setNow] = useState(() => Date.now());
+  // From when the deals were loaded, not from when this section appeared: coming back to the home page must not rewind it.
+  const secondsElapsed = Math.max(0, Math.floor((now - specialDealsAt) / 1000));
 
   // Real side effect: tick the shared countdown forward every second.
   useEffect(() => {
-    const timer = setInterval(() => setSecondsElapsed((s) => s + 1), 1000);
+    const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
 

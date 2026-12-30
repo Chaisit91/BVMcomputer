@@ -116,10 +116,10 @@ export function computeCategories(catalog: Catalog): CategoryStat[] {
 // custom-build requests nobody has picked up. Each count === 0 just drops
 // out of the rendered list (see ActionQueueList).
 export function computeInventoryActionItems(upgrades: ComputerUpgrade[], builds: CustomBuild[]): ActionItem[] {
-  const pendingVerifications = upgrades.reduce(
-    (sum, u) => sum + u.items.filter((item) => !item.verifiedByAdmin).length,
-    0,
-  )
+  // Requests, not parts, and only the ones still open: finished or cancelled ones need nothing more.
+  const pendingVerifications = upgrades.filter(
+    (u) => !u.orderId && u.status !== 'completed' && u.status !== 'cancelled' && u.items.some((item) => !item.verifiedByAdmin),
+  ).length
   const newBuilds = builds.filter((b) => b.status === 'pending').length
 
   return [

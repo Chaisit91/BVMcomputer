@@ -1,21 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FiMinus, FiPlus, FiShoppingCart, FiTrash2 } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
 import { CartServiceHighlights } from '../components/cart/CartServiceHighlights';
 import { categoryIcons } from '../components/home/categoryIcons';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
-import { removeFromCart, setQuantity } from '../features/cart/cartSlice';
+import { isUnavailable, refreshCart, removeFromCart, setQuantity, setSelected } from '../features/cart/cartSlice';
 import { clearBuyNow } from '../features/checkout/checkoutSlice';
-import { selectCartItems } from '../features/cart/cartSelectors';
+import { selectCartItems, selectCheckoutItems } from '../features/cart/cartSelectors';
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
 import { useRequireLogin } from '../hooks/useRequireLogin';
 
-// Mock checkout-side numbers — no backend yet, so free shipping mirrors the
-// threshold already promised elsewhere on the site (product FAQ, service badges).
-const FREE_SHIPPING_THRESHOLD = 5000;
-const FLAT_SHIPPING_FEE = 50;
 // Displayed product prices already include VAT, so the pre-tax price and the
 // tax itself are both backed out of that VAT-inclusive total for display.
 const VAT_RATE = 0.07;
@@ -26,51 +22,23 @@ export function CartPage() {
   const requireLogin = useRequireLogin();
   const items = useAppSelector(selectCartItems);
 
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set(items.map((item) => item.product.id)));
+  const selectedItems = useAppSelector(selectCheckoutItems);
   const selectAllRef = useRef<HTMLInputElement>(null);
 
-  // Keep the selection set in sync when items are added/removed elsewhere (e.g. the header
-  // cart drawer). Adjusted directly during render (React's recommended pattern for reacting
-  // to a prop/store change) rather than in an effect, since there's no external system to
-  // synchronize with here — just derived component state.
-  const [knownItems, setKnownItems] = useState(items);
-  if (items !== knownItems) {
-    setKnownItems(items);
-    const validIds = new Set(items.map((item) => item.product.id));
-    setSelectedIds((prev) => {
-      const next = new Set([...prev].filter((id) => validIds.has(id)));
-      for (const item of items) {
-        if (!prev.has(item.product.id)) next.add(item.product.id);
-      }
-      return next;
-    });
-  }
+  // Prices and stock may have moved since these were added — check each time the cart opens.
+  useEffect(() => {
+    void dispatch(refreshCart());
+  }, [dispatch]);
 
-  const allSelected = items.length > 0 && selectedIds.size === items.length;
-  const someSelected = selectedIds.size > 0 && !allSelected;
+  const buyable = items.filter((item) => !isUnavailable(item));
+  const allSelected = buyable.length > 0 && selectedItems.length === buyable.length;
+  const someSelected = selectedItems.length > 0 && !allSelected;
 
   useEffect(() => {
     if (selectAllRef.current) selectAllRef.current.indeterminate = someSelected;
   }, [someSelected]);
 
-  const toggleSelectAll = () => {
-    setSelectedIds(allSelected ? new Set() : new Set(items.map((item) => item.product.id)));
-  };
-
-  const toggleSelectOne = (productId: string) => {
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(productId)) next.delete(productId);
-      else next.add(productId);
-      return next;
-    });
-  };
-
-  const selectedItems = items.filter((item) => selectedIds.has(item.product.id));
   const subtotal = selectedItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  const discount = 0;
-  const shipping = selectedItems.length === 0 ? 0 : subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING_FEE;
-  const total = subtotal - discount + shipping;
   const preVatSubtotal = subtotal / (1 + VAT_RATE);
   const vatAmount = subtotal - preVatSubtotal;
 
@@ -112,7 +80,7 @@ export function CartPage() {
                     ref={selectAllRef}
                     type="checkbox"
                     checked={allSelected}
-                    onChange={toggleSelectAll}
+                    onChange={() => dispatch(setSelected({ selected: !allSelected }))}
                     className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
                     aria-label="เลือกสินค้าทั้งหมด"
                   />
@@ -120,7 +88,9 @@ export function CartPage() {
                 </div>
 
                 <div className="flex flex-col">
-                  {items.map(({ product, quantity }, index) => {
+                  {items.map((item, index) => {
+                    const { product, quantity, stock, notice } = item;
+                    const unavailable = isUnavailable(item);
                     const Icon = categoryIcons[product.category];
                     return (
                       <div
@@ -132,8 +102,9 @@ export function CartPage() {
                       >
                         <input
                           type="checkbox"
-                          checked={selectedIds.has(product.id)}
-                          onChange={() => toggleSelectOne(product.id)}
+                          checked={!item.unselected && !unavailable}
+                          disabled={unavailable}
+                          onChange={(e) => dispatch(setSelected({ productId: product.id, selected: e.target.checked }))}
                           className="h-4 w-4 shrink-0 rounded border-slate-300 text-brand focus:ring-brand"
                           aria-label={`เลือก ${product.name}`}
                         />
@@ -160,6 +131,9 @@ export function CartPage() {
                             </p>
                           )}
                           <p className="mt-1 text-xs text-slate-400 sm:hidden">{formatTHB(product.price)} / ชิ้น</p>
+                          {notice && (
+                            <p className={cn('mt-1 text-xs font-medium', unavailable ? 'text-red-600' : 'text-amber-600')}>{notice}</p>
+                          )}
                         </div>
 
                         <span className="hidden w-24 shrink-0 text-[16px] font-semibold text-slate-700 sm:block">
@@ -170,8 +144,9 @@ export function CartPage() {
                           <button
                             type="button"
                             aria-label="ลดจำนวน"
+                            disabled={unavailable || quantity <= 1}
                             onClick={() => dispatch(setQuantity({ productId: product.id, quantity: quantity - 1 }))}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100"
+                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
                           >
                             <FiMinus size={13} aria-hidden="true" />
                           </button>
@@ -179,8 +154,9 @@ export function CartPage() {
                           <button
                             type="button"
                             aria-label="เพิ่มจำนวน"
+                            disabled={unavailable || (stock !== undefined && quantity >= stock)}
                             onClick={() => dispatch(setQuantity({ productId: product.id, quantity: quantity + 1 }))}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100"
+                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
                           >
                             <FiPlus size={13} aria-hidden="true" />
                           </button>
@@ -213,14 +189,8 @@ export function CartPage() {
                 <div className="mt-4 flex flex-col gap-2.5 text-sm">
                   <div className="flex items-center justify-between text-slate-500">
                     <span>ค่าจัดส่ง:</span>
-                    <span className="font-medium text-ink">{formatTHB(shipping)}</span>
+                    <span className="font-medium text-ink">คำนวณตอนชำระเงิน</span>
                   </div>
-                  {shipping > 0 && (
-                    <p className="text-[11px] text-slate-400">
-                      ซื้อครบ {formatTHB(FREE_SHIPPING_THRESHOLD)} ส่งฟรีทันที
-                    </p>
-                  )}
-
                   <div className="flex items-center justify-between text-slate-500">
                     <span>ราคาก่อนภาษี:</span>
                     <span className="font-medium text-ink">{formatTHB(preVatSubtotal)}</span>
@@ -229,20 +199,11 @@ export function CartPage() {
                     <span>ภาษี VAT 7%:</span>
                     <span className="font-medium text-ink">{formatTHB(vatAmount)}</span>
                   </div>
-
-                  <div className="pt-1">
-                    <p className="text-xs font-semibold text-ink">ส่วนลดทั้งหมด</p>
-                    <div className="mt-1.5 flex items-center justify-between text-slate-500">
-                      <span>ส่วนลด:</span>
-                      <span className="font-medium text-emerald-600">- {formatTHB(discount)}</span>
-                    </div>
-                  </div>
-
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
                   <span className="text-sm font-semibold text-ink">ยอดรวมทั้งหมด</span>
-                  <span className="text-xl font-extrabold text-brand">{formatTHB(total)}</span>
+                  <span className="text-xl font-extrabold text-brand">{formatTHB(subtotal)}</span>
                 </div>
 
                 <button

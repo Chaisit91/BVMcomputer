@@ -1,3 +1,4 @@
+import { ValidationError } from '../../lib/errors'
 import { prisma } from '../../lib/prisma'
 
 export interface AddressInput {
@@ -10,6 +11,10 @@ export interface AddressInput {
   postalCode: string
   isDefault: boolean
 }
+
+// Only these come from the request: an id or customerId in the body must never move a row to someone else.
+const FIELDS = ['recipientName', 'phone', 'addressLine', 'subdistrict', 'district', 'province', 'postalCode'] as const
+const fields = (input: AddressInput) => Object.fromEntries(FIELDS.map((key) => [key, input?.[key]])) as Omit<AddressInput, 'isDefault'>
 
 const list = (customerId: string) =>
   prisma.customerAddress.findMany({ where: { customerId }, orderBy: { createdAt: 'asc' } })
@@ -26,6 +31,10 @@ async function unsetOtherDefaults(customerId: string, keepId?: string) {
 // If the list ends up with no default (first address ever, or the default
 // one got deleted), promote the first remaining row — mirrors frontendweb's
 // own withOneDefault() fallback so both sides agree on the invariant.
+async function mustExist(customerId: string, id: string) {
+  if (!(await prisma.customerAddress.count({ where: { id, customerId } }))) throw new ValidationError('ไม่พบที่อยู่นี้')
+}
+
 async function ensureADefaultExists(customerId: string) {
   const hasDefault = await prisma.customerAddress.findFirst({ where: { customerId, isDefault: true } })
   if (hasDefault) return
@@ -37,6 +46,7 @@ export const customerAddressRepository = {
   list,
 
   create: async (customerId: string, input: AddressInput) => {
+    input = { ...fields(input), isDefault: input?.isDefault === true }
     const count = await prisma.customerAddress.count({ where: { customerId } })
     const makeDefault = input.isDefault || count === 0
     await prisma.$transaction(async (tx) => {
@@ -47,16 +57,20 @@ export const customerAddressRepository = {
   },
 
   update: async (customerId: string, id: string, input: AddressInput) => {
+    input = { ...fields(input), isDefault: input?.isDefault === true }
+    await mustExist(customerId, id)
     await prisma.$transaction(async (tx) => {
       if (input.isDefault) {
         await tx.customerAddress.updateMany({ where: { customerId, isDefault: true, id: { not: id } }, data: { isDefault: false } })
       }
-      await tx.customerAddress.updateMany({ where: { id, customerId }, data: { ...input, isDefault: input.isDefault } })
+      await tx.customerAddress.updateMany({ where: { id, customerId }, data: input })
     })
+    await ensureADefaultExists(customerId)
     return list(customerId)
   },
 
   setDefault: async (customerId: string, id: string) => {
+    await mustExist(customerId, id)
     await unsetOtherDefaults(customerId, id)
     await prisma.customerAddress.updateMany({ where: { id, customerId }, data: { isDefault: true } })
     return list(customerId)

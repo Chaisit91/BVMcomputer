@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import multer from 'multer'
 import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
-import { customerOrderRepository } from './customer-order.repository'
+import { customerOrderRepository, oncePerKey } from './customer-order.repository'
 
 // Mounted at /api/public/orders — checkout now requires a real session, same
 // as every other customer-* router (guest checkout was removed; browsing the
@@ -11,7 +11,10 @@ export const customerOrderCreateRouter = Router()
 customerOrderCreateRouter.use(customerAuthMiddleware)
 
 customerOrderCreateRouter.post('/', async (req: CustomerAuthenticatedRequest, res) => {
-  res.status(201).json(await customerOrderRepository.create(req.customer!.id, req.body))
+  const customerId = req.customer!.id
+  const attempt = req.get('Idempotency-Key')?.slice(0, 100)
+  const place = () => customerOrderRepository.create(customerId, req.body)
+  res.status(201).json(await oncePerKey(attempt && `${customerId}:${attempt}`, place))
 })
 
 // Mounted at /api/public/account/orders — history always needs a real session.

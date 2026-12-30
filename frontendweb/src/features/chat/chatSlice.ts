@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { getErrorMessage } from '../../api/apiError';
+import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
 import {
   connectSupportChat,
   fetchSupportMessages,
@@ -113,7 +114,7 @@ export const sendChatMessage = createAsyncThunk<
 
 /** Pull admin replies (and refresh availability). Polling stands in for push until the backend offers it. */
 export const pollChat = createAsyncThunk<
-  { messages: ChatMessage[]; status: SupportStatus | null },
+  { conversationId: string; messages: ChatMessage[]; status: SupportStatus | null },
   void,
   { state: ChatRootState }
 >(
@@ -125,7 +126,7 @@ export const pollChat = createAsyncThunk<
       fetchSupportMessages(conversationId!, lastServerId),
       fetchSupportStatus().catch(() => null),
     ]);
-    return { messages: newMessages, status };
+    return { conversationId: conversationId!, messages: newMessages, status };
   },
   { condition: (_, { getState }) => getState().chat.mode === 'live' && Boolean(getState().chat.conversationId) },
 );
@@ -167,6 +168,7 @@ const chatSlice = createSlice({
         state.connectError = null;
       })
       .addCase(connectChat.fulfilled, (state, action) => {
+        if (state.connectStatus !== 'loading') return; // signed out while connecting
         state.connectStatus = 'succeeded';
         state.mode = action.payload.mode;
         state.supportStatus = action.payload.status;
@@ -223,9 +225,14 @@ const chatSlice = createSlice({
         }
       })
       .addCase(pollChat.fulfilled, (state, action) => {
+        if (state.conversationId !== action.payload.conversationId) return; // answer for the previous customer
         mergeServerMessages(state, action.payload.messages);
         if (action.payload.status) state.supportStatus = action.payload.status;
-      });
+      })
+      // The conversation belongs to one customer — drop it whenever who's signed in changes.
+      .addCase(logoutUser.fulfilled, () => initialState)
+      .addCase(sessionExpired, () => initialState)
+      .addMatcher(signedIn, (state) => ({ ...initialState, view: state.view }));
   },
 });
 

@@ -51,7 +51,10 @@ export function updateProfile(current: UserProfile, changes: UpdateProfileReques
     async () => {
       await mockDelay(600);
       // Demo: echo the form back, flagged as not saved — the slice doesn't store it as the profile.
-      return { profile: { ...current, ...changes }, source: 'demo' };
+      return {
+        profile: { ...current, ...changes, birthDate: changes.birthDate ?? undefined, gender: changes.gender ?? undefined },
+        source: 'demo',
+      };
     },
   );
 }

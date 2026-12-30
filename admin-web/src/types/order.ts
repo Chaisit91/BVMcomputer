@@ -10,6 +10,18 @@ export interface OrderLineItem {
   unitPrice: number
 }
 
+export interface OrderTaxInvoice {
+  payerType: 'individual' | 'company'
+  name: string
+  taxId: string
+  phone: string
+  addressLine: string
+  subdistrict: string
+  district: string
+  province: string
+  postalCode: string
+}
+
 export interface Order {
   id: string
   orderCode: string
@@ -35,6 +47,8 @@ export interface Order {
   discount: number
   /** Coupon the customer used at checkout; empty when none. */
   couponCode: string
+  /** What the customer typed when asking for a tax invoice at checkout; null when they did not ask. */
+  taxInvoice: OrderTaxInvoice | null
   paymentSlipFilename: string
   paymentSlipUploadedAt: string
   carrierName: string

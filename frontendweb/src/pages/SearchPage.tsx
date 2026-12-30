@@ -7,15 +7,24 @@ import { ErrorState } from '../components/ui/ErrorState';
 import { ProductGridSkeleton } from '../components/category/ProductGridSkeleton';
 import { SearchResultCard } from '../components/search/SearchResultCard';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
+import { ProductPagination } from '../components/category/ProductPagination';
+import { useRestoredState } from '../hooks/useRestoredState';
 import { runSearch } from '../features/search/searchSlice';
 
 const MIN_QUERY_LENGTH = 2;
+const PAGE_SIZE = 20;
 
 export function SearchPage() {
   const dispatch = useAppDispatch();
   const [searchParams] = useSearchParams();
   const query = (searchParams.get('q') ?? '').trim();
   const { results, status, error, query: lastQuery } = useAppSelector((state) => state.search);
+
+  // Tagged with its search, so a new search starts at page 1.
+  const [pageState, setPageState] = useRestoredState('page', { query, page: 1 });
+  const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const currentPage = Math.min(pageState.query === query ? pageState.page : 1, totalPages);
+  const pageResults = results.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const search = useCallback(() => {
     if (query.length >= MIN_QUERY_LENGTH) void dispatch(runSearch(query));
@@ -44,11 +53,23 @@ export function SearchPage() {
       );
     }
     return (
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {results.map((product) => (
-          <SearchResultCard key={`${product.categorySlug}-${product.id}`} product={product} />
-        ))}
-      </div>
+      <>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {pageResults.map((product) => (
+            <SearchResultCard key={`${product.categorySlug}-${product.id}`} product={product} />
+          ))}
+        </div>
+        <ProductPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          pageSize={PAGE_SIZE}
+          totalItems={results.length}
+          onPageChange={(page) => {
+            setPageState({ query, page });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      </>
     );
   };
 

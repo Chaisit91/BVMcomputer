@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FiSearch } from 'react-icons/fi';
@@ -13,8 +14,15 @@ export function SearchBar({ className }: { className?: string }) {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<SearchFormValues>({ defaultValues: { query: searchParams.get('q') ?? '' } });
+
+  // The header stays mounted across pages: follow the address, so the box never shows an earlier search.
+  const current = searchParams.get('q') ?? '';
+  useEffect(() => {
+    reset({ query: current });
+  }, [current, reset]);
 
   // The search itself runs on /search (SearchPage), driven by ?q= — so results are linkable
   // and the browser's back button works.

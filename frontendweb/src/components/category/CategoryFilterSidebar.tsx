@@ -58,6 +58,28 @@ function CollapsibleSection({
   );
 }
 
+/**
+ * A price box that can be emptied while typing: the text is the customer's own, and an empty box means
+ * "no limit" (`emptyValue`) instead of snapping a number back in.
+ */
+function PriceInput({ value, emptyValue, label, onChange }: { value: number; emptyValue: number; label: string; onChange: (value: number) => void }) {
+  const [text, setText] = useState<string | null>(null); // null = not being edited, show the filter's value
+  return (
+    <input
+      type="number"
+      min={0}
+      aria-label={label}
+      value={text ?? value}
+      onChange={(e) => {
+        setText(e.target.value);
+        onChange(e.target.value === '' ? emptyValue : Math.max(0, Number(e.target.value)));
+      }}
+      onBlur={() => setText(null)}
+      className="w-full min-w-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-ink focus:outline-none"
+    />
+  );
+}
+
 function PriceRangeSlider({
   min,
   max,
@@ -123,6 +145,8 @@ export function CategoryFilterSidebar<F extends BaseCategoryFilters>({
   onClear,
   sections,
 }: Props<F>) {
+  // Phones only: closed at first so the products are what's seen; always open from lg up.
+  const [open, setOpen] = useState(false);
   // Checkbox groups are all string lists; the cast back to F is safe because only that list changes.
   const toggleIn = (field: keyof F, value: string) => {
     const current = filters[field] as unknown as readonly string[];
@@ -181,7 +205,16 @@ export function CategoryFilterSidebar<F extends BaseCategoryFilters>({
       </div>
 
       {/* Filters */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-ink lg:hidden"
+      >
+        ตัวกรองสินค้า
+        <FiChevronDown size={16} className={open ? 'rotate-180 transition-transform' : 'transition-transform'} aria-hidden="true" />
+      </button>
+      <div className={`${open ? 'block' : 'hidden'} rounded-xl border border-slate-200 bg-white p-4 lg:block`}>
         <div>
           <h3 className="mb-1 text-sm font-semibold text-ink">เลือกการแสดงสินค้า</h3>
           <div className="flex flex-wrap gap-x-4">
@@ -197,23 +230,9 @@ export function CategoryFilterSidebar<F extends BaseCategoryFilters>({
         <div className="mt-3 border-t border-slate-100 pt-3">
           <h3 className="mb-2 text-sm font-semibold text-ink">ช่วงราคา</h3>
           <div className="flex items-center gap-2 text-sm">
-            <input
-              type="number"
-              min={0}
-              max={filters.maxPrice}
-              value={filters.minPrice}
-              onChange={(e) => onChange({ ...filters, minPrice: Number(e.target.value) || 0 })}
-              className="w-full min-w-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-ink focus:outline-none"
-            />
+            <PriceInput label="ราคาต่ำสุด" value={filters.minPrice} emptyValue={0} onChange={(minPrice) => onChange({ ...filters, minPrice })} />
             <span className="shrink-0 text-slate-300">–</span>
-            <input
-              type="number"
-              min={filters.minPrice}
-              max={priceCeiling}
-              value={filters.maxPrice}
-              onChange={(e) => onChange({ ...filters, maxPrice: Number(e.target.value) || priceCeiling })}
-              className="w-full min-w-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-ink focus:outline-none"
-            />
+            <PriceInput label="ราคาสูงสุด" value={filters.maxPrice} emptyValue={priceCeiling} onChange={(maxPrice) => onChange({ ...filters, maxPrice })} />
           </div>
           <div className="mt-3 px-1">
             <PriceRangeSlider

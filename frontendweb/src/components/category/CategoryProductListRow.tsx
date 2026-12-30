@@ -46,7 +46,7 @@ export function CategoryProductListRow<K extends ProductCategorySlug>({ slug, pr
         <h3 className="line-clamp-1 text-base font-bold text-ink sm:text-lg">{product.name}</h3>
         <p className="mt-1 text-xs text-slate-400">{config.rowMeta(product)}</p>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {config.rowChips(product).map((chip, index) => (
+          {config.rowChips(product).filter((chip) => chip.label).map((chip, index) => (
             <SpecChip key={index} icon={chip.icon} label={chip.label} />
           ))}
         </div>

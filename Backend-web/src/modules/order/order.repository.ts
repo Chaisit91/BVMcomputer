@@ -10,7 +10,8 @@ export async function moveStock(tx: Prisma.TransactionClient, before: StockLine[
   const change = new Map<string, number>()
   for (const l of before) if (l.productId) change.set(l.productId, (change.get(l.productId) ?? 0) + l.quantity)
   for (const l of after) if (l.productId) change.set(l.productId, (change.get(l.productId) ?? 0) - l.quantity)
-  for (const [id, amount] of change) {
+  // Always in the same order, so two orders sharing products can't wait on each other forever.
+  for (const [id, amount] of [...change].sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (amount === 0) continue
     const moved = await tx.product.updateMany({
       where: { id, ...(amount < 0 ? { stock: { gte: -amount } } : {}) },
@@ -44,6 +45,10 @@ function changeTexts(before: { status: string; paymentStatus: string }, after: {
   return texts
 }
 
+function assertHasItems(items: unknown) {
+  if (!Array.isArray(items) || items.length === 0) throw new ValidationError('คำสั่งซื้อต้องมีสินค้าอย่างน้อย 1 รายการ')
+}
+
 // Line items are nested writes (Order 1-N OrderLineItem), not a plain column,
 // so create/update need the { items: { create: [...] } } shape Prisma expects.
 export const orderRepository = {
@@ -55,6 +60,7 @@ export const orderRepository = {
     Order.findUnique({ where: { id }, include: { items: true, trackingEvents: true, trackingUpdates: true } }),
   create: (data: any) => {
     const { items, ...rest } = data
+    assertHasItems(items)
     assertValidOrderItems(items)
     return Order.create({
       data: { ...rest, items: { create: items ?? [] } },
@@ -62,7 +68,7 @@ export const orderRepository = {
     })
   },
   update: async (id: string, data: any) => {
-    const { items: sentItems, trackingSteps, tracksStock: _ignored, ...rest } = data
+    const { items: sentItems, trackingSteps, tracksStock: _ignored, taxInvoice: _asCustomerTyped, ...rest } = data
     if (sentItems) assertValidOrderItems(sentItems)
     const coercedDate = coerceEstimatedDeliveryBy(rest)
 
@@ -71,6 +77,8 @@ export const orderRepository = {
         // Locked so two people cancelling at once can't return the same stock twice.
         await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`
         const current = await tx.order.findUniqueOrThrow({ where: { id }, include: { items: true, trackingEvents: true } })
+        // An order that never had items can still have its status changed.
+        if (sentItems && current.items.length) assertHasItems(sentItems)
 
         // A line sent without its product keeps the link it had: losing it would drop the
         // photo, the sales count, and make the stock logic think the item was returned.
@@ -80,6 +88,22 @@ export const orderRepository = {
         }))
         const status = rest.status ?? current.status
 
+        // Reopening a cancelled order takes its coupon use back, if there is still one left to take.
+        if (current.status === 'cancelled' && status !== 'cancelled' && current.couponId) {
+          await tx.$queryRaw`SELECT id FROM "Coupon" WHERE id = ${current.couponId} FOR UPDATE`
+          const coupon = await tx.coupon.findUnique({ where: { id: current.couponId } })
+          const used = { couponId: current.couponId, status: { not: 'cancelled' as const } }
+          const full = async (limit: number | null | undefined, where: object) => limit != null && (await tx.order.count({ where: { ...used, ...where } })) >= limit
+          if ((await full(coupon?.usageLimit, {})) || (current.customerId && (await full(coupon?.perCustomerLimit, { customerId: current.customerId })))) {
+            throw new ValidationError('เปิดคำสั่งซื้อนี้อีกครั้งไม่ได้ เพราะโค้ดส่วนลดที่ใช้ถูกใช้ครบจำนวนแล้ว')
+          }
+        }
+
+        const sum = (items ?? current.items).reduce((total: number, item: any) => total + Number(item.unitPrice) * item.quantity, 0)
+        if (sum + Number(rest.shippingFee ?? current.shippingFee) - Number(rest.discount ?? current.discount) < 0) {
+          throw new ValidationError('ส่วนลดมากกว่ายอดคำสั่งซื้อ กรุณาตรวจสอบรายการสินค้าหรือส่วนลด')
+        }
+
         if (current.tracksStock) {
           const held = (state: string, lines: StockLine[]) => (state === 'cancelled' ? [] : lines)
           await moveStock(tx, held(current.status, current.items), held(status, items ?? current.items))
@@ -88,6 +112,8 @@ export const orderRepository = {
         // The ticked steps and the order status must tell the customer the same story.
         const had = new Set(current.trackingEvents.map((event) => event.step))
         const steps = new Set<OrderTrackingStep>(Array.isArray(trackingSteps) ? trackingSteps : had)
+        // Marked delivered by mistake and moved back: the delivered step goes too.
+        if (current.status === 'completed' && status === 'shipping') steps.delete('delivered')
         if (status === 'shipping') steps.add('picked_up')
         if (status === 'completed') steps.add('delivered')
         const finalStatus = status === 'shipping' && steps.has('delivered') ? 'completed' : status
@@ -126,5 +152,15 @@ export const orderRepository = {
     return prisma.orderTrackingUpdate.create({ data: { orderId: id, at: new Date(), description, location } })
   },
   removeUpdate: (orderId: string, updateId: string) => prisma.orderTrackingUpdate.deleteMany({ where: { id: updateId, orderId } }),
-  remove: (id: string) => Order.delete({ where: { id } }),
+  // Items still in the shop go back into stock; a parcel already sent or delivered doesn't.
+  remove: (id: string) =>
+    prisma.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`
+        const order = await tx.order.findUniqueOrThrow({ where: { id }, include: { items: true } })
+        if (order.tracksStock && (order.status === 'pending' || order.status === 'preparing')) await moveStock(tx, order.items, [])
+        await tx.order.delete({ where: { id } })
+      },
+      { timeout: 15_000 },
+    ),
 }

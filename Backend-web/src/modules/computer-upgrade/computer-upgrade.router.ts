@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import multer from 'multer'
 import type { AuthenticatedRequest } from '../../middleware/authMiddleware'
+import { realImage } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
 import { computerUpgradeService } from './computer-upgrade.service'
 
@@ -61,9 +62,9 @@ computerUpgradeRouter.post('/:id/items/:slot/photo', upload.single('photo'), asy
     return
   }
 
-  const ext = req.file.originalname.split('.').pop() ?? 'jpg'
+  const { ext, mime } = await realImage(req.file)
   const path = `computer-upgrade/${req.params.id}-${req.params.slot}-${Date.now()}.${ext}`
-  const photoUrl = await uploadImage(path, req.file.buffer, req.file.mimetype)
+  const photoUrl = await uploadImage(path, req.file.buffer, mime)
 
   const updated = await computerUpgradeService.setItemPhoto(String(req.params.id), String(req.params.slot), photoUrl)
   res.json(updated)

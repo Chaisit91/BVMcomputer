@@ -64,7 +64,7 @@ function SummaryThumb({ row }: { row: BuildSummaryRow }) {
 
 function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['build']; loading: boolean }) {
   if (result.status === 'empty' && result.issues.length === 0) return null;
-  const verdict = result.status === 'empty' ? verdicts.unknown : verdicts[result.status];
+  const verdict = result.status === 'empty' || (result.status === 'pass' && result.skipped?.length) ? verdicts.unknown : verdicts[result.status];
   return (
     <div className={cn('rounded-xl border border-slate-200 bg-white p-4', loading && 'opacity-60')}>
       <h3 className="text-sm font-bold text-ink">ตรวจความเข้ากันได้</h3>
@@ -73,6 +73,16 @@ function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['b
         {verdict.text}
       </p>
       {result.passedCount > 0 && <p className="mt-2 text-xs text-slate-500">ผ่านการตรวจ {result.passedCount} ข้อ</p>}
+      {result.skipped && result.skipped.length > 0 && (
+        <details className="mt-2 text-xs text-slate-500">
+          <summary className="cursor-pointer text-amber-700">ยังไม่ได้ตรวจ {result.skipped.length} ข้อ เพราะไม่มีข้อมูลสเปค</summary>
+          <ul className="mt-1 flex flex-col gap-1">
+            {result.skipped.map((check) => (
+              <li key={check.title}>{check.title}</li>
+            ))}
+          </ul>
+        </details>
+      )}
       {result.issues.length > 0 && (
         <ul className="mt-2 flex flex-col gap-2">
           {result.issues.map((issue) => (

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BsShieldCheck } from 'react-icons/bs';
-import { FiMinus, FiPackage, FiPlus, FiRepeat, FiShare2, FiShoppingCart, FiStar } from 'react-icons/fi';
+import { FiMinus, FiPackage, FiPlus, FiShare2, FiShoppingCart, FiStar } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -20,6 +20,7 @@ import { fetchProductDetail, productDetailKey } from '../features/productDetail/
 import { formatTHB } from '../lib/format';
 import { cn } from '../lib/cn';
 import { toCartCategoryKey } from '../data/productLookup';
+import { useContentTitle } from '../hooks/usePageTitle';
 import { useRequireLogin } from '../hooks/useRequireLogin';
 
 const badgeStyle: Record<string, string> = {
@@ -39,7 +40,7 @@ const whyBuyChecklist = [
 
 const faqItems = [
   { question: 'สินค้ามีประกันกี่ปี?', answer: 'สินค้าทุกชิ้นรับประกันศูนย์ไทยตามเงื่อนไขของแต่ละแบรนด์ ตรวจสอบระยะเวลาประกันได้ที่ตารางสเปคด้านบน' },
-  { question: 'จัดส่งใช้เวลากี่วัน?', answer: 'จัดส่งทั่วประเทศภายใน 1-3 วันทำการ เมื่อสั่งซื้อครบ 5,000 บาทขึ้นไปส่งฟรี' },
+  { question: 'จัดส่งใช้เวลากี่วัน?', answer: 'จัดส่งมาตรฐานฟรีทั่วประเทศภายใน 1-3 วันทำการ หรือเลือกจัดส่งด่วนภายใน 1 วัน (+฿50) ได้ตอนชำระเงิน' },
   { question: 'เปลี่ยนหรือคืนสินค้าได้ไหม?', answer: 'เปลี่ยนสินค้าใหม่ได้ภายใน 7 วัน หากสินค้ามีปัญหาจากการผลิต หรือไม่ตรงตามที่สั่งซื้อ' },
   { question: 'ชำระเงินแบบไหนได้บ้าง?', answer: 'สแกนจ่ายด้วย QR พร้อมเพย์ผ่านแอปธนาคารได้ทุกธนาคาร' },
 ];
@@ -76,6 +77,8 @@ export function ProductDetailPage() {
 
   // The store may still hold the previous product for a render before the new request starts.
   const isCurrent = category !== undefined && id !== undefined && key === productDetailKey(category, id);
+
+  useContentTitle(isCurrent ? product?.name : undefined);
 
   if (!category || !id || (isCurrent && status === 'succeeded' && !product)) {
     return (
@@ -137,6 +140,22 @@ export function ProductDetailPage() {
 
   // "ซื้อเลย": straight to checkout with only this product at the chosen quantity. The cart (and its
   // badge) isn't touched. Stock is checked again by the backend when the order is placed.
+  const handleShare = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.name, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setToast({ id: Date.now(), message: 'คัดลอกลิงก์สินค้าแล้ว' });
+    } catch (error) {
+      // The customer closing the share sheet isn't a failure.
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setToast({ id: Date.now(), message: 'แชร์ไม่สำเร็จ คัดลอกลิงก์จากแถบที่อยู่ได้เลย' });
+    }
+  };
+
   const handleBuyNow = () => {
     if (!requireLogin()) return;
     dispatch(startBuyNow({ product: lineProduct, quantity }));
@@ -177,10 +196,14 @@ export function ProductDetailPage() {
               <h1 className="mt-3 text-2xl font-bold leading-snug text-ink sm:text-3xl">{product.name}</h1>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
-                <span>
-                  แบรนด์: <span className="font-medium text-ink">{product.brand}</span>
-                </span>
-                <span className="text-slate-300">|</span>
+                {product.brand && (
+                  <>
+                    <span>
+                      แบรนด์: <span className="font-medium text-ink">{product.brand}</span>
+                    </span>
+                    <span className="text-slate-300">|</span>
+                  </>
+                )}
                 <span>รหัสสินค้า: {product.skuCode}</span>
               </div>
 
@@ -209,11 +232,7 @@ export function ProductDetailPage() {
 
               <div className="mt-3 flex items-center gap-4 text-sm text-slate-500">
                 <ProductWishlistButton category={product.categorySlug} productId={product.id} />
-                <button type="button" className="flex items-center gap-1.5 transition-colors hover:text-brand">
-                  <FiRepeat size={15} aria-hidden="true" />
-                  เปรียบเทียบ
-                </button>
-                <button type="button" className="flex items-center gap-1.5 transition-colors hover:text-brand">
+                <button type="button" onClick={() => void handleShare()} className="flex items-center gap-1.5 transition-colors hover:text-brand">
                   <FiShare2 size={15} aria-hidden="true" />
                   แชร์
                 </button>
@@ -237,7 +256,7 @@ export function ProductDetailPage() {
                     type="button"
                     aria-label="ลดจำนวน"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="flex h-10 w-10 items-center justify-center text-slate-500 transition-colors hover:bg-slate-50"
+                    className="flex h-10 w-10 items-center justify-center text-slate-500 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <FiMinus size={14} aria-hidden="true" />
                   </button>
@@ -246,7 +265,8 @@ export function ProductDetailPage() {
                     type="button"
                     aria-label="เพิ่มจำนวน"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="flex h-10 w-10 items-center justify-center text-slate-500 transition-colors hover:bg-slate-50"
+                    disabled={product.stock !== undefined && quantity >= product.stock}
+                    className="flex h-10 w-10 items-center justify-center text-slate-500 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <FiPlus size={14} aria-hidden="true" />
                   </button>
@@ -259,7 +279,7 @@ export function ProductDetailPage() {
                   )}
                 >
                   <span className={cn('h-1.5 w-1.5 rounded-full', product.inStock ? 'bg-emerald-500' : 'bg-slate-300')} />
-                  {product.inStock ? 'มีสินค้าในสต็อก (พร้อมจัดส่ง)' : 'สั่งจอง (สินค้าหมดชั่วคราว)'}
+                  {product.inStock ? 'มีสินค้าในสต็อก (พร้อมจัดส่ง)' : 'สินค้าหมดชั่วคราว'}
                 </span>
               </div>
 
@@ -267,7 +287,8 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white sm:flex-1 text-sm font-semibold text-ink transition-colors hover:bg-slate-50"
+                  disabled={!product.inStock}
+                  className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white sm:flex-1 text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <FiShoppingCart size={16} aria-hidden="true" />
                   เพิ่มลงตะกร้า
@@ -275,7 +296,8 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleBuyNow}
-                  className="flex h-12 shrink-0 items-center justify-center rounded-md sm:flex-1 border border-brand bg-brand text-sm font-semibold text-white transition-colors hover:border-brand-dark hover:bg-brand-dark"
+                  disabled={!product.inStock}
+                  className="flex h-12 shrink-0 items-center justify-center rounded-md sm:flex-1 border border-brand bg-brand text-sm font-semibold text-white transition-colors hover:border-brand-dark hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   ซื้อเลย
                 </button>

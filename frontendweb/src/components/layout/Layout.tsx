@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useAppDispatch } from '../../app/hooks';
+import { useRouteTitle } from '../../hooks/usePageTitle';
 import { restoreSession } from '../../features/auth/authSlice';
 import { Header } from './Header';
 import { CategoryNav } from './CategoryNav';
@@ -12,6 +13,7 @@ import { PageTransition } from './PageTransition';
 /** Shared site chrome (Header + category nav + Footer) around every routed page. */
 export function Layout() {
   const dispatch = useAppDispatch();
+  useRouteTitle();
 
   // Confirm a stored login with the backend once per page load.
   useEffect(() => {

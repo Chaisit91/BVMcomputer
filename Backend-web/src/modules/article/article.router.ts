@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import multer from 'multer'
+import { realImage } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
 import { articleService } from './article.service'
 
@@ -45,9 +46,9 @@ articleRouter.post('/:id/image', upload.single('file'), async (req, res) => {
     return
   }
   const id = (req.params as any).id as string
-  const ext = file.originalname.split('.').pop() ?? 'jpg'
+  const { ext, mime } = await realImage(file)
   const path = `articles/${id}-${Date.now()}.${ext}`
-  const url = await uploadImage(path, file.buffer, file.mimetype)
+  const url = await uploadImage(path, file.buffer, mime)
   res.json(await articleService.setImage(id, url))
 })
 

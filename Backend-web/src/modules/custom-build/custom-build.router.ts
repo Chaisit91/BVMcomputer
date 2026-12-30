@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { ADMIN_STALE_MS, cached } from '../../lib/responseCache'
 import multer from 'multer'
+import { realImage } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
 import { customBuildService } from './custom-build.service'
 
@@ -55,9 +56,9 @@ customBuildRouter.post('/:id/ai-preview-image', upload.single('image'), async (r
     return
   }
 
-  const ext = req.file.originalname.split('.').pop() ?? 'jpg'
+  const { ext, mime } = await realImage(req.file)
   const path = `custom-build-ai-preview/${req.params.id}-${Date.now()}.${ext}`
-  const imageUrl = await uploadImage(path, req.file.buffer, req.file.mimetype)
+  const imageUrl = await uploadImage(path, req.file.buffer, mime)
 
   res.json(await customBuildService.setAiPreviewImage(String(req.params.id), imageUrl))
 })

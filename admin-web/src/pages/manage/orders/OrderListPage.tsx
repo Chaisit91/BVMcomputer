@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { FiDownload, FiEdit2, FiMonitor, FiRefreshCw, FiShoppingBag, FiXCircle } from 'react-icons/fi'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
 import { StatChip } from '../../../components/ui/SummaryCard'
 import { formatDateTime } from '../../../lib/formatDate'
@@ -33,8 +33,9 @@ const selectClass = 'rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 te
 export function OrderListPage() {
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [orders, setOrders] = useState<Order[]>([])
-  const [search, setSearch] = useState('')
-  const canOpenRequests = canAccess(useAppSelector((state) => state.auth.user?.role), '/inventory')
+  const [searchParams] = useSearchParams()
+  const [search, setSearch] = useState(searchParams.get('q') ?? '')
+  const canOpenRequests = canAccess(useAppSelector((state) => state.auth.user?.role), '/inventory/custom-build')
   const [waiting, setWaiting] = useState({ builds: 0, upgrades: 0 })
 
   useEffect(() => {

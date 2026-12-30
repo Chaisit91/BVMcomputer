@@ -150,6 +150,7 @@ export function CoolingFormFields({
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือในคลัง (Stock)</label>
               <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('stock', { valueAsNumber: true })} />
+              {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
             </div>
 
             <div>

@@ -1,3 +1,5 @@
+import { joinFilled } from '../lib/format';
+import { loadBuild, saveBuild } from '../features/build/buildStorage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from 'react-redux';
@@ -79,6 +81,7 @@ export function BuildCategoryPage() {
   const requireLogin = useRequireLogin();
   const [pageState, setPageState] = useState<{ step: StepId; page: number }>({ step: 'cpu', page: 1 });
   const sectionRef = useRef<HTMLElement>(null);
+  const optionsRef = useRef<HTMLDivElement>(null);
   // "Added to / removed from <category>" notice. Only the category is shown; a new id restarts it, replacing the old one.
   const [toast, setToast] = useState<{ id: number; kind: 'added' | 'removed'; step: StepId } | null>(null);
   const dismissToast = useCallback(() => setToast(null), []);
@@ -137,6 +140,25 @@ export function BuildCategoryPage() {
     }),
     [selectedCpu, selectedMotherboard, selectedGpu, selectedRam, selectedStorage, selectedPsu, selectedCase, selectedCooling],
   );
+  // Put back the build from before a reload or a visit to a product page, once the part lists are here.
+  const [restored, setRestored] = useState(false);
+  if (!restored && catalogStatus === 'succeeded') {
+    setRestored(true);
+    const saved = loadBuild();
+    const find = <T extends { id: string }>(list: T[], id: string | undefined) => list.find((p) => p.id === id) ?? null;
+    setSelectedCpu((prev) => prev ?? find(catalogs.cpu, saved.cpu));
+    setSelectedMotherboard((prev) => prev ?? find(catalogs.motherboard, saved.motherboard));
+    setSelectedGpu((prev) => prev ?? find(catalogs.gpu, saved.gpu));
+    setSelectedRam((prev) => prev ?? find(catalogs.ram, saved.ram));
+    setSelectedStorage((prev) => prev ?? find(catalogs.storage, saved.storage));
+    setSelectedPsu((prev) => prev ?? find(catalogs.psu, saved.psu));
+    setSelectedCase((prev) => prev ?? find(catalogs.case, saved.case));
+    setSelectedCooling((prev) => prev ?? find(coolers, saved.cooling));
+  }
+  useEffect(() => {
+    if (restored) saveBuild(selectedIds);
+  }, [restored, selectedIds]);
+
   const [compatibility, setCompatibility] = useState<BuildCompatibility | null>(null);
   const [compatibilityLoading, setCompatibilityLoading] = useState(false);
   useEffect(() => {
@@ -273,7 +295,7 @@ export function BuildCategoryPage() {
         icon: BsCpu,
         name: selectedCpu.name,
         brand: selectedCpu.brand,
-        specLine: `${selectedCpu.cores}C/${selectedCpu.threads}T · ${selectedCpu.clock} · ${selectedCpu.socket}`,
+        specLine: joinFilled(' · ', `${selectedCpu.cores}C/${selectedCpu.threads}T`, selectedCpu.clock, selectedCpu.socket),
         image: selectedCpu.imageUrl,
         unitPrice: selectedCpu.price,
       });
@@ -286,7 +308,7 @@ export function BuildCategoryPage() {
         icon: BsMotherboard,
         name: selectedMotherboard.name,
         brand: selectedMotherboard.brand,
-        specLine: `${selectedMotherboard.chipset} · ${selectedMotherboard.socket} · ${selectedMotherboard.formFactor}`,
+        specLine: joinFilled(' · ', selectedMotherboard.chipset, selectedMotherboard.socket, selectedMotherboard.formFactor),
         image: selectedMotherboard.imageUrl,
         unitPrice: selectedMotherboard.price,
       });
@@ -299,7 +321,7 @@ export function BuildCategoryPage() {
         icon: BsGpuCard,
         name: selectedGpu.name,
         brand: selectedGpu.brand,
-        specLine: `${selectedGpu.memorySize} · ${selectedGpu.boostClock} · ${selectedGpu.model}`,
+        specLine: joinFilled(' · ', selectedGpu.memorySize, selectedGpu.boostClock, selectedGpu.model),
         image: selectedGpu.imageUrl,
         unitPrice: selectedGpu.price,
       });
@@ -312,7 +334,7 @@ export function BuildCategoryPage() {
         icon: BsMemory,
         name: selectedRam.name,
         brand: selectedRam.brand,
-        specLine: `${selectedRam.capacity} · ${selectedRam.memoryType} · ${selectedRam.speed}`,
+        specLine: joinFilled(' · ', selectedRam.capacity, selectedRam.memoryType, selectedRam.speed),
         image: selectedRam.imageUrl,
         unitPrice: selectedRam.price,
       });
@@ -325,7 +347,7 @@ export function BuildCategoryPage() {
         icon: BsHdd,
         name: selectedStorage.name,
         brand: selectedStorage.brand,
-        specLine: `${selectedStorage.capacity} · ${selectedStorage.type} · ${selectedStorage.readSpeed}`,
+        specLine: joinFilled(' · ', selectedStorage.capacity, selectedStorage.type, selectedStorage.readSpeed),
         image: selectedStorage.imageUrl,
         unitPrice: selectedStorage.price,
       });
@@ -338,7 +360,7 @@ export function BuildCategoryPage() {
         icon: BsPlug,
         name: selectedPsu.name,
         brand: selectedPsu.brand,
-        specLine: `${selectedPsu.wattage} · ${selectedPsu.certification} · ${selectedPsu.modular}`,
+        specLine: joinFilled(' · ', selectedPsu.wattage, selectedPsu.certification, selectedPsu.modular),
         image: selectedPsu.imageUrl,
         unitPrice: selectedPsu.price,
       });
@@ -351,7 +373,7 @@ export function BuildCategoryPage() {
         icon: PiComputerTower,
         name: selectedCase.name,
         brand: selectedCase.brand,
-        specLine: `${selectedCase.formFactor} · ${selectedCase.sidePanel}`,
+        specLine: joinFilled(' · ', selectedCase.formFactor, selectedCase.sidePanel),
         image: selectedCase.imageUrl,
         unitPrice: selectedCase.price,
       });
@@ -364,7 +386,7 @@ export function BuildCategoryPage() {
         icon: BsSnow2,
         name: selectedCooling.name,
         brand: selectedCooling.brand,
-        specLine: `${selectedCooling.type} · ${selectedCooling.fanSize} · ${selectedCooling.socket}`,
+        specLine: joinFilled(' · ', selectedCooling.type, selectedCooling.fanSize, selectedCooling.socket),
         image: selectedCooling.imageUrl,
         unitPrice: selectedCooling.price,
       });
@@ -408,7 +430,6 @@ export function BuildCategoryPage() {
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       if (cartPreviewItems.length === 0) throw new Error('no items');
       const quantityOf = (id: string) => store.getState().cart.items.find((line) => line.product.id === id)?.quantity ?? 0;
-      const before = new Map(cartPreviewItems.map((item) => [item.productId, quantityOf(item.productId)]));
       // TODO(backend): the cart only lives in Redux today. When a server cart API exists, await it here
       // (Promise.all over the items) and only continue once it has answered.
       cartPreviewItems.forEach((item) => {
@@ -425,8 +446,8 @@ export function BuildCategoryPage() {
           }),
         );
       });
-      // Go to the cart only if every part really is in it (exactly one more of each than before).
-      const allAdded = cartPreviewItems.every((item) => quantityOf(item.productId) === (before.get(item.productId) ?? 0) + 1);
+      // Go to the cart only if every part really is in it (a line already at the shop's last unit stays as it is).
+      const allAdded = cartPreviewItems.every((item) => quantityOf(item.productId) > 0);
       if (!allAdded) throw new Error('cart not updated');
     };
     try {
@@ -637,7 +658,7 @@ export function BuildCategoryPage() {
 
   const handlePageChange = (next: number) => {
     setPageState({ step: activeStep, page: next });
-    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    (window.matchMedia('(min-width: 1024px)').matches ? sectionRef : optionsRef).current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -651,7 +672,11 @@ export function BuildCategoryPage() {
               rows={summaryRows}
               totalPrice={totalPrice}
               hasSelection={hasSelection}
-              onEditStep={(id) => setActiveStep(id as StepId)}
+              onEditStep={(id) => {
+                setActiveStep(id as StepId);
+                // On a phone the parts are far below the summary — go there, or the tap seems to do nothing.
+                if (!window.matchMedia('(min-width: 1024px)').matches) optionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
               onRemoveStep={handleRemoveStep}
               onAddAllToCart={() => setShowCartPreview(true)}
               onReset={handleReset}
@@ -680,6 +705,7 @@ export function BuildCategoryPage() {
                 </div>
               </div>
 
+              <div ref={optionsRef} className="scroll-mt-20" />
               {catalogStatus === 'succeeded' && (
                 <div className="mb-5">
                   <BuildSearchFilter

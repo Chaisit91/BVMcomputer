@@ -34,6 +34,8 @@ function PaymentMethodsContent() {
   const [notice, setNotice] = useState<string | null>(null);
 
   const busy = mutationStatus === 'loading';
+  // Adding a card needs a card gateway, which the shop doesn't have yet — offered in demo mode only.
+  const canAdd = source !== 'live';
   const dialogOpen = adding || pendingDelete !== null;
 
   useEffect(() => {
@@ -88,7 +90,9 @@ function PaymentMethodsContent() {
       return (
         <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-5 py-6 text-sm text-slate-500 shadow-card">
           <FiCreditCard size={20} className="shrink-0 text-slate-400" aria-hidden="true" />
-          ยังไม่มีบัตรที่บันทึกไว้ กดปุ่ม “เพิ่มบัตร” ด้านบนเพื่อเพิ่มบัตรใบแรกของคุณ
+          {canAdd
+            ? 'ยังไม่มีบัตรที่บันทึกไว้ กดปุ่ม “เพิ่มบัตร” ด้านบนเพื่อเพิ่มบัตรใบแรกของคุณ'
+            : 'ตอนนี้ร้านรับชำระผ่าน QR พร้อมเพย์ ยังไม่เปิดให้บันทึกบัตรเครดิต / เดบิต'}
         </div>
       );
     }
@@ -112,7 +116,7 @@ function PaymentMethodsContent() {
       title="ช่องทางชำระเงิน"
       icon={BsCreditCard2FrontFill}
       description="จัดการบัตรเครดิต / เดบิตที่ใช้ในการชำระเงิน"
-      actions={
+      actions={canAdd &&
         <button
           type="button"
           onClick={openAdd}

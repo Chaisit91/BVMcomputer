@@ -55,6 +55,8 @@ export function StorageEditPage({ readOnly = false }: { readOnly?: boolean }) {
           status: toEditableStatus(result.status),
           specs: result.specs,
           description: result.description,
+          badge: result.badge,
+          isRecommended: result.isRecommended,
         })
         setStatus('success')
       })

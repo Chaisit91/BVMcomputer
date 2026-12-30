@@ -212,6 +212,7 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
                       className={inputClass}
                       {...register('regularPrice', { valueAsNumber: true })}
                     />
+                    {errors.regularPrice && <p className="mt-1 text-xs text-red-500">{errors.regularPrice.message}</p>}
                   </div>
                   <div>
                     <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือ *</label>
@@ -221,6 +222,7 @@ export function PromoSetEditPage({ readOnly = false }: { readOnly?: boolean }) {
                       className={inputClass}
                       {...register('stock', { valueAsNumber: true })}
                     />
+                    {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
                   </div>
                   <div>
                     <label className="mb-1.5 block text-sm font-medium text-gray-700">สถานะ</label>

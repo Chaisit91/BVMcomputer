@@ -122,7 +122,7 @@ function toUpgradeProduct(p: ShopProduct, category: ShopPartCategory): UpgradePr
 const toStatus = { pass: 'compatible', fail: 'incompatible', unknown: 'warning' } as const
 
 function toCheck(c: RuleCheck): CompatibilityCheck {
-  return { id: c.code, title: c.title, detail: c.detail, status: toStatus[c.status], components: c.parts, fix: c.fix }
+  return { id: c.code, title: c.title, detail: c.detail, status: c.skipped ? 'warning' : toStatus[c.status], components: c.parts, fix: c.fix }
 }
 
 type Build = Partial<Record<ShopPartCategory, PartFacts>>
@@ -191,7 +191,9 @@ export async function analyzeUpgrade(body: unknown) {
 
   const problems = checks.filter((c) => c.status === 'incompatible')
   const warnings = checks.filter((c) => c.status === 'warning')
-  const score = Math.max(0, 100 - problems.length * 25 - warnings.length * 5)
+  // Missing shop data isn't the customer's fault: shown as a note, no points off.
+  const skippedCount = ruleChecks.filter((c) => c.skipped).length
+  const score = Math.max(0, 100 - problems.length * 25 - (warnings.length - skippedCount) * 5)
 
   // ---- recommendations: the AI's plan, verified; else rule-based picks ----
   const used = new Set<ShopPartCategory>()
@@ -228,7 +230,8 @@ export async function analyzeUpgrade(body: unknown) {
       const primaries = recommendations.filter((r) => r.tier === 'primary')
       const covered = new Set(primaries.map((r) => r.category))
       const own = chosenSlots.filter((k) => k !== key && !covered.has(k)).reduce((sum, k) => sum + chosenPrice(k), 0)
-      return budget - own - primaries.reduce((sum, r) => sum + r.product.price, 0)
+      // Own picks already over the budget: the budget check says so; suggestions then fit the budget by themselves.
+      return budget - (own > budget ? 0 : own) - primaries.reduce((sum, r) => sum + r.product.price, 0)
     }
 
     const pick = async (key: ShopPartCategory, mustFix: boolean, maxPrice = Infinity): Promise<UpgradeProduct | undefined> => {
@@ -239,9 +242,8 @@ export async function analyzeUpgrade(body: unknown) {
       const poolFactsById = new Map(poolFacts.map((f) => [f.id, f]))
       const ranked = pool
         .filter((p) => mustFix || !inBuild || priceOf(p) > priceOf(inBuild))
-        .filter((p) => priceOf(p) <= maxPrice)
+        .filter((p) => p.stock > 0 && priceOf(p) <= maxPrice)
         .sort((a, b) => {
-          if ((a.stock > 0) !== (b.stock > 0)) return a.stock > 0 ? -1 : 1
           if (Boolean(a.badge) !== Boolean(b.badge)) return a.badge ? -1 : 1
           return priceOf(a) - priceOf(b)
         })
@@ -275,7 +277,8 @@ export async function analyzeUpgrade(body: unknown) {
     for (const key of DEFAULT_SEQUENTIAL) {
       if (used.has(key)) continue
       used.add(key)
-      const product = await pick(key, false)
+      // "Next round" is another round of about the same size, not anything in the shop.
+      const product = await pick(key, false, budget ?? Infinity)
       if (product) recommendations.push({ category: key, tier: 'sequential', product, label: 'อัปเกรดลำดับถัดไป', reasons: REASONS[key] })
     }
 

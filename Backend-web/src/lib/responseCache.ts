@@ -38,7 +38,7 @@ export function cached<T>(req: Request, key: string, load: () => Promise<T>, sta
   return entry.value as Promise<T>
 }
 
-const UNRELATED = /^\/api\/(auth|admins|chats|announcements|public\/(auth|support|wishlist|build|upgrade|coupons|admin-password-setup|account\/(addresses|tax-addresses|payment-methods)))\b/
+const UNRELATED = /^\/api\/(auth|admins|chats|announcements|public\/(auth|support|wishlist|build|upgrade|coupons|products\/cart-check|admin-password-setup|account\/(addresses|tax-addresses|payment-methods)))\b/
 
 /** Empties the cache right before a successful write is answered, so the caller's next read is up to date. */
 export function clearCacheOnWrite(req: Request, res: Response, next: NextFunction) {

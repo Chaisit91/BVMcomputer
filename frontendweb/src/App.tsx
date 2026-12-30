@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { store } from './app/store';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { CategoryListingPage } from './components/category/CategoryListingPage';
 import { RequireLogin } from './components/auth/RequireLogin';
 import { SupportChat } from './components/chat/SupportChat';
@@ -107,6 +108,7 @@ function App() {
             <Route path="/upgrade-pc/select" element={<UpgradeSelectPartsPage />} />
             <Route path="/upgrade-pc/analyze" element={<UpgradeAnalyzePage />} />
             <Route path="/upgrade-pc/summary" element={<UpgradeSummaryPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
         <SupportChat />

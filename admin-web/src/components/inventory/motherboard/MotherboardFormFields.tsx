@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { FiPlus } from 'react-icons/fi'
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form'
 import { Toggle } from '../../ui/Toggle'
 import { MerchandisingFields } from '../MerchandisingFields'
@@ -107,7 +106,8 @@ export function MotherboardFormFields({
             )}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาทุน (Cost Price)</label>
-              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />
+              <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('costPrice', { setValueAs: (value) => (value === '' || value == null ? null : Number(value)) })} />
+              {errors.costPrice && <p className="mt-1 text-xs text-red-500">{errors.costPrice.message}</p>}
             </div>
             <div className="flex items-center justify-between">
               <label className="text-sm font-medium text-gray-700">
@@ -130,6 +130,7 @@ export function MotherboardFormFields({
                     className="w-16 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-center text-sm text-gray-900 outline-none focus:border-rose-400"
                     {...register('stock', { valueAsNumber: true })}
                   />
+                  {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
                   <button
                     type="button"
                     onClick={() => setValue('stock', stock + 1)}
@@ -170,14 +171,6 @@ export function MotherboardFormFields({
               suggestions={{ brand: brandOptions }}
             />
           </div>
-          {!readOnly && (
-            <button
-              type="button"
-              className="mt-4 flex items-center gap-1 text-sm text-rose-500 hover:underline"
-            >
-              <FiPlus size={14} /> เพิ่มข้อมูลสเปค
-            </button>
-          )}
         </section>
 
         <section className="card p-5">

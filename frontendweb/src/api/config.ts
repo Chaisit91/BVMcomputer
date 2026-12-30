@@ -3,7 +3,8 @@
  * - "live": always call the backend; failures surface as errors in the UI.
  * - "auto": call the backend, but fall back to the bundled mock data when it
  *   can't be reached at all (not running, CORS, offline). Real HTTP errors
- *   (400/401/404/500 ...) are never masked by mocks.
+ *   (400/401/404/500 ...), slow replies, and any failure after the backend has
+ *   answered once are never masked by mocks.
  * - "mock": never touch the network — handy for UI work without a backend.
  *
  * Defaults to "auto" in dev and "live" in production builds, so a deployed

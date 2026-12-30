@@ -1,8 +1,9 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { FiAlertCircle, FiEye, FiEyeOff, FiLock, FiMail, FiX } from 'react-icons/fi';
+import { GOOGLE_CLIENT_ID } from '../../api/config';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { clearLoginError, loginUser } from '../../features/auth/authSlice';
 import { useGoogleSignIn } from '../../hooks/useGoogleSignIn';
@@ -28,6 +29,7 @@ interface LoginModalProps {
 /** Login dialog rendered inside the AccountMenu's Dialog.Root. */
 export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
   const dispatch = useAppDispatch();
+  const { pathname, search } = useLocation();
   const loginError = useAppSelector((state) => state.auth.loginError);
   const [showPassword, setShowPassword] = useState(false);
   const googleButtonRef = useGoogleSignIn(onLoggedIn);
@@ -144,13 +146,16 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-slate-400">หรือเข้าสู่ระบบด้วย</p>
-
-          <div ref={googleButtonRef} className="mx-auto mt-3.5 w-full max-w-[400px]" />
+          {GOOGLE_CLIENT_ID && (
+            <>
+              <p className="mt-4 text-center text-sm text-slate-400">หรือเข้าสู่ระบบด้วย</p>
+              <div ref={googleButtonRef} className="mx-auto mt-3.5 w-full max-w-[400px]" />
+            </>
+          )}
 
           <p className="mt-4 text-center text-sm text-slate-500">
             ไม่ใช่สมาชิก?{' '}
-            <Link to="/register" onClick={onClose} className="font-medium text-brand hover:text-brand-dark">
+            <Link to="/register" state={{ from: pathname + search }} onClick={onClose} className="font-medium text-brand hover:text-brand-dark">
               สมัครสมาชิก
             </Link>
           </p>

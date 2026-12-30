@@ -33,7 +33,11 @@ export function OrderTrackingView({ order }: { order: OrderDetail }) {
 
       <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card icon={FiTruck} title="สถานะการจัดส่ง" centerBody>
-          <StepTimeline reached={reached} latestIndex={latestIndex} tone={tone} />
+          {order.status === 'cancelled' ? (
+            <p className="text-center text-sm text-slate-600">คำสั่งซื้อนี้ถูกยกเลิกแล้ว จึงไม่มีการจัดส่ง</p>
+          ) : (
+            <StepTimeline reached={reached} latestIndex={latestIndex} tone={tone} />
+          )}
         </Card>
 
         <CollapsibleCard icon={FiMapPin} title="ข้อมูลการจัดส่ง">
@@ -47,6 +51,14 @@ export function OrderTrackingView({ order }: { order: OrderDetail }) {
               </div>
             ) : (
               <p className="text-sm text-slate-600">ไม่มีข้อมูลที่อยู่จัดส่งในคำสั่งซื้อนี้</p>
+            )}
+            {order.taxInvoice && (
+              <div className="mt-4 border-t border-slate-200 pt-4 text-sm">
+                <p className="font-semibold text-ink">ขอใบกำกับภาษีในนาม</p>
+                <p className="mt-1 text-slate-800">
+                  {order.taxInvoice.name} <span className="text-slate-600">({order.taxInvoice.taxId})</span>
+                </p>
+              </div>
             )}
           </CollapsibleCard>
 
@@ -94,7 +106,7 @@ function PriceSummary({ order }: { order: OrderDetail }) {
   ];
   if (order.discount > 0) rows.push(['ส่วนลด', `-${formatBaht(order.discount)}`]);
   if (order.paymentMethod) rows.push(['ชำระโดย', PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod]);
-  if (order.paymentStatus) rows.push(['สถานะการชำระเงิน', order.paymentStatus === 'pending' && order.slipSent ? 'รอร้านตรวจสลิป' : PAYMENT_STATUS[order.paymentStatus]]);
+  if (order.paymentStatus) rows.push(['สถานะการชำระเงิน', order.paymentStatus === 'pending' && order.slipSent ? 'รอร้านตรวจสลิป' : order.status === 'cancelled' && order.paymentStatus === 'pending' ? 'ไม่ต้องชำระ (ยกเลิกแล้ว)' : PAYMENT_STATUS[order.paymentStatus]]);
   return (
     <dl className="mt-3 flex flex-col gap-1.5 border-t border-slate-100 pt-3 text-sm">
       {rows.map(([label, value]) => (
@@ -142,10 +154,10 @@ function StatusCard({
   const delivered = !cancelled && (deliveredAt !== null || order.status === 'delivered');
   const current = cancelled || latestIndex < 0 ? STATUS_TEXT[order.status] : TRACKING_STEPS[latestIndex].status;
 
-  let dateLabel = 'วันที่คาดว่าจะได้รับ';
+  let dateLabel = cancelled ? 'การจัดส่ง' : 'วันที่คาดว่าจะได้รับ';
   let dateText = 'จะแจ้งให้ทราบเมื่อบริษัทขนส่งประเมินวันจัดส่ง';
   if (cancelled) {
-    dateText = '-';
+    dateText = 'ไม่มีการจัดส่ง';
   } else if (delivered) {
     dateLabel = 'วันที่จัดส่งสำเร็จ';
     dateText = deliveredAt ? formatDeliveredAt(deliveredAt) : '-';

@@ -38,9 +38,9 @@ const ids = (selection: UpgradeSelection) =>
     .sort()
     .join(',');
 
-/** Identifies the exact build (current parts + chosen upgrades). Any part change produces a new signature. */
-export const buildSignature = (currentSpec: UpgradeSelection, upgrades: UpgradeSelection) =>
-  `${ids(currentSpec)}|${ids(upgrades)}`;
+/** Identifies what was analysed: current parts, chosen upgrades, budget and use. Any change produces a new signature. */
+const buildSignature = ({ currentSpec, budget, usage }: UpgradeSlices['upgrade'], upgrades: UpgradeSelection) =>
+  `${ids(currentSpec)}|${ids(upgrades)}|${budget}|${usage}`;
 
 export const runUpgradeAnalysis = createAsyncThunk<
   { result: UpgradeAnalysisResult; signature: string },
@@ -54,7 +54,7 @@ export const runUpgradeAnalysis = createAsyncThunk<
     const upgrades = selectEffectiveUpgrades(getState());
     // Captured before the request: if parts change while it's in flight, the result is
     // tagged with the *old* build and is correctly reported as stale when it lands.
-    const signature = buildSignature(currentSpec, upgrades);
+    const signature = buildSignature(getState().upgrade, upgrades);
     try {
       const result = await analyzeUpgrade({ currentSpec, upgrades, unknownParts, budget, usage });
       return { result, signature };
@@ -91,6 +91,6 @@ const upgradeAnalysisSlice = createSlice({
 /** True when there's a result but it belongs to a different build than the one on screen now. */
 export const selectIsAnalysisStale = (state: UpgradeSlices) =>
   state.upgradeAnalysis.result !== null &&
-  state.upgradeAnalysis.analyzedSignature !== buildSignature(state.upgrade.currentSpec, selectEffectiveUpgrades(state));
+  state.upgradeAnalysis.analyzedSignature !== buildSignature(state.upgrade, selectEffectiveUpgrades(state));
 
 export default upgradeAnalysisSlice.reducer;

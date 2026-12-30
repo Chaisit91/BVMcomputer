@@ -35,11 +35,13 @@ const statusBadgeVariant: Record<BuildStatus, 'success' | 'warning' | 'info' | '
   cancelled: 'danger',
 }
 
-export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }) {
+export function CustomBuildEditPage({ readOnly: viewOnly = false }: { readOnly?: boolean }) {
   const { orderId = '' } = useParams()
   const navigate = useNavigate()
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [detail, setDetail] = useState<CustomBuild | null>(null)
+  // Already an order: from here it is changed in the order itself.
+  const readOnly = viewOnly || Boolean(detail?.orderId)
   const [uploadingImage, setUploadingImage] = useState(false)
   const [uploadError, setUploadError] = useState('')
   const imageInputRef = useRef<HTMLInputElement>(null)
@@ -260,7 +262,8 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             {!readOnly && <p className="-mt-3 mb-4 text-xs text-gray-400">ขึ้นตามราคาขายของสินค้าที่เลือก แก้ได้ถ้าต้องการลดให้ลูกค้า</p>}
             <div className="space-y-3">
               {COMPONENT_SLOTS.map((slot) => (
-                <div key={slot} className="flex items-center justify-between gap-3">
+                <div key={slot}>
+                <div className="flex items-center justify-between gap-3">
                   <p className="min-w-0 flex-1 truncate text-sm text-gray-600">{COMPONENT_SLOT_LABELS[slot]}</p>
                   <div className="flex shrink-0 items-center gap-1">
                     <span className="text-xs text-gray-400">฿</span>
@@ -271,6 +274,8 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
                       {...register(`prices.${slot}`, { valueAsNumber: true })}
                     />
                   </div>
+                </div>
+                  {errors.prices?.[slot] && <p className="mt-1 text-right text-xs text-red-500">{errors.prices[slot]?.message}</p>}
                 </div>
               ))}
             </div>
@@ -326,7 +331,7 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
           >
             <FiX size={16} />
-            {readOnly ? 'ปิด' : 'ยกเลิก'}
+            {viewOnly ? 'ปิด' : readOnly ? 'กลับไปหน้ารายการ' : 'ยกเลิก'}
           </button>
           {!readOnly && (
             <button

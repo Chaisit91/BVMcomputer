@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { createOrder } from '../../api/orderApi';
 import { getErrorMessage } from '../../api/apiError';
-import { clearCart } from '../cart/cartSlice';
+import { removeOrdered } from '../cart/cartSlice';
 import { clearBuyNow } from '../checkout/checkoutSlice';
 import type { CreateOrderRequest, CreateOrderResponse, RequestStatus } from '../../types/api';
 
@@ -18,6 +18,17 @@ const initialState: OrderState = {
   lastOrder: null,
 };
 
+/**
+ * A key for this order attempt. Pressing "ชำระเงิน" again after a lost or slow reply sends the same key, so
+ * the backend answers with the order it already made instead of making a second one.
+ */
+let attempt: { body: string; key: string } | null = null;
+function attemptKeyFor(request: CreateOrderRequest): string {
+  const body = JSON.stringify(request);
+  if (attempt?.body !== body) attempt = { body, key: `${Date.now()}-${Math.random().toString(36).slice(2)}` };
+  return attempt.key;
+}
+
 export const placeOrder = createAsyncThunk<
   CreateOrderResponse,
   /** `source` = where the order's items came from: the cart, or a product page's "ซื้อเลย". */
@@ -27,10 +38,11 @@ export const placeOrder = createAsyncThunk<
   'order/place',
   async ({ request, source }, { dispatch, rejectWithValue }) => {
     try {
-      const order = await createOrder(request);
+      const order = await createOrder(request, attemptKeyFor(request));
+      attempt = null;
       // Only once the backend has actually accepted the order: empty what was bought from. A buy-now
       // order leaves the cart exactly as it was.
-      dispatch(source === 'cart' ? clearCart() : clearBuyNow());
+      dispatch(source === 'cart' ? removeOrdered(request.items.map((item) => item.productId)) : clearBuyNow());
       return order;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));

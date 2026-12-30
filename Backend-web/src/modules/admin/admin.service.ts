@@ -2,7 +2,14 @@ import { prisma } from '../../lib/prisma'
 import { sendPasswordSetupEmail } from '../../utils/email'
 import { comparePassword, hashPassword } from '../../utils/password'
 import { createPasswordSetupToken } from '../../utils/passwordSetupToken'
+import { ValidationError } from '../../lib/errors'
+import { passwordPolicyError } from '../../lib/passwordPolicy'
 import { adminRepository } from './admin.repository'
+
+function checkPassword(password: unknown): asserts password is string {
+  const error = typeof password === 'string' ? passwordPolicyError(password) : 'กรุณากรอกรหัสผ่าน'
+  if (error) throw new ValidationError(error)
+}
 
 // ponytail: passes data straight through otherwise — swap in a Zod schema
 // (mirroring admin-web/src/schemas/admin.schema.ts) before this handles real traffic.
@@ -18,6 +25,7 @@ export const adminService = {
   // so handing back the raw row crashes the page on the very next render.
   create: async (data: any) => {
     const { password, ...rest } = data
+    checkPassword(password)
     const passwordHash = await hashPassword(password)
     const { rawToken, tokenHash, expiresAt } = createPasswordSetupToken()
     const created = await adminRepository.create({
@@ -47,7 +55,13 @@ export const adminService = {
     const current = await adminRepository.findById(id)
 
     if (password) {
-      await adminRepository.update(id, { ...rest, passwordHash: await hashPassword(password) })
+      checkPassword(password)
+      // A new password ends every session opened with the old one (whole seconds, like a token's own issue time).
+      await adminRepository.update(id, {
+        ...rest,
+        passwordHash: await hashPassword(password),
+        sessionsInvalidatedAt: new Date(Math.floor(Date.now() / 1000) * 1000),
+      })
     } else {
       await adminRepository.update(id, rest)
     }
@@ -73,7 +87,8 @@ export const adminService = {
 
   // Verifies credentials only — src/modules/auth owns token issuing and the
   // response shape admin-web expects.
-  verifyCredentials: async (email: string, password: string) => {
+  verifyCredentials: async (email: unknown, password: unknown) => {
+    if (typeof email !== 'string' || typeof password !== 'string') return null
     const admin = await adminRepository.findByEmail(email)
     if (!admin) return null
 

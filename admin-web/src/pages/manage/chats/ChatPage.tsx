@@ -7,7 +7,6 @@ import {
   FiFile,
   FiImage,
   FiMessageCircle,
-  FiMessageSquare,
   FiPackage,
   FiPaperclip,
   FiSearch,
@@ -134,6 +133,26 @@ export function ChatPage() {
 
   const refreshList = () => getConversations().then(setConversations).catch(() => {})
 
+  // Each customer keeps their own unsent text and files, so none reach someone else's chat.
+  const openIdRef = useRef(conversationId)
+  const unsentRef = useRef(new Map<string, { draft: string; files: File[] }>())
+  useEffect(() => {
+    openIdRef.current = conversationId
+    const unsent = conversationId ? unsentRef.current.get(conversationId) : undefined
+    setDraft(unsent?.draft ?? '')
+    setPendingFiles(unsent?.files ?? [])
+    return () => {
+      if (conversationId) unsentRef.current.set(conversationId, latestRef.current)
+    }
+  }, [conversationId])
+  const latestRef = useRef({ draft, files: pendingFiles })
+  latestRef.current = { draft, files: pendingFiles }
+
+  useEffect(() => {
+    const interval = setInterval(() => document.hidden || void refreshList(), POLL_INTERVAL_MS)
+    return () => clearInterval(interval)
+  }, [])
+
   useEffect(() => {
     let cancelled = false
     getConversations()
@@ -161,6 +180,9 @@ export function ChatPage() {
     }
     let cancelled = false
     setDetailStatus('loading')
+    setConversation(null)
+    setCustomer(null)
+    setMessages([])
 
     Promise.all([getConversation(conversationId), getMessages(conversationId)])
       .then(([conversationResult, messagesResult]) => {
@@ -187,15 +209,34 @@ export function ChatPage() {
 
   useEffect(() => {
     if (!conversationId || detailStatus !== 'success') return
+    let cancelled = false
     const interval = setInterval(() => {
-      getMessages(conversationId).then(setMessages).catch(() => {})
+      if (document.hidden) return
+      getMessages(conversationId)
+        .then((result) => {
+          if (!cancelled) setMessages(result)
+        })
+        .catch(() => {})
     }, POLL_INTERVAL_MS)
-    return () => clearInterval(interval)
+    return () => {
+      cancelled = true
+      clearInterval(interval)
+    }
   }, [conversationId, detailStatus])
 
+  const lastMessage = messages.at(-1)
   useEffect(() => {
     threadEndRef.current?.scrollIntoView({ block: 'end' })
-  }, [messages])
+  }, [lastMessage?.id])
+
+  // A message that arrives while its chat is open has been seen.
+  useEffect(() => {
+    if (!conversationId || detailStatus !== 'success' || lastMessage?.sender !== 'customer') return
+    markConversationRead(conversationId)
+      .then(refreshList)
+      .catch(() => {})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversationId, detailStatus, lastMessage?.id])
 
   const tabCounts = useMemo(
     () => ({ all: conversations.length, unread: conversations.filter((c) => c.unreadCount > 0).length }),
@@ -232,9 +273,11 @@ export function ChatPage() {
     setSending(true)
     try {
       const message = await sendMessage(conversationId, content, pendingFiles)
-      setMessages((prev) => [...prev, message])
-      setDraft('')
-      setPendingFiles([])
+      if (openIdRef.current === conversationId) {
+        setMessages((prev) => (prev.some((known) => known.id === message.id) ? prev : [...prev, message]))
+        setDraft('')
+        setPendingFiles([])
+      } else unsentRef.current.delete(conversationId)
       if (fileInputRef.current) fileInputRef.current.value = ''
       if (imageInputRef.current) imageInputRef.current.value = ''
       void refreshList()
@@ -383,7 +426,7 @@ export function ChatPage() {
           {!conversationId || !conversation ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-gray-400">
               <FiMessageCircle size={32} className="text-gray-300" />
-              เลือกแชทจากรายการด้านซ้ายเพื่อเริ่มสนทนา
+              {!conversationId ? 'เลือกแชทจากรายการด้านซ้ายเพื่อเริ่มสนทนา' : detailStatus === 'loading' ? 'กำลังโหลด...' : 'ไม่พบแชทนี้ หรือโหลดไม่สำเร็จ ลองเลือกจากรายการด้านซ้าย'}
             </div>
           ) : (
             <>
@@ -400,13 +443,6 @@ export function ChatPage() {
                   >
                     <FiCheck size={14} />
                     ปิดแชท
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="ค้นหาในแชทนี้"
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-50 hover:text-gray-600"
-                  >
-                    <FiSearch size={16} />
                   </button>
                 </div>
               </div>
@@ -574,13 +610,6 @@ export function ChatPage() {
                   >
                     <FiImage size={18} />
                   </label>
-                  <button
-                    type="button"
-                    aria-label="ข้อความด่วน"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-gray-400 hover:bg-gray-50 hover:text-rose-500"
-                  >
-                    <FiMessageSquare size={18} />
-                  </button>
                   <input
                     type="text"
                     value={draft}

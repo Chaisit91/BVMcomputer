@@ -161,6 +161,7 @@ export function DepartmentOverviewPage() {
   const [overview, setOverview] = useState<OverviewData | null>(null)
   const [announcements, setAnnouncements] = useState<AnnouncementBrief[]>([])
   const [postedToday, setPostedToday] = useState(0)
+  const [failed, setFailed] = useState(false)
   const [team, setTeam] = useState<AdminAccount[] | null>(null)
 
   useEffect(() => {
@@ -177,7 +178,7 @@ export function DepartmentOverviewPage() {
       setAnnouncements(computeLatestAnnouncements(allAnnouncements))
       setPostedToday(allAnnouncements.filter((a) => a.authorId === currentUser.id && isToday(a.createdAt)).length)
       if (teamList) setTeam(teamList.filter((a) => a.id !== currentUser.id))
-    })
+    }).catch(() => !cancelled && setFailed(true))
 
     return () => {
       cancelled = true
@@ -191,6 +192,7 @@ export function DepartmentOverviewPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-6 py-10">
+      {failed && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-600">โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่</p>}
       <div className="flex items-center gap-4">
         <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${info.color}`}>{info.icon}</span>
         <div>

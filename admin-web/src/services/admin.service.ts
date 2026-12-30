@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { AdminCreateFormValues, AdminEditFormValues } from '../schemas/admin.schema'
 import type { AdminAccount, AdminStatus } from '../types/admin'
 
@@ -16,7 +16,7 @@ export function getAdminDetail(id: string): Promise<AdminAccount | null> {
   return api
     .get<AdminAccount>(`/admins/${id}`)
     .then((res) => res.data)
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveAdmin(id: string, data: AdminEditFormValues): Promise<void> {

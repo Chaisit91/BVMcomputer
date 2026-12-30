@@ -16,12 +16,12 @@ export function Toast({ toast, onDismiss }: ToastProps) {
 
   useEffect(() => {
     const showTimer = setTimeout(() => setVisible(true), 10)
-    const hideTimer = setTimeout(onDismiss, 3000)
+    const hideTimer = setTimeout(onDismiss, toast.type === 'error' ? 6000 : 3000)
     return () => {
       clearTimeout(showTimer)
       clearTimeout(hideTimer)
     }
-  }, [onDismiss])
+  }, [onDismiss, toast.type])
 
   const isSuccess = toast.type === 'success'
 

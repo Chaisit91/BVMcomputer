@@ -121,7 +121,8 @@ export function CpuFormFields({
               </div>
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">ราคาทุน (Cost Price)</label>
-                <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('costPrice', { valueAsNumber: true })} />
+                <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('costPrice', { setValueAs: (value) => (value === '' || value == null ? null : Number(value)) })} />
+                {errors.costPrice && <p className="mt-1 text-xs text-red-500">{errors.costPrice.message}</p>}
               </div>
             </div>
             <div className="flex items-center justify-between border-t border-gray-50 pt-4">
@@ -169,6 +170,7 @@ export function CpuFormFields({
                   className="w-16 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-center text-sm text-gray-900 outline-none focus:border-rose-400 disabled:cursor-default disabled:text-gray-500"
                   {...register('stock', { valueAsNumber: true })}
                 />
+                {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
                 {!readOnly && (
                   <button
                     type="button"

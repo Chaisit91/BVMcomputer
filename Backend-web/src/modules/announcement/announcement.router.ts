@@ -44,11 +44,10 @@ announcementRouter.post('/', upload.array('files', 5), async (req: Authenticated
 
   let linkUrl: string | null = null
   if (typeof req.body?.link === 'string' && req.body.link.trim()) {
-    try {
-      linkUrl = new URL(req.body.link.trim()).toString()
-    } catch {
-      throw new ValidationError('invalid link')
-    }
+    const link = URL.canParse(req.body.link.trim()) ? new URL(req.body.link.trim()) : null
+    // Web pages only: a javascript: address would run in whoever clicks it.
+    if (!link || !['http:', 'https:'].includes(link.protocol)) throw new ValidationError('ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://')
+    linkUrl = link.toString()
   }
 
   const announcement = await announcementService.create(req.user!.id, req.user!.role as any, content, linkUrl, targetDepartment)

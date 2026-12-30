@@ -9,7 +9,7 @@ import { DateTimeField } from '../../../components/ui/DateTimeField'
 import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
-import { createBanner, uploadBannerImage } from '../../../services/banner.service'
+import { createBanner, saveBanner, uploadBannerImage } from '../../../services/banner.service'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -94,10 +94,14 @@ export function BannerCreatePage() {
   const isCategoryHero = type === 'category_hero'
   const stagedImageUrl = useMemo(() => (stagedImage ? URL.createObjectURL(stagedImage) : null), [stagedImage])
 
+  const savedId = useRef<string | null>(null)
+
   const onSubmit = handleSubmit(async (values) => {
     try {
-      const created = await createBanner(values)
-      if (stagedImage) await uploadBannerImage(created.id, stagedImage)
+      // A second try after a failed picture upload updates the banner already saved, not adds another.
+      if (savedId.current) await saveBanner(savedId.current, values)
+      else savedId.current = (await createBanner(values)).id
+      if (stagedImage) await uploadBannerImage(savedId.current, stagedImage)
       navigate('/manage/banners')
     } catch (err) {
       const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined

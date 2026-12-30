@@ -63,8 +63,9 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
       firstName: values.firstName.trim(),
       lastName: values.lastName.trim(),
       phone: values.phone.replace(/[\s-]/g, ''),
-      birthDate: values.birthDate || undefined,
-      gender: values.gender || undefined,
+      // null clears it — leaving the field out would keep the old value.
+      birthDate: values.birthDate || null,
+      gender: values.gender || null,
     };
     const result = await dispatch(saveProfile(changes));
     // Only a real save returns to the summary; demo and errors stay here with their message.
@@ -161,7 +162,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
         <div className="flex flex-col-reverse gap-3 sm:ml-auto sm:flex-row">
           <Link
             to="/account/profile"
-            className="flex h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:flex-none"
+            className="flex h-11 shrink-0 sm:flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:flex-none"
           >
             <FiArrowLeft size={15} aria-hidden="true" />
             กลับไปหน้าข้อมูลส่วนตัว
@@ -169,7 +170,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
           <button
             type="submit"
             disabled={!isDirty || isSaving}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+            className="flex h-11 shrink-0 sm:flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
           >
             {isSaving && <Spinner size={15} />}
             {isSaving ? 'กำลังบันทึก...' : 'บันทึก'}

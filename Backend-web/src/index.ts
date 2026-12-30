@@ -61,6 +61,8 @@ import { cpuRouter } from './modules/cpu/cpu.router'
 import { dashboardRouter, productOptionsRouter } from './modules/dashboard/dashboard.router'
 
 const app = express()
+// Behind a reverse proxy, set TRUST_PROXY to how many there are, so per-visitor limits see the visitor's address.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY))
 
 const allowedOrigins = (process.env.CORS_ORIGIN ?? '').split(',').map((origin) => origin.trim()).filter(Boolean)
 
@@ -79,7 +81,7 @@ app.use(
         callback(null, true)
         return
       }
-      callback(new Error('Not allowed by CORS'))
+      callback(Object.assign(new Error('Not allowed by CORS'), { status: 403 }))
     },
     credentials: true,
   }),

@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoPriceField } from '../lib/promoPrice'
 import type { CpuFormValues } from '../schemas/cpu.schema'
 import type { Cpu, CpuBenchmark } from '../types/cpu'
@@ -45,7 +45,7 @@ export function getCpuDetail(id: string): Promise<Cpu | null> {
   return api
     .get<any>(`/cpus/${id}`)
     .then((res) => mapCpu(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveCpu(id: string, data: CpuSubmit): Promise<void> {

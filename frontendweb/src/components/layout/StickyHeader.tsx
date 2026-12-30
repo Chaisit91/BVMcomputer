@@ -62,7 +62,7 @@ export function StickyHeader() {
           }
         />
 
-        <div className="flex flex-1 justify-center">
+        <div className="flex min-w-0 flex-1 justify-center">
           <SearchBar className="w-full md:max-w-xl" />
         </div>
 

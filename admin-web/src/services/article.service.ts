@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { ArticleFormValues } from '../schemas/article.schema'
 import type { Article } from '../types/article'
 
@@ -25,7 +25,7 @@ export function getArticleDetail(id: string): Promise<Article | null> {
   return api
     .get(`/articles/${id}`)
     .then((res) => mapArticleFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function createArticle(data: ArticleFormValues): Promise<{ id: string }> {

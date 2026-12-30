@@ -1,3 +1,4 @@
+import { ValidationError } from '../../lib/errors'
 import { prisma } from '../../lib/prisma'
 
 // frontendweb stores first/last name separately; our Customer only has one
@@ -32,12 +33,20 @@ export const customerProfileRepository = {
 
   update: async (
     customerId: string,
-    input: { firstName: string; lastName: string; phone: string; birthDate?: string | null; gender?: string | null },
+    input: { firstName?: string; lastName?: string; phone?: string; birthDate?: string | null; gender?: string | null },
   ) => {
+    if (input?.birthDate && Number.isNaN(Date.parse(input.birthDate))) throw new ValidationError('วันเกิดไม่ถูกต้อง')
+    // Only what was sent changes.
+    let fullName: string | undefined
+    if (input?.firstName !== undefined || input?.lastName !== undefined) {
+      const current = await customerProfileRepository.get(customerId)
+      fullName = [input.firstName ?? current.firstName, input.lastName ?? current.lastName].map((part) => String(part).trim()).filter(Boolean).join(' ')
+      if (!fullName) throw new ValidationError('กรุณากรอกชื่อ')
+    }
     const customer = await prisma.customer.update({
       where: { id: customerId },
       data: {
-        fullName: [input.firstName, input.lastName].filter(Boolean).join(' '),
+        fullName,
         phone: input.phone,
         birthDate: input.birthDate ? new Date(input.birthDate) : input.birthDate === null ? null : undefined,
         gender: input.gender,

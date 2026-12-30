@@ -9,6 +9,8 @@ export type GpuSpecs = Record<string, string>
 
 export interface Gpu {
   id: string
+  badge: 'sale' | 'bestseller' | 'new' | 'hot' | null
+  isRecommended: boolean
   sku: string
   name: string
   brand: string

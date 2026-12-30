@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit';
 import * as authApi from '../../api/authApi';
-import { clearSession, loadSession, saveSession } from '../../api/authSession';
+import { clearSession, loadSession, saveSession, sessionOpenElsewhere } from '../../api/authSession';
 import { getErrorMessage } from '../../api/apiError';
 import type { AuthUser, LoginRequest, RegisterRequest, RequestStatus } from '../../types/api';
 
@@ -101,9 +101,12 @@ export const logoutUser = createAsyncThunk('auth/logout', async () => {
 export const restoreSession = createAsyncThunk<AuthUser | null, void, { state: { auth: AuthState } }>(
   'auth/restoreSession',
   async () => {
-    if (!loadSession()) return null;
+    const stored = loadSession() !== null;
+    if (!stored && !sessionOpenElsewhere()) return null;
     try {
-      return await authApi.getCurrentUser();
+      const user = await authApi.getCurrentUser();
+      if (!stored) saveSession({ token: null, user }, false);
+      return user;
     } catch {
       clearSession();
       return null;
@@ -198,6 +201,8 @@ const authSlice = createSlice({
         // A sign-in that finished while the check was in flight wins over a stale "no session".
         const signedInMeanwhile = state.loginStatus === 'succeeded' || state.registerStatus === 'succeeded';
         if (action.payload || !signedInMeanwhile) setUser(state, action.payload);
+        // A page that needs an account may have asked for the login dialog before this answer came.
+        if (action.payload) state.loginRequested = false;
       });
   },
 });

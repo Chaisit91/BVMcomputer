@@ -193,11 +193,7 @@ export function Topbar() {
                 </span>
               )}
             </Link>
-          ) : (
-            <button type="button" className="rounded-md p-1.5 text-gray-400 hover:bg-white/5 hover:text-gray-200" aria-label="การแจ้งเตือน">
-              <FiBell size={20} />
-            </button>
-          )}
+          ) : null}
 
           <div ref={userMenuRef} className="relative">
             <button

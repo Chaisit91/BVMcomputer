@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoEnabled, toPromoPriceField } from '../lib/promoPrice'
 import type { PromoSetFormValues } from '../schemas/promoSet.schema'
 import type { PromoSet, PromoSetExtraPart } from '../types/promoSet'
@@ -25,7 +25,7 @@ export function getPromoSetDetail(id: string): Promise<PromoSet | null> {
   return api
     .get<any>(`/promo-sets/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 type PromoSetSubmitValues = PromoSetFormValues & {
@@ -42,6 +42,7 @@ function toApiBody(data: PromoSetSubmitValues) {
   const isDerivedStatus = status === 'low_stock' || status === 'out_of_stock'
   return {
     ...rest,
+    components: Object.fromEntries(Object.entries(rest.components).filter(([, productId]) => productId)),
     // PromoSet.code doubles as the underlying Product's `sku` — the frontend
     // has no separate sku field for promo sets, and code is already a
     // required, unique identifier, so it satisfies Product.sku's constraint.

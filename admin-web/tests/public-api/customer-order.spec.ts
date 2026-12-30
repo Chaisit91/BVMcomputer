@@ -47,7 +47,7 @@ test.describe('Customer checkout and order history (public API)', () => {
           items: [{ productId: product.id, category: 'cpu', quantity: 2, unitPrice: 999 }], // client price ignored
           shippingAddress: fixtureAddress(),
           shippingMethod: 'standard',
-          paymentMethod: 'bank_transfer',
+          paymentMethod: 'bank',
           saveAddress: true,
         },
       })
@@ -112,7 +112,7 @@ test.describe('Customer checkout and order history (public API)', () => {
           items: [{ productId: product.id, category: 'cpu', quantity: 1, unitPrice: 1000 }],
           shippingAddress: fixtureAddress(),
           shippingMethod: 'standard',
-          paymentMethod: 'bank_transfer',
+          paymentMethod: 'bank',
           saveAddress: false,
         },
       })
@@ -157,7 +157,7 @@ test.describe('Customer checkout and order history (public API)', () => {
           items: [{ productId: product.id, category: 'cpu', quantity: 1, unitPrice: 1000 }],
           shippingAddress: fixtureAddress(),
           shippingMethod: 'standard',
-          paymentMethod: 'bank_transfer',
+          paymentMethod: 'bank',
           couponCode: 'DOES-NOT-EXIST',
           saveAddress: false,
         },
@@ -196,7 +196,7 @@ test.describe('Customer checkout and order history (public API)', () => {
           items: [{ productId: product.id, category: 'cpu', quantity: 1, unitPrice: 1000 }],
           shippingAddress: fixtureAddress(),
           shippingMethod: 'standard',
-          paymentMethod: 'bank_transfer',
+          paymentMethod: 'bank',
           saveAddress: false,
         },
       })

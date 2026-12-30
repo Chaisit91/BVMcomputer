@@ -374,8 +374,8 @@ export function CaseListPage() {
                         <span className="text-xs text-gray-400">{item.sku}</span>
                       </td>
                       <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.mainboardSupport}</td>
-                      <td className="py-3 pr-4 text-gray-600">{item.specs.formFactor}</td>
+                      <td className="min-w-[7rem] max-w-[11rem] whitespace-normal break-words py-3 pr-4 text-gray-600">{item.specs.mainboardSupport}</td>
+                      <td className="max-w-[8rem] whitespace-normal break-words py-3 pr-4 text-gray-600">{item.specs.formFactor}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{item.sellingPrice.toLocaleString()} ฿</td>
                       <td className="py-3 pr-4">
                         <Badge variant={getStockStatus(item.stock).variant}>{getStockStatus(item.stock).label}</Badge>

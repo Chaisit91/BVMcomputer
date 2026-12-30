@@ -90,7 +90,6 @@ export function UpgradeAnalyzePage() {
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       if (parts.length === 0) throw new Error('no items');
       const quantityOf = (id: string) => store.getState().cart.items.find((line) => line.product.id === id)?.quantity ?? 0;
-      const before = new Map(parts.map((p) => [p.productId, quantityOf(p.productId)]));
       // TODO(backend): the cart only lives in Redux today. When a server cart API exists, await it here
       // (Promise.all over the parts) and only continue once it has answered.
       parts.forEach((product) =>
@@ -107,7 +106,7 @@ export function UpgradeAnalyzePage() {
           }),
         ),
       );
-      const allAdded = parts.every((p) => quantityOf(p.productId) === (before.get(p.productId) ?? 0) + 1);
+      const allAdded = parts.every((p) => quantityOf(p.productId) > 0);
       if (!allAdded) throw new Error('cart not updated');
     };
     try {

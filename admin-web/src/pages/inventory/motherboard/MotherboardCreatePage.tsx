@@ -31,7 +31,7 @@ export function MotherboardCreatePage() {
       sellingPrice: undefined,
       promoEnabled: false,
       promoPrice: 0,
-      costPrice: undefined,
+      costPrice: null,
       stock: undefined,
       publishImmediately: true,
       specs: {},

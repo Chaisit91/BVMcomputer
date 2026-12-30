@@ -2,7 +2,9 @@ import { Router } from 'express'
 import multer from 'multer'
 import { authMiddleware, type AuthenticatedRequest } from '../../middleware/authMiddleware'
 import { requireRole } from '../../middleware/roleMiddleware'
+import { realImage } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
+import { reissueSession } from '../auth/session'
 import { adminRepository } from './admin.repository'
 import { adminService } from './admin.service'
 
@@ -17,8 +19,18 @@ const upload = multer({
 })
 
 export function withoutPasswordHash<T extends { passwordHash: string }>(admin: T) {
-  const { passwordHash, ...rest } = admin
+  const { passwordHash, passwordSetupTokenHash, passwordSetupExpiresAt, ...rest } = admin as T & { passwordSetupTokenHash?: unknown; passwordSetupExpiresAt?: unknown }
   return rest
+}
+
+// The only fields a request may set; anything else in the body is ignored.
+const EDITABLE = [
+  'firstName', 'lastName', 'email', 'personalEmail', 'phone', 'jobTitle', 'avatarUrl', 'role', 'isTeamLead', 'status', 'notes', 'password',
+] as const
+
+function editable(body: unknown): Record<string, any> {
+  const sent = (body ?? {}) as Record<string, unknown>
+  return Object.fromEntries(EDITABLE.filter((key) => sent[key] !== undefined).map((key) => [key, sent[key]]))
 }
 
 // Creating/deleting accounts and cross-department moves are super_admin only.
@@ -77,7 +89,11 @@ async function findDuplicateField(
 // Any authenticated admin can see their own department's roster — used for
 // the Topbar's "my team" link that replaces "ผู้ดูแลระบบ" for non-super_admin roles.
 adminRouter.get('/team', async (req: AuthenticatedRequest, res) => {
-  res.json((await adminService.listByRole(req.user!.role)).map(withoutPasswordHash))
+  res.json((await adminService.listByRole(req.user!.role)).map((admin) => {
+    // Colleagues see who is who, not each other's private inbox, sign-in devices or notes.
+    const { personalEmail, loginHistory, roleHistory, notes, ...rest } = withoutPasswordHash(admin) as any
+    return { ...rest, personalEmail: '', loginHistory: [], roleHistory: [], notes: '' }
+  }))
 })
 
 adminRouter.get('/', requireRole('super_admin'), async (req, res) => {
@@ -94,12 +110,12 @@ adminRouter.get('/:id', requireCanManage, async (req, res) => {
 })
 
 adminRouter.post('/', requireRole('super_admin'), async (req: AuthenticatedRequest, res) => {
-  const conflict = await findDuplicateField(req.body ?? {})
+  const conflict = await findDuplicateField(editable(req.body))
   if (conflict) {
     res.status(409).json({ message: conflict })
     return
   }
-  const created = await adminService.create({ ...req.body, createdById: req.user!.id })
+  const created = await adminService.create({ ...editable(req.body), createdById: req.user!.id })
   res.status(201).json(withoutPasswordHash(created))
 })
 
@@ -110,7 +126,7 @@ adminRouter.put('/:id', requireCanManage, async (req: AuthenticatedRequest, res)
     return
   }
 
-  const body = { ...req.body }
+  const body = editable(req.body)
   // Only super_admin can move someone across departments or grant super_admin.
   // A team lead editing a (non-lead) teammate, or anyone editing themselves,
   // can still touch status/isTeamLead; plain self-edit by a non-lead strips
@@ -118,7 +134,6 @@ adminRouter.put('/:id', requireCanManage, async (req: AuthenticatedRequest, res)
   // fields, never their own standing.
   if (req.user!.role !== 'super_admin') {
     delete body.role
-    delete body.createdById
     if (!req.user!.isTeamLead) {
       delete body.status
       delete body.isTeamLead
@@ -140,7 +155,9 @@ adminRouter.put('/:id', requireCanManage, async (req: AuthenticatedRequest, res)
     return
   }
 
-  res.json(withoutPasswordHash(await adminService.update(String(req.params.id), body)))
+  const updated = await adminService.update(String(req.params.id), body)
+  if (isSelf && body.password) reissueSession(req, res)
+  res.json(withoutPasswordHash(updated))
 })
 
 adminRouter.delete('/:id', requireRole('super_admin'), async (req, res) => {
@@ -164,9 +181,9 @@ adminRouter.post('/:id/avatar', requireCanManage, upload.single('avatar'), async
     return
   }
 
-  const ext = req.file.originalname.split('.').pop() ?? 'jpg'
+  const { ext, mime } = await realImage(req.file)
   const path = `admin-avatars/${req.params.id}-${Date.now()}.${ext}`
-  const avatarUrl = await uploadImage(path, req.file.buffer, req.file.mimetype)
+  const avatarUrl = await uploadImage(path, req.file.buffer, mime)
 
   const updated = await adminService.update(String(req.params.id), { avatarUrl })
   res.json(withoutPasswordHash(updated))

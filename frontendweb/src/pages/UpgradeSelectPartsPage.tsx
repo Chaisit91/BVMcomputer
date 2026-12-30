@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { FiCheck } from 'react-icons/fi';
 import { Container } from '../components/ui/Container';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -163,6 +163,9 @@ export function UpgradeSelectPartsPage() {
       }),
     );
   };
+
+  // Opened directly (or reloaded): without the current PC there is nothing to upgrade or check against.
+  if (!Object.values(currentSpec).some(Boolean)) return <Navigate to="/upgrade-pc" replace />;
 
   return (
     <section className="bg-slate-50 pb-10 pt-6">

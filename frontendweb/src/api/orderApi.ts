@@ -7,10 +7,10 @@ const MOCK_COD_FEE = 50;
 const MOCK_COUPON_DISCOUNT = 100;
 
 /** POST /orders — the backend recalculates the total and returns the final amount. */
-export function createOrder(request: CreateOrderRequest): Promise<CreateOrderResponse> {
+export function createOrder(request: CreateOrderRequest, attemptKey: string): Promise<CreateOrderResponse> {
   return withMockFallback(
     'POST /orders',
-    () => apiPost<CreateOrderResponse>('/orders', request),
+    () => apiPost<CreateOrderResponse>('/orders', request, { headers: { 'Idempotency-Key': attemptKey }, timeout: 30_000 }),
     async () => {
       await mockDelay(800);
       const subtotal = request.items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);

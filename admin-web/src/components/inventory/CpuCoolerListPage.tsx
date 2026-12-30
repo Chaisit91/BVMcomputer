@@ -211,7 +211,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap border-b border-gray-100 text-xs text-gray-400">
-                    <th className="min-w-[260px] pb-3 pr-4 font-medium">ชื่อสินค้า</th>
+                    <th className="min-w-[190px] pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     {config.columns.map((column) => (
                       <th key={column.title} className="pb-3 pr-4 font-medium">
@@ -227,7 +227,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
                 <tbody className="divide-y divide-gray-50">
                   {visible.map((row) => (
                     <tr key={row.id} className="align-top hover:bg-gray-50/80">
-                      <td className="min-w-[260px] max-w-sm py-3.5 pr-4">
+                      <td className="min-w-[190px] max-w-sm py-3.5 pr-4">
                         <Link to={`${config.basePath}/${row.id}`} className="block whitespace-normal break-words font-medium leading-snug text-gray-800 hover:text-rose-500">
                           {row.name}
                         </Link>
@@ -235,7 +235,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
                       </td>
                       <td className="whitespace-nowrap py-3.5 pr-4 text-gray-600">{row.brand}</td>
                       {config.columns.map((column) => (
-                        <td key={column.title} className="min-w-[7rem] max-w-[14rem] py-3.5 pr-4 leading-snug text-gray-600">
+                        <td key={column.title} className="min-w-[5rem] max-w-[10rem] py-3.5 pr-4 leading-snug text-gray-600">
                           <span className="block whitespace-normal break-words">{column.value(row) || <span className="text-gray-300">-</span>}</span>
                         </td>
                       ))}

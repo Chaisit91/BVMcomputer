@@ -24,6 +24,8 @@ export interface BuildCompatibility {
     /** empty = nothing checkable picked yet. */
     status: 'pass' | 'fail' | 'unknown' | 'empty';
     passedCount: number;
+    /** Checks the shop has no spec data for, so nobody has confirmed them. */
+    skipped?: { title: string; detail: string }[];
     issues: BuildCompatibilityIssue[];
   };
   category: StepId;

@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { FiFileText, FiMapPin, FiPackage, FiSettings, FiUser } from 'react-icons/fi'
 import { useNavigate } from 'react-router-dom'
 import { customerFormSchema, type CustomerFormValues } from '../../../schemas/customer.schema'
-import { createCustomer } from '../../../services/customer.service'
+import { createCustomer, saveCustomer } from '../../../services/customer.service'
 import { createCustomerAddress, type CustomerAddressInput } from '../../../services/customerAddress.service'
 import { createCustomerTaxAddress, type CustomerTaxAddressInput } from '../../../services/customerTaxAddress.service'
 import { ThaiAddressFields } from '../../../components/ui/ThaiAddressFields'
@@ -48,6 +48,7 @@ export function UserCreatePage() {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
@@ -61,15 +62,33 @@ export function UserCreatePage() {
     },
   })
 
+  const savedId = useRef<string | null>(null)
+
   const onSubmit = handleSubmit(async (values) => {
-    const { id } = await createCustomer(values)
+    // Blocks left empty are skipped; half-filled ones are pointed out instead of silently dropped.
+    const typed = (block: Record<string, string>) => Object.entries(block).some(([key, value]) => key !== 'payerType' && value.trim())
+    const wantsAddress = typed(address)
+    const wantsTaxAddress = typed(taxAddress)
+    if (wantsAddress && [address.addressLine, address.province, address.district, address.subdistrict, address.postalCode].some((value) => !value.trim())) {
+      return setError('root', { message: 'กรอกที่อยู่จัดส่งให้ครบ หรือเว้นว่างทั้งหมด' })
+    }
+    if (wantsTaxAddress && (!taxAddress.name.trim() || !taxAddress.taxId.trim())) {
+      return setError('root', { message: 'กรอกชื่อและเลขประจำตัวผู้เสียภาษีสำหรับใบกำกับภาษี หรือเว้นว่างทั้งหมด' })
+    }
+
+    // Saving again after an address was refused must not create the customer twice.
+    if (savedId.current) await saveCustomer(savedId.current, values)
+    else savedId.current = (await createCustomer(values)).id
+    const id = savedId.current
     // Covers the walk-in/phone-order admin flow — a customer who can't (or
     // won't) self-register through the storefront still needs a shipping
     // address on file right away, not after a second trip to the edit page.
-    if (address.recipientName.trim() && address.addressLine.trim()) {
-      await createCustomerAddress(id, { ...address, isDefault: true })
+    if (wantsAddress) {
+      // The customer receives it themselves unless someone else is named.
+      const recipientName = address.recipientName.trim() || values.fullName
+      await createCustomerAddress(id, { ...address, recipientName, phone: address.phone.trim() || values.phone, isDefault: true })
     }
-    if (taxAddress.name.trim() && taxAddress.taxId.trim()) {
+    if (wantsTaxAddress) {
       await createCustomerTaxAddress(id, { ...taxAddress, isDefault: true })
     }
     navigate('/manage/users')
@@ -94,15 +113,6 @@ export function UserCreatePage() {
                 <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-gray-200 text-xs text-gray-300">
                   ยังไม่มีรูป
                 </span>
-                <div>
-                  <button
-                    type="button"
-                    className="rounded-xl border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-                  >
-                    อัปโหลดรูปโปรไฟล์
-                  </button>
-                  <p className="mt-1 text-xs text-gray-400">แนะนำรูปขนาดสี่เหลี่ยมจัตุรัส JPG, PNG ไม่เกิน 2MB</p>
-                </div>
               </div>
 
               <div className="space-y-4">
@@ -292,6 +302,7 @@ export function UserCreatePage() {
           <p className="py-8 text-center text-sm text-gray-400">ยังไม่มีประวัติการสั่งซื้อสำหรับผู้ใช้ใหม่</p>
         </div>
 
+        {errors.root && <p className="text-right text-sm text-red-500">{errors.root.message}</p>}
         <div className="flex flex-wrap justify-end gap-3">
           <button
             type="button"

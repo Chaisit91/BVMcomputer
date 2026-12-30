@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { sendPasswordSetupEmail } from '../../utils/email'
 import { hashPassword } from '../../utils/password'
 import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/passwordSetupToken'
@@ -13,7 +14,7 @@ export const adminPasswordSetupRouter = Router()
 // small-team admin panel, not a public user-facing signup. This does let
 // someone probe which personal emails belong to admins here; fine at this
 // scale, but don't carry this pattern over to a public-facing account system.
-adminPasswordSetupRouter.post('/request', async (req, res) => {
+adminPasswordSetupRouter.post('/request', ipRateLimit(20, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่'), async (req, res) => {
   const { personalEmail } = req.body ?? {}
 
   if (typeof personalEmail !== 'string' || !personalEmail) {
@@ -69,6 +70,7 @@ adminPasswordSetupRouter.post('/', async (req, res) => {
 
   await adminRepository.update(account.id, {
     passwordHash: await hashPassword(newPassword),
+    sessionsInvalidatedAt: new Date(Math.floor(Date.now() / 1000) * 1000),
     // One-time use: clear the token so the same link can't be replayed.
     passwordSetupTokenHash: null,
     passwordSetupExpiresAt: null,

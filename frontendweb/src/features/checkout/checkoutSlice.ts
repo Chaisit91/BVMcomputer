@@ -15,7 +15,8 @@ export interface CheckoutDraft {
   shippingMethod: ShippingMethodId | null;
   paymentMethod: PaymentMethodId | null;
   couponCode: string;
-  coupon: { code: string; discount: number } | null;
+  /** `subtotal` = the amount the discount was worked out for; a different one means it must be checked again. */
+  coupon: { code: string; discount: number; subtotal: number } | null;
   taxRequested: boolean;
   /** Saved account address chosen for this order (not the account's default — that is never changed here). */
   selectedAddressId: string | null;

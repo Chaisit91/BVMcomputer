@@ -20,6 +20,7 @@ import taxAddressReducer from '../features/taxAddress/taxAddressSlice';
 import paymentMethodReducer from '../features/paymentMethod/paymentMethodSlice';
 import orderHistoryReducer from '../features/orderHistory/orderHistorySlice';
 import { purchaseGuard } from './purchaseGuard';
+import { persistCart } from '../features/cart/cartStorage';
 
 export const store = configureStore({
   reducer: {
@@ -49,6 +50,8 @@ export const store = configureStore({
 
 // Any 401 from an authenticated request logs the user out of the UI too.
 setUnauthorizedHandler(() => store.dispatch(sessionExpired()));
+
+persistCart(store);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

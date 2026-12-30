@@ -1,4 +1,6 @@
+import { safeHtml } from '../utils/safeHtml';
 import { useEffect, useState } from 'react';
+import { useContentTitle } from '../hooks/usePageTitle';
 import { Link, useParams } from 'react-router-dom';
 import { FaFacebookF, FaTwitter } from 'react-icons/fa';
 import { FiCalendar, FiChevronRight, FiEye, FiFileText, FiLink2 } from 'react-icons/fi';
@@ -42,6 +44,7 @@ export function ArticleDetailPage() {
   const [status, setStatus] = useState<LoadStatus>('loading');
   const [article, setArticle] = useState<ArticleDetail | null>(null);
   const [recentPosts, setRecentPosts] = useState<Article[]>([]);
+  useContentTitle(article?.title);
 
   useEffect(() => {
     let cancelled = false;
@@ -149,7 +152,7 @@ export function ArticleDetailPage() {
             </div>
 
             <h1 className="mt-6 text-xl font-bold leading-snug text-ink sm:text-2xl">{article.title}</h1>
-            <div className={`mt-2 ${contentClass}`} dangerouslySetInnerHTML={{ __html: article.content }} />
+            <div className={`mt-2 ${contentClass}`} dangerouslySetInnerHTML={{ __html: safeHtml(article.content) }} />
           </div>
 
           {recentPosts.length > 0 && (

@@ -77,7 +77,9 @@ export async function checkBuildCompatibility(body: unknown) {
     source: 'rules' as const,
     build: {
       status: overallStatus(checks) ?? ('empty' as const),
-      passedCount: checks.filter((c) => c.status === 'pass').length,
+      passedCount: checks.filter((c) => c.status === 'pass' && !c.skipped).length,
+      /** Checks nobody could do, because the shop has no spec data for a part. */
+      skipped: checks.filter((c) => c.skipped).map((c) => ({ title: c.title, detail: c.detail })),
       issues,
     },
     category,

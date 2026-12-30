@@ -59,12 +59,14 @@ export function RecommendedProductsSection({
   // isn't among the first few products.
   const chosenId = upgrades[activeKey]?.productId;
   const products = useMemo(() => {
-    const items = status === 'succeeded' ? loadedProducts : [];
+    // What the analysis recommends comes first; the rest of the category follows in the shop's order.
+    const loaded = status === 'succeeded' ? loadedProducts : [];
+    const items = [...loaded.filter((p) => recommendedIds.has(p.productId)), ...loaded.filter((p) => !recommendedIds.has(p.productId))];
     const top = items.slice(0, GRID_SIZE);
     if (!chosenId || top.some((p) => p.productId === chosenId)) return top;
     const chosenItem = items.find((p) => p.productId === chosenId);
     return chosenItem ? [chosenItem, ...top.slice(0, GRID_SIZE - 1)] : top;
-  }, [loadedProducts, status, chosenId]);
+  }, [loadedProducts, status, chosenId, recommendedIds]);
 
   const Icon = categoryIcons[activeKey];
 

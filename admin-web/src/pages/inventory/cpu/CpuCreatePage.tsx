@@ -45,7 +45,7 @@ export function CpuCreatePage() {
       warrantyYears: undefined,
       specs: {},
       sellingPrice: undefined,
-      costPrice: undefined,
+      costPrice: null,
       promoEnabled: false,
       promoPrice: 0,
       stock: undefined,
@@ -72,7 +72,7 @@ export function CpuCreatePage() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div>
           <h1 className="text-xl font-bold text-gray-900">เพิ่มสินค้าใหม่</h1>
-          <p className="text-sm text-gray-400">กรอกข้อมูลสินค้าที่ต้องการเพิ่มเข้าสู่ระบบคลังสินค้าเดสก์ทอป</p>
+          <p className="text-sm text-gray-400">กรอกข้อมูลสินค้าที่ต้องการเพิ่มเข้าสู่ระบบคลังสินค้า</p>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">

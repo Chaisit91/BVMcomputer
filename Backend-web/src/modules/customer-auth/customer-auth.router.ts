@@ -7,10 +7,12 @@ import { passwordPolicyError } from '../../lib/passwordPolicy'
 import {
   CUSTOMER_SESSION_COOKIE,
   customerAuthMiddleware,
+  customerToken,
   type CustomerAuthenticatedRequest,
 } from '../../middleware/customerAuthMiddleware'
 import { sendCustomerPasswordResetEmail, sendGoogleOnlyAccountNoticeEmail } from '../../utils/email'
-import { signToken } from '../../utils/jwt'
+import { failedLoginLimit, ipRateLimit } from '../../middleware/ipRateLimit'
+import { passwordMark, revokeToken, signToken } from '../../utils/jwt'
 import { comparePassword, hashPassword } from '../../utils/password'
 import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/passwordSetupToken'
 
@@ -59,15 +61,17 @@ function mobileToken(req: { headers: Record<string, unknown> }, token: string) {
   return req.headers['x-client'] === 'mobile' ? { token } : {}
 }
 
-customerAuthRouter.post('/register', async (req, res) => {
-  const { password, name, phone, birthDate } = req.body
+customerAuthRouter.post('/register', ipRateLimit(60, 60 * 60_000, 'สมัครสมาชิกถี่เกินไป กรุณาลองใหม่ภายหลัง'), async (req, res) => {
+  const { password, name, phone, birthDate } = req.body ?? {}
   if (typeof req.body?.email !== 'string' || !req.body.email.trim()) throw new ValidationError('email is required')
   const email = normalizeEmail(req.body.email)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ValidationError('รูปแบบอีเมลไม่ถูกต้อง')
   if (typeof password !== 'string') throw new ValidationError('password is required')
   const passwordError = passwordPolicyError(password)
   if (passwordError) throw new ValidationError(passwordError)
   if (typeof name !== 'string' || !name.trim()) throw new ValidationError('name is required')
   if (typeof phone !== 'string' || !phone.trim()) throw new ValidationError('phone is required')
+  if (birthDate && Number.isNaN(Date.parse(String(birthDate)))) throw new ValidationError('วันเกิดไม่ถูกต้อง')
 
   const existing = await prisma.customer.findUnique({ where: { email } })
   if (existing) {
@@ -88,7 +92,7 @@ customerAuthRouter.post('/register', async (req, res) => {
     },
   })
 
-  const token = signToken({ id: customer.id, role: 'customer' }, '1d')
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, '1d')
   setSessionCookie(res, token, false)
   res.status(201).json({ user: toAuthUser(customer), ...mobileToken(req, token) })
 })
@@ -141,16 +145,22 @@ customerAuthRouter.post('/google', async (req, res) => {
     })
   }
 
+  if (customer.status === 'suspended') {
+    res.status(403).json({ message: 'บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อร้าน' })
+    return
+  }
+
   await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date() } })
 
-  const token = signToken({ id: customer.id, role: 'customer' }, '30d')
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, '30d')
   setSessionCookie(res, token, true)
   res.json({ user: toAuthUser(customer) })
 })
 
-customerAuthRouter.post('/login', async (req, res) => {
-  const { password, remember } = req.body
-  const email = typeof req.body?.email === 'string' ? normalizeEmail(req.body.email) : req.body?.email
+customerAuthRouter.post('/login', failedLoginLimit('email'), async (req, res) => {
+  const { password, remember, email: rawEmail } = req.body ?? {}
+  if (typeof rawEmail !== 'string' || typeof password !== 'string') throw new ValidationError('กรุณากรอกอีเมลและรหัสผ่าน')
+  const email = normalizeEmail(rawEmail)
   const customer = await prisma.customer.findUnique({ where: { email } })
   const valid = customer?.passwordHash ? await comparePassword(password, customer.passwordHash) : false
   if (!customer || !valid) {
@@ -158,9 +168,14 @@ customerAuthRouter.post('/login', async (req, res) => {
     return
   }
 
+  if (customer.status === 'suspended') {
+    res.status(403).json({ message: 'บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อร้าน' })
+    return
+  }
+
   await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date() } })
 
-  const token = signToken({ id: customer.id, role: 'customer' }, remember ? '30d' : '1d')
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, remember ? '30d' : '1d')
   setSessionCookie(res, token, Boolean(remember))
   res.json({ user: toAuthUser(customer), ...mobileToken(req, token) })
 })
@@ -169,7 +184,7 @@ customerAuthRouter.post('/login', async (req, res) => {
 // whether or not the email matched an account: unlike the admin panel's own version of this,
 // this endpoint is reachable by anyone on the public internet, so it must not reveal which
 // emails are registered.
-customerAuthRouter.post('/forgot-password', async (req, res) => {
+customerAuthRouter.post('/forgot-password', ipRateLimit(20, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่'), async (req, res) => {
   const { email: rawEmail } = req.body ?? {}
   if (typeof rawEmail !== 'string' || !rawEmail.trim()) throw new ValidationError('email is required')
 
@@ -233,7 +248,9 @@ customerAuthRouter.get('/me', customerAuthMiddleware, async (req: CustomerAuthen
   res.json({ user: toAuthUser(customer) })
 })
 
-customerAuthRouter.post('/logout', (_req, res) => {
+customerAuthRouter.post('/logout', (req, res) => {
+  const token = customerToken(req)
+  if (token) revokeToken(token)
   res.clearCookie(CUSTOMER_SESSION_COOKIE)
   res.status(204).send()
 })

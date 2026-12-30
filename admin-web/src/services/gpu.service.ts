@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoPriceField } from '../lib/promoPrice'
 import type { GpuFormValues } from '../schemas/gpu.schema'
 import type { Gpu } from '../types/gpu'
@@ -24,7 +24,7 @@ export function getGpuDetail(id: string): Promise<Gpu | null> {
   return api
     .get<Gpu>(`/gpus/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveGpu(id: string, data: GpuFormValues): Promise<void> {

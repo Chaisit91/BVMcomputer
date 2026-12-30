@@ -3,7 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { FiMinus, FiPlus, FiShoppingCart, FiTrash2, FiX } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
-import { addToCart, clearCart, removeFromCart, setQuantity } from '../../features/cart/cartSlice';
+import { addToCart, clearCart, isUnavailable, removeFromCart, setQuantity, setSelected } from '../../features/cart/cartSlice';
 import { closeCart } from '../../features/cart/cartUiSlice';
 import { clearBuyNow } from '../../features/checkout/checkoutSlice';
 import {
@@ -91,7 +91,9 @@ export function CartDrawer() {
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                {items.map(({ product, quantity }) => {
+                {items.map((item) => {
+                  const { product, quantity, stock, notice } = item;
+                  const unavailable = isUnavailable(item);
                   const Icon = categoryIcons[product.category];
                   return (
                     <div key={product.id} className="flex gap-3 rounded-xl border border-slate-100 p-3">
@@ -123,14 +125,19 @@ export function CartDrawer() {
                           </p>
                         )}
 
+                        {notice && (
+                          <p className={`mt-1 text-[11px] font-medium ${unavailable ? 'text-red-600' : 'text-amber-600'}`}>{notice}</p>
+                        )}
+
                         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                           <span className="text-sm font-bold text-brand">{formatTHB(product.price)}</span>
                           <div className="flex items-center gap-2 rounded-md border border-slate-200 px-1 py-1">
                             <button
                               type="button"
                               aria-label="ลดจำนวน"
+                              disabled={unavailable || quantity <= 1}
                               onClick={() => dispatch(setQuantity({ productId: product.id, quantity: quantity - 1 }))}
-                              className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100"
+                              className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <FiMinus size={12} aria-hidden="true" />
                             </button>
@@ -138,8 +145,9 @@ export function CartDrawer() {
                             <button
                               type="button"
                               aria-label="เพิ่มจำนวน"
+                              disabled={unavailable || (stock !== undefined && quantity >= stock)}
                               onClick={() => dispatch(setQuantity({ productId: product.id, quantity: quantity + 1 }))}
-                              className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100"
+                              className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <FiPlus size={12} aria-hidden="true" />
                             </button>
@@ -217,6 +225,8 @@ export function CartDrawer() {
                   to="/checkout"
                   onClick={() => {
                     // Checking out the cart — drop any earlier "ซื้อเลย" item so checkout uses the cart.
+                    // The drawer has no tick boxes and shows the whole cart's total, so all of it is ordered.
+                    dispatch(setSelected({ selected: true }));
                     dispatch(clearBuyNow());
                     dispatch(closeCart());
                   }}

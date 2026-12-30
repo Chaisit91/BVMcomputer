@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiBookOpen } from 'react-icons/fi';
+import { useRestoredState } from '../hooks/useRestoredState';
 import { getArticles } from '../api/articleApi';
 import { InfoPageLayout } from '../components/layout/InfoPageLayout';
 import { ArticleFeaturedCard } from '../components/articles/ArticleFeaturedCard';
@@ -16,7 +17,7 @@ const PAGE_SIZE = 9;
 export function ArticlesPage() {
   const [status, setStatus] = useState<LoadStatus>('loading');
   const [articles, setArticles] = useState<Article[]>([]);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useRestoredState('page', 1);
 
   useEffect(() => {
     let cancelled = false;

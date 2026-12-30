@@ -1260,6 +1260,8 @@
  "ไม่พบคำสั่งซื้อที่ต้องการ": "Order not found",
  "แก้ไขคำสั่งซื้อ": "Edit order",
  "• อัปเดตข้อมูลลูกค้าและสถานะการจัดส่ง": "• update the customer's details and delivery status",
+ "ใบกำกับภาษี": "Tax invoice",
+ "ลูกค้าขอใบกำกับภาษี": "Customer asked for a tax invoice",
  "ข้อมูลลูกค้า (Customer Info)": "Customer details",
  "ชื่อ - นามสกุล": "Full name",
  "ที่อยู่สำหรับการจัดส่ง": "Delivery address",
@@ -1616,5 +1618,16 @@
  "สินค้าหมดสต็อก": "Out of stock",
  "ใกล้หมดอีก {0} รายการ": "{0} more running low",
  "สลิปโอนเงินที่ต้องตรวจ": "Payment slips to check",
- "คำสั่งซื้อที่ต้องจัดส่ง": "Orders to ship"
+ "คำสั่งซื้อที่ต้องจัดส่ง": "Orders to ship",
+  "ทำรายการไม่สำเร็จ กรุณาลองใหม่": "That didn't work. Please try again.",
+  "เชื่อมต่อระบบไม่ได้ กรุณาลองใหม่": "Can't reach the server. Please try again.",
+  "กรุณากรอกข้อมูลให้ถูกต้อง": "Please enter a valid value",
+  "กรอกข้อมูลสินค้าที่ต้องการเพิ่มเข้าสู่ระบบคลังสินค้า": "Enter the product you want to add to the inventory",
+  "ใกล้หมด (≤5)": "Low stock (≤5)",
+  "ไม่พบแชทนี้ หรือโหลดไม่สำเร็จ ลองเลือกจากรายการด้านซ้าย": "This chat was not found or could not be loaded. Choose one from the list on the left.",
+  "ต้องมีสินค้าอย่างน้อย 1 รายการ ถ้าไม่ต้องการคำสั่งซื้อนี้แล้วให้เปลี่ยนสถานะเป็นยกเลิก": "An order needs at least 1 item. If it is no longer wanted, set its status to cancelled.",
+  "กรอกที่อยู่จัดส่งให้ครบ หรือเว้นว่างทั้งหมด": "Complete the shipping address, or leave it all empty",
+  "กรอกชื่อและเลขประจำตัวผู้เสียภาษีสำหรับใบกำกับภาษี หรือเว้นว่างทั้งหมด": "Enter the name and tax ID for the tax invoice, or leave it all empty",
+  "วันที่สมัคร": "Signed up",
+  "เบอร์โทรศัพท์ไม่ถูกต้อง": "Invalid phone number"
 }

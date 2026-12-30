@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { DesktopPcFormValues } from '../schemas/desktopPc.schema'
 import type { DesktopPc } from '../types/desktopPc'
 
@@ -16,7 +16,7 @@ export function getDesktopPcDetail(id: string): Promise<DesktopPc | null> {
   return api
     .get<any>(`/desktop-pcs/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 function toApiBody(data: DesktopPcFormValues & { highlights: string[] }) {

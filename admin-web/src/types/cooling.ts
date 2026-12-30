@@ -14,6 +14,8 @@ export interface ExtraSpec {
 
 export interface Cooling {
   id: string
+  badge: 'sale' | 'bestseller' | 'new' | 'hot' | null
+  isRecommended: boolean
   sku: string
   name: string
   brand: string

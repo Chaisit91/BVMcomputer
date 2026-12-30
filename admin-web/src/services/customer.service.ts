@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { CustomerFormValues } from '../schemas/customer.schema'
 import type { Customer, CustomerOrder, CustomerStatus } from '../types/customer'
 
@@ -49,7 +49,7 @@ export function getCustomerDetail(id: string): Promise<Customer | null> {
   return api
     .get(`/customers/${id}`)
     .then((res) => mapCustomerFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveCustomer(id: string, data: CustomerFormValues): Promise<void> {

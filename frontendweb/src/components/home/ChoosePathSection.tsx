@@ -63,10 +63,9 @@ export function ChoosePathSection() {
           action={
             <p className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-slate-500">
               ไม่แน่ใจว่าจะเลือกแบบไหน?
-              {/* TODO(build-page): no buying-advice page yet — inert for now, matching other unbuilt nav links. */}
-              <a href="#guide" className="font-semibold text-brand hover:underline">
+              <Link to="/guides/check-pc-spec" className="font-semibold text-brand hover:underline">
                 ดูคำแนะนำ →
-              </a>
+              </Link>
             </p>
           }
         />

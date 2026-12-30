@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { ComputerUpgradeFormValues } from '../schemas/computerUpgrade.schema'
 import type { ComponentSlot } from '../types/componentSlots'
 import type { ComputerUpgrade } from '../types/computerUpgrade'
@@ -28,7 +28,7 @@ export function getComputerUpgradeDetail(id: string): Promise<ComputerUpgrade | 
   return api
     .get<any>(`/computer-upgrades/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 function toApiBody(data: ComputerUpgradeFormValues) {

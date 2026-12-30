@@ -34,11 +34,13 @@ const statusOptions = (Object.keys(computerUpgradeStatusMeta) as ComputerUpgrade
   label: computerUpgradeStatusMeta[value].label,
 }))
 
-export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boolean }) {
+export function ComputerUpgradeEditPage({ readOnly: viewOnly = false }: { readOnly?: boolean }) {
   const { upgradeId = '' } = useParams()
   const navigate = useNavigate()
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [detail, setDetail] = useState<ComputerUpgrade | null>(null)
+  // Already an order: from here it is changed in the order itself.
+  const readOnly = viewOnly || Boolean(detail?.orderId)
   const [uploadingSlot, setUploadingSlot] = useState<ComponentSlot | null>(null)
   const [uploadError, setUploadError] = useState('')
   const [verifyingSlot, setVerifyingSlot] = useState<ComponentSlot | null>(null)
@@ -421,7 +423,7 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
             className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
           >
             <FiX size={16} />
-            {readOnly ? 'ปิด' : 'ยกเลิก'}
+            {viewOnly ? 'ปิด' : readOnly ? 'กลับไปหน้ารายการ' : 'ยกเลิก'}
           </button>
           {!readOnly && (
             <>

@@ -12,6 +12,9 @@ import type { StepId } from '../../types/build';
 // The picked parts assembled into one PC (assembleBuild.ts), shown in 3D: drag to
 // turn, scroll to zoom, turns by itself until touched.
 
+/** Our own messages are in Thai; anything else is a technical error that means nothing to a customer. */
+const readable = (message: string) => (/[ก-๙]/.test(message) ? message : 'กรุณาตรวจชิ้นส่วนที่เลือก แล้วลองใหม่');
+
 type Status = { state: 'loading' } | { state: 'ready'; parts: BuildModelPart[] } | { state: 'empty' } | { state: 'error'; message: string };
 
 export default function Build3DViewer({
@@ -91,7 +94,7 @@ export default function Build3DViewer({
       controls.update();
       setStatus({ state: 'ready', parts: models.parts });
     })().catch((error) => {
-      if (!disposed) setStatus({ state: 'error', message: getErrorMessage(error) });
+      if (!disposed) setStatus({ state: 'error', message: readable(getErrorMessage(error)) });
     });
 
     return () => {

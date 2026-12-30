@@ -8,8 +8,9 @@ import { CategoryFilterSidebar } from './CategoryFilterSidebar';
 import { CategoryProductCard } from './CategoryProductCard';
 import { CategoryProductListRow } from './CategoryProductListRow';
 import { categoryConfigs, type CategoryConfig, type CategoryFilterMap } from './categoryConfigs';
+import { useRestoredState } from '../../hooks/useRestoredState';
 import { useCategoryProducts } from '../../hooks/useCategoryProducts';
-import { facetValues, sortByPrice, type CategorySort, type CategoryView } from './categoryListing';
+import { facetValues, sortProducts, type CategorySort, type CategoryView } from './categoryListing';
 import type { ProductCategorySlug } from '../../data/catalog';
 
 const PAGE_SIZE = 12;
@@ -25,10 +26,10 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
   const { defaults: defaultFilters, apply: applyFilters, sections: sectionSources } = config.filters;
 
   const { products, status, error, reload } = useCategoryProducts(slug);
-  const [filters, setFilters] = useState<CategoryFilterMap[K]>(defaultFilters);
-  const [sort, setSort] = useState<CategorySort>('popular');
-  const [view, setView] = useState<CategoryView>('grid');
-  const [page, setPage] = useState(1);
+  const [filters, setFilters] = useRestoredState<CategoryFilterMap[K]>('filters', defaultFilters);
+  const [sort, setSort] = useRestoredState<CategorySort>('sort', 'popular');
+  const [view, setView] = useRestoredState<CategoryView>('view', 'grid');
+  const [page, setPage] = useRestoredState('page', 1);
   const sectionRef = useRef<HTMLElement>(null);
 
   // config.filters.priceCeiling is just a pre-data-load guess (see categoryConfigs.ts) — real
@@ -59,7 +60,7 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
 
   // Pure derived data — no side effect involved, so useMemo (not useEffect) is the right tool.
   const visibleProducts = useMemo(
-    () => sortByPrice(applyFilters(products, filters), sort),
+    () => sortProducts(applyFilters(products, filters), sort),
     [applyFilters, products, filters, sort],
   );
 
@@ -75,7 +76,8 @@ export function CategoryListingPage<K extends ProductCategorySlug>({ slug }: { s
   const handleFiltersChange = (next: CategoryFilterMap[K]) => {
     setFilters(next);
     setPage(1);
-    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // On a phone the filters sit above the results, so scrolling would pull the page away from the box just ticked.
+    if (window.matchMedia('(min-width: 1024px)').matches) sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const handleSortChange = (next: CategorySort) => {
     setSort(next);

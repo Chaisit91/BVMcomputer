@@ -28,7 +28,8 @@ import { Spinner } from '../components/ui/Spinner';
 import { ShippingInfoSection, type AccountAddressBook } from '../components/checkout/ShippingInfoSection';
 import { categoryIcons } from '../components/home/categoryIcons';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
-import { selectCartItems } from '../features/cart/cartSelectors';
+import { selectCheckoutItems } from '../features/cart/cartSelectors';
+import { refreshCart } from '../features/cart/cartSlice';
 import { placeOrder, resetOrder } from '../features/order/orderSlice';
 import { fetchAddresses } from '../features/address/addressSlice';
 import { fetchTaxAddresses } from '../features/taxAddress/taxAddressSlice';
@@ -156,7 +157,7 @@ function CheckoutContent() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   // "ซื้อเลย" from a product page checks out just that item; otherwise checkout sells the cart.
-  const cartItems = useAppSelector(selectCartItems);
+  const cartItems = useAppSelector(selectCheckoutItems);
   const buyNowItems = useAppSelector((state) => state.checkout.buyNow);
   const items = buyNowItems ?? cartItems;
   const { status: orderStatus, error: orderError, lastOrder } = useAppSelector((state) => state.order);
@@ -224,7 +225,7 @@ function CheckoutContent() {
   const methodsChosen = shippingMethod !== null && paymentMethod !== null;
 
   const [couponCode, setCouponCode] = useState(draft?.couponCode ?? '');
-  const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(draft?.coupon ?? null);
+  const [coupon, setCoupon] = useState<{ code: string; discount: number; subtotal: number } | null>(draft?.coupon ?? null);
   const [couponChecking, setCouponChecking] = useState(false);
   const [couponError, setCouponError] = useState<string | null>(null);
 
@@ -233,6 +234,11 @@ function CheckoutContent() {
     return () => {
       dispatch(resetOrder());
     };
+  }, [dispatch]);
+
+  // Show today's prices, not the ones from when each item was added.
+  useEffect(() => {
+    void dispatch(refreshCart());
   }, [dispatch]);
 
   // The draft is one-shot: it has been copied into this page's state above, so drop it.
@@ -297,6 +303,27 @@ function CheckoutContent() {
     : undefined;
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  // The amount changed after the code was applied (a price or stock update, another product ticked):
+  // ask again what the code takes off now, and drop it if it no longer applies.
+  const recheckCode = coupon && coupon.subtotal !== subtotal ? coupon.code : null;
+  useEffect(() => {
+    if (!recheckCode) return;
+    let stale = false;
+    validateCoupon(recheckCode, subtotal)
+      .then((result) => {
+        if (stale) return;
+        setCoupon(result.valid ? { code: recheckCode, discount: result.discount, subtotal } : null);
+        if (!result.valid) setCouponError(result.message ?? 'โค้ดส่วนลดนี้ไม่สามารถใช้ได้');
+      })
+      .catch((error: unknown) => {
+        if (stale) return;
+        setCoupon(null);
+        setCouponError(getErrorMessage(error));
+      });
+    return () => {
+      stale = true;
+    };
+  }, [recheckCode, subtotal]);
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const shippingFee = shippingMethods.find((m) => m.id === shippingMethod)?.fee ?? 0;
   const codFee = paymentMethod === 'cod' ? COD_FEE : 0;
@@ -315,7 +342,7 @@ function CheckoutContent() {
     try {
       const result = await validateCoupon(code, subtotal);
       if (result.valid) {
-        setCoupon({ code, discount: result.discount });
+        setCoupon({ code, discount: result.discount, subtotal });
       } else {
         setCoupon(null);
         setCouponError(result.message ?? 'โค้ดส่วนลดนี้ไม่สามารถใช้ได้');

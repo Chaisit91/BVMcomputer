@@ -7,6 +7,11 @@ export function formatTHB(amount: number): string {
   });
 }
 
+/** Join what's filled in — a blank spec never leaves a stray " | " behind. */
+export function joinFilled(separator: string, ...parts: (string | number | null | undefined)[]): string {
+  return parts.map((part) => String(part ?? '').trim()).filter(Boolean).join(separator);
+}
+
 /**
  * Two-letter avatar initials from a name or email, e.g. "Nattapon" -> "Na",
  * "admin@gmail.com" -> "Ad" (uses the part before "@").

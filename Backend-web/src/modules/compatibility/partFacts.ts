@@ -18,6 +18,12 @@ export interface PartFacts {
   category: ShopPartCategory
   /** CPU / motherboard socket, normalised ("LGA1700", "AM5"). */
   socket?: string
+  /** RAM: made for notebooks (SO-DIMM), so it fits no desktop board. */
+  notebookRam?: boolean
+  /** RAM: sticks in the pack. */
+  ramSticks?: number
+  /** Motherboard: RAM slots. */
+  ramSlots?: number
   /** RAM / motherboard memory generation ("DDR5"). */
   memoryType?: string
   /** Motherboard size. */
@@ -95,13 +101,15 @@ export function parseWatts(value: string | null | undefined): number | undefined
   return numbers.find((n) => n >= 50 && n <= 3000)
 }
 
-/** Every socket a cooler lists, one per line or separated by , / ; ("Intel® LGA-1700", "AMD AM5", "LGA1150/1151"). */
+const SOCKET = /LGA[\s-]*\d{2}[\dX]{1,2}(?:-3(?!\d))?|(?:SWRX|STRX|STR|TRX|TR|AM|FM|SP)\d\+?|(?<![\dA-Z])\d{3}[\dX](?![\dA-Z])/g
+
+/**
+ * Every socket a cooler lists, however they are separated: one per line, by , / ; or spaces, or run
+ * together ("Intel® LGA-1700\nAMD AM5", "LGA1150/1151", "LGA1851LGA1700AM5").
+ */
 export function parseSocketList(value: string | null | undefined): string[] {
-  const sockets = (value ?? '')
-    .split(/[\n,/;]+/)
-    .map((part) => parseSocket(part.replace(/intel|amd|®/gi, '')))
-    .filter((socket): socket is string => Boolean(socket))
-  return [...new Set(sockets)]
+  const found = clean(value).toUpperCase().match(SOCKET) ?? []
+  return [...new Set(found.map(parseSocket).filter((socket): socket is string => Boolean(socket)))]
 }
 
 /** Whether a cooler socket entry covers a CPU socket; an "X" in the entry matches any digit (LGA115X). */
@@ -112,13 +120,22 @@ export function socketCovers(entry: string, socket: string): boolean {
   return new RegExp(pattern).test(socket)
 }
 
+/** Sticks in a RAM pack ("32GB (16GBx2)" -> 2, "16GB (2x 8GB)" -> 2). */
+export function parseRamSticks(value: string | null | undefined): number | undefined {
+  const match = clean(value).match(/GB\s*x\s*(\d+)|(\d+)\s*x\s*\d+\s*GB/i)
+  return match ? Number(match[1] ?? match[2]) : undefined
+}
+
 const RADIATOR_SIZES = [120, 140, 240, 280, 360, 420, 480]
+
+// A radiator is longer than the fans it carries: 240 ones run 270-290 mm, 280 ones 310 and up.
+const RADIATOR_ENDS_MM = 20
 
 /** Radiator size class from its length ("276 x 120 x 27 mm" -> 240), else from its fans ("2 x 120mm" -> 240). */
 export function parseRadiatorMm(dimensions: string | null | undefined, fans?: string | null): number | undefined {
   const length = parseLengthMm(dimensions)
   if (length !== undefined) {
-    const fits = RADIATOR_SIZES.filter((size) => size <= length)
+    const fits = RADIATOR_SIZES.filter((size) => size === length || size + RADIATOR_ENDS_MM <= length)
     if (fits.length) return fits[fits.length - 1]
   }
   const match = clean(fans).toLowerCase().match(/(\d+)\s*x\s*(120|140)\s*mm/)
@@ -154,9 +171,12 @@ function toFacts(row: Row): PartFacts | undefined {
     case 'motherboard':
       facts.socket = parseSocket(spec.socket)
       facts.memoryType = parseMemoryType(spec.memoryType)
+      facts.ramSlots = Number(clean(spec.memorySlots).match(/^\d+/)?.[0]) || undefined
       facts.boardSize = largest(parseBoardSizes(spec.formFactor))
       break
     case 'ram':
+      facts.notebookRam = /notebook|so-?dimm|โน้ตบุ๊[คก]/i.test(row.name) || undefined
+      facts.ramSticks = parseRamSticks(spec.capacity)
       facts.memoryType = parseMemoryType(spec.memoryType)
       break
     case 'gpu':
