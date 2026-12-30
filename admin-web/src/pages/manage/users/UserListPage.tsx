@@ -8,6 +8,7 @@ import { downloadCsv } from '../../../lib/csv'
 import { formatDateTime } from '../../../lib/formatDate'
 import { getCustomers, updateCustomerStatus } from '../../../services/customer.service'
 import type { Customer, CustomerStatus, CustomerSummary } from '../../../types/customer'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -69,7 +70,7 @@ export function UserListPage() {
 
   const toggleSuspend = async (customer: Customer) => {
     const nextStatus: CustomerStatus = customer.status === 'suspended' ? 'active' : 'suspended'
-    if (nextStatus === 'suspended' && !(await confirm(`ยืนยันการระงับบัญชีของ ${customer.fullName}?`))) return
+    if (nextStatus === 'suspended' && !(await confirm(`ยืนยันการระงับบัญชีของ ${typed(customer.fullName)}?`))) return
     await updateCustomerStatus(customer.id, nextStatus)
     setCustomers((prev) => prev.map((item) => (item.id === customer.id ? { ...item, status: nextStatus } : item)))
   }
@@ -94,8 +95,8 @@ export function UserListPage() {
       ['รหัสลูกค้า', 'ชื่อ-นามสกุล', 'Username', 'อีเมล', 'เบอร์โทร', 'สถานะ', 'วันที่สมัคร', 'เข้าใช้งานล่าสุด', 'หมายเหตุ'],
       visibleCustomers.map((customer) => [
         customer.customerCode,
-        customer.fullName,
-        customer.username ?? '',
+        typed(customer.fullName),
+        typed(customer.username) ?? '',
         customer.email,
         customer.phone ?? '',
         getStatusBadge(customer.status).label,
@@ -200,11 +201,11 @@ export function UserListPage() {
                           to={`/manage/users/${customer.id}/edit`}
                           className="font-medium text-gray-800 hover:text-rose-500"
                         >
-                          {customer.fullName}
+                          {typed(customer.fullName)}
                         </Link>
                       </div>
                     </td>
-                    <td className="py-3 pr-4 text-gray-600">{customer.username}</td>
+                    <td className="py-3 pr-4 text-gray-600">{typed(customer.username)}</td>
                     <td className="py-3 pr-4 text-gray-600">{customer.email}</td>
                     <td className="py-3 pr-4 text-gray-600">{customer.phone}</td>
                     <td className="py-3 pr-4 text-gray-600">{formatDateTime(customer.registeredAt)}</td>

@@ -9,6 +9,7 @@ import { orderFormSchema, type OrderFormValues } from '../../../schemas/order.sc
 import { getOrderDetail, saveOrder, getOrderTotal } from '../../../services/order.service'
 import { orderStatusMeta, paymentStatusMeta, type Order, type OrderLineItem, type OrderStatus, type PaymentStatus } from '../../../types/order'
 import { ThaiAddressFields } from '../../../components/ui/ThaiAddressFields'
+import { typed } from '../../../i18n'
 
 function getItemsTotal(items: OrderLineItem[]) {
   return items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
@@ -209,7 +210,7 @@ export function OrderEditPage() {
                       ลูกค้าขอใบกำกับภาษี
                     </h3>
                     <p>
-                      <span className="font-medium text-gray-900">{detail.taxInvoice.name}</span>{' '}
+                      <span className="font-medium text-gray-900">{typed(detail.taxInvoice.name)}</span>{' '}
                       <span className="text-gray-500">({detail.taxInvoice.payerType === 'company' ? 'นิติบุคคล' : 'บุคคลธรรมดา'})</span>
                     </p>
                     <p>
@@ -221,7 +222,7 @@ export function OrderEditPage() {
                       </p>
                     )}
                     <p>
-                      {(['addressLine', 'subdistrict', 'district', 'province', 'postalCode'] as const).map((key) => detail.taxInvoice?.[key]).filter(Boolean).join(' ')}
+                      {(['addressLine', 'subdistrict', 'district', 'province', 'postalCode'] as const).map((key) => detail.taxInvoice?.[key]).filter(Boolean).map((part) => typed(part)).join(' ')}
                     </p>
                   </section>
                 )}
@@ -402,7 +403,7 @@ export function OrderEditPage() {
                     <tr key={`${item.name}-${index}`}>
                       <td className="py-3 pr-4 text-gray-500">{index + 1}</td>
                       <td className="py-3 pr-4">
-                        <p className="font-medium text-gray-800">{item.name}</p>
+                        <p className="font-medium text-gray-800">{typed(item.name)}</p>
                         <p className="text-xs text-gray-400">{item.category}</p>
                       </td>
                       <td className="py-3 pr-4 text-right">

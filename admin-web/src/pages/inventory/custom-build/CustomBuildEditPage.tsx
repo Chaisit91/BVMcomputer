@@ -18,6 +18,7 @@ import {
 } from '../../../services/customBuild.service'
 import { COMPONENT_SLOTS, COMPONENT_SLOT_LABELS, COMPONENT_SLOT_TO_API_CATEGORY } from '../../../types/componentSlots'
 import type { BuildStatus, CustomBuild } from '../../../types/customBuild'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -177,7 +178,7 @@ export function CustomBuildEditPage({ readOnly: viewOnly = false }: { readOnly?:
             <p className="mt-1 text-sm text-gray-500">
               ออเดอร์: <span className="font-medium text-gray-700">{detail.orderNo}</span>
               {'   '}
-              ลูกค้า: <span className="font-medium text-gray-700">{detail.customer}</span>
+              ลูกค้า: <span className="font-medium text-gray-700">{typed(detail.customer)}</span>
             </p>
           </div>
 
@@ -299,7 +300,7 @@ export function CustomBuildEditPage({ readOnly: viewOnly = false }: { readOnly?:
             {detail.aiPreviewImageUrl ? (
               <img
                 src={detail.aiPreviewImageUrl}
-                alt={`รูปตัวอย่าง AI ของ ${detail.customer}`}
+                alt={`รูปตัวอย่าง AI ของ ${typed(detail.customer)}`}
                 className="h-48 w-48 rounded-xl border border-gray-100 object-cover"
               />
             ) : (

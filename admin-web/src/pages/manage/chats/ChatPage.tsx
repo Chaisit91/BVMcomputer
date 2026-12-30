@@ -1,4 +1,4 @@
-import { locale } from '../../../i18n'
+import { locale, typed } from '../../../i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   FiArrowUp,
@@ -90,7 +90,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
     <div>
       <p className="text-xs text-gray-400">{label}</p>
       <div className="mt-0.5 flex items-center justify-between gap-2">
-        <p className="truncate text-sm font-medium text-gray-800">{value}</p>
+        <p className="truncate text-sm font-medium text-gray-800">{typed(value)}</p>
         <button
           type="button"
           onClick={handleCopy}
@@ -400,12 +400,12 @@ export function ChatPage() {
                               item.unreadCount > 0 ? 'font-semibold text-gray-900' : 'font-medium text-gray-700'
                             }`}
                           >
-                            {item.customerName}
+                            {typed(item.customerName)}
                           </p>
                           <span className="shrink-0 text-[11px] text-gray-400">{formatDateTime(item.lastMessageAt)}</span>
                         </div>
                         <p className={`truncate text-xs ${item.unreadCount > 0 ? 'text-gray-700' : 'text-gray-400'}`}>
-                          {item.lastMessagePreview || 'ยังไม่มีข้อความ'}
+                          {typed(item.lastMessagePreview) || 'ยังไม่มีข้อความ'}
                         </p>
                       </div>
                       {item.unreadCount > 0 && (
@@ -433,7 +433,7 @@ export function ChatPage() {
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-100 bg-white px-5 py-3.5">
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar initials={getInitials(conversation.customerName)} size={40} />
-                  <p className="truncate text-sm font-semibold text-gray-900">{conversation.customerName}</p>
+                  <p className="truncate text-sm font-semibold text-gray-900">{typed(conversation.customerName)}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <button
@@ -462,7 +462,7 @@ export function ChatPage() {
                         )}
                         <div className={`flex flex-col ${message.sender === 'admin' ? 'items-end' : 'items-start'} py-1`}>
                           {message.sender === 'admin' && message.senderAdminName && (
-                            <span className="mb-0.5 px-1 text-[10px] font-medium text-gray-400">{message.senderAdminName}</span>
+                            <span className="mb-0.5 px-1 text-[10px] font-medium text-gray-400">{typed(message.senderAdminName)}</span>
                           )}
                           <div
                             className={`max-w-[70%] rounded-2xl px-4 py-2.5 text-sm ${
@@ -492,7 +492,7 @@ export function ChatPage() {
                                     <div key={`${item.field}-${specIndex}`} className="flex items-start justify-between gap-3 px-3 py-1.5">
                                       <span className="opacity-70">{item.label}</span>
                                       <span className="text-right font-medium">
-                                        {item.value}
+                                        {typed(item.value)}
                                         {item.sku && <span className="ml-1 opacity-60">({item.sku})</span>}
                                       </span>
                                     </div>
@@ -507,7 +507,7 @@ export function ChatPage() {
                                     <a key={attachment.id} href={attachment.url} target="_blank" rel="noreferrer" className="block">
                                       <img
                                         src={attachment.url}
-                                        alt={attachment.fileName}
+                                        alt={typed(attachment.fileName)}
                                         className="max-h-48 rounded-lg border border-black/5 object-cover"
                                       />
                                     </a>
@@ -524,7 +524,7 @@ export function ChatPage() {
                                       }`}
                                     >
                                       <FiFile size={14} className="shrink-0" />
-                                      <span className="truncate">{attachment.fileName}</span>
+                                      <span className="truncate">{typed(attachment.fileName)}</span>
                                       <span className="shrink-0 opacity-70">({formatFileSize(attachment.fileSizeBytes)})</span>
                                     </a>
                                   ),
@@ -563,7 +563,7 @@ export function ChatPage() {
                         className="flex items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-1.5 text-xs text-gray-600"
                       >
                         <span className="truncate">
-                          {file.name} <span className="text-gray-400">({formatFileSize(file.size)})</span>
+                          {typed(file.name)} <span className="text-gray-400">({formatFileSize(file.size)})</span>
                         </span>
                         <button
                           type="button"
@@ -639,7 +639,7 @@ export function ChatPage() {
               <h2 className="mb-4 text-sm font-semibold text-gray-800">ข้อมูลลูกค้า</h2>
               <div className="flex flex-col items-center gap-2 text-center">
                 <Avatar initials={getInitials(conversation.customerName)} size={64} className="text-lg" />
-                <p className="text-base font-semibold text-gray-900">{conversation.customerName}</p>
+                <p className="text-base font-semibold text-gray-900">{typed(conversation.customerName)}</p>
               </div>
 
               <div className="mt-5 space-y-4 border-t border-gray-100 pt-4">

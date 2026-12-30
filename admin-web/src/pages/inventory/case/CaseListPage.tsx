@@ -12,6 +12,7 @@ import { caseSizeFamily } from '../../../lib/catalogGroups'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { deleteCase, getCases } from '../../../services/case.service'
 import type { Case } from '../../../types/case'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -80,7 +81,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -369,11 +370,11 @@ export function CaseListPage() {
                       </td>
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
                         <Link to={`/inventory/case/${item.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
-                          {item.name}
+                          {typed(item.name)}
                         </Link>
                         <span className="text-xs text-gray-400">{item.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(item.brand)}</td>
                       <td className="min-w-[7rem] max-w-[11rem] whitespace-normal break-words py-3 pr-4 text-gray-600">{item.specs.mainboardSupport}</td>
                       <td className="max-w-[8rem] whitespace-normal break-words py-3 pr-4 text-gray-600">{item.specs.formFactor}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{item.sellingPrice.toLocaleString()} ฿</td>

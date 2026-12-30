@@ -2,6 +2,7 @@ import { Badge } from '../ui/Badge'
 import { Link } from 'react-router-dom'
 import { orderStatusMeta } from '../../types/order'
 import type { RecentOrder } from '../../types/dashboard'
+import { typed } from '../../i18n'
 
 export function RecentOrdersTable({ orders }: { orders: RecentOrder[] }) {
   if (orders.length === 0) {
@@ -29,8 +30,8 @@ export function RecentOrdersTable({ orders }: { orders: RecentOrder[] }) {
                 </Link>
                 <span className="block whitespace-nowrap text-xs font-normal text-gray-400">{order.date}</span>
               </td>
-              <td className="whitespace-nowrap py-3 pr-4 text-gray-600">{order.customer}</td>
-              <td className="max-w-[16rem] truncate py-3 pr-4 text-gray-600" title={order.item}>{order.item}</td>
+              <td className="whitespace-nowrap py-3 pr-4 text-gray-600">{typed(order.customer)}</td>
+              <td className="max-w-[16rem] truncate py-3 pr-4 text-gray-600" title={typed(order.item)}>{typed(order.item)}</td>
               <td className="whitespace-nowrap py-3 pr-4 text-right font-medium tabular-nums text-gray-800">
                 ฿{order.total.toLocaleString()}
                 <span className={`block text-xs font-normal ${order.paid ? 'text-emerald-600' : 'text-gray-400'}`}>{order.paid ? 'ชำระแล้ว' : 'ยังไม่ชำระ'}</span>

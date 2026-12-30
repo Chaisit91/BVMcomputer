@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../../lib/api'
+import { typed } from '../../i18n'
 
 interface CustomerOption {
   id: string
@@ -119,7 +120,7 @@ export function CustomerPicker({
               onClick={() => selectCustomer(customer)}
               className="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50"
             >
-              <span className="font-medium text-gray-800">{customer.fullName}</span>
+              <span className="font-medium text-gray-800">{typed(customer.fullName)}</span>
               {customer.phone && <span className="ml-2 text-xs text-gray-400">{customer.phone}</span>}
             </button>
           ))}

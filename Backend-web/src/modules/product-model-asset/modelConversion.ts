@@ -46,10 +46,10 @@ async function removeStored(url: string) {
   if (error) console.warn('[models] could not remove old file', key, error.message)
 }
 
-/** Removes a product's converted .glb(s), except `keepId`. */
-async function dropConverted(productId: string, keepId?: string) {
+/** Removes a product's converted .glb(s), except `keepId` and, with `keepGenerated`, those from scripts/models. */
+async function dropConverted(productId: string, keepId?: string, keepGenerated = false) {
   const old = await prisma.productModelAsset.findMany({ where: { productId } })
-  for (const asset of old.filter((a) => isConverted(a) && a.id !== keepId)) {
+  for (const asset of old.filter((a) => isConverted(a) && a.id !== keepId && !(keepGenerated && a.fileName.endsWith('-generated.web.glb')))) {
     await prisma.productModelAsset.delete({ where: { id: asset.id } })
     await removeStored(asset.url)
   }
@@ -83,7 +83,8 @@ export async function convertProductModel(productId: string): Promise<Conversion
   if (!PART_CATEGORIES.has(product.category)) return { status: 'skipped', reason: `no 3D view for ${product.category}` }
   const source = product.modelAssets.find(isModelSource)
   if (!source) {
-    await dropConverted(productId)
+    // What was made from the deleted upload goes; a model the generator made has no upload and stays.
+    await dropConverted(productId, undefined, true)
     return { status: 'skipped', reason: 'no source model' }
   }
   if (!blenderAvailable()) return { status: 'skipped', reason: `Blender not found at ${BLENDER} (set BLENDER_PATH)` }

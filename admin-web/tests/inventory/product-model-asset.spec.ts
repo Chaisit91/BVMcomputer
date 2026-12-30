@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { loginAs } from '../support/login'
-import { createFixtureAdmin, deleteFixtureAdmin, prisma } from '../support/fixtures'
+import { createFixtureAdmin, createFixtureCpu, deleteFixtureAdmin, prisma } from '../support/fixtures'
 
 // Minimal valid 1x1 PNG — stands in for a real sculpted-model file (.glb/.obj/.fbx);
 // the upload endpoint accepts any file type, so a tiny image is enough to exercise it.
@@ -12,12 +12,11 @@ const TINY_FILE = Buffer.from(
 test.describe('Product model asset upload (admin-only, for the AI 3D-assembly pipeline)', () => {
   test('uploading and deleting a model file on a CPU edit page', async ({ page, context }) => {
     const admin = await createFixtureAdmin('inventory_manager')
+    const cpu = await createFixtureCpu()
     try {
-      const cpu = await prisma.product.findFirst({ where: { category: 'cpu' } })
-      test.skip(!cpu, 'no CPU product is seeded — nothing to attach a model file to')
 
       await loginAs(context, admin.id, admin.role)
-      await page.goto(`/inventory/cpu/${cpu!.id}/edit`)
+      await page.goto(`/inventory/cpu/${cpu.id}/edit`)
 
       await expect(page.getByText('ยังไม่มีไฟล์โมเดลปั้น')).toBeVisible()
 
@@ -33,7 +32,7 @@ test.describe('Product model asset upload (admin-only, for the AI 3D-assembly pi
       await page.getByRole('button', { name: 'ยืนยัน' }).click()
       await expect(page.getByText('cpu-model.glb')).toHaveCount(0)
     } finally {
-      await prisma.productModelAsset.deleteMany({ where: { product: { category: 'cpu' }, fileName: 'cpu-model.glb' } })
+      await prisma.product.delete({ where: { id: cpu.id } })
       await deleteFixtureAdmin(admin.id)
     }
   })

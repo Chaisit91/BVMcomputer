@@ -21,6 +21,7 @@ import {
 import { setUser } from '../../store/authSlice'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { adminRoleMeta, type AdminAccount, type AdminRole } from '../../types/admin'
+import { typed } from '../../i18n'
 
 const MAX_AVATAR_BYTES = 5 * 1024 * 1024
 
@@ -181,7 +182,7 @@ export function AdminEditPage() {
 
   const handleSuspend = async () => {
     if (!detail) return
-    if (!(await confirm(`ยืนยันการระงับบัญชีของ ${detail.firstName} ${detail.lastName}?`))) return
+    if (!(await confirm(`ยืนยันการระงับบัญชีของ ${typed(detail.firstName)} ${typed(detail.lastName)}?`))) return
     await updateAdminStatus(adminId, 'inactive')
     navigate('/admins', { state: { toast: { type: 'success', message: 'ระงับบัญชีสำเร็จ' } } })
   }
@@ -262,7 +263,7 @@ export function AdminEditPage() {
             />
             <div>
               <p className="text-sm font-medium text-gray-800">
-                {detail.firstName} {detail.lastName}
+                {typed(detail.firstName)} {typed(detail.lastName)}
               </p>
               <input
                 ref={avatarInputRef}

@@ -11,6 +11,7 @@ import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
 import { deleteBannerImage, getBannerDetail, saveBanner, uploadBannerImage } from '../../../services/banner.service'
 import type { Banner } from '../../../types/banner'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -262,12 +263,12 @@ export function BannerEditPage() {
               {detail.imageUrl ? (
                 <img
                   src={detail.imageUrl}
-                  alt={detail.name}
+                  alt={typed(detail.name)}
                   className="h-56 w-full rounded-2xl object-cover"
                 />
               ) : (
                 <div className={`relative flex h-56 items-center justify-center overflow-hidden rounded-2xl ${detail.previewTone}`}>
-                  <span className="rounded-lg bg-black/60 px-4 py-2 text-sm font-semibold text-white">{detail.name}</span>
+                  <span className="rounded-lg bg-black/60 px-4 py-2 text-sm font-semibold text-white">{typed(detail.name)}</span>
                 </div>
               )}
               <p className="mt-2 text-xs text-gray-500">

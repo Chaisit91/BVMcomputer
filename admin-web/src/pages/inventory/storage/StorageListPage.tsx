@@ -12,6 +12,7 @@ import { capacityGroup, storageFamily } from '../../../lib/catalogGroups'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { deleteStorage, getStorages } from '../../../services/storage.service'
 import type { Storage } from '../../../types/storage'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -90,7 +91,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -373,11 +374,11 @@ export function StorageListPage() {
                     <tr key={item.id} className="whitespace-nowrap hover:bg-gray-50/80">
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
                         <Link to={`/inventory/storage/${item.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
-                          {item.name}
+                          {typed(item.name)}
                         </Link>
                         <span className="text-xs text-gray-400">{item.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(item.brand)}</td>
                       <td className="py-3 pr-4 text-gray-600">{storageKind(item.specs)}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.capacity}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.interface}</td>

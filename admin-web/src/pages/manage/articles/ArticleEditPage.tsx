@@ -13,6 +13,7 @@ import {
   uploadArticleImage,
 } from '../../../services/article.service'
 import type { Article } from '../../../types/article'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -115,7 +116,7 @@ export function ArticleEditPage() {
     <main className="mx-auto max-w-5xl space-y-6 px-6 py-6">
       <div>
         <h1 className="text-xl font-bold text-gray-900">แก้ไขบทความ</h1>
-        <p className="text-sm text-gray-400">แก้ไขเนื้อหาบทความ "{detail.title}"</p>
+        <p className="text-sm text-gray-400">แก้ไขเนื้อหาบทความ "{typed(detail.title)}"</p>
       </div>
 
       <form onSubmit={onSubmit} noValidate className="space-y-6">
@@ -154,7 +155,7 @@ export function ArticleEditPage() {
               ภาพหน้าปก (Cover Image)
             </h2>
             {detail.coverImageUrl ? (
-              <img src={detail.coverImageUrl} alt={detail.title} className="h-56 w-full rounded-2xl object-cover" />
+              <img src={detail.coverImageUrl} alt={typed(detail.title)} className="h-56 w-full rounded-2xl object-cover" />
             ) : (
               <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-xs text-gray-400">
                 <FiFileText size={28} />

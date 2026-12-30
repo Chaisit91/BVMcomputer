@@ -7,6 +7,7 @@ import {
   setDefaultCustomerPaymentMethod,
   type CustomerPaymentMethod,
 } from '../../services/customerPaymentMethod.service'
+import { typed } from '../../i18n'
 
 const brandLabels: Record<CustomerPaymentMethod['brand'], string> = {
   visa: 'Visa',
@@ -62,8 +63,8 @@ export function CustomerPaymentMethodSection({ customerId }: { customerId: strin
                 )}
               </div>
               <p className="text-sm text-gray-500">
-                {method.holderName} · หมดอายุ {String(method.expMonth).padStart(2, '0')}/{method.expYear}
-                {method.bankName ? ` · ${method.bankName}` : ''}
+                {typed(method.holderName)} · หมดอายุ {String(method.expMonth).padStart(2, '0')}/{method.expYear}
+                {method.bankName ? ` · ${typed(method.bankName)}` : ''}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1">

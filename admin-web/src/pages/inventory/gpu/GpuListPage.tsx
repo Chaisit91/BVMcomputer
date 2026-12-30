@@ -11,6 +11,7 @@ import { matchesSearchText } from '../../../lib/textSearch'
 import { gpuFamily, gpuGeneration } from '../../../lib/catalogGroups'
 import { deleteGpu, getGpus } from '../../../services/gpu.service'
 import type { Gpu, GpuStatus } from '../../../types/gpu'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -86,7 +87,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -401,12 +402,12 @@ export function GpuListPage() {
                     <tr key={gpu.id}>
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
                         <Link to={`/inventory/gpu/${gpu.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
-                          {gpu.name}
+                          {typed(gpu.name)}
                         </Link>
                         <span className="text-xs text-gray-400">ID: {gpu.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{gpu.brand}</td>
-                      <td className="py-3 pr-4 text-gray-600">{gpu.chipsetModel}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(gpu.brand)}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(gpu.chipsetModel)}</td>
                       <td className="whitespace-nowrap py-3 pr-4 font-medium text-gray-800">
                         {gpu.sellingPrice.toLocaleString()} ฿
                       </td>

@@ -10,6 +10,7 @@ import { deriveBannerStatus } from '../../../lib/bannerStatus'
 import { formatDateTime } from '../../../lib/formatDate'
 import { deleteBanner, getBanners, updateBannerActive } from '../../../services/banner.service'
 import type { Banner, BannerStatus, BannerSummary, BannerType } from '../../../types/banner'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -183,9 +184,9 @@ export function BannerListPage() {
       banner.type === 'category_hero'
         ? `${typeLabels[banner.type]} — ${categoryHeroLabels[banner.categorySlug] ?? banner.categorySlug}`
         : typeLabels[banner.type]
-    if (!(await confirm(`ยืนยันการลบแบนเนอร์ "${banner.name}" — ${typeDetail}?`))) return
+    if (!(await confirm(`ยืนยันการลบแบนเนอร์ "${typed(banner.name)}" — ${typeDetail}?`))) return
     setBanners((prev) => prev.filter((item) => item.id !== banner.id))
-    scheduleDelete(`ลบแบนเนอร์ "${banner.name}" สำเร็จ`, () => deleteBanner(banner.id), () => {
+    scheduleDelete(`ลบแบนเนอร์ "${typed(banner.name)}" สำเร็จ`, () => deleteBanner(banner.id), () => {
       setBanners((prev) => [...prev, banner])
     })
   }
@@ -296,12 +297,12 @@ export function BannerListPage() {
                       <tr key={banner.id} className="whitespace-nowrap hover:bg-gray-50/80">
                         <td className="py-3 pr-4">
                           {banner.imageUrl ? (
-                            <img src={banner.imageUrl} alt={banner.name} className="h-10 w-16 rounded-lg object-cover" />
+                            <img src={banner.imageUrl} alt={typed(banner.name)} className="h-10 w-16 rounded-lg object-cover" />
                           ) : (
                             <div className={`h-10 w-16 rounded-lg ${banner.previewTone || 'bg-gray-100'}`} />
                           )}
                         </td>
-                        <td className="py-3 pr-4 font-medium text-gray-800">{banner.name}</td>
+                        <td className="py-3 pr-4 font-medium text-gray-800">{typed(banner.name)}</td>
                         {group.showTypeColumn && (
                           <td className="py-3 pr-4 text-gray-600">
                             {banner.type === 'category_hero'

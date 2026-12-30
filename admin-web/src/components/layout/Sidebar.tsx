@@ -13,6 +13,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { adminRoleMeta } from '../../types/admin'
 import { inventoryMenuItems } from './InventoryMenu'
 import { manageMenuItems } from './ManageMenu'
+import { typed } from '../../i18n'
 
 // Every non-super_admin role (one department each) gets this persistent
 // sidebar with just their own department's pages pulled in directly, instead
@@ -181,7 +182,7 @@ export function Sidebar() {
         >
           <Avatar key={user?.avatarUrl ?? 'none'} url={user?.avatarUrl} initials={getInitials(user?.name ?? 'แอดมิน')} size={34} />
           <div className="min-w-0 flex-1 text-left">
-            <p className="truncate text-sm font-medium text-gray-200">{user?.name ?? 'แอดมิน'}</p>
+            <p className="truncate text-sm font-medium text-gray-200">{typed(user?.name) ?? 'แอดมิน'}</p>
             <p className="truncate text-xs text-gray-500">{roleLabel}</p>
           </div>
           <FiChevronDown size={14} className={`shrink-0 text-gray-500 transition-transform ${profileMenuOpen ? '' : 'rotate-180'}`} />

@@ -13,6 +13,7 @@ import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { cancelOrder, getOrders, getOrderTotal } from '../../../services/order.service'
 import { useAppSelector } from '../../../store/hooks'
 import { orderOriginLabels, orderSourceMeta, orderStatusMeta, paymentStatusMeta, type Order, type OrderSource, type OrderStatus, type OrderSummary, type PaymentStatus } from '../../../types/order'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -55,7 +56,7 @@ export function OrderListPage() {
   const confirm = useConfirm()
 
   const handleCancel = async (order: Order) => {
-    if (!(await confirm(`ยืนยันการยกเลิกคำสั่งซื้อ ${order.orderCode} ของ ${order.customerName}?`))) return
+    if (!(await confirm(`ยืนยันการยกเลิกคำสั่งซื้อ ${order.orderCode} ของ ${typed(order.customerName)}?`))) return
     await cancelOrder(order.id)
     setOrders((rows) => rows.map((row) => (row.id === order.id ? { ...row, orderStatus: 'cancelled' } : row)))
   }
@@ -123,11 +124,11 @@ export function OrderListPage() {
         formatDateTime(order.orderedAt),
         orderSourceMeta[order.source].label,
         orderOriginLabels[order.placedFrom] ?? '',
-        order.customerName,
+        typed(order.customerName),
         order.customerPhone,
         [order.shippingAddress, order.subdistrict, order.district, order.province, order.postalCode].filter(Boolean).join(' '),
         getOrderCategories(order).map((key) => orderCategories[key].label).join(', '),
-        order.items.map((item) => `${item.name} x ${item.quantity}`).join('; '),
+        order.items.map((item) => `${typed(item.name)} x ${item.quantity}`).join('; '),
         order.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0),
         order.shippingFee,
         order.discount,
@@ -317,8 +318,8 @@ export function OrderListPage() {
                                 <Icon size={12} />
                                 {label}
                               </span>
-                              <span className="line-clamp-1 text-gray-600" title={item.name}>
-                                {item.name} x {item.quantity}
+                              <span className="line-clamp-1 text-gray-600" title={typed(item.name)}>
+                                {typed(item.name)} x {item.quantity}
                               </span>
                             </li>
                           )
@@ -327,7 +328,7 @@ export function OrderListPage() {
                       {order.items.length === 0 && <p className="text-xs text-gray-400">ไม่มีสินค้า</p>}
                       {order.items.length > 3 && <p className="mt-1 text-xs text-gray-400">และอีก {order.items.length - 3} รายการ</p>}
                     </td>
-                    <td className="py-4 pr-4 text-gray-800">{order.customerName}</td>
+                    <td className="py-4 pr-4 text-gray-800">{typed(order.customerName)}</td>
                     <td className="whitespace-nowrap py-4 pr-4 text-right font-semibold text-gray-800">฿{getOrderTotal(order).toLocaleString()}</td>
                     <td className="whitespace-nowrap py-4 pr-4">
                       <Badge variant={paymentStatusMeta[order.paymentStatus].variant}>{paymentStatusMeta[order.paymentStatus].label}</Badge>

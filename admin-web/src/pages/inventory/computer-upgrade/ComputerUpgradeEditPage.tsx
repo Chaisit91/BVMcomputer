@@ -21,6 +21,7 @@ import {
 import type { ConvertToOrderInput } from '../../../services/customBuild.service'
 import { COMPONENT_SLOTS, COMPONENT_SLOT_LABELS, COMPONENT_SLOT_TO_API_CATEGORY, type ComponentSlot } from '../../../types/componentSlots'
 import { computerUpgradeStatusMeta, type ComputerUpgrade, type ComputerUpgradeStatus } from '../../../types/computerUpgrade'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -245,8 +246,8 @@ export function ComputerUpgradeEditPage({ readOnly: viewOnly = false }: { readOn
               const isUpgrading = Boolean(items?.[index]?.newProductId)
               const existing = detail.items.find((item) => item.slot === slot)
               const effectiveItem = isUpgrading
-                ? (existing?.newProductName ?? 'กำลังเลือกสินค้าใหม่...')
-                : items?.[index]?.oldItemDescription || 'ไม่ทราบของเดิม'
+                ? (typed(existing?.newProductName) ?? 'กำลังเลือกสินค้าใหม่...')
+                : typed(items?.[index]?.oldItemDescription) || 'ไม่ทราบของเดิม'
               return (
                 <div key={slot} className="flex items-center gap-2 text-sm">
                   <span className="w-20 shrink-0 font-medium text-gray-500">{COMPONENT_SLOT_LABELS[slot]}</span>
@@ -294,7 +295,7 @@ export function ComputerUpgradeEditPage({ readOnly: viewOnly = false }: { readOn
                     {existing?.verifiedByAdmin ? (
                       <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-600">
                         <FiCheckCircle size={12} />
-                        ตรวจสอบแล้วโดย {existing.verifiedByName} · {formatDateTime(existing.verifiedAt)}
+                        ตรวจสอบแล้วโดย {typed(existing.verifiedByName)} · {formatDateTime(existing.verifiedAt)}
                       </span>
                     ) : (
                       !readOnly && (
@@ -313,13 +314,13 @@ export function ComputerUpgradeEditPage({ readOnly: viewOnly = false }: { readOn
 
                   <div className="mb-3 flex flex-wrap items-center gap-1.5 text-sm">
                     <span className="text-gray-600">
-                      {items?.[index]?.oldItemDescription || <span className="italic text-gray-400">ยังไม่ระบุของเดิม</span>}
+                      {typed(items?.[index]?.oldItemDescription) || <span className="italic text-gray-400">ยังไม่ระบุของเดิม</span>}
                     </span>
                     {isUpgrading && (
                       <>
                         <FiArrowRight className="text-gray-300" size={13} />
                         <span className="font-medium text-rose-600">
-                          {existing?.newProductName ?? 'กำลังเลือกสินค้าใหม่...'}
+                          {typed(existing?.newProductName) ?? 'กำลังเลือกสินค้าใหม่...'}
                         </span>
                       </>
                     )}

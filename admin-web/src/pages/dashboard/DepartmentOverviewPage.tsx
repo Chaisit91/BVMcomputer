@@ -27,6 +27,7 @@ import { getMyChatRepliesToday, getUnreadChatSummary } from '../../services/chat
 import { getBanners } from '../../services/banner.service'
 import { formatDateTime } from '../../lib/formatDate'
 import { getTeam } from '../../services/admin.service'
+import { typed } from '../../i18n'
 
 // Banners expiring within this many days still show "active" — this is the
 // one thing on content_moderator's single table that's genuinely actionable
@@ -249,7 +250,7 @@ export function DepartmentOverviewPage() {
           <ul className="divide-y divide-gray-50">
             {overview.expiringBanners.map((banner) => (
               <li key={banner.id} className="flex items-center justify-between py-3">
-                <p className="text-sm font-medium text-gray-800">{banner.name}</p>
+                <p className="text-sm font-medium text-gray-800">{typed(banner.name)}</p>
                 <Link to="/manage/banners" className="text-xs font-medium text-rose-500 hover:text-rose-600">
                   หมดอายุ {formatDateTime(banner.endDate)}
                 </Link>
@@ -305,10 +306,10 @@ export function DepartmentOverviewPage() {
                 <li key={member.id} className="flex items-center justify-between py-3">
                   <div>
                     <p className="text-sm font-medium text-gray-800">
-                      {member.firstName} {member.lastName}
+                      {typed(member.firstName)} {typed(member.lastName)}
                       {member.isTeamLead && <span className="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-600">หัวหน้าทีม</span>}
                     </p>
-                    <p className="text-xs text-gray-400">{member.jobTitle || '-'}</p>
+                    <p className="text-xs text-gray-400">{typed(member.jobTitle) || '-'}</p>
                   </div>
                   <span
                     className={`rounded px-2 py-1 text-xs font-medium ${

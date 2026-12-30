@@ -3,6 +3,7 @@ import { FiClock, FiTrash2 } from 'react-icons/fi'
 import { formatDateTime } from '../lib/formatDate'
 import { addOrderUpdate, deleteOrderUpdate } from '../services/order.service'
 import type { Order } from '../types/order'
+import { typed } from '../i18n'
 
 const inputClass =
   'rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -61,10 +62,10 @@ export function OrderUpdatesCard({ orderId, initial }: { orderId: string; initia
           {updates.map((update) => (
             <li key={update.id} className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-sm text-gray-800">{update.description}</p>
+                <p className="text-sm text-gray-800">{typed(update.description)}</p>
                 <p className="text-xs text-gray-400">
                   {formatDateTime(update.at)}
-                  {update.location && ` • ${update.location}`}
+                  {update.location && ` • ${typed(update.location)}`}
                 </p>
               </div>
               <button type="button" onClick={() => void remove(update.id)} disabled={busy} aria-label="ลบข้อความนี้" className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-rose-500">

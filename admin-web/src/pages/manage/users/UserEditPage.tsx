@@ -12,6 +12,7 @@ import { customerFormSchema, type CustomerFormValues } from '../../../schemas/cu
 import { getCustomerDetail, saveCustomer } from '../../../services/customer.service'
 import type { Customer, CustomerOrder } from '../../../types/customer'
 import { orderStatusMeta } from '../../../types/order'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -320,7 +321,7 @@ export function UserEditPage() {
                 <tbody className="divide-y divide-gray-100">
                   {selectedOrder.items.map((item, index) => (
                     <tr key={`${selectedOrder.id}-${index}`}>
-                      <td className="px-3 py-2 text-gray-800">{item.name}</td>
+                      <td className="px-3 py-2 text-gray-800">{typed(item.name)}</td>
                       <td className="px-3 py-2 text-right text-gray-600">{item.quantity}</td>
                       <td className="px-3 py-2 text-right text-gray-600">{item.price.toLocaleString()}</td>
                       <td className="px-3 py-2 text-right font-medium text-gray-800">

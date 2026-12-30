@@ -75,14 +75,58 @@ function fitTo(point: THREE.Matrix4, anchor: THREE.Vector3): THREE.Matrix4 {
   return point.clone().multiply(new THREE.Matrix4().makeTranslation(-anchor.x, -anchor.y, -anchor.z));
 }
 
-/** The radiator's place in the case: centred on Fit_Radiator, or its long edge on Fit_RadiatorEdge. */
-function fitRadiator(caseScene: THREE.Object3D, cooler: THREE.Object3D, radiator: THREE.Object3D): THREE.Matrix4 | null {
+const WITHIN = 0.002; // a radiator this close to the case's outside still counts as inside
+const FOOT_ROOM = 0.02; // feet and floor, below where an upright radiator can start
+
+/** `box` (in a part's file) as it lies in the case once placed by `at`. */
+const placedBox = (box: THREE.Box3, at: THREE.Matrix4) => box.clone().applyMatrix4(at);
+const inside = (box: THREE.Box3, room: THREE.Box3) => room.clone().expandByScalar(WITHIN).containsBox(box);
+
+/**
+ * The radiator's place in the case: centred on Fit_Radiator, or its long edge on Fit_RadiatorEdge.
+ * One too long for that place (a 360 under the roof of a short case) stands upright behind the front
+ * instead, where such cases take it, in place of the case's own front fans; if the case is too low
+ * for that, it slides along the roof. 'too-big' when it fits nowhere. Null: the case has no Fit_* point.
+ */
+function fitRadiator(caseScene: THREE.Object3D, cooler: THREE.Object3D, radiator: THREE.Object3D): THREE.Matrix4 | 'too-big' | null {
   const centred = fileMatrix(caseScene, 'Fit_Radiator');
   const point = centred ?? fileMatrix(caseScene, 'Fit_RadiatorEdge');
   if (!point) return null;
   const box = fileBox(cooler, radiator);
   // Blender: length X, fans on -Y and the outer face on +Y, width Z.
-  return fitTo(point, new THREE.Vector3((box.min.x + box.max.x) / 2, centred ? (box.min.y + box.max.y) / 2 : box.max.y, box.min.z));
+  const middle = new THREE.Vector3((box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, box.min.z);
+  const usual = fitTo(point, new THREE.Vector3(middle.x, centred ? middle.y : box.max.y, middle.z));
+  const room = fileBox(caseScene, caseScene);
+  const roof = placedBox(box, usual);
+  if (inside(roof, room)) return usual;
+
+  // The case faces glTF +Z. Upright: hoses at the bottom, outer face to the front.
+  const length = box.max.x - box.min.x;
+  const ceiling = new THREE.Vector3().setFromMatrixPosition(point).y;
+  const floor = room.min.y + FOOT_ROOM;
+  const fans: { fan: THREE.Object3D; at: THREE.Box3 }[] = [];
+  caseScene.traverse((o) => {
+    if (!/^Fan_\d+$/.test(o.name)) return;
+    const at = fileBox(caseScene, o);
+    const size = at.getSize(new THREE.Vector3());
+    if (size.z < size.x / 2 && size.z < size.y / 2 && at.min.z > room.min.z + (room.max.z - room.min.z) * 0.6) fans.push({ fan: o, at });
+  });
+  if (ceiling - floor >= length) {
+    // Without front fans to replace, right behind the front wall: as far from the roof place's middle as the rear wall is.
+    const front = fans.length ? Math.max(...fans.map((f) => f.at.max.z)) : Math.min(roof.min.z + roof.max.z - room.min.z, room.max.z - 0.03);
+    const upright = new THREE.Matrix4()
+      .makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, -1))
+      .setPosition((roof.min.x + roof.max.x) / 2, (ceiling + floor) / 2, front);
+    const at = fitTo(upright, middle);
+    if (inside(placedBox(box, at), room)) {
+      for (const { fan } of fans) fan.visible = false;
+      return at;
+    }
+  }
+
+  const slide = (room.min.z + room.max.z - roof.min.z - roof.max.z) / 2;
+  const slid = new THREE.Matrix4().makeTranslation(0, 0, slide).multiply(usual);
+  return inside(placedBox(box, slid), room) ? slid : 'too-big';
 }
 
 /** The PSU's place: its AC face on the rear wall, centred, resting on its fan side. */
@@ -175,12 +219,18 @@ export function assembleBuild(models: BuildModels, loaded: Map<string, GLTF>): T
       const found = scene.getObjectByName(node);
       if (!found) return [];
       const fitted = node === 'Radiator' && caseScene ? fitRadiator(caseScene, scene, found) : null;
+      if (fitted === 'too-big') {
+        // Drawn, it would stick out through the case; Build3DViewer says why it is missing.
+        found.removeFromParent();
+        root.userData.radiatorTooBig = true;
+        return [];
+      }
       return [{ found, at: fitted ?? mountOf(host, mount) ?? at }];
     });
     for (const piece of pieces) placeNode(piece.found, piece.at, root);
     // What's left (the whole model, when it has no pieces) goes on the slot's mount.
     place(scene, at, root);
-    if (part.slot === 'cooling') addTubes(root, scene, boardAt);
+    if (part.slot === 'cooling' && !root.userData.radiatorTooBig) addTubes(root, scene, boardAt);
   }
   return root;
 }

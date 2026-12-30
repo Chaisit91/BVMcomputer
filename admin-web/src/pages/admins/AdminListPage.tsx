@@ -9,6 +9,7 @@ import { isOnline } from '../../lib/onlineStatus'
 import { deleteAdmin, getAdmins, getTeam, updateAdminStatus } from '../../services/admin.service'
 import { useAppSelector } from '../../store/hooks'
 import { adminRoleMeta, type AdminAccount, type AdminRole, type AdminStatus, type AdminSummary } from '../../types/admin'
+import { typed } from '../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -72,15 +73,15 @@ export function AdminListPage() {
     const nextStatus: AdminStatus = admin.status === 'inactive' ? 'active' : 'inactive'
     const confirmMessage =
       nextStatus === 'inactive'
-        ? `ยืนยันการระงับการใช้งานของ ${admin.firstName} ${admin.lastName}?`
-        : `ยืนยันการเปิดใช้งานบัญชีของ ${admin.firstName} ${admin.lastName}?`
+        ? `ยืนยันการระงับการใช้งานของ ${typed(admin.firstName)} ${typed(admin.lastName)}?`
+        : `ยืนยันการเปิดใช้งานบัญชีของ ${typed(admin.firstName)} ${typed(admin.lastName)}?`
     if (!(await confirm(confirmMessage))) return
     await updateAdminStatus(admin.id, nextStatus)
     setAdmins((prev) => prev.map((item) => (item.id === admin.id ? { ...item, status: nextStatus } : item)))
   }
 
   const handleDelete = async (admin: AdminAccount) => {
-    if (!(await confirm(`ลบบัญชีของ ${admin.firstName} ${admin.lastName} ถาวร? การลบนี้ย้อนกลับไม่ได้`))) return
+    if (!(await confirm(`ลบบัญชีของ ${typed(admin.firstName)} ${typed(admin.lastName)} ถาวร? การลบนี้ย้อนกลับไม่ได้`))) return
     await deleteAdmin(admin.id)
     setAdmins((prev) => prev.filter((item) => item.id !== admin.id))
   }
@@ -96,7 +97,7 @@ export function AdminListPage() {
   const visibleAdmins = useMemo(() => {
     const query = search.trim().toLowerCase()
     return admins.filter((admin) => {
-      const fullName = `${admin.firstName} ${admin.lastName}`.toLowerCase()
+      const fullName = `${typed(admin.firstName)} ${typed(admin.lastName)}`.toLowerCase()
       const matchesSearch = query === '' || fullName.includes(query) || admin.email.toLowerCase().includes(query)
       const matchesRole = roleFilter === 'all' || admin.role === roleFilter
       const matchesStatus = statusFilter === 'all' || admin.status === statusFilter
@@ -222,11 +223,11 @@ export function AdminListPage() {
                         />
                         {canEdit(admin) ? (
                           <Link to={`/admins/${admin.id}/edit`} className="font-medium text-gray-800 hover:text-rose-500">
-                            {admin.firstName} {admin.lastName}
+                            {typed(admin.firstName)} {typed(admin.lastName)}
                           </Link>
                         ) : (
                           <span className="font-medium text-gray-800">
-                            {admin.firstName} {admin.lastName}
+                            {typed(admin.firstName)} {typed(admin.lastName)}
                           </span>
                         )}
                       </div>

@@ -1,5 +1,6 @@
 import { Badge } from '../ui/Badge'
 import type { StockStatus, TopProduct } from '../../types/dashboard'
+import { typed } from '../../i18n'
 
 const stockMap: Record<StockStatus, { label: string; variant: 'success' | 'warning' }> = {
   in_stock: { label: 'พร้อมขาย', variant: 'success' },
@@ -28,7 +29,7 @@ export function TopProductsTable({ products }: { products: TopProduct[] }) {
           {products.map((product) => (
             <tr key={product.id}>
               <td className="py-3 font-medium text-gray-800">{product.rank}</td>
-              <td className="py-3 text-gray-800">{product.name}</td>
+              <td className="py-3 text-gray-800">{typed(product.name)}</td>
               <td className="py-3 text-gray-500">{product.category}</td>
               <td className="py-3 text-gray-600">{product.sold} ชิ้น</td>
               <td className="py-3 font-medium text-gray-800">{product.revenue.toLocaleString()}</td>

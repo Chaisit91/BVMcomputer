@@ -5,6 +5,7 @@ import { RequestSourceBadge, RequestStageCell } from '../RequestCells'
 import { formatDateTime } from '../../../lib/formatDate'
 import { COMPONENT_SLOTS, type ComponentSlot } from '../../../types/componentSlots'
 import { buildStage, type CustomBuild } from '../../../types/customBuild'
+import { typed } from '../../../i18n'
 
 const slotLabels: Record<ComponentSlot, string> = {
   cpu: 'ซีพียู',
@@ -57,11 +58,11 @@ export function CustomBuildTable({ builds, onDelete }: { builds: CustomBuild[]; 
                   <td className="py-4 pr-4">
                     <div className="flex items-start gap-3">
                       {build.aiPreviewImageUrl && (
-                        <img src={build.aiPreviewImageUrl} alt={`รูปตัวอย่าง AI ของ ${build.customer}`} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                        <img src={build.aiPreviewImageUrl} alt={`รูปตัวอย่าง AI ของ ${typed(build.customer)}`} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                       )}
                       <div>
                         <p className="whitespace-nowrap font-medium text-gray-900">{build.orderNo}</p>
-                        <p className="mt-0.5 text-gray-700">{build.customer}</p>
+                        <p className="mt-0.5 text-gray-700">{typed(build.customer)}</p>
                         <p className="mb-2 mt-0.5 whitespace-nowrap text-xs text-gray-400">{formatDateTime(build.createdAt)}</p>
                         <RequestSourceBadge fromCustomer={build.requestedByCustomer} />
                       </div>
@@ -105,7 +106,7 @@ export function CustomBuildTable({ builds, onDelete }: { builds: CustomBuild[]; 
                       <Link to={`/inventory/custom-build/${build.id}/edit`} className={`${iconButton} hover:bg-gray-100 hover:text-gray-600`} aria-label="แก้ไข">
                         <FiEdit2 size={16} />
                       </Link>
-                      <button type="button" onClick={() => onDelete(build)} className={`${iconButton} hover:bg-rose-50 hover:text-rose-500`} aria-label={`ลบรายการของ ${build.customer}`}>
+                      <button type="button" onClick={() => onDelete(build)} className={`${iconButton} hover:bg-rose-50 hover:text-rose-500`} aria-label={`ลบรายการของ ${typed(build.customer)}`}>
                         <FiTrash2 size={16} />
                       </button>
                     </div>

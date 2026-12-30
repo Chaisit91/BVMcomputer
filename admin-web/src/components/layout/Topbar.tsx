@@ -13,6 +13,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { adminRoleMeta } from '../../types/admin'
 import { InventoryMenu } from './InventoryMenu'
 import { ManageMenu } from './ManageMenu'
+import { typed } from '../../i18n'
 
 const managePaths = ['/manage/orders', '/manage/users', '/manage/banners', '/manage/chats']
 
@@ -208,7 +209,7 @@ export function Topbar() {
                 size={32}
               />
               <span className="hidden text-right sm:block">
-                <span className="block text-sm font-medium text-gray-200">{user?.name ?? 'แอดมิน'}</span>
+                <span className="block text-sm font-medium text-gray-200">{typed(user?.name) ?? 'แอดมิน'}</span>
                 <span className="block text-xs text-gray-500">{roleLabel}</span>
               </span>
               <FiChevronDown
@@ -230,7 +231,7 @@ export function Topbar() {
                   size={40}
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-gray-100">{user?.name ?? 'แอดมิน'}</p>
+                  <p className="truncate text-sm font-semibold text-gray-100">{typed(user?.name) ?? 'แอดมิน'}</p>
                   <p className="truncate text-xs text-gray-500">{user?.email ?? 'ผู้ดูแลระบบ'}</p>
                 </div>
               </div>

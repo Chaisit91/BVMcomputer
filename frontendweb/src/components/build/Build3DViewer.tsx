@@ -15,7 +15,7 @@ import type { StepId } from '../../types/build';
 /** Our own messages are in Thai; anything else is a technical error that means nothing to a customer. */
 const readable = (message: string) => (/[ก-๙]/.test(message) ? message : 'กรุณาตรวจชิ้นส่วนที่เลือก แล้วลองใหม่');
 
-type Status = { state: 'loading' } | { state: 'ready'; parts: BuildModelPart[] } | { state: 'empty' } | { state: 'error'; message: string };
+type Status = { state: 'loading' } | { state: 'ready'; parts: BuildModelPart[]; radiatorTooBig: boolean } | { state: 'empty' } | { state: 'error'; message: string };
 
 export default function Build3DViewer({
   selected,
@@ -92,7 +92,7 @@ export default function Build3DViewer({
       controls.minDistance = size * 0.4;
       controls.maxDistance = size * 4;
       controls.update();
-      setStatus({ state: 'ready', parts: models.parts });
+      setStatus({ state: 'ready', parts: models.parts, radiatorTooBig: Boolean(build.userData.radiatorTooBig) });
     })().catch((error) => {
       if (!disposed) setStatus({ state: 'error', message: readable(getErrorMessage(error)) });
     });
@@ -141,6 +141,11 @@ export default function Build3DViewer({
           </div>
         )}
       </div>
+      {status.state === 'ready' && status.radiatorTooBig && (
+        <p role="status" className="text-center text-xs font-semibold text-amber-600">
+          หม้อน้ำของชุดน้ำที่เลือกใหญ่กว่าที่เคสนี้ใส่ได้ จึงไม่แสดงหม้อน้ำในภาพ
+        </p>
+      )}
       <p className="text-center text-xs text-slate-400">
         ลากเพื่อหมุนดูรอบเครื่อง · เลื่อนเมาส์เพื่อซูม
         {standIns.length > 0 && <> · ใช้โมเดลตัวอย่างแทน: {standIns.map((p) => p.name).join(', ')}</>}

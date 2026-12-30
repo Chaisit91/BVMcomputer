@@ -10,6 +10,7 @@ import { facetValues } from '../../../lib/catalogFilters'
 import { getPsus } from '../../../services/psu.service'
 import type { PsuFormValues } from '../../../schemas/psu.schema'
 import type { ExtraSpec } from '../../../types/psu'
+import { typed } from '../../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
@@ -193,8 +194,8 @@ export function PsuFormFields({
               {extraSpecs.map((spec) => (
                 <div key={spec.id} className="flex items-start gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-gray-700">{spec.name}</p>
-                    <p className="text-sm text-gray-500">{spec.detail}</p>
+                    <p className="text-sm font-medium text-gray-700">{typed(spec.name)}</p>
+                    <p className="text-sm text-gray-500">{typed(spec.detail)}</p>
                   </div>
                   {!readOnly && (
                     <button

@@ -7,6 +7,7 @@ import {
   withCurrent,
   type AddressParts,
 } from '../../lib/thaiAddress'
+import { typed } from '../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-not-allowed disabled:text-gray-400'
@@ -47,7 +48,7 @@ export function ThaiAddressFields({ value, onChange, errors = {}, name = 'addres
           <option value="">เลือกจังหวัด</option>
           {withCurrent(Object.keys(tree ?? {}), value.province).map((p) => (
             <option key={p} value={p}>
-              {p}
+              {typed(p)}
             </option>
           ))}
         </select>
@@ -72,7 +73,7 @@ export function ThaiAddressFields({ value, onChange, errors = {}, name = 'addres
             <option value="">{value.province ? `เลือก${labels.district}` : 'เลือกจังหวัดก่อน'}</option>
             {withCurrent(districts, value.district).map((d) => (
               <option key={d} value={d}>
-                {d}
+                {typed(d)}
               </option>
             ))}
           </select>
@@ -98,7 +99,7 @@ export function ThaiAddressFields({ value, onChange, errors = {}, name = 'addres
             <option value="">{value.district ? `เลือก${labels.subdistrict}` : `เลือก${labels.district}ก่อน`}</option>
             {withCurrent(subdistricts, value.subdistrict).map((s) => (
               <option key={s} value={s}>
-                {s}
+                {typed(s)}
               </option>
             ))}
           </select>

@@ -10,6 +10,7 @@ import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
 import { createBanner, saveBanner, uploadBannerImage } from '../../../services/banner.service'
+import { typed } from '../../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -205,7 +206,7 @@ export function BannerCreatePage() {
               {stagedImage ? (
                 <img
                   src={URL.createObjectURL(stagedImage)}
-                  alt={stagedImage.name}
+                  alt={typed(stagedImage.name)}
                   className="h-56 w-full rounded-2xl object-cover"
                 />
               ) : (

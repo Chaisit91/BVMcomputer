@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { loginAs } from '../support/login'
-import { createFixtureAdmin, deleteFixtureAdmin, prisma } from '../support/fixtures'
+import { createFixtureAdmin, createFixtureCpu, deleteFixtureAdmin, prisma } from '../support/fixtures'
 
 // Minimal valid 1x1 PNG.
 const TINY_PNG = Buffer.from(
@@ -11,12 +11,11 @@ const TINY_PNG = Buffer.from(
 test.describe('Product image upload (the real "รูปภาพสินค้า" section, not the old dead placeholder)', () => {
   test('uploading and deleting a product image on a CPU edit page', async ({ page, context }) => {
     const admin = await createFixtureAdmin('inventory_manager')
+    const cpu = await createFixtureCpu()
     try {
-      const cpu = await prisma.product.findFirst({ where: { category: 'cpu' } })
-      test.skip(!cpu, 'no CPU product is seeded — nothing to attach an image to')
 
       await loginAs(context, admin.id, admin.role)
-      await page.goto(`/inventory/cpu/${cpu!.id}/edit`)
+      await page.goto(`/inventory/cpu/${cpu.id}/edit`)
 
       await expect(page.getByText('ยังไม่มีรูปภาพ')).toBeVisible()
 
@@ -32,7 +31,7 @@ test.describe('Product image upload (the real "รูปภาพสินค้
       await page.getByRole('button', { name: 'ยืนยัน' }).click()
       await expect(page.getByAltText('cpu-photo.png')).toHaveCount(0)
     } finally {
-      await prisma.productImage.deleteMany({ where: { product: { category: 'cpu' }, altText: 'cpu-photo.png' } })
+      await prisma.product.delete({ where: { id: cpu.id } })
       await deleteFixtureAdmin(admin.id)
     }
   })

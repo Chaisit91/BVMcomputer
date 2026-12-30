@@ -1,5 +1,6 @@
 import { ProductFileSection } from './ProductFileSection'
 import { ProductModelLook } from './ProductModelLook'
+import { typed } from '../../i18n'
 import {
   deleteModelAsset,
   listModelAssets,
@@ -34,7 +35,7 @@ export function ProductModelAssetUpload({
       description="ลูกค้าเห็นโมเดลนี้ในมุมมอง 3D ของหน้าจัดสเปค — อัปโหลดไฟล์ .blend, .glb, .fbx หรือ .obj ได้ ระบบแปลงเป็นไฟล์สำหรับเว็บ (.web.glb) ให้เองภายในไม่กี่นาที"
       emptyLabel="ยังไม่มีไฟล์โมเดลปั้น"
       savePrompt="บันทึกสินค้าก่อน จึงเพิ่มไฟล์โมเดลปั้นได้"
-      confirmDeleteLabel={(label) => `ลบไฟล์โมเดล "${label}" นี้?`}
+      confirmDeleteLabel={(label) => `ลบไฟล์โมเดล "${typed(label)}" นี้?`}
       list={listModelAssets}
       upload={uploadModelAssets}
       remove={deleteModelAsset}

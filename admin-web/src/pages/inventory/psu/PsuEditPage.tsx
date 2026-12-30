@@ -11,6 +11,7 @@ import { psuFormSchema, type PsuFormValues } from '../../../schemas/psu.schema'
 import { deletePsu, getPsuDetail, savePsu } from '../../../services/psu.service'
 import { useAppSelector } from '../../../store/hooks'
 import type { ExtraSpec, Psu } from '../../../types/psu'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -118,7 +119,7 @@ export function PsuEditPage({ readOnly = false }: { readOnly?: boolean }) {
         <div>
           <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
           <p className="text-sm text-gray-400">
-            รหัสระบบ: {detail.sku} • {detail.name}
+            รหัสระบบ: {detail.sku} • {typed(detail.name)}
           </p>
         </div>
 
@@ -138,7 +139,7 @@ export function PsuEditPage({ readOnly = false }: { readOnly?: boolean }) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6">
           {!readOnly && (
             <p className="text-xs text-gray-400">
-              แก้ไขล่าสุดโดย {currentUser?.name ?? 'แอดมิน'} • อัปเดตเมื่อ {formatDateTime(detail.updatedAt)}
+              แก้ไขล่าสุดโดย {typed(currentUser?.name) ?? 'แอดมิน'} • อัปเดตเมื่อ {formatDateTime(detail.updatedAt)}
             </p>
           )}
           <div className="ml-auto flex items-center gap-3">
