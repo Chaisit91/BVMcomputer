@@ -1,7 +1,16 @@
 import type { OrderTrackingStep, Prisma } from '../../../generated/prisma'
 import { ValidationError } from '../../lib/errors'
+import { pick } from '../../lib/pick'
 import { prisma } from '../../lib/prisma'
 import { coerceEstimatedDeliveryBy, Order, assertValidOrderItems } from './order.model'
+
+// The only fields staff may write.
+const ORDER_FIELDS = [
+  'orderCode', 'customerId', 'customerName', 'customerPhone', 'shippingAddress', 'subdistrict', 'district', 'province', 'postalCode',
+  'paymentMethod', 'paymentStatus', 'status', 'trackingNumber', 'shippingNote', 'carrierName', 'carrierPhone', 'estimatedDeliveryBy',
+  'shippingFee', 'discount',
+]
+const ITEM_FIELDS = ['productId', 'name', 'category', 'quantity', 'unitPrice']
 
 type StockLine = { productId?: string | null; quantity: number }
 
@@ -59,16 +68,17 @@ export const orderRepository = {
   findById: (id: string) =>
     Order.findUnique({ where: { id }, include: { items: true, trackingEvents: true, trackingUpdates: true } }),
   create: (data: any) => {
-    const { items, ...rest } = data
+    const { items } = data
     assertHasItems(items)
     assertValidOrderItems(items)
     return Order.create({
-      data: { ...rest, items: { create: items ?? [] } },
+      data: { ...pick(data, ORDER_FIELDS), items: { create: items.map((item: any) => pick(item, ITEM_FIELDS)) } },
       include: { items: true },
     })
   },
   update: async (id: string, data: any) => {
-    const { items: sentItems, trackingSteps, tracksStock: _ignored, taxInvoice: _asCustomerTyped, ...rest } = data
+    const { items: sentItems, trackingSteps } = data
+    const rest = pick(data, ORDER_FIELDS)
     if (sentItems) assertValidOrderItems(sentItems)
     const coercedDate = coerceEstimatedDeliveryBy(rest)
 
@@ -83,7 +93,7 @@ export const orderRepository = {
         // A line sent without its product keeps the link it had: losing it would drop the
         // photo, the sales count, and make the stock logic think the item was returned.
         const items = sentItems?.map((item: any) => ({
-          ...item,
+          ...pick(item, ITEM_FIELDS),
           productId: item.productId ?? current.items.find((old) => old.name === item.name)?.productId ?? null,
         }))
         const status = rest.status ?? current.status

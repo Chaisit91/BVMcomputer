@@ -1,5 +1,6 @@
 import { createOrderFromBundle, requestOrderSelect, toRequestOrder, type BundleOrderInput } from '../../lib/bundleOrder'
 import { ValidationError } from '../../lib/errors'
+import { pick } from '../../lib/pick'
 import { ComputerUpgrade, ComputerUpgradeItem } from './computer-upgrade.model'
 
 const include = {
@@ -34,6 +35,8 @@ function shape(row: any) {
   }
 }
 
+const UPGRADE_FIELDS = ['customerId', 'customerNameSnapshot', 'customerPhone', 'status', 'notes']
+
 // Item fields the main "save" form is allowed to touch — oldItemPhotoUrl and
 // the verified* fields are managed by their own dedicated endpoints
 // (photo upload, verify) so a routine edit can never silently wipe them.
@@ -65,10 +68,10 @@ export const computerUpgradeRepository = {
   findById: async (id: string) => shape(await ComputerUpgrade.findUnique({ where: { id }, include })),
 
   create: async (data: any) => {
-    const { items, ...rest } = data
+    const { items } = data
     const created = await ComputerUpgrade.create({
       data: {
-        ...rest,
+        ...pick(data, [...UPGRADE_FIELDS, 'requestedByCustomer']),
         items: { create: (items ?? []).map((item: any) => pickEditableItemFields(item)) },
       },
     })
@@ -76,7 +79,8 @@ export const computerUpgradeRepository = {
   },
 
   update: async (id: string, data: any) => {
-    const { items, ...rest } = data
+    const { items } = data
+    const rest = pick(data, UPGRADE_FIELDS)
     if (Object.keys(rest).length) {
       await ComputerUpgrade.update({ where: { id }, data: rest })
     }

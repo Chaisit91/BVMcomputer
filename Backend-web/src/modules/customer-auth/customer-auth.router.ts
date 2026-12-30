@@ -115,7 +115,7 @@ customerAuthRouter.post('/google', async (req, res) => {
   try {
     const ticket = await client.verifyIdToken({ idToken: credential, audience: process.env.GOOGLE_CLIENT_ID })
     const data = ticket.getPayload()
-    if (!data?.email) throw new Error('missing email claim')
+    if (!data?.email || !data.email_verified) throw new Error('missing or unconfirmed email')
     payload = { sub: data.sub, email: normalizeEmail(data.email), name: data.name, picture: data.picture }
   } catch {
     res.status(401).json({ message: 'ยืนยันตัวตนกับ Google ไม่สำเร็จ' })
@@ -130,7 +130,14 @@ customerAuthRouter.post('/google', async (req, res) => {
     (await prisma.customer.findUnique({ where: { email: payload.email } }))
 
   if (customer) {
-    if (!customer.googleId) customer = await prisma.customer.update({ where: { id: customer.id }, data: { googleId: payload.sub } })
+    // We never check that whoever registered with a password owns the email, but Google just did. So the old password
+    // goes (and every session opened with it): otherwise a stranger who registered first could still get in.
+    if (!customer.googleId) {
+      customer = await prisma.customer.update({
+        where: { id: customer.id },
+        data: { googleId: payload.sub, passwordHash: null, passwordResetTokenHash: null, passwordResetExpiresAt: null },
+      })
+    }
   } else {
     customer = await prisma.customer.create({
       data: {
