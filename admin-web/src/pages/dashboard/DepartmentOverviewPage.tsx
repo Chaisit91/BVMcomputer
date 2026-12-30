@@ -4,7 +4,6 @@ import { FiBox, FiImage, FiShoppingCart } from 'react-icons/fi'
 import { useAppSelector } from '../../store/hooks'
 import type { AdminAccount, AdminRole } from '../../types/admin'
 import type { ActionItem, AnnouncementBrief, CategoryStat, LowStockItem, RecentOrder } from '../../types/dashboard'
-import type { Banner } from '../../types/banner'
 import { ActionQueueList } from '../../components/dashboard/ActionQueueList'
 import { AnnouncementFeed } from '../../components/dashboard/AnnouncementFeed'
 import { LowStockList } from '../../components/dashboard/LowStockList'
@@ -25,18 +24,8 @@ import { getComputerUpgrades, getMyUpgradeVerificationsToday } from '../../servi
 import { getOrders } from '../../services/order.service'
 import { getMyChatRepliesToday, getUnreadChatSummary } from '../../services/chat.service'
 import { getBanners } from '../../services/banner.service'
-import { formatDateTime } from '../../lib/formatDate'
 import { getTeam } from '../../services/admin.service'
 import { typed } from '../../i18n'
-
-// Banners expiring within this many days still show "active" — this is the
-// one thing on content_moderator's single table that's genuinely actionable
-// (a banner nobody renews just quietly goes dark on its endDate).
-const EXPIRING_SOON_DAYS = 7
-
-function daysUntil(dateStr: string): number {
-  return Math.ceil((new Date(dateStr).getTime() - Date.now()) / 86_400_000)
-}
 
 type DepartmentRole = Exclude<AdminRole, 'super_admin'>
 
@@ -85,7 +74,6 @@ interface OverviewData {
   categories: CategoryStat[]
   recentOrders: RecentOrder[]
   bannerSummary: { active: number; total: number } | null
-  expiringBanners: Banner[]
   // What THIS admin personally did today — a shared-pool system (any
   // teammate can answer any chat/verify any upgrade, see chat.repository.ts)
   // has no "assigned to me" concept, so this is a personal count, not a
@@ -97,13 +85,12 @@ interface OverviewData {
 // Backend-web/src/index.ts's requireRole wiring) — sales_staff can't reach
 // catalog endpoints and content_moderator can't reach orders, so this is
 // deliberately three separate small fetches rather than one shared loader.
-const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories' | 'recentOrders' | 'bannerSummary' | 'expiringBanners'> = {
+const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories' | 'recentOrders' | 'bannerSummary'> = {
   actionItems: [],
   lowStock: [],
   categories: [],
   recentOrders: [],
   bannerSummary: null,
-  expiringBanners: [],
 }
 
 async function loadOverviewData(role: DepartmentRole): Promise<OverviewData> {
@@ -145,7 +132,6 @@ async function loadOverviewData(role: DepartmentRole): Promise<OverviewData> {
   return {
     ...emptyOverview,
     bannerSummary: { active: banners.filter((b) => b.status === 'active').length, total: banners.length },
-    expiringBanners: banners.filter((b) => b.status === 'active' && daysUntil(b.endDate) <= EXPIRING_SOON_DAYS),
     myToday: [],
   }
 }
@@ -241,22 +227,6 @@ export function DepartmentOverviewPage() {
         <div className="card p-6">
           <h2 className="mb-4 text-sm font-semibold text-gray-800">คำสั่งซื้อล่าสุด</h2>
           <RecentOrdersTable orders={overview.recentOrders} />
-        </div>
-      )}
-
-      {overview && overview.expiringBanners.length > 0 && (
-        <div className="card p-6">
-          <h2 className="mb-4 text-sm font-semibold text-gray-800">แบนเนอร์ใกล้หมดอายุ (ภายใน {EXPIRING_SOON_DAYS} วัน)</h2>
-          <ul className="divide-y divide-gray-50">
-            {overview.expiringBanners.map((banner) => (
-              <li key={banner.id} className="flex items-center justify-between py-3">
-                <p className="text-sm font-medium text-gray-800">{typed(banner.name)}</p>
-                <Link to="/manage/banners" className="text-xs font-medium text-rose-500 hover:text-rose-600">
-                  หมดอายุ {formatDateTime(banner.endDate)}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       )}
 

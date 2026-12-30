@@ -5,16 +5,13 @@ export const bannerRepository = {
   findMany: () => Banner.findMany(),
   findById: (id: string) => Banner.findUnique({ where: { id } }),
 
-  // Public storefront read: only banners currently inside their scheduled
-  // window — `active` alone isn't enough, since a banner can be toggled on
-  // ahead of its own startDate to stage it for later.
+  // Public storefront read: a banner shows while its switch is on, for as long as it exists — it never
+  // expires on a date. Taking it down means switching it off, deleting it, or replacing its picture.
+  // (startDate/endDate are still stored, but no longer decide what the storefront shows.)
   findActive: (type?: BannerType, categorySlug?: string) => {
-    const now = new Date()
     return Banner.findMany({
       where: {
         active: true,
-        startDate: { lte: now },
-        endDate: { gte: now },
         ...(type ? { type } : {}),
         ...(categorySlug ? { categorySlug } : {}),
       },

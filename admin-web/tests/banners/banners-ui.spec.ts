@@ -7,33 +7,34 @@ import { createFixtureAdmin, deleteFixtureAdmin, prisma } from '../support/fixtu
 // and the endDate-required fix (a blank end date used to 400 silently with nothing shown).
 
 test.describe('จัดการโฆษณาและแบนเนอร์ — grouped sections', () => {
-  test('shows one section per banner placement, and never a "Popup" section', async ({ page, context }) => {
+  test('shows the homepage map top to bottom, and never a "Popup" section', async ({ page, context }) => {
     const admin = await createFixtureAdmin('content_moderator')
     try {
       await loginAs(context, admin.id, admin.role)
       await page.goto('/manage/banners')
 
-      await expect(page.getByRole('heading', { name: 'Hero Banner' })).toBeVisible()
-      await expect(page.getByRole('heading', { name: 'Banner โปรโมชั่น' })).toBeVisible()
-      await expect(page.getByRole('heading', { name: 'สไลด์โปรโมชั่นคู่ซ้าย-ขวา' })).toBeVisible()
-      await expect(page.getByRole('heading', { name: 'แบนเนอร์หัวหน้าเพจ' })).toBeVisible()
+      // The page is a map of the storefront: one section per place a banner can go.
+      await expect(page.getByRole('heading', { name: 'แบนเนอร์ใหญ่บนสุด (Hero)' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'การ์ดโปรโมชั่นใต้แบนเนอร์ใหญ่' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'กล่องโปรโมชั่นคู่ ซ้าย-ขวา' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'แบนเนอร์หัวหน้าหมวดสินค้า' })).toBeVisible()
+      // Each spot takes a picture straight away and says what size to design at.
+      await expect(page.getByText('ขนาดรูปที่แนะนำ 2400 × 800 px · ไม่เกิน 5MB')).toBeVisible()
+      await expect(page.getByRole('button', { name: /เพิ่มสไลด์ที่|วางรูปสไลด์แรก/ })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Popup โปรโมชั่น' })).toHaveCount(0)
     } finally {
       await deleteFixtureAdmin(admin.id)
     }
   })
 
-  test('each section\'s "+ เพิ่ม..." link pre-selects that section\'s banner type on the create page', async ({
+  test('the create form opened for a type pre-selects that type', async ({
     page,
     context,
   }) => {
     const admin = await createFixtureAdmin('content_moderator')
     try {
       await loginAs(context, admin.id, admin.role)
-      await page.goto('/manage/banners')
-
-      await page.getByRole('link', { name: 'เพิ่มแบนเนอร์หัวหน้าเพจ' }).click()
-      await expect(page).toHaveURL(/type=category_hero/)
+      await page.goto('/manage/banners/new?type=category_hero')
       await expect(page.locator('select[name="type"]')).toHaveValue('category_hero')
       // The page-specific dropdown (categorySlug) only shows for this type — confirms the whole
       // conditional block reacted to the pre-selected type, not just the raw <select> value.

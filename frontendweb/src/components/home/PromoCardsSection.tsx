@@ -134,9 +134,10 @@ export function PromoCardsSection() {
 
           {maxIndex > 0 && (
             <>
-              {/* 20px past the edge so they never cover card text; phones (narrow side padding) swipe instead. */}
-              <SliderArrow side="left" label="โปรโมชั่นก่อนหน้า" disabled={current === 0} onClick={() => goTo(current - 1)} className="-left-5 max-md:hidden" />
-              <SliderArrow side="right" label="โปรโมชั่นถัดไป" disabled={current === maxIndex} onClick={() => goTo(current + 1)} className="-right-5 max-md:hidden" />
+              {/* 20px past the edge so they never cover card text; phones (narrow side padding) swipe instead.
+                  Never greyed out: at an end there is nowhere further to go, so the arrow bounces back one card. */}
+              <SliderArrow side="left" label="โปรโมชั่นก่อนหน้า" onClick={() => goTo(current === 0 ? 1 : current - 1)} className="-left-5 max-md:hidden" />
+              <SliderArrow side="right" label="โปรโมชั่นถัดไป" onClick={() => goTo(current === maxIndex ? maxIndex - 1 : current + 1)} className="-right-5 max-md:hidden" />
             </>
           )}
         </div>

@@ -17,7 +17,7 @@ function mapBannerFromApi(raw: any): Banner {
     startDate: toLocalInput(raw.startDate),
     endDate: toLocalInput(raw.endDate),
     active: raw.active,
-    status: deriveBannerStatus(raw.active, raw.endDate),
+    status: deriveBannerStatus(raw.active),
     tag: raw.tag,
     tagColor: raw.tagColor,
     subtitle: raw.subtitle,
@@ -67,4 +67,9 @@ export function uploadBannerImage(id: string, file: File): Promise<void> {
 
 export function deleteBannerImage(id: string): Promise<void> {
   return api.delete(`/banners/${id}/image`).then(() => undefined)
+}
+
+/** Moves one banner within its slider (ascending, like the storefront) without touching anything else. */
+export function updateBannerSortOrder(id: string, sortOrder: number): Promise<void> {
+  return api.put(`/banners/${id}`, { sortOrder }).then(() => undefined)
 }

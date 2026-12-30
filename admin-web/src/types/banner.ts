@@ -8,7 +8,7 @@ export type BannerType =
   | 'image_banner_left'
   | 'image_banner_right'
   | 'wide_banner'
-export type BannerStatus = 'active' | 'inactive' | 'expired'
+export type BannerStatus = 'active' | 'inactive'
 
 export interface Banner {
   id: string
@@ -18,7 +18,7 @@ export interface Banner {
   startDate: string
   endDate: string
   active: boolean
-  // Derived from active + endDate (see lib/bannerStatus.ts) — not a stored field.
+  // The on/off switch (see lib/bannerStatus.ts) — banners never expire on a date.
   status: BannerStatus
   tag: string
   tagColor: 'red' | 'yellow' | ''

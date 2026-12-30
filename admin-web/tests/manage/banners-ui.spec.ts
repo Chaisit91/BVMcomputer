@@ -25,7 +25,8 @@ test.describe('Banner management — create, list, edit', () => {
       const created = await prisma.banner.findFirstOrThrow({ where: { name } })
       bannerId = created.id
 
-      await page.getByRole('row', { name: new RegExp(name) }).getByLabel('แก้ไข').click()
+      // On the page map, each picture's edit pencil sits beside its name.
+      await page.locator('div.space-y-2', { has: page.getByText(name, { exact: true }) }).getByLabel('แก้ไข').click()
       await expect(page.locator('input[name="name"]')).toHaveValue(name)
       const updatedName = `${name} Updated`
       await page.fill('input[name="name"]', updatedName)
