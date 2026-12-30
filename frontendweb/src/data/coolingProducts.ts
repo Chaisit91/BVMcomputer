@@ -67,26 +67,6 @@ export interface CoolingFilterState {
 
 export const COOLING_PRICE_CEILING = 10000;
 
-export const coolingBrandOptions: CoolingBrand[] = [
-  'ASUS',
-  'COOLER MASTER',
-  'CORSAIR',
-  'DEEPCOOL',
-  'GIGABYTE',
-  'ID-COOLING',
-  'iHAVECPU',
-  'LIAN LI',
-  'MONTECH',
-  'MSI',
-  'NOCTUA',
-  'NZXT',
-  'THERMALRIGHT',
-  'THERMALTAKE',
-  'TRYX',
-  'OCYPUS',
-  'COLORFIRE',
-];
-
 export const defaultCoolingFilters: CoolingFilterState = {
   brands: [],
   stock: [],

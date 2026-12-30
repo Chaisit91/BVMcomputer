@@ -53,14 +53,6 @@ export interface PcSetFilterState {
 
 export const PC_SET_PRICE_CEILING = 100000;
 
-export const pcSetBrandOptions: PcSetBrand[] = ['BVM COMPUTER', 'ASUS', 'MSI', 'Lenovo', 'HP', 'Acer'];
-
-// "Usage Type" filter options — a superset of what the mock catalog actually
-// has, matching the real filter list this is meant to mirror.
-export const pcSetUsageTypeOptions = ['Gaming', 'Office', 'Creator', 'Workstation', 'Budget'];
-
-export const pcSetCpuPlatformOptions: PcSetCpuPlatform[] = ['Intel', 'AMD'];
-
 export const defaultPcSetFilters: PcSetFilterState = {
   brands: [],
   usageTypes: [],

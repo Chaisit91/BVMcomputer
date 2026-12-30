@@ -62,23 +62,6 @@ export interface PsuFilterState {
 
 export const PSU_PRICE_CEILING = 15000;
 
-export const psuBrandOptions: PsuBrand[] = [
-  'AEROCOOL',
-  'ASROCK',
-  'ASUS',
-  'COOLER MASTER',
-  'CORSAIR',
-  'DEEPCOOL',
-  'FSP',
-  'GIGABYTE',
-  'MSI',
-  'THERMALRIGHT',
-  'THERMALTAKE',
-];
-
-// "Continuous Power W" filter options — matches the real filter list this is meant to mirror.
-export const psuWattageOptions = ['1000 Watt', '1200 Watt', '550 Watt', '650 Watt', '750 Watt', '850 Watt'];
-
 export const defaultPsuFilters: PsuFilterState = {
   brands: [],
   wattages: [],

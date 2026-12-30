@@ -60,68 +60,6 @@ export interface MotherboardFilterState {
 
 export const MOTHERBOARD_PRICE_CEILING = 35000;
 
-export const motherboardBrandOptions: MotherboardBrand[] = [
-  'ASROCK',
-  'ASUS',
-  'COLORFUL',
-  'GIGABYTE',
-  'MSI',
-  'COLORFIRE',
-];
-
-export const motherboardCpuSupportOptions = [
-  '12th Gen',
-  '13th Gen',
-  '14th Gen',
-  'CORE ULTRA',
-  'AMD Ryzen 3000 G-Series',
-  'AMD Ryzen 3000 Series',
-  'AMD Ryzen 4000 G-Series',
-  'AMD Ryzen 4000 Series',
-  'AMD Ryzen 5000 G-Series',
-  'AMD Ryzen 5000 Series',
-  'AMD Ryzen 7000 Series',
-  'AMD Ryzen 8000 Series',
-  'AMD Ryzen 9000 Series',
-  '13th Gen Intel® Core™',
-  '3000 Series',
-  '4000 Series',
-  '5000 Series',
-  '7000 Series',
-  '8000 Series',
-  '9000 Series',
-];
-
-export const motherboardSocketOptions: MotherboardSocket[] = ['AM4', 'AM5', 'LGA 1700', 'LGA 1851'];
-
-export const motherboardChipsetOptions = [
-  'Intel® H610',
-  'AMD B550',
-  'AMD A520',
-  'Intel® Z790',
-  'Intel® B760',
-  'AMD B650',
-  'AMD A620',
-  'AMD X870',
-  'Intel® Z890',
-  'Intel® B860',
-  'AMD B850',
-  'Intel® H810',
-  'AMD A620A',
-  'AMD B840',
-];
-
-// "Mainboard Support" section on the reference site — the board's own form factor.
-export const motherboardFormFactorOptions = ['ATX', 'Micro-ATX', 'Mini-ITX'];
-
-// "Memory Slots" section — the reference list carries both the "N x DIMM" labels
-// and bare "Nx" duplicates verbatim, so replicated as-is.
-export const motherboardMemorySlotOptions = ['2 x DIMM', '4 x DIMM', '2x', '4x'];
-
-export const motherboardMemoryTypeOptions = ['DDR5', 'DDR4'];
-
-export const motherboardMaxMemoryOptions = ['64GB', '96GB', '128GB', '192GB', '256GB'];
-
 export const defaultMotherboardFilters: MotherboardFilterState = {
   brands: [],
   cpuSupports: [],

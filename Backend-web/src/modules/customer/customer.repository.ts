@@ -8,10 +8,6 @@ const editable = (data: any): any => Object.fromEntries(EDITABLE.filter((key) =>
 
 export const customerRepository = {
   findMany: () => Customer.findMany({ omit }),
-  // Cheap existence check for public (no-auth) endpoints that take a raw
-  // customerId from the URL — check this before doing any real work (like
-  // uploading a file) with an attacker-supplied id that might not exist.
-  exists: (id: string) => Customer.count({ where: { id } }).then((count) => count > 0),
   findById: (id: string) =>
     Customer.findUnique({
       where: { id },

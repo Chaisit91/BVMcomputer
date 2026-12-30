@@ -20,18 +20,6 @@ export const specFields: SpecFieldMeta[] = [
   { key: 'cooling', label: 'CPU Cooler (ชุดระบายความร้อน)', placeholder: 'ค้นหาชุดระบายความร้อน เช่น Air Cooler, 240mm', required: true },
 ];
 
-// Free-text answers that really mean "I don't know" — they don't count as filled in.
-const UNKNOWN_ANSWERS = new Set(['ไม่รู้', 'ไม่ทราบ', 'ไม่แน่ใจ', 'ไม่รู้จัก', 'no', 'na', 'n/a', 'none', 'unknown', 'idk', 'null']);
-
-/** True for blank input, filler like "-", "...", "?" or an explicit "don't know" answer. */
-export function isUnknownAnswer(value: string): boolean {
-  const normalized = value.trim().toLowerCase().replace(/\s+/g, ' ');
-  if (!normalized) return true;
-  // Nothing but punctuation/symbols ("-", "--", "...", "?", "/").
-  if (!/[\p{L}\p{N}]/u.test(normalized)) return true;
-  return UNKNOWN_ANSWERS.has(normalized) || UNKNOWN_ANSWERS.has(normalized.replace(/[.\s]/g, ''));
-}
-
 /** Smallest budget accepted — below this there's no part worth upgrading to. */
 export const MIN_UPGRADE_BUDGET = 500;
 

@@ -51,10 +51,6 @@ export function createBanner(data: BannerFormValues): Promise<{ id: string }> {
   return api.post('/banners', toApi(data)).then((res) => ({ id: res.data.id }))
 }
 
-export function updateBannerActive(id: string, active: boolean): Promise<void> {
-  return api.put(`/banners/${id}`, { active }).then(() => undefined)
-}
-
 export function deleteBanner(id: string): Promise<void> {
   return api.delete(`/banners/${id}`).then(() => undefined)
 }

@@ -36,10 +36,3 @@ export interface Banner {
   imageHeight: number | null
   imageFormat: string
 }
-
-export interface BannerSummary {
-  totalCount: number
-  activeCount: number
-  inactiveCount: number
-  expiredCount: number
-}

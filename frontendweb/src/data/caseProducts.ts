@@ -67,28 +67,6 @@ export interface CaseFilterState {
 
 export const CASE_PRICE_CEILING = 15000;
 
-export const caseBrandOptions: CaseBrand[] = [
-  'ASUS',
-  'COOLER MASTER',
-  'CORSAIR',
-  'DEEPCOOL',
-  'GIGABYTE',
-  'HYTE',
-  'iHAVECPU',
-  'LIAN LI',
-  'MONTECH',
-  'MSI',
-  'NZXT',
-  'THERMALTAKE',
-  'HAVN',
-  'TRYX',
-  'OCYPUS',
-  'SEGOTEP x COLORFIRE',
-];
-
-// "Mainboard Support" filter options — matches the real filter list this is meant to mirror.
-export const caseFormFactorOptions: CaseFormFactor[] = ['ATX', 'E-ATX', 'Micro-ATX', 'Mini-ITX'];
-
 export const defaultCaseFilters: CaseFilterState = {
   brands: [],
   formFactors: [],

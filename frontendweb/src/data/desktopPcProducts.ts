@@ -52,14 +52,6 @@ export interface DesktopPcFilterState {
 
 export const DESKTOP_PC_PRICE_CEILING = 100000;
 
-export const desktopPcBrandOptions: DesktopPcBrand[] = ['BVM COMPUTER', 'ASUS', 'MSI', 'Lenovo', 'HP', 'Acer'];
-
-// "Usage Type" filter options — a superset of what the mock catalog actually
-// has, matching the real filter list this is meant to mirror.
-export const desktopPcUsageTypeOptions = ['Gaming', 'Office', 'Creator', 'Workstation', 'Budget'];
-
-export const desktopPcCpuPlatformOptions: DesktopPcCpuPlatform[] = ['Intel', 'AMD'];
-
 export const defaultDesktopPcFilters: DesktopPcFilterState = {
   brands: [],
   usageTypes: [],

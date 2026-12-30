@@ -50,21 +50,6 @@ export interface StorageFilterState {
 
 export const STORAGE_PRICE_CEILING = 10000;
 
-export const storageBrandOptions: StorageBrand[] = [
-  'Samsung',
-  'Western Digital',
-  'Seagate',
-  'Kingston',
-  'Crucial',
-  'ADATA',
-];
-
-// "Capacity" filter options — a superset of what the mock catalog actually
-// has, matching the real filter list this is meant to mirror.
-export const storageCapacityOptions = ['240GB', '500GB', '1TB', '2TB', '4TB', '8TB'];
-
-export const storageTypeOptions: StorageType[] = ['SSD M.2 NVMe', 'SSD SATA', 'HDD'];
-
 export const defaultStorageFilters: StorageFilterState = {
   brands: [],
   capacities: [],

@@ -63,56 +63,6 @@ export interface RamFilterState {
 
 export const RAM_PRICE_CEILING = 15000;
 
-export const ramBrandOptions: RamBrand[] = [
-  'ADATA',
-  'APACER',
-  'COLORFUL',
-  'CORSAIR',
-  'HIKSEMI',
-  'KINGSTON',
-  'LEXAR',
-  'KINGBANK',
-  'COLORFIRE',
-];
-
-export const ramSeriesOptions = [
-  'PANTHER',
-  'U-DIMM',
-  'VENGEANCE LPX',
-  'VENGEANCE RGB PRO SL',
-  'FURY BEAST RGB',
-  'VENGEANCE RGB',
-  'VENGEANCE',
-  'FURY BEAST',
-  'ARES RGB',
-  'THOR',
-  'ARMOR',
-  'NOX',
-  'KJXS',
-  'THOR DUAL RGB',
-  'XPG GAMMIX X D35',
-  'PANTHER RGB',
-  'FUTURE',
-  'MEOW',
-  'XPG LANCER BLADE',
-  'BATTLE-AX',
-];
-
-export const ramCapacityOptions = [
-  '16GB (16GBx1)',
-  '16GB (8GBx2)',
-  '32GB (16GBx2)',
-  '64GB (32GBx2)',
-  '8GB (8GBx1)',
-  '8GB',
-  '16GB',
-  '16GB (2x 8GB)',
-];
-
-export const ramSpeedOptions = ['3200MHz', '5200MHz', '5600MHz', '6000MHz', '6400MHz'];
-
-export const ramMemoryTypeOptions: RamMemoryType[] = ['DDR5', 'DDR4'];
-
 export const defaultRamFilters: RamFilterState = {
   brands: [],
   series: [],

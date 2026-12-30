@@ -1,20 +1,6 @@
 /** Time windows for narrowing a long list by when something last happened. */
 export type DatePreset = 'all' | 'today' | '3d' | '7d' | '30d' | 'thisMonth' | 'lastMonth' | 'thisYear' | 'lastYear' | 'month' | 'range'
 
-export const datePresetOptions: { value: DatePreset; label: string }[] = [
-  { value: 'all', label: 'ทุกช่วงเวลา' },
-  { value: 'today', label: 'วันนี้' },
-  { value: '3d', label: '3 วันที่ผ่านมา' },
-  { value: '7d', label: '7 วันที่ผ่านมา' },
-  { value: '30d', label: '30 วันที่ผ่านมา' },
-  { value: 'thisMonth', label: 'เดือนนี้' },
-  { value: 'lastMonth', label: 'เดือนที่แล้ว' },
-  { value: 'thisYear', label: 'ปีนี้' },
-  { value: 'lastYear', label: 'ปีที่แล้ว' },
-  { value: 'month', label: 'เลือกเดือนเอง…' },
-  { value: 'range', label: 'เลือกช่วงวันที่' },
-]
-
 const DAY = 24 * 60 * 60 * 1000
 
 /** `month` is the "YYYY-MM" an `<input type="month">` gives; only used with the 'month' preset. */
