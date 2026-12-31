@@ -1687,5 +1687,10 @@
  "กล่องภาพคู่ — ภาพซ้าย": "Picture boxes — left picture",
  "กล่องภาพคู่ — ภาพขวา": "Picture boxes — right picture",
  "ตำแหน่งบนหน้าเว็บ": "Place on the site",
- "ถ้าต้องการรูปนี้ในตำแหน่งอื่น ให้วางรูปใหม่ในตำแหน่งนั้นบนแผนผัง แล้วลบอันนี้": "To use this picture somewhere else, place it in that spot on the page map and delete this one."
+ "ถ้าต้องการรูปนี้ในตำแหน่งอื่น ให้วางรูปใหม่ในตำแหน่งนั้นบนแผนผัง แล้วลบอันนี้": "To use this picture somewhere else, place it in that spot on the page map and delete this one.",
+  "รหัสผ่านปัจจุบัน": "Current password",
+  "ต้องกรอกเมื่อเปลี่ยนรหัสผ่าน อีเมล หรืออีเมลส่วนตัว": "Required when you change your password, email or personal email",
+  "กรุณากรอกรหัสผ่านปัจจุบันให้ถูกต้อง": "Enter your current password correctly",
+  "ลองรหัสผ่านถี่เกินไป กรุณารอสักครู่": "Too many password attempts, please wait",
+  "กรุณาเข้าสู่ระบบใหม่": "Please sign in again"
 }

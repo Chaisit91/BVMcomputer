@@ -18,7 +18,17 @@ export const customerRepository = {
   // create form (manually registering a customer) never collects one —
   // generate it here rather than leaving account creation permanently broken.
   create: (data: any) => Customer.create({ data: { customerCode: `CUS-${Date.now()}`, ...editable(data) }, omit }),
-  update: (id: string, data: any) => Customer.update({ where: { id }, data: editable(data), omit }),
+  update: async (id: string, data: any) => {
+    const fields = editable(data)
+    if (typeof fields.email === 'string') {
+      const current = await Customer.findUnique({ where: { id }, select: { email: true } })
+      // Whoever could sign in or reset the password through the old address no longer can.
+      if (current && current.email.toLowerCase() !== fields.email.toLowerCase()) {
+        Object.assign(fields, { googleId: null, passwordResetTokenHash: null, passwordResetExpiresAt: null })
+      }
+    }
+    return Customer.update({ where: { id }, data: fields, omit })
+  },
   // The chat belongs to the customer and goes with them; orders stay, as the shop's own records.
   remove: (id: string) =>
     prisma.$transaction([prisma.chatConversation.deleteMany({ where: { customerId: id } }), Customer.delete({ where: { id }, omit })]),

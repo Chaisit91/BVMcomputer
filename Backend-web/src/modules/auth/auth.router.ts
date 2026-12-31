@@ -6,7 +6,7 @@ import { Router } from 'express'
 import { prisma } from '../../lib/prisma'
 import { authMiddleware, SESSION_COOKIE, type AuthenticatedRequest } from '../../middleware/authMiddleware'
 import { failedLoginLimit } from '../../middleware/ipRateLimit'
-import { revokeToken, signToken } from '../../utils/jwt'
+import { passwordMark, revokeToken, signToken } from '../../utils/jwt'
 import { reissueSession, setSessionCookie } from './session'
 import { adminRepository } from '../admin/admin.repository'
 import { adminService } from '../admin/admin.service'
@@ -52,7 +52,7 @@ authRouter.post('/login', failedLoginLimit('identifier'), async (req, res) => {
     },
   })
 
-  const token = signToken({ id: admin.id, role: admin.role }, remember ? '30d' : '1d')
+  const token = signToken({ id: admin.id, role: admin.role, pv: passwordMark(admin.passwordHash) }, remember ? '30d' : '1d')
   setSessionCookie(res, token, Boolean(remember))
   res.json({ user: toAuthUser(admin) })
 })
@@ -78,6 +78,9 @@ authRouter.post('/logout', (req, res) => {
 // interceptor actually calls on 401. Upgrade to real refresh tokens if
 // session hijacking/rotation becomes a concern.
 authRouter.post('/refresh', authMiddleware, (req: AuthenticatedRequest, res) => {
-  reissueSession(req, res)
+  if (!reissueSession(req, res)) {
+    res.status(401).json({ message: 'กรุณาเข้าสู่ระบบใหม่' })
+    return
+  }
   res.status(204).send()
 })

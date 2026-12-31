@@ -1,6 +1,10 @@
 import { Router } from 'express'
 import multer from 'multer'
 import { authMiddleware, type AuthenticatedRequest } from '../../middleware/authMiddleware'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
+import { ValidationError } from '../../lib/errors'
+import { passwordMark } from '../../utils/jwt'
+import { comparePassword } from '../../utils/password'
 import { requireRole } from '../../middleware/roleMiddleware'
 import { realImage } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
@@ -30,7 +34,13 @@ const EDITABLE = [
 
 function editable(body: unknown): Record<string, any> {
   const sent = (body ?? {}) as Record<string, unknown>
-  return Object.fromEntries(EDITABLE.filter((key) => sent[key] !== undefined).map((key) => [key, sent[key]]))
+  const fields = EDITABLE.filter((key) => sent[key] !== undefined).map((key) => [key, sent[key]] as const)
+  // Plain values only: an object here would be read by Prisma as a search filter.
+  for (const [key, value] of fields) {
+    const ok = key === 'isTeamLead' ? typeof value === 'boolean' : typeof value === 'string' || (key === 'avatarUrl' && value === null)
+    if (!ok) throw new ValidationError(`ข้อมูล ${key} ไม่ถูกต้อง`)
+  }
+  return Object.fromEntries(fields)
 }
 
 // Creating/deleting accounts and cross-department moves are super_admin only.
@@ -119,7 +129,9 @@ adminRouter.post('/', requireRole('super_admin'), async (req: AuthenticatedReque
   res.status(201).json(withoutPasswordHash(created))
 })
 
-adminRouter.put('/:id', requireCanManage, async (req: AuthenticatedRequest, res) => {
+const limitPasswordTries = ipRateLimit(30, 15 * 60_000, 'ลองรหัสผ่านถี่เกินไป กรุณารอสักครู่')
+
+adminRouter.put('/:id', requireCanManage, (req, res, next) => (req.body?.currentPassword ? limitPasswordTries(req, res, next) : next()), async (req: AuthenticatedRequest, res) => {
   const isSelf = req.user!.id === String(req.params.id)
   if (req.user!.role !== 'super_admin' && !isSelf && (await isPeerTeamLead(req, String(req.params.id)))) {
     res.status(403).json({ message: 'Forbidden' })
@@ -155,8 +167,22 @@ adminRouter.put('/:id', requireCanManage, async (req: AuthenticatedRequest, res)
     return
   }
 
+  // Someone who only holds your open session must not be able to take the account: changing your own password,
+  // login email or recovery email needs the password you have now.
+  if (isSelf) {
+    const current = await adminRepository.findById(req.user!.id)
+    const changes = (key: 'email' | 'personalEmail') => body[key] !== undefined && body[key] !== current?.[key]
+    if (body.password || changes('email') || changes('personalEmail')) {
+      const sent = req.body?.currentPassword
+      if (!current || typeof sent !== 'string' || !(await comparePassword(sent, current.passwordHash))) {
+        res.status(400).json({ message: 'กรุณากรอกรหัสผ่านปัจจุบันให้ถูกต้อง' })
+        return
+      }
+    }
+  }
+
   const updated = await adminService.update(String(req.params.id), body)
-  if (isSelf && body.password) reissueSession(req, res)
+  if (isSelf && body.password) reissueSession(req, res, passwordMark(updated.passwordHash))
   res.json(withoutPasswordHash(updated))
 })
 

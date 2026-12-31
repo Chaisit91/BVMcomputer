@@ -20,9 +20,9 @@ export function getAdminDetail(id: string): Promise<AdminAccount | null> {
 }
 
 export function saveAdmin(id: string, data: AdminEditFormValues): Promise<void> {
-  const { active, confirmPassword, password, ...rest } = data
+  const { active, confirmPassword, password, currentPassword, ...rest } = data
   return api
-    .put(`/admins/${id}`, { ...rest, status: active ? 'active' : 'inactive', ...(password ? { password } : {}) })
+    .put(`/admins/${id}`, { ...rest, status: active ? 'active' : 'inactive', ...(password ? { password } : {}), ...(currentPassword ? { currentPassword } : {}) })
     .then(() => undefined)
 }
 

@@ -85,6 +85,7 @@ export function AdminEditPage() {
           role: result.role,
           isTeamLead: result.isTeamLead,
           active: result.status === 'active',
+          currentPassword: '',
           password: '',
           confirmPassword: '',
         })
@@ -404,6 +405,13 @@ export function AdminEditPage() {
               <FiShield className="text-rose-500" />
               แก้ไขรหัสผ่าน
             </h2>
+            {isSelf && (
+              <div className="mb-4 sm:w-1/2 sm:pr-2">
+                <label htmlFor="currentPassword" className="mb-1.5 block text-sm font-medium text-gray-700">รหัสผ่านปัจจุบัน</label>
+                <input id="currentPassword" type="password" autoComplete="current-password" className={inputClass} {...register('currentPassword')} />
+                <p className="mt-1 text-xs text-gray-400">ต้องกรอกเมื่อเปลี่ยนรหัสผ่าน อีเมล หรืออีเมลส่วนตัว</p>
+              </div>
+            )}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสผ่านใหม่</label>

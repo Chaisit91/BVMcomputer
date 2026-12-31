@@ -11,6 +11,7 @@ export const adminEditSchema = z
     role: z.enum(['super_admin', 'inventory_manager', 'sales_staff', 'content_moderator']),
     isTeamLead: z.boolean(),
     active: z.boolean(),
+    currentPassword: z.string(),
     password: z.string(),
     confirmPassword: z.string(),
   })

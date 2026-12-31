@@ -6,8 +6,10 @@ const JWT_SECRET = process.env.JWT_SECRET ?? ''
 export interface JwtPayload {
   id: string
   role: string
-  /** Customers only: which password the session was opened with (see passwordMark). */
+  /** Which password the session was opened with (see passwordMark). */
   pv?: string
+  /** Admins only: when they actually signed in, carried through refreshes. */
+  sat?: number
 }
 
 // jsonwebtoken adds `iat` (issued-at, seconds since epoch) to every signed

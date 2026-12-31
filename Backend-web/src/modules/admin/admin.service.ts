@@ -54,6 +54,10 @@ export const adminService = {
     const { password, ...rest } = data
     const current = await adminRepository.findById(id)
 
+    // A set-password link sent earlier must not outlive a change to how this account is signed in.
+    const moved = (key: 'email' | 'personalEmail') => rest[key] !== undefined && rest[key] !== current?.[key]
+    if (password || moved('email') || moved('personalEmail')) Object.assign(rest, { passwordSetupTokenHash: null, passwordSetupExpiresAt: null })
+
     if (password) {
       checkPassword(password)
       // A new password ends every session opened with the old one (whole seconds, like a token's own issue time).
@@ -81,7 +85,7 @@ export const adminService = {
   // next request — see authMiddleware.ts. Their session cookie itself is
   // untouched (we can't reach into their browser), just rejected server-side.
   forceLogout: async (id: string) => {
-    await adminRepository.update(id, { sessionsInvalidatedAt: new Date() })
+    await adminRepository.update(id, { sessionsInvalidatedAt: new Date(), passwordSetupTokenHash: null, passwordSetupExpiresAt: null })
     return adminRepository.findById(id)
   },
 

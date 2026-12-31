@@ -11,12 +11,14 @@ export function ipRateLimit(maxRequests: number, windowMs: number, message: stri
     const key = req.ip ?? 'unknown'
     const now = Date.now()
     const recent = (recentByIp.get(key) ?? []).filter((t) => now - t < windowMs)
-    recent.push(now)
-    recentByIp.set(key, recent)
-    if (recent.length > maxRequests) {
+    // Refused requests are not stored, so a flood can't grow the list it is checked against.
+    if (recent.length >= maxRequests) {
       res.status(429).json({ message })
       return
     }
+    recent.push(now)
+    recentByIp.set(key, recent)
+    if (recentByIp.size > 10_000) recentByIp.clear()
     next()
   }
 }
@@ -35,9 +37,15 @@ export function failedLoginLimit(field: string, maxFailures = 10, windowMs = 15 
       res.status(429).json({ message: 'ใส่รหัสผ่านผิดหลายครั้งเกินไป กรุณาลองใหม่ในอีก 15 นาที' })
       return
     }
+    // Counted before the password is checked: tries sent all at once must not slip through together.
+    failures.set(key, [...recent, now])
     res.on('finish', () => {
-      if (res.statusCode === 401) failures.set(key, [...recent, Date.now()])
-      else if (res.statusCode < 400) failures.delete(key)
+      if (res.statusCode < 400) failures.delete(key)
+      else if (res.statusCode !== 401) {
+        const list = failures.get(key) ?? []
+        const at = list.indexOf(now)
+        if (at >= 0) list.splice(at, 1)
+      }
       if (failures.size > 10_000) failures.clear()
     })
     next()

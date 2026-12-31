@@ -43,7 +43,7 @@ const UNRELATED = /^\/api\/(auth|admins|chats|announcements|public\/(auth|suppor
 /** Empties the cache right before a successful write is answered, so the caller's next read is up to date. */
 export function clearCacheOnWrite(req: Request, res: Response, next: NextFunction) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next()
-  const accounts = /^\/api\/(admins|auth)\b/.test(req.path)
+  const accounts = /^\/api\/(admins|auth|public\/admin-password-setup)\b/.test(req.path)
   if (!accounts && UNRELATED.test(req.path)) return next()
   const end = res.end.bind(res) as (...args: unknown[]) => Response
   res.end = ((...args: unknown[]) => {
