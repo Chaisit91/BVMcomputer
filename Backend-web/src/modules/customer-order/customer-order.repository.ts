@@ -7,7 +7,8 @@ import { couponService } from '../coupon/coupon.service'
 import { generateSku } from '../product/product.model'
 import { maskPromptpayId, promptpayPayload, shopPromptpay } from '../../lib/promptpay'
 import { realImage } from '../../utils/realImage'
-import { removeUploaded, uploadImage } from '../../utils/uploadImage'
+import { removeUploaded } from '../../utils/uploadImage'
+import { uploadPrivate } from '../../utils/privateFiles'
 
 // Payment methods the customer settles by transferring money themselves and
 // then sending a slip as proof — an admin checks it and marks the order paid.
@@ -342,7 +343,7 @@ export const customerOrderRepository = {
     if (order.paymentStatus === 'paid') throw new ValidationError('คำสั่งซื้อนี้ชำระเงินเรียบร้อยแล้ว')
 
     const { ext, mime } = await realImage(file)
-    const url = await uploadImage(`payment-slips/${order.id}/${randomUUID()}.${ext}`, file.buffer, mime)
+    const url = await uploadPrivate(`payment-slips/${order.id}/${randomUUID()}.${ext}`, file.buffer, mime)
     const uploadedAt = new Date()
     // Checked again here: the order may have been cancelled or marked paid while the file was uploading.
     const saved = await prisma.order.updateMany({

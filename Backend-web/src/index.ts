@@ -1,3 +1,5 @@
+import { linkPrivateFiles } from './utils/privateFiles'
+import { privateFileRouter } from './modules/private-file.router'
 import 'dotenv/config'
 import compression from 'compression'
 import cookieParser from 'cookie-parser'
@@ -93,6 +95,8 @@ app.use(
 )
 app.use(compression())
 app.use(express.json())
+app.use(linkPrivateFiles)
+app.use('/api/public/files', privateFileRouter)
 app.use(cookieParser())
 app.use('/api/public', inputSize)
 app.use(clearCacheOnWrite)

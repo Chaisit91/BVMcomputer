@@ -1,3 +1,4 @@
+import { keyOfRef, PRIVATE_BUCKET } from './privateFiles'
 import { createClient } from '@supabase/supabase-js'
 import { ValidationError } from '../lib/errors'
 
@@ -37,12 +38,16 @@ export async function uploadImage(path: string, file: Buffer, contentType: strin
  */
 export async function removeUploaded(...urls: (string | null | undefined)[]) {
   const prefix = `/storage/v1/object/public/${BUCKET}/`
-  const keys = urls.flatMap((url) => (url?.includes(prefix) ? [decodeURIComponent(url.slice(url.indexOf(prefix) + prefix.length))] : []))
-  if (!keys.length || !process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return
-  try {
-    const { error } = await getClient().storage.from(BUCKET).remove(keys)
-    if (error) console.warn('[uploads] could not remove', keys, error.message)
-  } catch (error) {
-    console.warn('[uploads] could not remove', keys, error)
+  const open = urls.flatMap((url) => (url?.includes(prefix) ? [decodeURIComponent(url.slice(url.indexOf(prefix) + prefix.length))] : []))
+  const closed = urls.flatMap((url) => (url && keyOfRef(url)) || [])
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return
+  for (const [bucket, keys] of [[BUCKET, open], [PRIVATE_BUCKET, closed]] as const) {
+    if (!keys.length) continue
+    try {
+      const { error } = await getClient().storage.from(bucket).remove(keys)
+      if (error) console.warn('[uploads] could not remove', keys, error.message)
+    } catch (error) {
+      console.warn('[uploads] could not remove', keys, error)
+    }
   }
 }

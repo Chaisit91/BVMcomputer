@@ -3,7 +3,8 @@ import { Router } from 'express'
 import multer from 'multer'
 import type { AuthenticatedRequest } from '../../middleware/authMiddleware'
 import { ValidationError } from '../../lib/errors'
-import { removeUploaded, safeExtension, uploadImage } from '../../utils/uploadImage'
+import { removeUploaded, safeExtension } from '../../utils/uploadImage'
+import { uploadPrivate } from '../../utils/privateFiles'
 import { announcementService } from './announcement.service'
 
 export const announcementRouter = Router()
@@ -60,7 +61,7 @@ announcementRouter.post('/', mayBroadcast, upload.array('files', 5), async (req:
       files.map(async (file, index) => {
         const ext = safeExtension(file.originalname)
         const path = `announcement-attachments/${announcement.id}-${randomUUID()}.${ext}`
-        const url = await uploadImage(path, file.buffer, file.mimetype)
+        const url = await uploadPrivate(path, file.buffer, file.mimetype)
         return { url, fileName: file.originalname, contentType: file.mimetype, fileSizeBytes: file.size }
       }),
     )

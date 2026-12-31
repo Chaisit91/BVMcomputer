@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto'
 import multer from 'multer'
 import { ValidationError } from '../../lib/errors'
 import { sniff } from '../../utils/realImage'
-import { uploadImage } from '../../utils/uploadImage'
+import { uploadPrivate } from '../../utils/privateFiles'
 import type { IncomingAttachment } from './chat.repository'
 
 // Chat is reachable from an unauthenticated public endpoint (customer side),
@@ -62,7 +62,7 @@ export async function uploadChatAttachments(
 
       const ext = ALLOWED_MIME_TYPES[file.mimetype] ?? 'bin'
       const path = `chat-attachments/${conversationId}-${randomUUID()}.${ext}`
-      const url = await uploadImage(path, file.buffer, file.mimetype)
+      const url = await uploadPrivate(path, file.buffer, file.mimetype)
       // fileName (shown to the user) is still the client-supplied originalname
       // — safe, it's rendered as text, never used as a path.
       return { url, fileName: file.originalname, contentType: file.mimetype, fileSizeBytes: file.size }
