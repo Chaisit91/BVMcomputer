@@ -1,5 +1,5 @@
 import {
-  addressLabels,
+  addressLabels, listed,
   pickDistrict,
   pickProvince,
   pickSubdistrict,
@@ -29,8 +29,8 @@ interface Props {
 export function ThaiAddressFields({ value, onChange, errors = {}, name = 'address', required }: Props) {
   const { tree, failed } = useThaiAddressTree()
   const labels = addressLabels(value.province)
-  const districts = Object.keys(tree?.[value.province] ?? {})
-  const subdistricts = (tree?.[value.province]?.[value.district] ?? []).map(([n]) => n)
+  const districts = Object.keys(listed(tree, value.province) ?? {})
+  const subdistricts = (listed(listed(tree, value.province), value.district) ?? []).map(([n]) => n)
   const loading = !tree && !failed
   const star = required ? <span className="text-rose-500"> *</span> : null
   const err = (key: keyof AddressParts) => (errors[key] ? <p className="mt-1 text-xs text-red-500">{errors[key]}</p> : null)

@@ -2,7 +2,9 @@
 // choose some of these values (names, notes) — so such cells get a quote in front.
 function cell(value: string | number): string {
   let text = String(value)
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`
+  // Also after leading blanks, with full-width look-alikes, and after a ";" or tab: some Excel locales split there.
+  text = text.replace(/(^|[;\t\r\n])([ \t]*)(?=[=+\-@＝＋－＠])/g, "$1$2'")
+  if (/^[\t\r\n]/.test(text)) text = `'${text}`
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 

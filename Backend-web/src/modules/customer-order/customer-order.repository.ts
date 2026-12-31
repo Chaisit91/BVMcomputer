@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto'
 import { z } from 'zod'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
@@ -6,7 +7,7 @@ import { couponService } from '../coupon/coupon.service'
 import { generateSku } from '../product/product.model'
 import { maskPromptpayId, promptpayPayload, shopPromptpay } from '../../lib/promptpay'
 import { realImage } from '../../utils/realImage'
-import { uploadImage } from '../../utils/uploadImage'
+import { removeUploaded, uploadImage } from '../../utils/uploadImage'
 
 // Payment methods the customer settles by transferring money themselves and
 // then sending a slip as proof — an admin checks it and marks the order paid.
@@ -169,6 +170,47 @@ export function oncePerKey<T>(key: string | undefined, run: () => Promise<T>): P
 /** Storefront pages an order can be placed from; anything else is stored as empty (unknown). */
 export const ORDER_ORIGINS = ['build', 'upgrade', 'category', 'product', 'search', 'home', 'other'] as const
 
+// An order nobody pays for would hold its stock and its coupon use for ever.
+export const UNPAID_HOURS = 48
+// Orders placed before the rule existed are left to the staff.
+const EXPIRY_SINCE = new Date('2026-12-31T00:00:00+07:00')
+
+/**
+ * Cancels storefront orders still unpaid after UNPAID_HOURS: no slip sent, nothing started. Cash on delivery and
+ * orders staff put together from a build or upgrade request are left alone. Returns how many were cancelled.
+ * `scope` narrows it to some orders (tests share the database with real ones).
+ */
+export async function cancelUnpaidOrders(now = new Date(), scope: { customerId?: string } = {}) {
+  const unpaid = {
+    status: 'pending' as const,
+    paymentStatus: 'pending' as const,
+    paymentSlipFilename: '',
+    paymentMethod: { in: ['qr', 'bank', 'card'] },
+    tracksStock: true,
+    customerId: scope.customerId ?? { not: null },
+    customBuild: { is: null },
+    computerUpgrade: { is: null },
+    orderedAt: { gte: EXPIRY_SINCE, lt: new Date(now.getTime() - UNPAID_HOURS * 60 * 60_000) },
+  }
+  let cancelled = 0
+  for (const { id } of await prisma.order.findMany({ where: unpaid, select: { id: true } })) {
+    cancelled += await prisma.$transaction(
+      async (tx) => {
+        // Locked and read again: a slip may have arrived since the list was made.
+        await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`
+        const order = await tx.order.findFirst({ where: { ...unpaid, id }, include: { items: true } })
+        if (!order) return 0
+        await moveStock(tx, order.items, [])
+        const description = `${CANCELLED_TEXT} อัตโนมัติ เพราะไม่ได้รับการชำระเงินภายใน ${UNPAID_HOURS} ชั่วโมง`
+        await tx.order.update({ where: { id }, data: { status: 'cancelled', trackingUpdates: { create: { at: now, description } } } })
+        return 1
+      },
+      { timeout: 15_000 },
+    )
+  }
+  return cancelled
+}
+
 export const customerOrderRepository = {
   listForCustomer: async (customerId: string) => {
     const orders = await prisma.order.findMany({ where: { customerId }, include, orderBy: { orderedAt: 'desc' } })
@@ -300,14 +342,15 @@ export const customerOrderRepository = {
     if (order.paymentStatus === 'paid') throw new ValidationError('คำสั่งซื้อนี้ชำระเงินเรียบร้อยแล้ว')
 
     const { ext, mime } = await realImage(file)
-    const url = await uploadImage(`payment-slips/${order.id}/${Date.now()}.${ext}`, file.buffer, mime)
+    const url = await uploadImage(`payment-slips/${order.id}/${randomUUID()}.${ext}`, file.buffer, mime)
     const uploadedAt = new Date()
-    // Checked again here: the order may have been cancelled while the file was uploading.
+    // Checked again here: the order may have been cancelled or marked paid while the file was uploading.
     const saved = await prisma.order.updateMany({
-      where: { id: order.id, status: { not: 'cancelled' } },
+      where: { id: order.id, status: { not: 'cancelled' }, paymentStatus: { not: 'paid' } },
       data: { paymentSlipFilename: url, paymentSlipUploadedAt: uploadedAt },
     })
-    if (saved.count === 0) throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกแล้ว')
+    if (saved.count === 0) throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกหรือชำระเงินแล้ว')
+    await removeUploaded(order.paymentSlipFilename)
     return { url, uploadedAt: uploadedAt.toISOString() }
   },
 }

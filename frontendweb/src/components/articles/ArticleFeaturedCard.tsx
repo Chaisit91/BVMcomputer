@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FiEye, FiFileText } from 'react-icons/fi';
-import type { Article } from '../../data/articles';
+import type { Article } from '../../data/content/articles';
 
 /**
  * Image card with a dark gradient footer (title/date/views) — the 3 highlighted posts above the grid.

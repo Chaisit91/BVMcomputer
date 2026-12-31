@@ -43,6 +43,7 @@ export function AdminCreatePage() {
       active: true,
       password: '',
       confirmPassword: '',
+      currentPassword: '',
       notes: '',
     },
   })
@@ -250,6 +251,14 @@ export function AdminCreatePage() {
             {...register('notes')}
           />
         </div>
+
+        {selectedRole === 'super_admin' && (
+          <div className="sm:w-1/2 sm:pr-2">
+            <label htmlFor="currentPassword" className="mb-1.5 block text-sm font-medium text-gray-700">รหัสผ่านของคุณเอง</label>
+            <input id="currentPassword" type="password" autoComplete="current-password" className={inputClass} {...register('currentPassword')} />
+            <p className="mt-1 text-xs text-gray-400">ต้องยืนยันก่อนสร้างผู้ดูแลระบบสูงสุด</p>
+          </div>
+        )}
 
         {errors.root && <p className="text-sm text-red-500">{errors.root.message}</p>}
 

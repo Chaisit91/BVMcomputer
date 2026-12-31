@@ -9,7 +9,7 @@ export interface ServiceHighlight {
   icon: IconType;
 }
 
-// Cart-page copy only — the homepage strip keeps its own data in data/serviceBadges.ts.
+// Cart-page copy only — the homepage strip keeps its own data in data/content/serviceBadges.ts.
 const cartServiceHighlights: ServiceHighlight[] = [
   { id: 'free-shipping', title: 'ส่งฟรีทั่วไทย', description: 'เมื่อซื้อครบ 5,000 บาทขึ้นไป', icon: LuTruck },
   { id: 'easy-return', title: 'เปลี่ยนคืนสินค้าง่าย', description: 'เปลี่ยนใหม่ได้ภายใน 7 วัน', icon: LuRefreshCw },

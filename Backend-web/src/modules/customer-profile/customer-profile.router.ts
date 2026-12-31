@@ -1,3 +1,4 @@
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { Router } from 'express'
 import multer from 'multer'
 import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
@@ -23,7 +24,8 @@ customerProfileRouter.put('/profile', async (req: CustomerAuthenticatedRequest, 
   res.json(await customerProfileRepository.update(req.customer!.id, req.body))
 })
 
-customerProfileRouter.post('/profile/avatar', upload.single('avatar'), async (req: CustomerAuthenticatedRequest, res) => {
+const avatars = ipRateLimit(30, 60 * 60_000, 'อัปโหลดบ่อยเกินไป กรุณารอสักครู่', (req) => (req as CustomerAuthenticatedRequest).customer!.id)
+customerProfileRouter.post('/profile/avatar', avatars, upload.single('avatar'), async (req: CustomerAuthenticatedRequest, res) => {
   const file = req.file
   if (!file) {
     res.status(400).json({ message: 'no avatar file received (JPG/PNG only, max 5MB)' })

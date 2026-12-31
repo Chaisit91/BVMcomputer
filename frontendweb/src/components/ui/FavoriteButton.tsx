@@ -1,6 +1,6 @@
 import { BsHeartFill } from 'react-icons/bs';
 import { FiHeart } from 'react-icons/fi';
-import type { ProductCategorySlug } from '../../data/catalog';
+import type { ProductCategorySlug } from '../../data/catalog/catalog';
 import { useWishlistToggle } from '../../hooks/useWishlist';
 
 interface FavoriteButtonProps {

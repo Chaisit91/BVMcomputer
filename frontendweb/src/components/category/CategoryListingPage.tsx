@@ -11,7 +11,7 @@ import { categoryConfigs, type CategoryConfig, type CategoryFilterMap } from './
 import { useRestoredState } from '../../hooks/useRestoredState';
 import { useCategoryProducts } from '../../hooks/useCategoryProducts';
 import { facetValues, sortProducts, type CategorySort, type CategoryView } from './categoryListing';
-import type { ProductCategorySlug } from '../../data/catalog';
+import type { ProductCategorySlug } from '../../data/catalog/catalog';
 
 const PAGE_SIZE = 12;
 

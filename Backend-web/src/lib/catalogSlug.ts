@@ -2,7 +2,7 @@ import type { CatalogCategory } from '../../generated/prisma'
 
 // Our enum values are already frontendweb's slugs verbatim except the ones with
 // an underscore, which it spells with a hyphen (see its productCategorySlugs in
-// frontendweb/src/data/catalog.ts: 'air-cooler', 'liquid-cooler', 'desktop-pc', 'pc-sets').
+// frontendweb/src/data/catalog/catalog.ts: 'air-cooler', 'liquid-cooler', 'desktop-pc', 'pc-sets').
 const TO_SLUG: Record<CatalogCategory, string> = {
   cpu: 'cpu',
   gpu: 'gpu',
@@ -27,7 +27,8 @@ export function catalogCategoryToSlug(category: CatalogCategory): string {
 }
 
 export function slugToCatalogCategory(slug: string): CatalogCategory | undefined {
-  return FROM_SLUG[slug]
+  // Own names only: "__proto__" must not turn into "no category filter".
+  return Object.prototype.hasOwnProperty.call(FROM_SLUG, slug) ? FROM_SLUG[slug] : undefined
 }
 
 // frontendweb's homepage types (Product/SpecialDeal/CartRecommendationItem)

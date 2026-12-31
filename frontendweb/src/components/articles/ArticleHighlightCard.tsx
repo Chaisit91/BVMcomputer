@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FiArrowRight, FiFileText } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import type { Article } from '../../data/articles';
+import type { Article } from '../../data/content/articles';
 
 /**
  * Homepage article card: cover, optional category label, 2-line title and excerpt,

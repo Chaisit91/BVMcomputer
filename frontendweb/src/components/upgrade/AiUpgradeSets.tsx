@@ -4,6 +4,7 @@ import { Spinner } from '../ui/Spinner';
 import { cn } from '../../lib/cn';
 import { formatTHB } from '../../lib/format';
 import { toApiError } from '../../api/apiError';
+import { useRequireLogin } from '../../hooks/useRequireLogin';
 import { cachedUpgradeSets, fetchUpgradeSets, type UpgradeSetsRequest } from '../../services/upgrade/upgradeSetsService';
 import type { UpgradeComponentKey, UpgradeSelection, UpgradeSet, UpgradeSetsResult } from '../../types/upgrade';
 
@@ -33,9 +34,11 @@ export function AiUpgradeSets({ request, upgrades, onApply }: AiUpgradeSetsProps
     return hit ? { status: 'succeeded', result: hit } : { status: 'idle' };
   });
   const requestKey = JSON.stringify(request);
+  const requireLogin = useRequireLogin();
 
   const load = useCallback(
     (fresh: boolean) => {
+      if (!requireLogin()) return;
       setState({ status: 'loading' });
       fetchUpgradeSets(request, { fresh })
         .then((result) => setState({ status: 'succeeded', result }))

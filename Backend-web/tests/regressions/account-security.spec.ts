@@ -32,7 +32,7 @@ test('changing your own password or email needs the current one, and ends every 
     expect(changed.status()).toBe(200)
     expect((await me(stolen)).status()).toBe(401)
     expect((await me(cookieOf(changed))).status()).toBe(200)
-    expect((await request.get(`/api/public/admin-password-setup/${link.rawToken}`)).status()).toBe(400)
+    expect((await request.post('/api/public/admin-password-setup/check', { data: { token: link.rawToken } })).status()).toBe(400)
   } finally {
     await deleteFixtureAdmin(admin.id)
   }
@@ -45,7 +45,7 @@ test('force-logout kills a set-password link that was already sent', async ({ re
     const link = createPasswordSetupToken()
     await prisma.adminAccount.update({ where: { id: staff.id }, data: { passwordSetupTokenHash: link.tokenHash, passwordSetupExpiresAt: link.expiresAt } })
     expect((await request.post(`/api/admins/${staff.id}/force-logout`, { headers: { Cookie: sessionCookieHeader(boss.id, boss.role) } })).status()).toBe(200)
-    expect((await request.get(`/api/public/admin-password-setup/${link.rawToken}`)).status()).toBe(400)
+    expect((await request.post('/api/public/admin-password-setup/check', { data: { token: link.rawToken } })).status()).toBe(400)
   } finally {
     await deleteFixtureAdmin(staff.id)
     await deleteFixtureAdmin(boss.id)
@@ -68,20 +68,23 @@ test('wrong passwords sent all at once are still counted one by one', async ({ r
   }
 })
 
-test('staff changing a customer email cuts the old reset link and Google link', async ({ request }) => {
+test('changing a customer email cuts the old reset link and Google link', async ({ request }) => {
   const sales = await createFixtureAdmin('sales_staff')
   const customer = await createFixtureCustomer()
   const headers = { Cookie: sessionCookieHeader(sales.id, sales.role) }
+  // Only the top admin may move an account that can sign in to another address (staff-limits.spec.ts).
+  const boss = await createFixtureAdmin('super_admin')
   const linked = { googleId: `pw-${Date.now()}`, passwordHash: await hashPassword(PASSWORD), passwordResetTokenHash: `pw-reset-${Date.now()}`, passwordResetExpiresAt: new Date(Date.now() + 60_000) }
   const saved = () => prisma.customer.findUniqueOrThrow({ where: { id: customer.id } })
   try {
     await prisma.customer.update({ where: { id: customer.id }, data: linked })
     expect((await request.put(`/api/customers/${customer.id}`, { headers, data: { email: customer.email, note: 'PW' } })).status()).toBe(200)
     expect((await saved()).googleId).toBe(linked.googleId)
-    expect((await request.put(`/api/customers/${customer.id}`, { headers, data: { email: `new-${customer.email}` } })).status()).toBe(200)
+    expect((await request.put(`/api/customers/${customer.id}`, { headers: { Cookie: sessionCookieHeader(boss.id, boss.role) }, data: { email: `new-${customer.email}` } })).status()).toBe(200)
     expect(await saved()).toMatchObject({ googleId: null, passwordResetTokenHash: null })
   } finally {
     await deleteFixtureCustomer(customer.id)
     await deleteFixtureAdmin(sales.id)
+    await deleteFixtureAdmin(boss.id)
   }
 })

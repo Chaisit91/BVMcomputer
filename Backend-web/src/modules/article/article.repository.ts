@@ -1,4 +1,8 @@
+import { pick } from '../../lib/pick'
 import { Article, assertValidArticleInput, generateSlug } from './article.model'
+
+// Views, publish date, slug and cover picture are the server's to set.
+const ARTICLE_FIELDS = ['title', 'excerpt', 'content', 'status']
 
 export const articleRepository = {
   // Admin list: drafts (no publish date yet) first, then by publish date newest first —
@@ -8,7 +12,14 @@ export const articleRepository = {
   findById: (id: string) => Article.findUnique({ where: { id } }),
 
   // Public storefront read: published only, newest first.
-  findPublished: () => Article.findMany({ where: { status: 'published' }, orderBy: { publishedAt: 'desc' } }),
+  // Without the bodies: a list only shows the cards, and anyone can ask for it.
+  findPublished: () =>
+    Article.findMany({
+      where: { status: 'published' },
+      orderBy: { publishedAt: 'desc' },
+      take: 100,
+      select: { id: true, title: true, slug: true, excerpt: true, coverImageUrl: true, views: true, publishedAt: true },
+    }),
 
   findPublishedBySlug: (slug: string) => Article.findFirst({ where: { slug, status: 'published' } }),
 
@@ -17,7 +28,7 @@ export const articleRepository = {
 
   create: (data: any) => {
     assertValidArticleInput(data)
-    const { title, status = 'draft', ...rest } = data
+    const { title, status = 'draft', ...rest } = pick(data, ARTICLE_FIELDS)
     return Article.create({
       data: {
         ...rest,
@@ -35,7 +46,7 @@ export const articleRepository = {
     // First time it goes live, stamp publishedAt now — later edits (including
     // toggling back to draft and republishing) keep the original publish date.
     const publishedAt = data.status === 'published' && !current.publishedAt ? new Date() : undefined
-    return Article.update({ where: { id }, data: { ...data, ...(publishedAt ? { publishedAt } : {}) } })
+    return Article.update({ where: { id }, data: { ...pick(data, ARTICLE_FIELDS), ...(publishedAt ? { publishedAt } : {}) } })
   },
 
   remove: (id: string) => Article.delete({ where: { id } }),

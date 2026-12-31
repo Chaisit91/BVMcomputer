@@ -11,6 +11,8 @@ function checkPassword(password: unknown): asserts password is string {
   if (error) throw new ValidationError(error)
 }
 
+const decoy = hashPassword('no such account')
+
 // ponytail: passes data straight through otherwise — swap in a Zod schema
 // (mirroring admin-web/src/schemas/admin.schema.ts) before this handles real traffic.
 export const adminService = {
@@ -58,6 +60,9 @@ export const adminService = {
     const moved = (key: 'email' | 'personalEmail') => rest[key] !== undefined && rest[key] !== current?.[key]
     if (password || moved('email') || moved('personalEmail')) Object.assign(rest, { passwordSetupTokenHash: null, passwordSetupExpiresAt: null })
 
+    // Suspending ends the sessions too, so they don't come back when the account is switched on again.
+    if (rest.status && rest.status !== 'active' && current?.status === 'active') rest.sessionsInvalidatedAt = new Date()
+
     if (password) {
       checkPassword(password)
       // A new password ends every session opened with the old one (whole seconds, like a token's own issue time).
@@ -94,9 +99,8 @@ export const adminService = {
   verifyCredentials: async (email: unknown, password: unknown) => {
     if (typeof email !== 'string' || typeof password !== 'string') return null
     const admin = await adminRepository.findByEmail(email)
-    if (!admin) return null
-
-    const valid = await comparePassword(password, admin.passwordHash)
-    return valid ? admin : null
+    // Same work whether or not the account exists, so the answer time doesn't tell which emails do.
+    const valid = await comparePassword(password, admin?.passwordHash ?? (await decoy))
+    return admin && valid ? admin : null
   },
 }

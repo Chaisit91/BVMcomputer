@@ -60,6 +60,7 @@ export async function deleteFixtureAdmin(id: string) {
 }
 
 export async function createFixtureCustomer() {
+  // Verified, like an ordinary customer; a test about verification clears it.
   const suffix = uniqueSuffix()
   return prisma.customer.create({
     data: {
@@ -68,6 +69,7 @@ export async function createFixtureCustomer() {
       username: `pw-fixture-${suffix}`,
       email: `pw-customer-${suffix}@test.local`,
       phone: '0000000000',
+      emailVerifiedAt: new Date(),
     },
   })
 }

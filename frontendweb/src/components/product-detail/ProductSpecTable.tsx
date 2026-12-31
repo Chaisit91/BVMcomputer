@@ -1,5 +1,5 @@
 import { cn } from '../../lib/cn';
-import type { SpecRow } from '../../data/productLookup';
+import type { SpecRow } from '../../data/catalog/productLookup';
 
 export function ProductSpecTable({ rows }: { rows: SpecRow[] }) {
   return (

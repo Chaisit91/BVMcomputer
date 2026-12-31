@@ -48,7 +48,7 @@ authRouter.post('/login', failedLoginLimit('identifier'), async (req, res) => {
     where: { id: admin.id },
     data: {
       lastActiveAt: new Date(),
-      loginHistory: { create: { date: new Date(), device: req.headers['user-agent'] ?? 'unknown' } },
+      loginHistory: { create: { date: new Date(), device: (req.headers['user-agent'] ?? 'unknown').slice(0, 300) } },
     },
   })
 

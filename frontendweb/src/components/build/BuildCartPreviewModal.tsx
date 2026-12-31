@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import type { IconType } from 'react-icons';
 import { FiBox, FiCheck, FiList, FiX } from 'react-icons/fi';
 import { formatTHB } from '../../lib/format';
-import { buildShowroomUrl } from '../../pages/BuildShowroomPage';
+import { buildShowroomUrl } from '../../pages/build/BuildShowroomPage';
 import type { StepId } from '../../types/build';
 
 export interface BuildCartPreviewItem {

@@ -58,6 +58,7 @@ export function uploadOldItemPhoto(id: string, slot: ComponentSlot, file: File):
   return api.post<any>(`/computer-upgrades/${id}/items/${slot}/photo`, formData).then((res) => fromApi(res.data))
 }
 
-export function verifyOldItem(id: string, slot: ComponentSlot): Promise<ComputerUpgrade> {
-  return api.post<any>(`/computer-upgrades/${id}/items/${slot}/verify`).then((res) => fromApi(res.data))
+/** `seen` is what staff looked at: the server refuses if it has changed since. */
+export function verifyOldItem(id: string, slot: ComponentSlot, seen?: { description: string; photoUrl: string }): Promise<ComputerUpgrade> {
+  return api.post<any>(`/computer-upgrades/${id}/items/${slot}/verify`, seen).then((res) => fromApi(res.data))
 }

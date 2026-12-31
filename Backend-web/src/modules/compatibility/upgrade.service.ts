@@ -140,7 +140,8 @@ export async function analyzeUpgrade(body: unknown) {
   }
   const currentIds = Object.values(request.currentSpec).map((ref) => ref!.productId)
   const ids = [...new Set([...Object.values(finalIds), ...currentIds])]
-  const [rows, facts] = await Promise.all([findProducts({ id: { in: ids } }), loadPartFacts({ id: { in: ids } })])
+  const shown = { id: { in: ids }, status: { not: 'inactive' as const } }
+  const [rows, facts] = await Promise.all([findProducts(shown), loadPartFacts(shown)])
   const byId = new Map(rows.map((row) => [row.id, row]))
   const factsById = new Map(facts.map((f) => [f.id, f]))
 

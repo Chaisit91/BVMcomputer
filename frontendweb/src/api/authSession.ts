@@ -82,6 +82,16 @@ export function clearSession(): void {
   }
 }
 
+/** Calls back when another tab has logged out (and not signed straight back in). */
+export function onSignedOutElsewhere(callback: () => void): void {
+  window.addEventListener('storage', (event) => {
+    if ((event.key !== KEY && event.key !== OPEN_ELSEWHERE_KEY) || event.newValue !== null) return;
+    if (window.localStorage.getItem(KEY) || window.localStorage.getItem(OPEN_ELSEWHERE_KEY)) return;
+    clearSession();
+    callback();
+  });
+}
+
 export function getStoredToken(): string | null {
   return loadSession()?.token ?? null;
 }

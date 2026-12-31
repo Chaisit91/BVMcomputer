@@ -169,7 +169,8 @@ export function createCategoryRepository({
       return [...byId.values()].map((row) => shape(row, subtypeAccessor))
     },
 
-    findById: async (id: string) => shape(await Product.findUnique({ where: { id }, include }), subtypeAccessor),
+    // This route's own category only: it must not read what other roles manage (desktop PCs, promo sets).
+    findById: async (id: string) => shape(await Product.findFirst({ where: { id, category: catalogCategory }, include }), subtypeAccessor),
 
     create: async (data: any) => {
       const { specs, extraSpecs, videoLinks, ...body } = data

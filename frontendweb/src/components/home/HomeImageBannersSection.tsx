@@ -12,7 +12,7 @@ function ImageBanner({ banner }: { banner: PromoBanner }) {
   const content = banner.imageUrl ? (
     <img
       src={banner.imageUrl}
-      alt={banner.title}
+      alt={banner.title || 'โปรโมชั่น'}
       loading="lazy"
       className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
     />

@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { ValidationError } from '../../lib/errors'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { cached } from '../../lib/responseCache'
 import { productCatalogRepository } from './product-catalog.repository'
 
@@ -28,7 +29,7 @@ productCatalogRouter.get('/new-arrivals', async (req, res) => {
   res.json(await cached(req, 'new-arrivals', productCatalogRepository.newArrivals))
 })
 
-productCatalogRouter.get('/search', async (req, res) => {
+productCatalogRouter.get('/search', ipRateLimit(120, 60_000, 'ค้นหาบ่อยเกินไป กรุณารอสักครู่'), async (req, res) => {
   const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 200) : ''
   if (!q) {
     res.json([])

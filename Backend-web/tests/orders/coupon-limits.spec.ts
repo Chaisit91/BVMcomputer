@@ -9,7 +9,7 @@ test('coupon rules hold in a real order: percent and cap, once per customer, tot
   const s = Date.now()
   const admin = await createFixtureAdmin('sales_staff')
   const asAdmin = { Cookie: sessionCookieHeader(admin.id, admin.role) }
-  const people = await Promise.all([1, 2, 3].map((n) => prisma.customer.create({ data: { customerCode: `PW-CP${n}-${s}`, fullName: 'PW Coupon', username: `pw-cp${n}-${s}`, email: `pw-cp${n}-${s}@test.local`, phone: '0' } })))
+  const people = await Promise.all([1, 2, 3].map((n) => prisma.customer.create({ data: { customerCode: `PW-CP${n}-${s}`, fullName: 'PW Coupon', username: `pw-cp${n}-${s}`, email: `pw-cp${n}-${s}@test.local`, phone: '0', emailVerifiedAt: new Date() } })))
   const product = await prisma.product.create({ data: { sku: `PW-CP-${s}`, name: 'PW Coupon Case', category: 'case', sellingPrice: 1999, stock: 20, status: 'active' } })
   const code = `PW${s}`
   const body = { code: code.toLowerCase(), discountType: 'percent', discountValue: 10, minSubtotal: 1000, maxDiscount: 300, usageLimit: 2, startDate: new Date(s - HOUR), endDate: new Date(s + HOUR) }

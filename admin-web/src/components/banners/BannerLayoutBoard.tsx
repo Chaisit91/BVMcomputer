@@ -26,7 +26,7 @@ interface Place {
   size: string
   /** The storefront shows only the first one. */
   single?: boolean
-  /** The storefront prints the banner's name over the picture, so it has to be typed. */
+  /** The storefront prints the banner's name over the picture, so it is asked for (and may be left empty). */
   needsTitle?: boolean
 }
 
@@ -134,7 +134,8 @@ export function BannerLayoutBoard({ banners, onChanged, onDelete, onNotice }: Pr
     setBusyKey(placeKey(place))
     try {
       const { id } = await createBanner({
-        name: title?.trim() || `${place.label} ${list.length + 1}`,
+        // Where the name is printed, an empty one stays empty; elsewhere it only labels the row in this list.
+        name: place.needsTitle ? (title?.trim() ?? '') : title?.trim() || `${place.label} ${list.length + 1}`,
         type: place.type,
         targetLink: link?.trim() ?? '',
         startDate: now.toISOString(),
@@ -417,7 +418,7 @@ function SlotCard({ place, banner, badge, dim, canMoveBack, canMoveNext, disable
           </>
         )}
         <span className="min-w-0 flex-1 truncate px-1 text-xs text-gray-500" title={typed(banner.name)}>
-          {typed(banner.name)}
+          {typed(banner.name) || 'ไม่มีชื่อ'}
         </span>
         <IconButton label="เปลี่ยนรูป" disabled={disabled} onClick={() => input.current?.click()}>
           <FiUploadCloud size={15} />
@@ -453,8 +454,6 @@ function IconButton({ label, disabled, onClick, danger, children }: { label: str
 function TitleDialog({ request, onCancel, onSave }: { request: TitleRequest; onCancel: () => void; onSave: (title: string, link: string) => void }) {
   const [title, setTitle] = useState('')
   const [link, setLink] = useState('')
-  const [tried, setTried] = useState(false)
-  const missing = title.trim() === ''
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onCancel}>
       <div role="dialog" aria-modal="true" aria-labelledby="title-dialog-heading" className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
@@ -470,14 +469,13 @@ function TitleDialog({ request, onCancel, onSave }: { request: TitleRequest; onC
         <form
           onSubmit={(event) => {
             event.preventDefault()
-            setTried(true)
-            if (!missing) onSave(title, link)
+            onSave(title, link)
           }}
           className="space-y-3"
         >
           <div>
             <label htmlFor="quick-title" className="mb-1 block text-sm font-medium text-gray-700">
-              หัวข้อที่แสดงบนภาพ <span className="text-rose-500">*</span>
+              หัวข้อที่แสดงบนภาพ (ไม่ใส่ก็ได้)
             </label>
             <input
               id="quick-title"
@@ -487,7 +485,6 @@ function TitleDialog({ request, onCancel, onSave }: { request: TitleRequest; onC
               placeholder="เช่น การ์ดจอลดสูงสุด 30%"
               className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
             />
-            {tried && missing && <p className="mt-1 text-xs text-rose-500">กรุณาใส่หัวข้อ ตำแหน่งนี้แสดงข้อความบนภาพ</p>}
           </div>
           <div>
             <label htmlFor="quick-link" className="mb-1 block text-sm font-medium text-gray-700">กดแล้วไปหน้าไหน (ไม่ใส่ก็ได้)</label>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 import { FiChevronDown } from 'react-icons/fi';
 import { useAppSelector } from '../../app/hooks';
-import { specFields } from '../../data/upgradeSpecFields';
+import { specFields } from '../../data/upgrade/upgradeSpecFields';
 import { cn } from '../../lib/cn';
 import { AdminHelpButton } from '../shared/AdminHelpButton';
 import { SpecCheckHelpCard } from './SpecCheckHelpCard';

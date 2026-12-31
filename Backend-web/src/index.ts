@@ -3,8 +3,10 @@ import compression from 'compression'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import express from 'express'
+import { cancelUnpaidOrders } from './modules/customer-order/customer-order.repository'
 import { authMiddleware } from './middleware/authMiddleware'
 import { clearCacheOnWrite } from './lib/responseCache'
+import { inputSize } from './middleware/inputSize'
 import { errorMiddleware } from './middleware/errorMiddleware'
 import { requireRole, salesReadProducts } from './middleware/roleMiddleware'
 import { upgradePublicRouter } from './modules/compatibility/upgrade-public.router'
@@ -60,6 +62,9 @@ import { specFieldRouter } from './modules/spec-field/spec-field.router'
 import { cpuRouter } from './modules/cpu/cpu.router'
 import { dashboardRouter, productOptionsRouter } from './modules/dashboard/dashboard.router'
 
+// `npm start` is the production server even when nobody set NODE_ENV: cookies must be Secure there.
+if (process.env.npm_lifecycle_event === 'start') process.env.NODE_ENV ??= 'production'
+
 const app = express()
 // Behind a reverse proxy, set TRUST_PROXY to how many there are, so per-visitor limits see the visitor's address.
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY))
@@ -89,6 +94,7 @@ app.use(
 app.use(compression())
 app.use(express.json())
 app.use(cookieParser())
+app.use('/api/public', inputSize)
 app.use(clearCacheOnWrite)
 
 // No auth — lets infra (the Playwright test runner's webServer readiness
@@ -183,4 +189,10 @@ const PORT = process.env.PORT ?? 8080
 app.listen(PORT, () => {
   console.log(`Backend-web listening on port ${PORT}`)
   queuePendingConversions().catch((error) => console.error('[models] start-up check failed', error))
+  const expire = () =>
+    cancelUnpaidOrders()
+      .then((count) => count && console.log(`[orders] cancelled ${count} unpaid order(s)`))
+      .catch((error) => console.error('[orders] unpaid order check failed', error))
+  void expire()
+  setInterval(expire, 10 * 60_000).unref()
 })

@@ -115,6 +115,11 @@ export interface OrderDetail extends OrderSummary {
   shippingAddress: { recipientName: string; phone: string; address: string } | null;
   paymentMethod?: string;
   paymentStatus?: PaymentStatus;
+  /** 'pending' | 'preparing' | 'shipping' | 'delivered' | 'cancelled' (`status` merges the first two). */
+  stage?: string;
+  slipSent?: boolean;
+  shippingNote?: string;
+  trackingUpdates?: { at: string; description: string; location: string | null }[];
 }
 
 /** The build advisor's builder slots (Backend-web SHOP_PART_CATEGORIES). */

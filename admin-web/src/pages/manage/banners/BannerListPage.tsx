@@ -46,9 +46,9 @@ export function BannerListPage() {
   const scheduleDelete = useScheduleDelete()
 
   const handleDelete = async (banner: Banner) => {
-    if (!(await confirm(`ยืนยันการลบแบนเนอร์ "${typed(banner.name)}"?`))) return
+    if (!(await confirm(`ยืนยันการลบแบนเนอร์ "${typed(banner.name) || typed('ไม่มีชื่อ')}"?`))) return
     setBanners((prev) => prev.filter((item) => item.id !== banner.id))
-    scheduleDelete(`ลบแบนเนอร์ "${typed(banner.name)}" สำเร็จ`, () => deleteBanner(banner.id), () => {
+    scheduleDelete(`ลบแบนเนอร์ "${typed(banner.name) || typed('ไม่มีชื่อ')}" สำเร็จ`, () => deleteBanner(banner.id), () => {
       setBanners((prev) => [...prev, banner])
     })
   }

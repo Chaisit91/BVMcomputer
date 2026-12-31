@@ -29,6 +29,7 @@ export function StickyHeader() {
 
   return (
     <div
+      inert={!visible}
       aria-hidden={!visible}
       className={cn(
         'fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white shadow-card transition-transform duration-300 ease-out',

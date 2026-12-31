@@ -1,5 +1,5 @@
 import type { OrderOrigin } from '../lib/orderOrigin';
-import type { ProductCategorySlug } from '../data/catalog';
+import type { ProductCategorySlug } from '../data/catalog/catalog';
 
 /** Lifecycle of one async request, shared by every slice. */
 export type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed';

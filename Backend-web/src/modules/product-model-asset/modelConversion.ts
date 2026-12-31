@@ -3,9 +3,8 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 import { promisify } from 'util'
-import { createClient } from '@supabase/supabase-js'
 import { prisma } from '../../lib/prisma'
-import { uploadImage } from '../../utils/uploadImage'
+import { removeUploaded, uploadImage } from '../../utils/uploadImage'
 
 // Every 3D model an admin uploads is turned into the web .glb the storefront's
 // 3D build view loads (src/modules/build-model), by Blender running
@@ -26,7 +25,6 @@ const CONVERTER = path.join(__dirname, '..', '..', '..', 'scripts', 'models', 't
 const SOURCE_EXTENSIONS = ['blend', 'glb', 'gltf', 'fbx', 'obj']
 const PART_CATEGORIES = new Set(['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu', 'case', 'air_cooler', 'liquid_cooler'])
 const CONVERTED_SUFFIX = '-web.glb'
-const STORAGE_PREFIX = '/storage/v1/object/public/images/'
 const TIMEOUT_MS = 10 * 60_000
 
 export const isConverted = (asset: { url: string }) => asset.url.endsWith(CONVERTED_SUFFIX)
@@ -35,23 +33,29 @@ const extensionOf = (fileName: string) => fileName.toLowerCase().split('.').pop(
 export const isModelSource = (asset: { url: string; fileName: string }) =>
   !isConverted(asset) && SOURCE_EXTENSIONS.includes(extensionOf(asset.fileName))
 
-export const blenderAvailable = () => fs.existsSync(BLENDER)
-
-async function removeStored(url: string) {
-  const at = url.indexOf(STORAGE_PREFIX)
-  const { SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env
-  if (at < 0 || !SUPABASE_URL || !SUPABASE_SECRET_KEY) return
-  const key = decodeURIComponent(url.slice(at + STORAGE_PREFIX.length))
-  const { error } = await createClient(SUPABASE_URL, SUPABASE_SECRET_KEY).storage.from('images').remove([key])
-  if (error) console.warn('[models] could not remove old file', key, error.message)
+/**
+ * A .gltf/.glb may name other files for Blender to read, and what it reads ends up in the public .glb. An upload is
+ * one file, so anything it needs has to be inside it.
+ */
+export function assertSelfContained(model: Buffer) {
+  const isGlb = model.toString('latin1', 0, 4) === 'glTF'
+  const json = JSON.parse((isGlb ? model.subarray(20, 20 + model.readUInt32LE(12)) : model).toString('utf8'))
+  for (const part of [...(json.buffers ?? []), ...(json.images ?? [])]) {
+    if (part.uri !== undefined && !/^data:[^,]*;base64,/.test(part.uri)) throw new Error('the model refers to files outside itself')
+  }
 }
+
+// Blender reads untrusted files, so it is not handed the server's keys.
+const blenderEnv = () => Object.fromEntries(Object.entries(process.env).filter(([name]) => !/KEY|SECRET|TOKEN|PASSWORD|DATABASE|_URL/i.test(name)))
+
+export const blenderAvailable = () => fs.existsSync(BLENDER)
 
 /** Removes a product's converted .glb(s), except `keepId` and, with `keepGenerated`, those from scripts/models. */
 async function dropConverted(productId: string, keepId?: string, keepGenerated = false) {
   const old = await prisma.productModelAsset.findMany({ where: { productId } })
   for (const asset of old.filter((a) => isConverted(a) && a.id !== keepId && !(keepGenerated && a.fileName.endsWith('-generated.web.glb')))) {
     await prisma.productModelAsset.delete({ where: { id: asset.id } })
-    await removeStored(asset.url)
+    await removeUploaded(asset.url)
   }
 }
 
@@ -96,12 +100,14 @@ export async function convertProductModel(productId: string): Promise<Conversion
     const ext = extensionOf(source.fileName)
     const input = path.join(dir, `in.${ext}`)
     const output = path.join(dir, 'out.glb')
-    fs.writeFileSync(input, Buffer.from(await res.arrayBuffer()))
+    const model = Buffer.from(await res.arrayBuffer())
+    if (ext === 'gltf' || ext === 'glb') assertSelfContained(model)
+    fs.writeFileSync(input, model)
     // --disable-autoexec: never run Python embedded in an uploaded .blend.
     const args = ext === 'blend'
       ? ['-b', '--disable-autoexec', input, '--python', CONVERTER, '--', product.category, output]
       : ['-b', '--disable-autoexec', '--python', CONVERTER, '--', product.category, output, '--import', input]
-    await run(BLENDER, args, { timeout: TIMEOUT_MS, maxBuffer: 64 * 1024 * 1024 })
+    await run(BLENDER, args, { timeout: TIMEOUT_MS, maxBuffer: 64 * 1024 * 1024, env: blenderEnv() })
     if (!fs.existsSync(output)) throw new Error('Blender produced no .glb')
 
     const glb = fs.readFileSync(output)

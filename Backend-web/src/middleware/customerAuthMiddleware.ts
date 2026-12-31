@@ -36,9 +36,10 @@ export async function customerAuthMiddleware(req: CustomerAuthenticatedRequest, 
 
   try {
     const payload = verifyToken(token)
-    const customer = await prisma.customer.findUnique({ where: { id: payload.id }, select: { id: true, status: true, passwordHash: true } })
+    const customer = await prisma.customer.findUnique({ where: { id: payload.id }, select: { id: true, status: true, passwordHash: true, sessionsInvalidatedAt: true } })
     // Suspended by staff, or the password changed since this session was opened.
-    const stale = payload.pv !== undefined && payload.pv !== passwordMark(customer?.passwordHash ?? null)
+    const revoked = customer?.sessionsInvalidatedAt && (payload as { iat?: number }).iat! * 1000 < customer.sessionsInvalidatedAt.getTime()
+    const stale = revoked || (payload.pv !== undefined && payload.pv !== passwordMark(customer?.passwordHash ?? null))
     if (!customer || customer.status === 'suspended' || stale) {
       res.status(401).json({ message: 'Unauthorized' })
       return

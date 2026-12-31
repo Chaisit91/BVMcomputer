@@ -187,7 +187,7 @@ export function BannerEditPage() {
               <div className="space-y-4">
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    ชื่อแบนเนอร์ <span className="text-rose-500">*</span>
+                    ชื่อแบนเนอร์ <span className="font-normal text-gray-400">(ไม่บังคับ — เว้นว่างแล้วหน้าร้านจะไม่มีตัวหนังสือชื่อ)</span>
                   </label>
                   <input type="text" className={inputClass} {...register('name')} />
                   {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
@@ -230,7 +230,7 @@ export function BannerEditPage() {
                 />
               ) : (
                 <div className={`relative flex h-56 items-center justify-center overflow-hidden rounded-2xl ${detail.previewTone}`}>
-                  <span className="rounded-lg bg-black/60 px-4 py-2 text-sm font-semibold text-white">{typed(detail.name)}</span>
+                  {detail.name && <span className="rounded-lg bg-black/60 px-4 py-2 text-sm font-semibold text-white">{typed(detail.name)}</span>}
                 </div>
               )}
               <p className="mt-2 text-xs text-gray-500">

@@ -47,8 +47,12 @@ export function createCoupon(data: CouponFormValues): Promise<{ id: string }> {
   return api.post('/coupons', toApi(data)).then((res) => ({ id: res.data.id }))
 }
 
-export function saveCoupon(id: string, data: CouponFormValues): Promise<void> {
-  return api.put(`/coupons/${id}`, toApi(data)).then(() => undefined)
+/** Sends only what was changed on screen: a form left open must not switch a disabled code back on. */
+export function saveCoupon(id: string, data: CouponFormValues, changed: Partial<Record<keyof CouponFormValues, unknown>>): Promise<void> {
+  const keys = new Set(Object.keys(changed).filter((key) => changed[key as keyof CouponFormValues]))
+  if (keys.has('discountType')) keys.add('maxDiscount')
+  const edited = Object.fromEntries(Object.entries(toApi(data)).filter(([key]) => keys.has(key)))
+  return api.put(`/coupons/${id}`, edited).then(() => undefined)
 }
 
 export function updateCouponActive(id: string, active: boolean): Promise<void> {

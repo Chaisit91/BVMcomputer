@@ -1,5 +1,9 @@
+import { pick } from '../../lib/pick'
 import { Banner, assertValidBannerDates } from './banner.model'
 import type { BannerType } from '../../../generated/prisma'
+
+// The picture is set by the upload route only, never by an address in the form.
+const BANNER_FIELDS = ['name', 'type', 'targetLink', 'startDate', 'endDate', 'active', 'tag', 'tagColor', 'subtitle', 'linkLabel', 'sortOrder', 'categorySlug', 'previewTone']
 
 export const bannerRepository = {
   findMany: () => Banner.findMany(),
@@ -22,11 +26,11 @@ export const bannerRepository = {
   },
   create: (data: any) => {
     const coercedDates = assertValidBannerDates(data)
-    return Banner.create({ data: { ...data, ...coercedDates } })
+    return Banner.create({ data: { ...(pick(data, BANNER_FIELDS) as any), ...coercedDates } })
   },
   update: (id: string, data: any) => {
     const coercedDates = assertValidBannerDates(data)
-    return Banner.update({ where: { id }, data: { ...data, ...coercedDates } })
+    return Banner.update({ where: { id }, data: { ...pick(data, BANNER_FIELDS), ...coercedDates } })
   },
   remove: (id: string) => Banner.delete({ where: { id } }),
 

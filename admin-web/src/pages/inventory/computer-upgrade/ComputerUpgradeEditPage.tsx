@@ -147,7 +147,8 @@ export function ComputerUpgradeEditPage({ readOnly: viewOnly = false }: { readOn
   const handleVerify = async (slot: ComponentSlot) => {
     setVerifyingSlot(slot)
     try {
-      const updated = await verifyOldItem(upgradeId, slot)
+      const item = detail?.items.find((i) => i.slot === slot)
+      const updated = await verifyOldItem(upgradeId, slot, item && { description: item.oldItemDescription, photoUrl: item.oldItemPhotoUrl ?? '' })
       setDetail(updated)
     } finally {
       setVerifyingSlot(null)

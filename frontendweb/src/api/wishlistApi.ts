@@ -1,6 +1,6 @@
 import { loadSession } from './authSession';
 import { apiDelete, apiGet, apiPost, mockDelay, withMockFallback } from './request';
-import type { ProductCategorySlug } from '../data/catalog';
+import type { ProductCategorySlug } from '../data/catalog/catalog';
 import type { AccountDataSource, WishlistEntry } from '../types/api';
 
 /*

@@ -374,14 +374,21 @@ export const productCatalogRepository = {
           }
         }),
       },
-      include: productInclude,
+      // Sales are summed by the database below, not by loading every order line of every match.
+      include: { specValues: productInclude.specValues, images: productInclude.images },
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: 500,
     })
+    const sales = await prisma.orderLineItem.groupBy({
+      by: ['productId'],
+      where: { productId: { in: found.map((row) => row.id) }, order: { status: { not: 'cancelled' } } },
+      _sum: { quantity: true },
+    })
+    const soldById = new Map(sales.map((line) => [line.productId, line._sum.quantity ?? 0]))
     // What can be bought first, single parts before whole sets that merely contain them, then what sells.
     const isSet = (row: (typeof found)[number]) => row.category === 'promo_set' || row.category === 'desktop_pc'
     const rows = found
-      .map((row) => ({ row, sold: soldCount(row) }))
+      .map((row) => ({ row, sold: soldById.get(row.id) ?? 0 }))
       .sort((a, b) => Number(b.row.stock > 0) - Number(a.row.stock > 0) || Number(isSet(a.row)) - Number(isSet(b.row)) || b.sold - a.sold)
       .slice(0, 200)
       .map(({ row }) => row)
@@ -532,7 +539,9 @@ export const productCatalogRepository = {
     const byId = new Map(rows.map((row) => [row.id, row]))
     return ids.map((id) => {
       const row = byId.get(id)
-      return { id, available: row?.status === 'active', price: Number(row?.promoPrice ?? row?.sellingPrice ?? 0), stock: Math.max(0, row?.stock ?? 0) }
+      // Nothing about a product that isn't on sale, beyond that it isn't.
+      if (row?.status !== 'active') return { id, available: false, price: 0, stock: 0 }
+      return { id, available: true, price: Number(row.promoPrice ?? row.sellingPrice), stock: Math.max(0, row.stock) }
     })
   },
 }

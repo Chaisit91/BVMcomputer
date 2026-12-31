@@ -71,6 +71,6 @@ computerUpgradeRouter.post('/:id/items/:slot/photo', upload.single('photo'), asy
 })
 
 computerUpgradeRouter.post('/:id/items/:slot/verify', async (req: AuthenticatedRequest, res) => {
-  const updated = await computerUpgradeService.verifyItem(String(req.params.id), String(req.params.slot), req.user!.id)
+  const updated = await computerUpgradeService.verifyItem(String(req.params.id), String(req.params.slot), req.user!.id, req.body)
   res.json(updated)
 })

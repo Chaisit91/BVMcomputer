@@ -40,7 +40,7 @@ export function CouponEditPage() {
         <h1 className="text-xl font-bold text-gray-900">แก้ไขโค้ดส่วนลด {coupon.code}</h1>
         <p className="text-sm text-gray-400">มีผลกับการใช้ครั้งต่อไป คำสั่งซื้อที่ใช้โค้ดนี้ไปแล้วไม่เปลี่ยน</p>
       </div>
-      <CouponForm key={id} initial={values} usedCount={usedCount} submitLabel="บันทึกการเปลี่ยนแปลง" onSave={(next) => saveCoupon(id, next)} />
+      <CouponForm key={id} initial={values} usedCount={usedCount} submitLabel="บันทึกการเปลี่ยนแปลง" onSave={(next, changed) => saveCoupon(id, next, changed)} />
     </main>
   )
 }

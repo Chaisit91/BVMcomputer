@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { FiShield, FiX } from 'react-icons/fi';
 import { cn } from '../../lib/cn';
-import type { SpecShareOption } from '../../data/chatSpecShare';
+import type { SpecShareOption } from '../../data/chat/chatSpecShare';
 import type { SharedSpecItem } from '../../types/chat';
-import type { UpgradeSpecFieldId } from '../../data/upgradeSpecFields';
+import type { UpgradeSpecFieldId } from '../../data/upgrade/upgradeSpecFields';
 
 interface SpecShareDialogProps {
   options: SpecShareOption[];

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BsRobot, BsStars, BsXLg } from 'react-icons/bs';
 import { FiSend } from 'react-icons/fi';
 import { getErrorMessage } from '../../api/apiError';
+import { useRequireLogin } from '../../hooks/useRequireLogin';
 import {
   askBuildAdvisor,
   type AdvisorChatMessage,
@@ -44,6 +45,7 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const requireLogin = useRequireLogin();
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -71,7 +73,8 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
 
   const submit = (text: string) => {
     const content = text.trim();
-    if (!content || sending) return;
+    // The AI is for members: the login dialog opens and what was typed stays in the box.
+    if (!content || sending || !requireLogin()) return;
     // An unanswered proposal is passed over once the customer writes something else.
     const history: ChatEntry[] = [
       ...entries.map((e) => (e.proposal && !e.decision ? { ...e, decision: 'dismissed' as const } : e)),
@@ -98,7 +101,7 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
     <>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open || requireLogin()) && setOpen((v) => !v)}
         aria-expanded={open}
         className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30"
       >

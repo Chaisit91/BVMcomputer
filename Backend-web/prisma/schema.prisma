@@ -507,6 +507,11 @@ model Customer {
   // only the sha256 hash is stored, never the raw token (see passwordSetupToken.ts).
   passwordResetTokenHash   String?   @unique
   passwordResetExpiresAt   DateTime?
+  // Set when staff suspend the account: tokens issued before it stay dead after reactivation.
+  sessionsInvalidatedAt    DateTime?
+  // Set once the customer has shown the address is theirs (emailed link, Google, or a password reset).
+  // Only coupons wait for it.
+  emailVerifiedAt          DateTime?
 
   orders           Order[]
   customBuilds     CustomBuild[]

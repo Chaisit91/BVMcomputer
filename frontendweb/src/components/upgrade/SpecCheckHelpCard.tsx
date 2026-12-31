@@ -1,5 +1,5 @@
 import { FiMonitor } from 'react-icons/fi';
-import { SPEC_CHECK_GUIDE_URL } from '../../data/helpLinks';
+import { SPEC_CHECK_GUIDE_URL } from '../../data/content/helpLinks';
 
 /**
  * "ไม่รู้สเปกคอมของตัวเองใช่ไหม?" sidebar card on the PC-upgrade page — points customers who don't

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FiFileText } from 'react-icons/fi';
-import type { Article } from '../../data/articles';
+import type { Article } from '../../data/content/articles';
 
 /** Plain grid card for the article listing below the featured row — image, title, excerpt. */
 export function ArticleCard({ article }: { article: Article }) {

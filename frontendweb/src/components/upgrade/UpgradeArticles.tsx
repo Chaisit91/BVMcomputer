@@ -1,6 +1,6 @@
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import { upgradeGuides, type UpgradeGuide } from '../../data/upgradeGuides';
+import { upgradeGuides, type UpgradeGuide } from '../../data/upgrade/upgradeGuides';
 import { cn } from '../../lib/cn';
 
 export function GuideCard({ guide }: { guide: UpgradeGuide }) {
@@ -21,7 +21,7 @@ export function GuideCard({ guide }: { guide: UpgradeGuide }) {
   );
 }
 
-/** Bottom "further reading" row of the upgrade page — each card opens its guide (data/upgradeGuides.ts). */
+/** Bottom "further reading" row of the upgrade page — each card opens its guide (data/upgrade/upgradeGuides.ts). */
 export function UpgradeArticles() {
   return (
     <div className="mt-6">

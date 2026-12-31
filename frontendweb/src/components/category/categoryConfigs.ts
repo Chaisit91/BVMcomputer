@@ -4,7 +4,7 @@ import { FiActivity, FiLayout, FiZap } from 'react-icons/fi';
 import { PiComputerTower } from 'react-icons/pi';
 import { joinFilled } from '../../lib/format';
 import type { CategoryIconKey } from '../../types';
-import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog';
+import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog/catalog';
 import {
   applyCpuFilters,
   cpuProcessorLine,
@@ -13,36 +13,36 @@ import {
   CPU_PRICE_CEILING,
   defaultCpuFilters,
   type CpuFilterState,
-} from '../../data/cpuProducts';
-import { applyGpuFilters, defaultGpuFilters, GPU_PRICE_CEILING, type GpuFilterState } from '../../data/gpuProducts';
+} from '../../data/products/cpuProducts';
+import { applyGpuFilters, defaultGpuFilters, GPU_PRICE_CEILING, type GpuFilterState } from '../../data/products/gpuProducts';
 import {
   applyMotherboardFilters,
   defaultMotherboardFilters,
   MOTHERBOARD_PRICE_CEILING,
   type MotherboardFilterState,
-} from '../../data/motherboardProducts';
-import { applyRamFilters, defaultRamFilters, RAM_PRICE_CEILING, type RamFilterState } from '../../data/ramProducts';
+} from '../../data/products/motherboardProducts';
+import { applyRamFilters, defaultRamFilters, RAM_PRICE_CEILING, type RamFilterState } from '../../data/products/ramProducts';
 import {
   applyStorageFilters,
   defaultStorageFilters,
   STORAGE_PRICE_CEILING,
   type StorageFilterState,
-} from '../../data/storageProducts';
-import { applyPsuFilters, defaultPsuFilters, PSU_PRICE_CEILING, type PsuFilterState } from '../../data/psuProducts';
-import { applyCaseFilters, CASE_PRICE_CEILING, defaultCaseFilters, type CaseFilterState } from '../../data/caseProducts';
-import { applyCoolingFilters, COOLING_PRICE_CEILING, defaultCoolingFilters, type CoolingFilterState } from '../../data/coolingProducts';
+} from '../../data/products/storageProducts';
+import { applyPsuFilters, defaultPsuFilters, PSU_PRICE_CEILING, type PsuFilterState } from '../../data/products/psuProducts';
+import { applyCaseFilters, CASE_PRICE_CEILING, defaultCaseFilters, type CaseFilterState } from '../../data/products/caseProducts';
+import { applyCoolingFilters, COOLING_PRICE_CEILING, defaultCoolingFilters, type CoolingFilterState } from '../../data/products/coolingProducts';
 import {
   applyDesktopPcFilters,
   DESKTOP_PC_PRICE_CEILING,
   defaultDesktopPcFilters,
   type DesktopPcFilterState,
-} from '../../data/desktopPcProducts';
+} from '../../data/products/desktopPcProducts';
 import {
   applyPcSetFilters,
   defaultPcSetFilters,
   PC_SET_PRICE_CEILING,
   type PcSetFilterState,
-} from '../../data/pcSetProducts';
+} from '../../data/products/pcSetProducts';
 
 /** Filter state shape per category slug (each category's own `XxxFilterState`). */
 export interface CategoryFilterMap {

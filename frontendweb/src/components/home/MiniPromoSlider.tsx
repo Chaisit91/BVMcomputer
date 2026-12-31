@@ -77,7 +77,8 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
               key={slide.id}
               to={slide.href || '#'}
               inert={!active}
-              aria-hidden={!active}
+              // A picture-only slide still needs a name for screen readers.
+              aria-label={slide.title || slide.linkLabel ? undefined : 'โปรโมชั่น'}
               className={cn(
                 'absolute inset-0 flex items-center overflow-hidden bg-gradient-to-br pb-11 transition-opacity duration-[600ms] ease-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70',
                 slide.gradient,
@@ -103,14 +104,14 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                     {slide.tag}
                   </span>
                 )}
-                <h3 className="mt-2 text-lg font-bold leading-snug text-white lg:text-xl xl:mt-2.5 xl:text-2xl">
+                {slide.title && <h3 className="mt-2 text-lg font-bold leading-snug text-white lg:text-xl xl:mt-2.5 xl:text-2xl">
                   {/* Each part between '|' stays whole; a line can only break between parts. */}
                   {slide.title.split('|').map((part, i) => (
                     <span key={i} className="inline-block">
                       {part}
                     </span>
                   ))}
-                </h3>
+                </h3>}
                 {slide.subtitle && <p className="mt-1 line-clamp-1 text-sm text-white/75 xl:line-clamp-2">{slide.subtitle}</p>}
                 {slide.linkLabel && (
                   <span className="mt-2 inline-flex items-center gap-0.5 text-sm font-semibold text-white xl:mt-3">

@@ -43,7 +43,7 @@ function loadGsiScript(): Promise<void> {
  * fixed top-right corner. Trade-off: the button itself is Google's stock look, not
  * ours (One Tap let us keep a custom-styled trigger button; this doesn't).
  */
-export function useGoogleSignIn(onSuccess?: () => void) {
+export function useGoogleSignIn(onSuccess?: () => void, wantsRemember: () => boolean = () => false) {
   const dispatch = useAppDispatch();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rendered = useRef(false);
@@ -62,7 +62,7 @@ export function useGoogleSignIn(onSuccess?: () => void) {
       window.google.accounts.id.initialize({
         client_id: clientId,
         callback: async (response) => {
-          const result = await dispatch(loginWithGoogle(response.credential));
+          const result = await dispatch(loginWithGoogle({ credential: response.credential, remember: wantsRemember() }));
           if (loginWithGoogle.fulfilled.match(result)) onSuccess?.();
         },
       });

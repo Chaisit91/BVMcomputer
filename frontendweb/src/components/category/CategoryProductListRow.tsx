@@ -1,6 +1,6 @@
 import { FiShoppingCart } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog';
+import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog/catalog';
 import { formatTHB } from '../../lib/format';
 import { FavoriteButton } from '../ui/FavoriteButton';
 import { PriceTag } from '../ui/PriceTag';

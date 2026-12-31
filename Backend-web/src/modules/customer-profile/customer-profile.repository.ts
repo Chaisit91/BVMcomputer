@@ -1,3 +1,5 @@
+import { removeUploaded } from '../../utils/uploadImage'
+import { assertProfileLengths } from '../../lib/profileLimits'
 import { ValidationError } from '../../lib/errors'
 import { prisma } from '../../lib/prisma'
 
@@ -36,6 +38,7 @@ export const customerProfileRepository = {
     input: { firstName?: string; lastName?: string; phone?: string; birthDate?: string | null; gender?: string | null },
   ) => {
     if (input?.birthDate && Number.isNaN(Date.parse(input.birthDate))) throw new ValidationError('วันเกิดไม่ถูกต้อง')
+    assertProfileLengths(input ?? {})
     // Only what was sent changes.
     let fullName: string | undefined
     if (input?.firstName !== undefined || input?.lastName !== undefined) {
@@ -56,7 +59,9 @@ export const customerProfileRepository = {
   },
 
   setAvatar: async (customerId: string, avatarUrl: string) => {
+    const before = await prisma.customer.findUnique({ where: { id: customerId }, select: { avatarUrl: true } })
     await prisma.customer.update({ where: { id: customerId }, data: { avatarUrl } })
+    await removeUploaded(before?.avatarUrl)
     return avatarUrl
   },
 

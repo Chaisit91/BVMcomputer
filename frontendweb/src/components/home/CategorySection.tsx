@@ -1,6 +1,6 @@
 import { Container } from '../ui/Container';
 import { SectionHeader } from '../ui/SectionHeader';
-import { categoryMenuItems } from '../../data/categoryMenuItems';
+import { categoryMenuItems } from '../../data/catalog/categoryMenuItems';
 import { CategoryFeatureCard, type CategoryFeatureItem } from './CategoryFeatureCard';
 import {
   AirCoolerIcon,

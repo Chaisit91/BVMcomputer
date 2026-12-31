@@ -1,3 +1,4 @@
+import { removeUploaded } from '../../utils/uploadImage'
 import type { OrderTrackingStep, Prisma } from '../../../generated/prisma'
 import { ValidationError } from '../../lib/errors'
 import { pick } from '../../lib/pick'
@@ -163,8 +164,9 @@ export const orderRepository = {
   },
   removeUpdate: (orderId: string, updateId: string) => prisma.orderTrackingUpdate.deleteMany({ where: { id: updateId, orderId } }),
   // Items still in the shop go back into stock; a parcel already sent or delivered doesn't.
-  remove: (id: string) =>
-    prisma.$transaction(
+  remove: async (id: string) => {
+    const slip = await Order.findUnique({ where: { id }, select: { paymentSlipFilename: true } })
+    await prisma.$transaction(
       async (tx) => {
         await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`
         const order = await tx.order.findUniqueOrThrow({ where: { id }, include: { items: true } })
@@ -172,5 +174,7 @@ export const orderRepository = {
         await tx.order.delete({ where: { id } })
       },
       { timeout: 15_000 },
-    ),
+    )
+    await removeUploaded(slip?.paymentSlipFilename)
+  },
 }

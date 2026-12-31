@@ -35,9 +35,9 @@ export async function authMiddleware(req: AuthenticatedRequest, res: Response, n
     return
   }
 
-  let payload: JwtPayload & { iat: number }
+  let payload: JwtPayload & { iat: number; sat?: number }
   try {
-    payload = verifyToken(token) as JwtPayload & { iat: number }
+    payload = verifyToken(token) as JwtPayload & { iat: number; sat?: number }
   } catch {
     res.status(401).json({ message: 'Unauthorized' })
     return
@@ -48,7 +48,7 @@ export async function authMiddleware(req: AuthenticatedRequest, res: Response, n
 
   // A force-logout sets sessionsInvalidatedAt — any token issued before that
   // moment is rejected even though its signature is still valid. So is a deleted or switched-off account's.
-  if (!admin || admin.status !== 'active' || (admin.sessionsInvalidatedAt && payload.iat * 1000 < admin.sessionsInvalidatedAt.getTime())) {
+  if (!admin || admin.status !== 'active' || (admin.sessionsInvalidatedAt && (payload.sat ?? payload.iat) * 1000 < admin.sessionsInvalidatedAt.getTime())) {
     res.status(401).json({ message: 'Session revoked' })
     return
   }

@@ -59,7 +59,7 @@ export function AdminEditPage() {
     setValue,
     setError,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, dirtyFields },
   } = useForm<AdminEditFormValues>({
     resolver: zodResolver(adminEditSchema),
   })
@@ -156,7 +156,7 @@ export function AdminEditPage() {
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      await saveAdmin(adminId, values)
+      await saveAdmin(adminId, values, dirtyFields)
       syncSelfIfNeeded({
         id: adminId,
         firstName: values.firstName,
@@ -405,13 +405,11 @@ export function AdminEditPage() {
               <FiShield className="text-rose-500" />
               แก้ไขรหัสผ่าน
             </h2>
-            {isSelf && (
-              <div className="mb-4 sm:w-1/2 sm:pr-2">
+            <div className="mb-4 sm:w-1/2 sm:pr-2">
                 <label htmlFor="currentPassword" className="mb-1.5 block text-sm font-medium text-gray-700">รหัสผ่านปัจจุบัน</label>
                 <input id="currentPassword" type="password" autoComplete="current-password" className={inputClass} {...register('currentPassword')} />
-                <p className="mt-1 text-xs text-gray-400">ต้องกรอกเมื่อเปลี่ยนรหัสผ่าน อีเมล หรืออีเมลส่วนตัว</p>
+                <p className="mt-1 text-xs text-gray-400">รหัสผ่านของคุณเอง ต้องกรอกเมื่อเปลี่ยนรหัสผ่าน อีเมล หรือบทบาท</p>
               </div>
-            )}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">รหัสผ่านใหม่</label>

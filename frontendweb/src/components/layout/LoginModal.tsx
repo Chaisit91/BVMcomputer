@@ -32,10 +32,11 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
   const { pathname, search } = useLocation();
   const loginError = useAppSelector((state) => state.auth.loginError);
   const [showPassword, setShowPassword] = useState(false);
-  const googleButtonRef = useGoogleSignIn(onLoggedIn);
+  const googleButtonRef = useGoogleSignIn(onLoggedIn, () => getValues('remember'));
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     // Validate on blur first (no error until the field has been touched and

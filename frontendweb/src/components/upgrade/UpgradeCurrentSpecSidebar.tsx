@@ -3,7 +3,7 @@ import { categoryIcons } from '../home/categoryIcons';
 import { cn } from '../../lib/cn';
 import { splitProductName } from '../../lib/productName';
 import { formatTHB } from '../../lib/format';
-import { upgradeSpecRows as specRows } from '../../data/upgradeSpecRows';
+import { upgradeSpecRows as specRows } from '../../data/upgrade/upgradeSpecRows';
 import type { UpgradeComponentKey, UpgradeSelection } from '../../types/upgrade';
 
 interface UpgradeCurrentSpecSidebarProps {

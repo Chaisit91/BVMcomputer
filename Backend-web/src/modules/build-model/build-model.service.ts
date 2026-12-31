@@ -69,7 +69,7 @@ export async function getBuildModels(body: unknown) {
   const selected = parsed.data.selected
 
   const products = await prisma.product.findMany({
-    where: { id: { in: Object.values(selected) as string[] } },
+    where: { id: { in: Object.values(selected) as string[] }, status: 'active' },
     select: {
       id: true, name: true, category: true, modelLook: true,
       modelAssets: productModelAssetsSelect,

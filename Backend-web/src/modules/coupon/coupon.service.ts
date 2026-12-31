@@ -17,6 +17,11 @@ async function check(db: Db, rawCode: string, subtotal: number, customerId?: str
   if (now > coupon.endDate) return invalid('โค้ดนี้หมดอายุแล้ว')
   if (subtotal < Number(coupon.minSubtotal)) return invalid(`ยอดซื้อขั้นต่ำ ${Number(coupon.minSubtotal).toLocaleString()} บาท`)
 
+  // A new address costs nothing to type, so "once per customer" means little until the address is proven.
+  if (customerId && !(await db.customer.findUnique({ where: { id: customerId }, select: { emailVerifiedAt: true } }))?.emailVerifiedAt) {
+    return invalid('กรุณายืนยันอีเมลก่อนใช้โค้ดส่วนลด')
+  }
+
   const used = { couponId: coupon.id, status: { not: 'cancelled' as const } }
   if (coupon.usageLimit !== null && (await db.order.count({ where: used })) >= coupon.usageLimit) return invalid('โค้ดนี้ถูกใช้ครบจำนวนแล้ว')
   if (coupon.perCustomerLimit !== null && customerId && (await db.order.count({ where: { ...used, customerId } })) >= coupon.perCustomerLimit) {

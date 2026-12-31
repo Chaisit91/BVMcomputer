@@ -97,16 +97,21 @@ export const api = {
   register: (body: { name: string; email: string; phone: string; password: string }) =>
     request<{ user: AuthUser; token?: string }>('/auth/register', { method: 'POST', body: json(body) }),
 
+  forgotPassword: (email: string) =>
+    request<{ message: string }>('/auth/forgot-password', { method: 'POST', body: json({ email }) }),
+
   createOrder: (body: {
     items: { productId: string; category: string; quantity: number; unitPrice: number }[];
     shippingAddress: ShippingAddress;
     shippingMethod: ShippingMethodId;
     paymentMethod: PaymentMethodId;
     saveAddress: boolean;
-  }) => request<CreateOrderResponse>('/orders', { method: 'POST', body: json(body) }),
+  }, attemptKey: string) =>
+    request<CreateOrderResponse>('/orders', { method: 'POST', body: json(body), headers: { 'Idempotency-Key': attemptKey }, timeoutMs: 30_000 }),
   addresses: () => request<SavedAddress[]>('/account/addresses'),
   orders: () => request<OrderSummary[]>('/account/orders'),
   order: (id: string) => request<OrderDetail>(`/account/orders/${encodeURIComponent(id)}`),
+  cancelOrder: (id: string) => request<{ id: string; status: string }>(`/account/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
   payment: (orderId: string) => request<OrderPaymentInfo>(`/account/orders/${encodeURIComponent(orderId)}/payment`),
   uploadSlip: (orderId: string, file: { uri: string; name: string; type: string }) => {
     const form = new FormData();

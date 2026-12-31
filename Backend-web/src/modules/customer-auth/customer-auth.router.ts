@@ -1,3 +1,5 @@
+import { readVerification, sendVerification } from '../../utils/emailVerification'
+import { assertProfileLengths } from '../../lib/profileLimits'
 import type { Response } from 'express'
 import { Router } from 'express'
 import { OAuth2Client } from 'google-auth-library'
@@ -71,6 +73,7 @@ customerAuthRouter.post('/register', ipRateLimit(60, 60 * 60_000, 'สมัค�
   if (passwordError) throw new ValidationError(passwordError)
   if (typeof name !== 'string' || !name.trim()) throw new ValidationError('name is required')
   if (typeof phone !== 'string' || !phone.trim()) throw new ValidationError('phone is required')
+  assertProfileLengths({ name, phone })
   if (birthDate && Number.isNaN(Date.parse(String(birthDate)))) throw new ValidationError('วันเกิดไม่ถูกต้อง')
 
   const existing = await prisma.customer.findUnique({ where: { email } })
@@ -92,6 +95,7 @@ customerAuthRouter.post('/register', ipRateLimit(60, 60 * 60_000, 'สมัค�
     },
   })
 
+  void sendVerification(customer)
   const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, '1d')
   setSessionCookie(res, token, false)
   res.status(201).json({ user: toAuthUser(customer), ...mobileToken(req, token) })
@@ -102,7 +106,7 @@ customerAuthRouter.post('/register', ipRateLimit(60, 60 * 60_000, 'สมัค�
 // (signature, audience, expiry) is what proves the request actually came from
 // that Google account, not just a client claiming it did.
 customerAuthRouter.post('/google', async (req, res) => {
-  const { credential } = req.body ?? {}
+  const { credential, remember } = req.body ?? {}
   if (typeof credential !== 'string' || !credential) throw new ValidationError('credential is required')
 
   const client = getGoogleClient()
@@ -128,6 +132,12 @@ customerAuthRouter.post('/google', async (req, res) => {
   let customer =
     (await prisma.customer.findUnique({ where: { googleId: payload.sub } })) ??
     (await prisma.customer.findUnique({ where: { email: payload.email } }))
+
+  // Same address, different Google account (a re-issued mailbox): the old owner's account is not this person's.
+  if (customer?.googleId && customer.googleId !== payload.sub) {
+    res.status(401).json({ message: 'อีเมลนี้ผูกกับบัญชี Google อื่นอยู่ กรุณาติดต่อร้าน' })
+    return
+  }
 
   if (customer) {
     // We never check that whoever registered with a password owns the email, but Google just did. So the old password
@@ -157,10 +167,10 @@ customerAuthRouter.post('/google', async (req, res) => {
     return
   }
 
-  await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date() } })
+  await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date(), emailVerifiedAt: customer.emailVerifiedAt ?? new Date() } })
 
-  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, '30d')
-  setSessionCookie(res, token, true)
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, remember ? '30d' : '1d')
+  setSessionCookie(res, token, Boolean(remember))
   res.json({ user: toAuthUser(customer) })
 })
 
@@ -191,7 +201,12 @@ customerAuthRouter.post('/login', failedLoginLimit('email'), async (req, res) =>
 // whether or not the email matched an account: unlike the admin panel's own version of this,
 // this endpoint is reachable by anyone on the public internet, so it must not reveal which
 // emails are registered.
-customerAuthRouter.post('/forgot-password', ipRateLimit(20, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่'), async (req, res) => {
+// Two limits: per visitor, and per address so nobody's inbox (or the shop's email quota) can be flooded. The second
+// counts whatever was typed, registered or not, so the refusal says nothing about who has an account.
+const forgotByIp = ipRateLimit(20, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่')
+const forgotByEmail = ipRateLimit(3, 60 * 60_000, 'ส่งลิงก์ให้อีเมลนี้หลายครั้งแล้ว กรุณาตรวจกล่องข้อความ หรือลองใหม่ในอีก 1 ชั่วโมง', (req) => String(req.body?.email ?? '').trim().toLowerCase().slice(0, 200))
+
+customerAuthRouter.post('/forgot-password', forgotByIp, forgotByEmail, async (req, res) => {
   const { email: rawEmail } = req.body ?? {}
   if (typeof rawEmail !== 'string' || !rawEmail.trim()) throw new ValidationError('email is required')
 
@@ -240,9 +255,29 @@ customerAuthRouter.post('/reset-password', async (req, res) => {
       // One-time use: clear the token so the same link can't be replayed.
       passwordResetTokenHash: null,
       passwordResetExpiresAt: null,
+      // The reset link only reached them because the address is theirs.
+      emailVerifiedAt: customer.emailVerifiedAt ?? new Date(),
     },
   })
 
+  res.status(204).send()
+})
+
+customerAuthRouter.post('/verify-email', ipRateLimit(30, 15 * 60_000, 'ลองถี่เกินไป กรุณารอสักครู่'), async (req, res) => {
+  const link = readVerification(String(req.body?.token ?? ''))
+  const customer = link && (await prisma.customer.findUnique({ where: { id: link.id }, select: { email: true, emailVerifiedAt: true } }))
+  if (!link || !customer || customer.email !== link.email) {
+    res.status(400).json({ message: 'ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่จากหน้าชำระเงิน' })
+    return
+  }
+  if (!customer.emailVerifiedAt) await prisma.customer.update({ where: { id: link.id }, data: { emailVerifiedAt: new Date() } })
+  res.status(204).send()
+})
+
+const resends = ipRateLimit(3, 60 * 60_000, 'ส่งลิงก์หลายครั้งแล้ว กรุณาตรวจกล่องข้อความ หรือลองใหม่ในอีก 1 ชั่วโมง', (req) => (req as CustomerAuthenticatedRequest).customer!.id)
+customerAuthRouter.post('/resend-verification', customerAuthMiddleware, resends, async (req: CustomerAuthenticatedRequest, res) => {
+  const customer = await prisma.customer.findUniqueOrThrow({ where: { id: req.customer!.id } })
+  if (!customer.emailVerifiedAt) void sendVerification(customer)
   res.status(204).send()
 })
 

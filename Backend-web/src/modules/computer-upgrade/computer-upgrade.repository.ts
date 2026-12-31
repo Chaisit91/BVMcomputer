@@ -35,6 +35,9 @@ function shape(row: any) {
   }
 }
 
+// A verification speaks for what staff looked at; new text or a new photo has to be looked at again.
+const UNVERIFIED = { verifiedByAdmin: false, verifiedAt: null, verifiedById: null }
+
 const UPGRADE_FIELDS = ['customerId', 'customerNameSnapshot', 'customerPhone', 'status', 'notes']
 
 // Item fields the main "save" form is allowed to touch — oldItemPhotoUrl and
@@ -89,8 +92,11 @@ export const computerUpgradeRepository = {
     // items here carry real state beyond the form (photo, verification) that
     // a blanket replace would destroy every time an unrelated field is saved.
     if (items) {
+      const current = await ComputerUpgradeItem.findMany({ where: { upgradeId: id } })
       for (const item of items) {
         const fields = pickEditableItemFields(item)
+        const before = current.find((c) => c.slot === item.slot)
+        if (before && 'oldItemDescription' in fields && (fields.oldItemDescription ?? '') !== (before.oldItemDescription ?? '')) Object.assign(fields, UNVERIFIED)
         await ComputerUpgradeItem.upsert({
           where: { upgradeId_slot: { upgradeId: id, slot: item.slot } },
           create: { upgradeId: id, ...fields },
@@ -135,12 +141,17 @@ export const computerUpgradeRepository = {
     await ComputerUpgradeItem.upsert({
       where: { upgradeId_slot: { upgradeId, slot: slot as any } },
       create: { upgradeId, slot: slot as any, oldItemPhotoUrl: photoUrl },
-      update: { oldItemPhotoUrl: photoUrl },
+      update: { oldItemPhotoUrl: photoUrl, ...UNVERIFIED },
     })
     return computerUpgradeRepository.findById(upgradeId)
   },
 
-  verifyItem: async (upgradeId: string, slot: string, adminId: string) => {
+  verifyItem: async (upgradeId: string, slot: string, adminId: string, seen?: { description?: unknown; photoUrl?: unknown }) => {
+    const item = await ComputerUpgradeItem.findUnique({ where: { upgradeId_slot: { upgradeId, slot: slot as any } } })
+    const differs = (sent: unknown, saved: string | null | undefined) => typeof sent === 'string' && sent !== (saved ?? '')
+    if (differs(seen?.description, item?.oldItemDescription) || differs(seen?.photoUrl, item?.oldItemPhotoUrl)) {
+      throw new ValidationError('ข้อมูลของชิ้นนี้ถูกแก้ไขแล้ว กรุณาโหลดหน้าใหม่และตรวจอีกครั้ง')
+    }
     await ComputerUpgradeItem.upsert({
       where: { upgradeId_slot: { upgradeId, slot: slot as any } },
       create: { upgradeId, slot: slot as any, verifiedByAdmin: true, verifiedAt: new Date(), verifiedById: adminId },

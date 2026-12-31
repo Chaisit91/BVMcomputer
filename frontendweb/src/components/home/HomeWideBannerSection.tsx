@@ -17,7 +17,7 @@ export function HomeWideBannerSection() {
   if (!banner) return null;
 
   const frame = banner.imageUrl ? (
-    <img src={banner.imageUrl} alt={banner.title} loading="lazy" className="h-full w-full object-cover" />
+    <img src={banner.imageUrl} alt={banner.title || 'โปรโมชั่น'} loading="lazy" className="h-full w-full object-cover" />
   ) : (
     <div className={cn('h-full w-full bg-gradient-to-r', banner.gradient || 'from-chrome-deep via-chrome to-ink-light')}>
     </div>

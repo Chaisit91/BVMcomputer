@@ -1,5 +1,5 @@
 import { Container } from '../ui/Container';
-import { serviceBadges } from '../../data/serviceBadges';
+import { serviceBadges } from '../../data/content/serviceBadges';
 import { cn } from '../../lib/cn';
 
 interface ServiceBadgesProps {

@@ -1,3 +1,4 @@
+import { prisma } from '../../lib/prisma'
 import { Router } from 'express'
 import multer from 'multer'
 import { authMiddleware, type AuthenticatedRequest } from '../../middleware/authMiddleware'
@@ -7,7 +8,7 @@ import { passwordMark } from '../../utils/jwt'
 import { comparePassword } from '../../utils/password'
 import { requireRole } from '../../middleware/roleMiddleware'
 import { realImage } from '../../utils/realImage'
-import { uploadImage } from '../../utils/uploadImage'
+import { removeUploaded, uploadImage } from '../../utils/uploadImage'
 import { reissueSession } from '../auth/session'
 import { adminRepository } from './admin.repository'
 import { adminService } from './admin.service'
@@ -29,7 +30,7 @@ export function withoutPasswordHash<T extends { passwordHash: string }>(admin: T
 
 // The only fields a request may set; anything else in the body is ignored.
 const EDITABLE = [
-  'firstName', 'lastName', 'email', 'personalEmail', 'phone', 'jobTitle', 'avatarUrl', 'role', 'isTeamLead', 'status', 'notes', 'password',
+  'firstName', 'lastName', 'email', 'personalEmail', 'phone', 'jobTitle', 'role', 'isTeamLead', 'status', 'notes', 'password',
 ] as const
 
 function editable(body: unknown): Record<string, any> {
@@ -37,10 +38,27 @@ function editable(body: unknown): Record<string, any> {
   const fields = EDITABLE.filter((key) => sent[key] !== undefined).map((key) => [key, sent[key]] as const)
   // Plain values only: an object here would be read by Prisma as a search filter.
   for (const [key, value] of fields) {
-    const ok = key === 'isTeamLead' ? typeof value === 'boolean' : typeof value === 'string' || (key === 'avatarUrl' && value === null)
+    const ok = key === 'isTeamLead' ? typeof value === 'boolean' : typeof value === 'string'
     if (!ok) throw new ValidationError(`ข้อมูล ${key} ไม่ถูกต้อง`)
   }
   return Object.fromEntries(fields)
+}
+
+/** Notes are for the top admin; a fellow team lead's private inbox and sign-in history are their own. */
+async function visibleTo(req: AuthenticatedRequest, admin: any) {
+  const shown = withoutPasswordHash(admin) as any
+  if (req.user!.role === 'super_admin') return shown
+  const peer = req.user!.id !== shown.id && shown.isTeamLead
+  return { ...shown, notes: '', ...(peer ? { personalEmail: '', loginHistory: [], roleHistory: [] } : {}) }
+}
+
+/** Someone holding only a top admin's open session must not be able to make or take over accounts. */
+async function confirmedByPassword(req: AuthenticatedRequest, res: import('express').Response) {
+  const current = await adminRepository.findById(req.user!.id)
+  const sent = req.body?.currentPassword
+  if (current && typeof sent === 'string' && (await comparePassword(sent, current.passwordHash))) return true
+  res.status(400).json({ message: 'กรุณากรอกรหัสผ่านปัจจุบันให้ถูกต้อง' })
+  return false
 }
 
 // Creating/deleting accounts and cross-department moves are super_admin only.
@@ -110,16 +128,17 @@ adminRouter.get('/', requireRole('super_admin'), async (req, res) => {
   res.json((await adminService.list()).map(withoutPasswordHash))
 })
 
-adminRouter.get('/:id', requireCanManage, async (req, res) => {
+adminRouter.get('/:id', requireCanManage, async (req: AuthenticatedRequest, res) => {
   const item = await adminService.getById(String(req.params.id))
   if (!item) {
     res.status(404).json({ message: 'Not found' })
     return
   }
-  res.json(withoutPasswordHash(item))
+  res.json(await visibleTo(req, item))
 })
 
 adminRouter.post('/', requireRole('super_admin'), async (req: AuthenticatedRequest, res) => {
+  if (req.body?.role === 'super_admin' && !(await confirmedByPassword(req, res))) return
   const conflict = await findDuplicateField(editable(req.body))
   if (conflict) {
     res.status(409).json({ message: conflict })
@@ -139,6 +158,14 @@ adminRouter.put('/:id', requireCanManage, (req, res, next) => (req.body?.current
   }
 
   const body = editable(req.body)
+  if (req.user!.role !== 'super_admin') {
+    delete body.notes
+    // Nobody but the top admin changes their own standing.
+    if (isSelf) {
+      delete body.status
+      delete body.isTeamLead
+    }
+  }
   // Only super_admin can move someone across departments or grant super_admin.
   // A team lead editing a (non-lead) teammate, or anyone editing themselves,
   // can still touch status/isTeamLead; plain self-edit by a non-lead strips
@@ -167,23 +194,23 @@ adminRouter.put('/:id', requireCanManage, (req, res, next) => (req.body?.current
     return
   }
 
+  if (!isSelf && req.user!.role === 'super_admin') {
+    const target = await adminRepository.findById(String(req.params.id))
+    const takesOver = (['email', 'personalEmail', 'role'] as const).some((key) => body[key] !== undefined && body[key] !== target?.[key])
+    if ((body.password || takesOver) && !(await confirmedByPassword(req, res))) return
+  }
+
   // Someone who only holds your open session must not be able to take the account: changing your own password,
   // login email or recovery email needs the password you have now.
   if (isSelf) {
     const current = await adminRepository.findById(req.user!.id)
     const changes = (key: 'email' | 'personalEmail') => body[key] !== undefined && body[key] !== current?.[key]
-    if (body.password || changes('email') || changes('personalEmail')) {
-      const sent = req.body?.currentPassword
-      if (!current || typeof sent !== 'string' || !(await comparePassword(sent, current.passwordHash))) {
-        res.status(400).json({ message: 'กรุณากรอกรหัสผ่านปัจจุบันให้ถูกต้อง' })
-        return
-      }
-    }
+    if ((body.password || changes('email') || changes('personalEmail')) && !(await confirmedByPassword(req, res))) return
   }
 
   const updated = await adminService.update(String(req.params.id), body)
-  if (isSelf && body.password) reissueSession(req, res, passwordMark(updated.passwordHash))
-  res.json(withoutPasswordHash(updated))
+  if (isSelf && body.password) reissueSession(req, res, passwordMark(updated.passwordHash), true)
+  res.json(await visibleTo(req, updated))
 })
 
 adminRouter.delete('/:id', requireRole('super_admin'), async (req, res) => {
@@ -211,6 +238,8 @@ adminRouter.post('/:id/avatar', requireCanManage, upload.single('avatar'), async
   const path = `admin-avatars/${req.params.id}-${Date.now()}.${ext}`
   const avatarUrl = await uploadImage(path, req.file.buffer, mime)
 
+  const before = await prisma.adminAccount.findUnique({ where: { id: String(req.params.id) }, select: { avatarUrl: true } })
   const updated = await adminService.update(String(req.params.id), { avatarUrl })
-  res.json(withoutPasswordHash(updated))
+  await removeUploaded(before?.avatarUrl)
+  res.json(await visibleTo(req, updated))
 })

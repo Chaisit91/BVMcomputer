@@ -9,7 +9,7 @@ import {
   sendChatMessage,
   setChatDraft,
 } from '../../features/chat/chatSlice';
-import { buildSpecShareOptions } from '../../data/chatSpecShare';
+import { buildSpecShareOptions } from '../../data/chat/chatSpecShare';
 import { usePresence } from '../../hooks/usePresence';
 import { useMobileViewport } from '../../hooks/useMobileViewport';
 import { ChatLauncherButton } from './ChatLauncherButton';

@@ -28,14 +28,13 @@ export function HeroBanner() {
   return (
     <section className="bg-slate-50 pt-6">
       <Container>
-        <h1 className="sr-only">{current.title}</h1>
+        <h1 className="sr-only">{current.title || 'BVM COMPUTER'}</h1>
         <div className="relative overflow-hidden rounded-2xl">
           {slides.map((slide, index) => (
             <Link
               key={slide.id}
               to={slide.href || '#'}
-              aria-hidden={index !== activeIndex}
-              tabIndex={index === activeIndex ? undefined : -1}
+              inert={index !== activeIndex}
               className={cn(
                 // 3:1 on every screen — the shape banner artwork is designed at (e.g. 2400×800), so an
                 // uploaded image is shown whole instead of having its top and bottom cut off.

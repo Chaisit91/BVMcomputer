@@ -77,7 +77,7 @@ export function UserCreatePage() {
     }
 
     // Saving again after an address was refused must not create the customer twice.
-    if (savedId.current) await saveCustomer(savedId.current, values)
+    if (savedId.current) await saveCustomer(savedId.current, values, Object.fromEntries(Object.keys(values).map((key) => [key, true])))
     else savedId.current = (await createCustomer(values)).id
     const id = savedId.current
     // Covers the walk-in/phone-order admin flow — a customer who can't (or

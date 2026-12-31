@@ -5,7 +5,7 @@ import { ChatComposer } from './ChatComposer';
 import { SpecShareDialog } from './SpecShareDialog';
 import { cn } from '../../lib/cn';
 import type { LocalChatMessage } from '../../features/chat/chatSlice';
-import type { SpecShareOption } from '../../data/chatSpecShare';
+import type { SpecShareOption } from '../../data/chat/chatSpecShare';
 import type { RequestStatus } from '../../types/api';
 import type { ChatMode, SharedSpecItem, SupportStatus } from '../../types/chat';
 

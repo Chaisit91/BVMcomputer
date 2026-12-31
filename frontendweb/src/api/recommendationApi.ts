@@ -1,5 +1,5 @@
 import { apiGet, withMockFallback } from './request';
-import { cartRecommendations } from '../data/cartRecommendations';
+import { cartRecommendations } from '../data/catalog/cartRecommendations';
 import type { CartRecommendationItem } from '../types';
 
 /**

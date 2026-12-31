@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit';
 import * as authApi from '../../api/authApi';
 import { clearSession, loadSession, saveSession, sessionOpenElsewhere } from '../../api/authSession';
-import { getErrorMessage } from '../../api/apiError';
+import { getErrorMessage, toApiError } from '../../api/apiError';
 import type { AuthUser, LoginRequest, RegisterRequest, RequestStatus } from '../../types/api';
 
 interface AuthState {
@@ -68,12 +68,12 @@ export const registerUser = createAsyncThunk<AuthUser, RegisterRequest, { reject
 );
 
 /** `credential` is the ID token Google Identity Services hands back after the person picks an account. */
-export const loginWithGoogle = createAsyncThunk<AuthUser, string, { rejectValue: string }>(
+export const loginWithGoogle = createAsyncThunk<AuthUser, { credential: string; remember: boolean }, { rejectValue: string }>(
   'auth/loginWithGoogle',
-  async (credential, { rejectWithValue }) => {
+  async ({ credential, remember }, { rejectWithValue }) => {
     try {
-      const { user, token } = await authApi.loginWithGoogle(credential);
-      saveSession({ token: token ?? null, user }, true);
+      const { user, token } = await authApi.loginWithGoogle(credential, remember);
+      saveSession({ token: token ?? null, user }, remember);
       return user;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error));
@@ -90,24 +90,33 @@ export const signedIn = isAnyOf(loginUser.fulfilled, registerUser.fulfilled, log
 export const logoutUser = createAsyncThunk('auth/logout', async () => {
   try {
     await authApi.logout();
-  } catch {
-    // Logging out locally must always succeed, even if the server call fails.
-  } finally {
-    clearSession();
+  } catch (error) {
+    // The server's cookie is still valid, so showing "signed out" would be untrue on a shared computer.
+    window.alert('ออกจากระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+    throw error;
   }
+  clearSession();
 });
 
 /** Called once on app start: verifies the stored session is still valid server-side. */
 export const restoreSession = createAsyncThunk<AuthUser | null, void, { state: { auth: AuthState } }>(
   'auth/restoreSession',
   async () => {
-    const stored = loadSession() !== null;
+    const startedAs = loadSession()?.user.id;
+    const stored = startedAs !== undefined;
+    // A logout or another sign-in while the backend was answering wins over the answer.
+    const changed = () => stored && loadSession()?.user.id !== startedAs;
     if (!stored && !sessionOpenElsewhere()) return null;
     try {
       const user = await authApi.getCurrentUser();
+      if (changed()) return loadSession()?.user ?? null;
       if (!stored) saveSession({ token: null, user }, false);
       return user;
-    } catch {
+    } catch (error) {
+      if (changed()) return loadSession()?.user ?? null;
+      // Only a refusal ends the session: a backend that is restarting or slow must not sign anyone out.
+      const { status } = toApiError(error);
+      if (status !== 401 && status !== 403) return loadSession()?.user ?? null;
       clearSession();
       return null;
     }

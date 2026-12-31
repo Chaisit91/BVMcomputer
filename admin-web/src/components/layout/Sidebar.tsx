@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 import { LanguageSwitch } from '../ui/LanguageSwitch'
 import { useEffect, useRef, useState } from 'react'
 import { FiChevronDown, FiLogOut, FiMenu, FiMonitor, FiUser, FiUsers, FiX } from 'react-icons/fi'
@@ -63,7 +64,10 @@ export function Sidebar() {
     try {
       await logout()
     } catch {
-      // ponytail: clear local session regardless of the call's outcome
+      // The session cookie is still there, so don't pretend to be signed out.
+      window.alert(t('ออกจากระบบไม่สำเร็จ กรุณาลองใหม่'))
+      setLoggingOut(false)
+      return
     }
     dispatch(clearUser())
     navigate('/login', { replace: true })

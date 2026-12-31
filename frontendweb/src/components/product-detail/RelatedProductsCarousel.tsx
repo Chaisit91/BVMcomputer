@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch } from '../../app/hooks';
 import { addToCart } from '../../features/cart/cartSlice';
 import { formatTHB } from '../../lib/format';
-import { toCartCategoryKey, type RelatedProductSummary } from '../../data/productLookup';
+import { toCartCategoryKey, type RelatedProductSummary } from '../../data/catalog/productLookup';
 
 interface RelatedProductsCarouselProps {
   items: RelatedProductSummary[];

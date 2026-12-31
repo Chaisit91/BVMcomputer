@@ -11,7 +11,7 @@ import {
   specFields,
   validateUpgradeSpec,
   type UpgradeSpecFieldId,
-} from '../../data/upgradeSpecFields';
+} from '../../data/upgrade/upgradeSpecFields';
 import type { UpgradeComponentKey, UpgradeProduct, UpgradeSelection } from '../../types/upgrade';
 
 /** Quick picks under the budget box — the customer can still type any amount. */

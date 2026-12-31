@@ -48,7 +48,7 @@ export function UserEditPage() {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, dirtyFields },
   } = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
   })
@@ -84,7 +84,7 @@ export function UserEditPage() {
   }, [userId, reset])
 
   const onSubmit = handleSubmit(async (values) => {
-    await saveCustomer(userId, values)
+    await saveCustomer(userId, values, dirtyFields)
     navigate('/manage/users')
   })
 

@@ -1,10 +1,11 @@
 import { Router } from 'express'
 import { ipRateLimit } from '../../middleware/ipRateLimit'
+import { aiAccess } from '../../middleware/aiAccess'
 import { checkBuildCompatibility } from './build.service'
 import { getBuildModels } from '../build-model/build-model.service'
 import { askBuildAdvisor } from '../build-advisor/advisor.service'
 
-// No auth — the storefront's PC builder calls this on every pick/step change.
+// The storefront's PC builder calls this on every pick/step change; only the AI chat needs a sign-in.
 // Mounted at /api/public/build.
 export const buildPublicRouter = Router()
 
@@ -23,6 +24,6 @@ buildPublicRouter.post('/models', limit, async (req, res) => {
 // call, so its limit is far lower than the rule checks'.
 const advisorLimit = ipRateLimit(10, 60_000, 'ส่งข้อความถี่เกินไป กรุณารอสักครู่แล้วลองใหม่')
 
-buildPublicRouter.post('/advisor', advisorLimit, async (req, res) => {
+buildPublicRouter.post('/advisor', advisorLimit, ...aiAccess, async (req, res) => {
   res.json(await askBuildAdvisor(req.body))
 })

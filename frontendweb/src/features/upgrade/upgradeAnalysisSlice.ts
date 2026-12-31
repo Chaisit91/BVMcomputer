@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { requestLogin } from '../auth/authSlice';
 import { analyzeUpgrade } from '../../services/upgrade/aiService';
 import { selectEffectiveUpgrades } from './upgradeSelectors';
 import { getErrorMessage } from '../../api/apiError';
@@ -45,10 +46,15 @@ const buildSignature = ({ currentSpec, budget, usage }: UpgradeSlices['upgrade']
 export const runUpgradeAnalysis = createAsyncThunk<
   { result: UpgradeAnalysisResult; signature: string },
   void,
-  { state: UpgradeSlices; rejectValue: string }
+  { state: UpgradeSlices & { auth: { isAuthenticated: boolean } }; rejectValue: string }
 >(
   'upgradeAnalysis/run',
-  async (_, { getState, rejectWithValue }) => {
+  async (_, { getState, dispatch, rejectWithValue }) => {
+    // The AI is for members; this one check covers the automatic run, "re-analyse" and "retry".
+    if (!getState().auth.isAuthenticated) {
+      dispatch(requestLogin());
+      return rejectWithValue('กรุณาเข้าสู่ระบบก่อนใช้ AI วิเคราะห์ แล้วกดลองอีกครั้ง');
+    }
     const { currentSpec, unknownParts, budget, usage } = getState().upgrade;
     // Analyse the build as shown: step-3 choices over the step-2 products.
     const upgrades = selectEffectiveUpgrades(getState());

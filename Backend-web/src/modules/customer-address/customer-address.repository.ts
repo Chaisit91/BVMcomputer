@@ -48,6 +48,7 @@ export const customerAddressRepository = {
   create: async (customerId: string, input: AddressInput) => {
     input = { ...fields(input), isDefault: input?.isDefault === true }
     const count = await prisma.customerAddress.count({ where: { customerId } })
+    if (count >= 20) throw new ValidationError('บันทึกที่อยู่ได้สูงสุด 20 รายการ')
     const makeDefault = input.isDefault || count === 0
     await prisma.$transaction(async (tx) => {
       if (makeDefault) await tx.customerAddress.updateMany({ where: { customerId, isDefault: true }, data: { isDefault: false } })

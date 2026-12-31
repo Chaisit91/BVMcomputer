@@ -786,7 +786,12 @@ test.describe('PC build (จัดสเปคคอม)', () => {
       expect(w).toBeLessThan(0.9)
       // now stay away: it must be empty at the very moment it closes
       let last = 1
-      await expect.poll(async () => { if (!(await bar.count())) return -1; last = await width(); return last }, { timeout: 4000, intervals: [30] }).toBe(-1)
+      // looked up and measured in one step: the notice can leave the page between two
+      const remaining = () => page.evaluate(() => {
+        const el = document.querySelector('[data-toast-progress]')
+        return el ? el.getBoundingClientRect().width / el.parentElement!.getBoundingClientRect().width : -1
+      })
+      await expect.poll(async () => { const now = await remaining(); if (now >= 0) last = now; return now }, { timeout: 4000, intervals: [30] }).toBe(-1)
       expect(last).toBeLessThan(0.08) // the last width seen before it closed: (almost) 0% — the bar never outlived or outran the notice
     })
 

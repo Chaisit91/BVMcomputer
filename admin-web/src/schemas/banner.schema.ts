@@ -2,7 +2,8 @@ import { z } from 'zod'
 
 export const bannerFormSchema = z
   .object({
-    name: z.string().min(1, 'กรุณากรอกชื่อแบนเนอร์'),
+    // Optional: it is printed over the picture, so leaving it empty shows the picture alone.
+    name: z.string(),
     type: z.enum([
       'hero',
       'promo',

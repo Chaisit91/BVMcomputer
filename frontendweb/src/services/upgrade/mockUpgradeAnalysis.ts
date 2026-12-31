@@ -1,7 +1,7 @@
 import { getCategoryProducts } from '../../api/productApi';
 import { mockDelay } from '../../api/request';
 import { listUpgradeProducts } from './productSearchService';
-import type { CategoryProductMap } from '../../data/catalog';
+import type { CategoryProductMap } from '../../data/catalog/catalog';
 import type {
   CompatibilityCheck,
   UpgradeAnalysisRequest,

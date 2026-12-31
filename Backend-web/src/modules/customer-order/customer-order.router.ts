@@ -1,3 +1,4 @@
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { Router } from 'express'
 import multer from 'multer'
 import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
@@ -55,7 +56,8 @@ customerOrderHistoryRouter.post('/:id/cancel', async (req: CustomerAuthenticated
   res.json(result)
 })
 
-customerOrderHistoryRouter.post('/:id/slip', slipUpload.single('slip'), async (req: CustomerAuthenticatedRequest, res) => {
+const slips = ipRateLimit(30, 60 * 60_000, 'อัปโหลดบ่อยเกินไป กรุณารอสักครู่', (req) => (req as CustomerAuthenticatedRequest).customer!.id)
+customerOrderHistoryRouter.post('/:id/slip', slips, slipUpload.single('slip'), async (req: CustomerAuthenticatedRequest, res) => {
   if (!req.file) {
     res.status(400).json({ message: 'กรุณาแนบรูปสลิป (ไฟล์รูปภาพ ไม่เกิน 10 MB)' })
     return

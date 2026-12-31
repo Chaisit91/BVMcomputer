@@ -1,3 +1,4 @@
+import { publicationFields } from '../../lib/catalogPresentation'
 import { Product, ProductVideoLink, CpuBenchmark, assertValidProductPricing } from './cpu.model'
 import { generateSku } from '../product/product.model'
 import { deriveDisplayStatus } from '../../lib/stockStatus'
@@ -80,7 +81,7 @@ export const cpuRepository = {
 
   create: async (data: any) => {
     const { benchmarks, videoLinks, specs, ...body } = data
-    const { product, cpu } = split(body)
+    const { product, cpu } = split(publicationFields(body))
     await assertNoDuplicateProductName('cpu', product.name)
     product.sku = generateSku('CPU')
     assertValidProductPricing(product)
@@ -102,7 +103,7 @@ export const cpuRepository = {
 
   update: async (id: string, data: any) => {
     const { benchmarks, videoLinks, specs, ...body } = data
-    const { product, cpu } = split(body)
+    const { product, cpu } = split(publicationFields(body))
     assertValidProductPricing(product)
 
     await Product.update({

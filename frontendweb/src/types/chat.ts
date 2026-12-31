@@ -1,4 +1,4 @@
-import type { UpgradeSpecFieldId } from '../data/upgradeSpecFields';
+import type { UpgradeSpecFieldId } from '../data/upgrade/upgradeSpecFields';
 
 /** Real support availability, as reported by the backend. */
 export interface SupportStatus {

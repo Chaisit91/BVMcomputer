@@ -27,7 +27,7 @@ const SHOWCASE = [
   { slug: 'motherboard', title: 'เมนบอร์ดแนะนำ' },
 ];
 
-/** The storefront's service badges (frontendweb/src/data/serviceBadges.ts). */
+/** The storefront's service badges (frontendweb/src/data/content/serviceBadges.ts). */
 const BADGES: { icon: IconName; title: string; subtitle: string }[] = [
   { icon: 'car-outline', title: 'ส่งฟรีทั่วไทย', subtitle: 'เมื่อซื้อครบ 5,000 ขึ้นไป' },
   { icon: 'sync-outline', title: 'เปลี่ยนคืนสินค้าง่าย', subtitle: 'เปลี่ยนใหม่ภายใน 7 วัน' },

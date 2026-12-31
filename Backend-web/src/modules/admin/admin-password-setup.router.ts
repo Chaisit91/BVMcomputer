@@ -14,7 +14,9 @@ export const adminPasswordSetupRouter = Router()
 // small-team admin panel, not a public user-facing signup. This does let
 // someone probe which personal emails belong to admins here; fine at this
 // scale, but don't carry this pattern over to a public-facing account system.
-adminPasswordSetupRouter.post('/request', ipRateLimit(20, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่'), async (req, res) => {
+const perEmail = ipRateLimit(3, 60 * 60_000, 'ส่งลิงก์ให้อีเมลนี้หลายครั้งแล้ว กรุณาตรวจกล่องข้อความ หรือลองใหม่ในอีก 1 ชั่วโมง', (req) => String(req.body?.personalEmail ?? '').trim().toLowerCase().slice(0, 200))
+
+adminPasswordSetupRouter.post('/request', ipRateLimit(10, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่'), perEmail, async (req, res) => {
   const { personalEmail } = req.body ?? {}
 
   if (typeof personalEmail !== 'string' || !personalEmail) {
@@ -38,8 +40,9 @@ adminPasswordSetupRouter.post('/request', ipRateLimit(20, 15 * 60_000, 'ขอ�
 
 // No auth — lets the set-password page show which login email the token
 // belongs to, so the admin knows what to log in with after setting a password.
-adminPasswordSetupRouter.get('/:token', async (req, res) => {
-  const account = await adminRepository.findByPasswordSetupTokenHash(hashPasswordSetupToken(req.params.token))
+// A POST, so the one-time token isn't written into web server access logs as part of the address.
+adminPasswordSetupRouter.post('/check', async (req, res) => {
+  const account = await adminRepository.findByPasswordSetupTokenHash(hashPasswordSetupToken(String(req.body?.token ?? '')))
   if (!account || !account.passwordSetupExpiresAt || account.passwordSetupExpiresAt < new Date()) {
     res.status(400).json({ message: 'ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาติดต่อผู้ดูแลระบบสูงสุด' })
     return

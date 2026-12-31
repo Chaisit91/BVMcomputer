@@ -41,7 +41,7 @@ export async function checkBuildCompatibility(body: unknown) {
   if (!parsed.success) throw new ValidationError(parsed.error.issues.map((i) => i.message).join(', '))
   const { selected, category } = parsed.data
 
-  const pickedRows = await loadPartFacts({ id: { in: Object.values(selected) as string[] } })
+  const pickedRows = await loadPartFacts({ id: { in: Object.values(selected) as string[] }, status: { not: 'inactive' } })
   const build: Partial<Record<ShopPartCategory, PartFacts>> = {}
   for (const key of SHOP_PART_CATEGORIES) {
     const row = pickedRows.find((r) => r.id === selected[key])

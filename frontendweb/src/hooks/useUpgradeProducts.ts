@@ -12,7 +12,7 @@ const NO_SLUGS = [] as const;
  * One category's products in the upgrade flow's shape. The list itself comes from (and is
  * cached in) the Redux catalog, so the upgrade pages, the category pages and the PC builder
  * all share a single request per category. `catalogProducts` is the same list in the catalog's
- * own shape, for the PC builder's spec filters (data/buildFilters.ts).
+ * own shape, for the PC builder's spec filters (data/catalog/buildFilters.ts).
  */
 export function useUpgradeProducts(component: UpgradeComponentKey, options?: { enabled?: boolean }) {
   const enabled = options?.enabled ?? true;

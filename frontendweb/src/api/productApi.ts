@@ -5,7 +5,7 @@ import {
   productCategorySlugs,
   type CategoryProductMap,
   type ProductCategorySlug,
-} from '../data/catalog';
+} from '../data/catalog/catalog';
 
 // Admin-entered spec fields (brand, socket, series, ...) sometimes carry a stray
 // leading tab/newline or an invisible formatting character (zero-width space, a

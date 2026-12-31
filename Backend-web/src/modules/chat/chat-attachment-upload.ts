@@ -1,6 +1,7 @@
-import { fromBuffer as detectFileType } from 'file-type'
+import { randomUUID } from 'crypto'
 import multer from 'multer'
 import { ValidationError } from '../../lib/errors'
+import { sniff } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
 import type { IncomingAttachment } from './chat.repository'
 
@@ -54,13 +55,13 @@ export async function uploadChatAttachments(
       // though it already passed the declared-type check.
       // Pinned to file-type@16.x (not the current major) — later versions
       // are ESM-only and this project compiles to CommonJS.
-      const detected = await detectFileType(file.buffer)
+      const detected = await sniff(file.buffer)
       if (!detected || detected.mime !== file.mimetype) {
         throw new ValidationError(`file content does not match its declared type: ${file.originalname}`)
       }
 
       const ext = ALLOWED_MIME_TYPES[file.mimetype] ?? 'bin'
-      const path = `chat-attachments/${conversationId}-${Date.now()}-${index}.${ext}`
+      const path = `chat-attachments/${conversationId}-${randomUUID()}.${ext}`
       const url = await uploadImage(path, file.buffer, file.mimetype)
       // fileName (shown to the user) is still the client-supplied originalname
       // — safe, it's rendered as text, never used as a path.

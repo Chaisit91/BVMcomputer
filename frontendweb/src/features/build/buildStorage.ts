@@ -14,6 +14,14 @@ export function loadBuild(): SavedBuild {
   }
 }
 
+export function clearBuild(): void {
+  try {
+    sessionStorage.removeItem(KEY);
+  } catch {
+    // Storage blocked — nothing was saved.
+  }
+}
+
 export function saveBuild(build: SavedBuild): void {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(build));
