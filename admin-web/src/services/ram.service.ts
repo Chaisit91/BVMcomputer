@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoEnabled, toPromoPriceField } from '../lib/promoPrice'
 import type { RamFormValues } from '../schemas/ram.schema'
 import type { ExtraSpec, Ram } from '../types/ram'
@@ -24,7 +24,7 @@ export function getRamDetail(id: string): Promise<Ram | null> {
   return api
     .get<Ram>(`/rams/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveRam(

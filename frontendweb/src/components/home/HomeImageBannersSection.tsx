@@ -12,13 +12,13 @@ function ImageBanner({ banner }: { banner: PromoBanner }) {
   const content = banner.imageUrl ? (
     <img
       src={banner.imageUrl}
-      alt={banner.title}
+      alt={banner.title || 'โปรโมชั่น'}
       loading="lazy"
       className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
     />
   ) : (
     // No image uploaded yet in webadmin: fall back to the admin-set gradient (or a plain one).
-    <span className={cn('absolute inset-0 bg-gradient-to-r', banner.gradient || 'from-[#18181B] via-[#27272A] to-[#450A0A]')} aria-hidden="true" />
+    <span className={cn('absolute inset-0 bg-gradient-to-r', banner.gradient || 'from-chrome-deep via-chrome to-ink-light')} aria-hidden="true" />
   );
 
   return banner.href ? (

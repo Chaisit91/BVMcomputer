@@ -13,7 +13,7 @@ test('the order remembers which storefront page it was placed from, and ignores 
     await api.post('http://localhost:8080/api/public/auth/register', { data: { email, password: 'supersecret123', phone: '0800000000', name: 'PW Origin' } })
     for (const placedFrom of ['build', 'not-a-page', undefined]) {
       const res = await api.post(ORDERS, {
-        data: { items: [{ productId: product.id, category: 'case', quantity: 1, unitPrice: 100 }], shippingAddress: address, shippingMethod: 'standard', paymentMethod: 'bank_transfer', saveAddress: false, placedFrom },
+        data: { items: [{ productId: product.id, category: 'case', quantity: 1, unitPrice: 100 }], shippingAddress: address, shippingMethod: 'standard', paymentMethod: 'bank', saveAddress: false, placedFrom },
       })
       expect(res.status()).toBe(201)
       orderIds.push((await res.json()).orderId)

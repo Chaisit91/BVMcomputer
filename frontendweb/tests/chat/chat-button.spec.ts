@@ -48,3 +48,11 @@ test('a click opens the chat, and Escape brings the button back', async ({ page 
   await page.keyboard.press('Escape')
   await expect(button(page)).toBeVisible()
 })
+
+test('it starts in the bottom-left corner until the customer moves it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await expect.poll(async () => Math.round((await box(page)).x)).toBe(EDGE)
+  const b = await box(page)
+  expect(Math.round(b.y + b.height)).toBe(800 - EDGE)
+})

@@ -65,7 +65,7 @@ export function BuildOptionCard({ item, icon: Icon, href, selected, onSelect, on
         title={compatibility?.reason}
         className={cn(
           'relative flex h-full flex-col overflow-hidden rounded-xl border bg-white p-3 text-left shadow-sm outline-none',
-          'border-slate-200 transition-shadow duration-300 ease-out group-hover:shadow-[0_12px_28px_-8px_rgba(11,18,32,0.25)] focus-visible:ring-2 focus-visible:ring-brand/40',
+          'border-line transition-shadow duration-300 ease-out group-hover:shadow-[0_12px_28px_-8px_rgba(11,18,32,0.25)] focus-visible:ring-2 focus-visible:ring-brand/40',
                     incompatible && !selected && 'opacity-60',
         )}
       >

@@ -8,6 +8,7 @@ import { useScheduleDelete } from '../../hooks/usePendingDelete'
 import { useInventorySort } from '../../hooks/useInventorySort'
 import { matchesSearchText } from '../../lib/textSearch'
 import { InventorySortSelect } from '../ui/InventorySortSelect'
+import { typed } from '../../i18n'
 
 // The inventory list for a CPU-cooler category (ซิงค์ลม, ชุดน้ำ): search, sort,
 // sidebar filters and a table, laid out like the other inventory lists. Each
@@ -194,7 +195,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
                       onChange={() => toggle(filter.key, option)}
                       className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
                     />
-                    {option}
+                    {typed(option)}
                   </label>
                 ))}
               </div>
@@ -211,7 +212,7 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="whitespace-nowrap border-b border-gray-100 text-xs text-gray-400">
-                    <th className="min-w-[260px] pb-3 pr-4 font-medium">ชื่อสินค้า</th>
+                    <th className="min-w-[190px] pb-3 pr-4 font-medium">ชื่อสินค้า</th>
                     <th className="pb-3 pr-4 font-medium">แบรนด์</th>
                     {config.columns.map((column) => (
                       <th key={column.title} className="pb-3 pr-4 font-medium">
@@ -227,15 +228,15 @@ export function CpuCoolerListPage({ config }: { config: CpuCoolerListConfig }) {
                 <tbody className="divide-y divide-gray-50">
                   {visible.map((row) => (
                     <tr key={row.id} className="align-top hover:bg-gray-50/80">
-                      <td className="min-w-[260px] max-w-sm py-3.5 pr-4">
+                      <td className="min-w-[190px] max-w-sm py-3.5 pr-4">
                         <Link to={`${config.basePath}/${row.id}`} className="block whitespace-normal break-words font-medium leading-snug text-gray-800 hover:text-rose-500">
-                          {row.name}
+                          {typed(row.name)}
                         </Link>
                         <span className="mt-0.5 block font-mono text-[11px] text-gray-400">{row.sku}</span>
                       </td>
-                      <td className="whitespace-nowrap py-3.5 pr-4 text-gray-600">{row.brand}</td>
+                      <td className="whitespace-nowrap py-3.5 pr-4 text-gray-600">{typed(row.brand)}</td>
                       {config.columns.map((column) => (
-                        <td key={column.title} className="min-w-[7rem] max-w-[14rem] py-3.5 pr-4 leading-snug text-gray-600">
+                        <td key={column.title} className="min-w-[5rem] max-w-[10rem] py-3.5 pr-4 leading-snug text-gray-600">
                           <span className="block whitespace-normal break-words">{column.value(row) || <span className="text-gray-300">-</span>}</span>
                         </td>
                       ))}

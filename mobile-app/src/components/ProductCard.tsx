@@ -9,6 +9,7 @@ import type { ProductSummary } from '../lib/types';
 import { useCart } from '../state/cart';
 import { colors, styles } from './ui';
 import { Text } from './text';
+import { WishButton } from './WishButton';
 
 /**
  * Same card as the storefront's category grid: picture on white, two-line name,
@@ -42,6 +43,9 @@ export function ProductCard({ product, category, width, showSold }: { product: P
             <Text style={{ color: '#fff', fontSize: 10, fontWeight: '600' }}>สินค้าหมด</Text>
           </View>
         ) : null}
+        <View style={{ position: 'absolute', top: 8, right: 8 }}>
+          <WishButton category={category} productId={product.id} />
+        </View>
       </View>
       <View style={{ paddingHorizontal: 10, paddingBottom: 10, gap: 4, borderTopWidth: 1, borderColor: '#f1f5f9', paddingTop: 8 }}>
         <Text numberOfLines={2} style={{ fontSize: 13, fontWeight: '600', color: colors.text, minHeight: 36, lineHeight: 18 }}>

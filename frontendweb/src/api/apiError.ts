@@ -9,11 +9,15 @@ export class ApiError extends Error {
   readonly status: number | null;
   readonly isNetworkError: boolean;
 
-  constructor(message: string, status: number | null, isNetworkError: boolean) {
+  /** The request went out but no answer came in time — the backend may still have acted on it. */
+  readonly isTimeout: boolean;
+
+  constructor(message: string, status: number | null, isNetworkError: boolean, isTimeout = false) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.isNetworkError = isNetworkError;
+    this.isTimeout = isTimeout;
   }
 }
 
@@ -44,8 +48,8 @@ export function toApiError(error: unknown): ApiError {
 
   if (isAxiosError(error)) {
     if (!error.response) {
-      const message = error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT' ? TIMEOUT_MESSAGE : NETWORK_MESSAGE;
-      return new ApiError(message, null, true);
+      const timedOut = error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT';
+      return new ApiError(timedOut ? TIMEOUT_MESSAGE : NETWORK_MESSAGE, null, true, timedOut);
     }
     const { status, data, headers } = error.response;
     // Dev proxy (vite.config.ts) answering for a Backend-web that isn't running: same as no response.

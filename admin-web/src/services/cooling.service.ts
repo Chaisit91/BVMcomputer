@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoEnabled, toPromoPriceField } from '../lib/promoPrice'
 import type { CoolingFormValues } from '../schemas/cooling.schema'
 import type { Cooling, ExtraSpec } from '../types/cooling'
@@ -24,7 +24,7 @@ export function getCoolingDetail(id: string): Promise<Cooling | null> {
   return api
     .get<Cooling>(`/coolings/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveCooling(

@@ -32,7 +32,7 @@ export function RequireLogin({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => dispatch(requestLogin())}
-              className="flex h-11 items-center justify-center rounded-full bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              className="flex h-11 items-center justify-center rounded-md bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
               เข้าสู่ระบบ
             </button>

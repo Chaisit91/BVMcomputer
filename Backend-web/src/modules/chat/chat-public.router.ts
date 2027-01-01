@@ -46,12 +46,13 @@ function rateLimitByCustomerId(req: CustomerAuthenticatedRequest, res: Response,
   const customerId = req.customer!.id
   const now = Date.now()
   const recent = (recentRequestsByCustomer.get(customerId) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS)
-  recent.push(now)
   recentRequestsByCustomer.set(customerId, recent)
-  if (recent.length > RATE_LIMIT_MAX_REQUESTS) {
+  // Refused requests are not recorded, so hammering cannot grow the list.
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
     res.status(429).json({ message: 'ส่งข้อความถี่เกินไป กรุณาลองใหม่อีกครั้งในอีกสักครู่' })
     return
   }
+  recent.push(now)
   next()
 }
 

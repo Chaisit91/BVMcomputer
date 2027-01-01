@@ -8,6 +8,7 @@ import { matchesSearchText } from '../../../lib/textSearch'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { deleteComputerUpgrade, getComputerUpgrades } from '../../../services/computerUpgrade.service'
 import { upgradeStage, type ComputerUpgrade } from '../../../types/computerUpgrade'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -24,7 +25,7 @@ export function ComputerUpgradeListPage() {
   const confirm = useConfirm()
 
   const handleDelete = async (upgrade: ComputerUpgrade) => {
-    if (!(await confirm(`ยืนยันการลบรายการอัพเกรดของ ${upgrade.customerName}?`))) return
+    if (!(await confirm(`ยืนยันการลบรายการอัพเกรดของ ${typed(upgrade.customerName)}?`))) return
     await deleteComputerUpgrade(upgrade.id)
     setUpgrades((rows) => rows.filter((row) => row.id !== upgrade.id))
   }

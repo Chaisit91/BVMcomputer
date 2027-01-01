@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import multer from 'multer'
 import { ValidationError } from '../../lib/errors'
+import { realImage } from '../../utils/realImage'
 import { uploadImage } from '../../utils/uploadImage'
 import { productImageRepository } from './product-image.repository'
 
@@ -23,9 +24,9 @@ productImageRouter.post('/', upload.array('files', 10), async (req, res) => {
 
   const created = await Promise.all(
     files.map(async (file, index) => {
-      const ext = file.originalname.split('.').pop() ?? 'jpg'
+      const { ext, mime } = await realImage(file)
       const path = `product-images/${productId}-${Date.now()}-${index}.${ext}`
-      const url = await uploadImage(path, file.buffer, file.mimetype)
+      const url = await uploadImage(path, file.buffer, mime)
       return productImageRepository.add(productId, { url, fileName: file.originalname })
     }),
   )

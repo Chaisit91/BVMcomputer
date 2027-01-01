@@ -130,6 +130,7 @@ def boolean(target, cutters, op='DIFFERENCE'):
     mod = target.modifiers.new('bool', 'BOOLEAN')
     mod.operation = op
     mod.solver = 'EXACT'
+    mod.use_self = len(cutters) > 1              # cutters that overlap each other
     mod.object = cutter
     select_only(target)
     try:

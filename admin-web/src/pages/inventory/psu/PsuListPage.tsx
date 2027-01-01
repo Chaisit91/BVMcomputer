@@ -12,6 +12,7 @@ import { psuPowerGroup } from '../../../lib/catalogGroups'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { deletePsu, getPsus } from '../../../services/psu.service'
 import type { Psu } from '../../../types/psu'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -80,7 +81,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -403,11 +404,11 @@ export function PsuListPage() {
                       </td>
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
                         <Link to={`/inventory/psu/${item.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
-                          {item.name}
+                          {typed(item.name)}
                         </Link>
                         <span className="text-xs text-gray-400">{item.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(item.brand)}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.continuousPower}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.energyEfficient}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.modular}</td>

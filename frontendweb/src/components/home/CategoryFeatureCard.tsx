@@ -19,10 +19,10 @@ export function CategoryFeatureCard({ item }: { item: CategoryFeatureItem }) {
   return (
     <Link
       to={item.to}
-      className="group flex h-[62px] w-[calc((100%-16px)/2)] shrink-0 items-center gap-3 rounded-xl border border-[#F1F5F9] bg-white px-3.5 sm:w-[190px] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[#FECACA] hover:shadow-[0_10px_24px_-8px_rgba(220,38,38,0.22)] focus-visible:border-[#FECACA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/25 sm:px-4"
+      className="group flex h-[62px] w-[calc((100%-16px)/2)] shrink-0 items-center gap-3 rounded-xl border border-slate-100 bg-white px-3.5 sm:w-[190px] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-200 ease-out hover:-translate-y-0.5 hover:border-red-200 hover:shadow-[0_10px_24px_-8px_rgba(220,38,38,0.22)] focus-visible:border-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/25 sm:px-4"
     >
-      <Icon className="h-[27px] w-[27px] shrink-0 text-[#3F3F46] transition-all duration-200 ease-out group-hover:scale-105 group-hover:text-[#DC2626] group-focus-visible:text-[#DC2626]" />
-      <span className="min-w-0 text-sm font-semibold leading-tight text-[#27272A] transition-colors duration-200 ease-out group-hover:text-[#DC2626] group-focus-visible:text-[#DC2626] sm:text-[15px]">
+      <Icon className="h-[27px] w-[27px] shrink-0 text-slate-700 transition duration-200 ease-out group-hover:scale-105 group-hover:text-brand group-focus-visible:text-brand" />
+      <span className="min-w-0 text-sm font-semibold leading-tight text-ink transition-colors duration-200 ease-out group-hover:text-brand group-focus-visible:text-brand sm:text-[15px]">
         {item.title}
       </span>
     </Link>

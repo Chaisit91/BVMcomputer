@@ -1,0 +1,46 @@
+/* Hallmark · redesign: restyle · genre: modern-minimal · theme: Blueprint (by request: same system as admin-web) · blueprint: whiteprint
+ * brand red kept · layout, content and wiring unchanged
+ * waive 59 · radius 2-4px instead of 0: dense form controls */
+/* Space-separated RGB so Tailwind can add opacity. */
+:root {
+  /* Neutrals: a cool paper sheet with prussian ink. */
+  --sheet: 255 255 255;
+  --slate-50: 241 244 249;
+  --slate-100: 232 238 246;
+  --slate-200: 208 218 232;
+  --slate-300: 172 187 208;
+  --slate-400: 92 110 138;
+  --slate-500: 75 94 124;
+  --slate-600: 57 75 104;
+  --slate-700: 41 58 86;
+  --slate-800: 27 43 70;
+  --slate-900: 15 31 57;
+  --ink: 15 31 57;
+  --ink-light: 27 43 70;
+  /* PC-builder panels: a quieter line, and the parts list at rest / hovered. */
+  --line-soft: 226 232 240;
+  --row: 244 245 247;
+  --row-hover: 248 248 250;
+  /* Prussian blue ground: hero sheets, footer. */
+  --chrome: 11 36 71;
+  --chrome-deep: 7 25 51;
+  /* Brand red: main action, current selection, errors. */
+  --brand: 226 0 26;
+  --brand-light: 255 45 63;
+  --brand-dark: 179 0 15;
+  --red-50: 255 246 246;
+  --red-100: 255 226 228;
+  --red-200: 255 196 200;
+  --red-300: 255 147 154;
+  --red-400: 244 78 91;
+  /* Blue ink on the prussian ground, and the button fill that goes with it. */
+  --sky-ink: 156 195 238;
+  --sky-button: 42 103 180;
+  --focus: 29 79 145;
+  --autofill: 234 242 255;
+
+  --font-body: 'IBM Plex Sans Thai', 'Leelawadee UI', system-ui, sans-serif;
+  --font-display: 'Chakra Petch', 'IBM Plex Sans Thai', 'Leelawadee UI', sans-serif;
+  --dur-short: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

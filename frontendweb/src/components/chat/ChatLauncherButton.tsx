@@ -60,13 +60,13 @@ export const ChatLauncherButton = forwardRef<HTMLButtonElement, ChatLauncherButt
     const dragState = useRef<{ startX: number; startY: number; originX: number; originY: number; dragged: boolean } | null>(null);
 
     // Real side effect: place the button on mount — a remembered spot if there is one, otherwise
-    // the default bottom-right corner (computed from the button's actual rendered size).
+    // the default bottom-left corner (computed from the button's actual rendered size).
     useEffect(() => {
       const el = buttonRef.current;
       if (!el) return;
       const size = el.getBoundingClientRect();
       const stored = loadStoredPosition();
-      const fallback = { x: window.innerWidth - size.width - EDGE_MARGIN, y: window.innerHeight - size.height - EDGE_MARGIN };
+      const fallback = { x: EDGE_MARGIN, y: window.innerHeight - size.height - EDGE_MARGIN };
       setPosition(clampPosition(stored ?? fallback, size));
     }, []);
 
@@ -136,12 +136,12 @@ export const ChatLauncherButton = forwardRef<HTMLButtonElement, ChatLauncherButt
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         aria-label={unreadCount > 0 ? `ปรึกษาแอดมิน (ข้อความใหม่ ${unreadCount} ข้อความ)` : 'ปรึกษาแอดมิน'}
+        inert={hidden}
         aria-hidden={hidden || undefined}
-        tabIndex={hidden ? -1 : undefined}
         title="ปรึกษาแอดมิน"
         style={position ? { left: position.x, top: position.y, right: 'auto', bottom: 'auto' } : undefined}
         className={cn(
-          'fixed bottom-4 right-4 z-40 flex h-11 w-11 touch-none select-none items-center justify-center gap-1.5 rounded-full bg-brand text-xs font-semibold text-white shadow-[0_8px_24px_-6px_rgba(226,0,26,0.55)] transition-[opacity,transform,background-color] duration-200 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 motion-reduce:transition-none sm:h-10 sm:w-auto sm:px-4',
+          'fixed bottom-4 left-4 z-40 flex h-11 w-11 touch-none select-none items-center justify-center gap-1.5 rounded-md bg-brand text-xs font-semibold text-white shadow-[0_8px_24px_-6px_rgba(226,0,26,0.55)] transition-[opacity,transform,background-color] duration-200 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 motion-reduce:transition-none sm:h-10 sm:w-auto sm:px-4',
           !isDragging && 'transition-[opacity,transform,background-color,left,top]',
           hidden ? 'pointer-events-none translate-y-2 scale-90 opacity-0' : 'translate-y-0 scale-100',
           !hidden && (position ? 'opacity-100' : 'opacity-0'),

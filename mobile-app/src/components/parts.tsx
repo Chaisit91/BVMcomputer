@@ -1,10 +1,12 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Alert, FlatList, Keyboard, Modal, View } from 'react-native';
+import { Alert, FlatList, Keyboard, Modal, ScrollView, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Appear, Pressable } from './motion';
 import { Icon } from './Icon';
+import { Chip, FilterChips } from './select';
+import { applyBrowse, buildFilterDefs, buildSortOptions, emptyBrowseState, type BrowseState } from '../lib/buildFilters';
 import { api } from '../lib/api';
 import { formatBaht } from '../lib/format';
 import type { AdvisorSlot, CartItem, ProductSummary, UpgradePart, UpgradeSelection } from '../lib/types';
@@ -148,6 +150,9 @@ function PartDetails({ product, blockedReason, onPick, onBack }: { product: Slot
   );
 }
 
+/** Parts that fit come first, as on the storefront. "unchecked" and "unmapped" lack the spec data to tell. */
+const FIT_ORDER: Record<string, number> = { compatible: 0, unchecked: 1, warning: 2, unmapped: 3, incompatible: 4 };
+
 /**
  * Full-screen product search for one slot. Models that don't fit the parts in `fitWith`, or cost
  * more than `budget`, stay hidden until asked for. Tapping a product shows its details; its
@@ -156,24 +161,25 @@ function PartDetails({ product, blockedReason, onPick, onBack }: { product: Slot
  */
 export function PartPicker({ slot, budget, fitWith, strict = false, onPick, onClose }: { slot: AdvisorSlot; budget?: number; fitWith?: UpgradeSelection; strict?: boolean; onPick: (p: SlotProduct) => void; onClose: () => void }) {
   const { data, error, loading, reload } = useLoad(() => slotProducts(slot), [slot]);
-  // If the check can't be made nothing is hidden, as on the web.
+  // If the check can't be made nothing is hidden, and the picker says so.
   const fit = useLoad(async () => {
     if (!fitWith) return null;
     const ids = Object.fromEntries(Object.entries(fitWith).map(([key, p]) => [key, p.productId]));
     return (await api.buildCompatibility(ids, slot)).options;
   }, [slot]);
   const verdicts = fit.data;
-  const [query, setQuery] = useState('');
+  const [browse, setBrowse] = useState<BrowseState>(emptyBrowseState);
   const [showAll, setShowAll] = useState(false);
   const [viewing, setViewing] = useState<SlotProduct | null>(null);
   /** Why a product can't be picked here; undefined when it can. */
   const blockedReason = (id: string) => (strict && verdicts?.[id]?.status === 'incompatible' ? (verdicts[id].reason ?? 'ใช้ร่วมกันไม่ได้') : undefined);
   const { list, hidden } = useMemo(() => {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const found = (data ?? []).filter((p) => words.every((w) => `${p.name} ${p.brand}`.toLowerCase().includes(w)) && (!fitWith || p.inStock !== false));
+    const order = (p: SlotProduct) => FIT_ORDER[verdicts?.[p.id]?.status ?? 'unmapped'] ?? 3;
+    const sellable = (data ?? []).filter((p) => !fitWith || p.inStock !== false);
+    const found = applyBrowse(verdicts ? [...sellable].sort((a, b) => order(a) - order(b)) : sellable, buildFilterDefs[slot], browse, (p) => order(p) === 4);
     const suitable = found.filter((p) => (budget === undefined || p.price <= budget) && verdicts?.[p.id]?.status !== 'incompatible');
     return { list: showAll ? found : suitable, hidden: found.length - suitable.length };
-  }, [data, query, budget, showAll, verdicts, fitWith]);
+  }, [data, slot, browse, budget, showAll, verdicts, fitWith]);
 
   return (
     <Modal animationType="slide" onRequestClose={() => (viewing ? setViewing(null) : onClose())}>
@@ -185,7 +191,25 @@ export function PartPicker({ slot, budget, fitWith, strict = false, onPick, onCl
             <Icon name="x" size={24} color={colors.text} />
           </Pressable>
         </View>
-        <SearchBar value={query} onChangeText={setQuery} placeholder="ค้นหาชื่อรุ่น" style={{ marginHorizontal: 16 }} />
+        <SearchBar value={browse.query} onChangeText={(query) => setBrowse((b) => ({ ...b, query }))} placeholder="ค้นหาชื่อรุ่น" style={{ marginHorizontal: 16 }} />
+        {data ? (
+          <View style={{ gap: 8, paddingTop: 10 }}>
+            <FilterChips slot={slot} products={data} state={browse} onChange={setBrowse} inset={16} />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={{ flexGrow: 0, flexShrink: 0 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+              {buildSortOptions.map((s) => (
+                <Chip key={s.value} label={s.label} active={browse.sort === s.value} onPress={() => setBrowse((b) => ({ ...b, sort: s.value }))} />
+              ))}
+            </ScrollView>
+          </View>
+        ) : null}
+        {fit.error && !fit.loading ? (
+          <View style={[styles.row, { gap: 12, marginHorizontal: 16, marginTop: 10, padding: 10, borderRadius: 10, backgroundColor: colors.warningSoft }]}>
+            <Text style={{ flex: 1, fontSize: 13, color: '#92400e' }}>ตรวจความเข้ากันได้ไม่สำเร็จ รุ่นที่แสดงอาจใส่ด้วยกันไม่ได้</Text>
+            <Pressable hitSlop={8} onPress={fit.reload}>
+              <Text style={{ fontWeight: '600', color: '#92400e', textDecorationLine: 'underline' }}>ตรวจอีกครั้ง</Text>
+            </Pressable>
+          </View>
+        ) : null}
         {budget !== undefined || hidden > 0 ? (
           <View style={[styles.row, { justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingTop: 10 }]}>
             <Text style={[styles.muted, { flexShrink: 1 }]}>{budget !== undefined ? `งบที่เหลือ ${formatBaht(Math.max(0, budget))}` : showAll ? 'รุ่นสีจางใส่ด้วยกันไม่ได้' : 'แสดงเฉพาะรุ่นที่ใส่ด้วยกันได้'}</Text>
@@ -225,6 +249,7 @@ export function PartPicker({ slot, budget, fitWith, strict = false, onPick, onCl
                     <Text style={{ color: blocked ? colors.muted : colors.text, lineHeight: 20 }}>{item.name}</Text>
                     <Text style={[styles.price, { fontSize: 14 }]}>{formatBaht(item.price)}</Text>
                     {unfit ? <Text style={{ fontSize: 12, color: colors.danger }}>{verdict?.reason ?? 'ใช้ร่วมกันไม่ได้'}</Text> : null}
+                    {verdict?.reason && (verdict.status === 'warning' || verdict.status === 'unchecked') ? <Text style={{ fontSize: 12, lineHeight: 18, color: colors.warning }}>{verdict.reason}</Text> : null}
                     <Text style={{ fontSize: 12, color: colors.muted, textDecorationLine: 'underline', marginTop: 2 }}>ดูรายละเอียด</Text>
                   </View>
                   {blocked ? null : <Button title="เลือก" onPress={() => onPick(item)} style={{ height: 40, paddingHorizontal: 16 }} />}

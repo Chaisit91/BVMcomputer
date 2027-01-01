@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import * as wishlistApi from '../../api/wishlistApi';
 import { getErrorMessage } from '../../api/apiError';
 import { logoutUser, sessionExpired, signedIn } from '../auth/authSlice';
-import type { ProductCategorySlug } from '../../data/catalog';
+import type { ProductCategorySlug } from '../../data/catalog/catalog';
 import type { AccountDataSource, RequestStatus, WishlistEntry } from '../../types/api';
 
 interface WishlistState {
@@ -13,6 +13,8 @@ interface WishlistState {
   source: AccountDataSource | null;
   /** Last add/remove that the server refused — the optimistic change has already been undone. */
   mutationError: string | null;
+  /** Hearts pressed while the list was still loading — put back on top of the list when it arrives. */
+  pressedWhileLoading: { item: WishlistEntry; liked: boolean }[];
 }
 
 const initialState: WishlistState = {
@@ -21,6 +23,7 @@ const initialState: WishlistState = {
   error: null,
   source: null,
   mutationError: null,
+  pressedWhileLoading: [],
 };
 
 type WishlistRootState = { wishlist: WishlistState };
@@ -28,6 +31,13 @@ type WishlistRootState = { wishlist: WishlistState };
 interface WishlistItemRef {
   category: ProductCategorySlug;
   productId: string;
+}
+
+/** Note a heart pressed before the list arrived (the latest press per product wins). */
+function notePress(state: WishlistState, item: WishlistEntry, liked: boolean) {
+  if (state.status === 'succeeded') return;
+  state.pressedWhileLoading = state.pressedWhileLoading.filter((press) => !sameItem(press.item, item));
+  state.pressedWhileLoading.push({ item, liked });
 }
 
 const sameItem = (a: WishlistItemRef, b: WishlistItemRef) => a.category === b.category && a.productId === b.productId;
@@ -97,6 +107,12 @@ const wishlistSlice = createSlice({
       .addCase(fetchWishlist.fulfilled, (state, action) => {
         state.status = 'succeeded';
         state.entries = action.payload.data;
+        for (const { item, liked } of state.pressedWhileLoading) {
+          const saved = state.entries.some((entry) => sameItem(entry, item));
+          if (liked && !saved) state.entries.unshift(item);
+          if (!liked && saved) state.entries = state.entries.filter((entry) => !sameItem(entry, item));
+        }
+        state.pressedWhileLoading = [];
         state.source = action.payload.source;
       })
       .addCase(fetchWishlist.rejected, (state, action) => {
@@ -105,9 +121,9 @@ const wishlistSlice = createSlice({
       })
       .addCase(addToWishlist.pending, (state, action) => {
         state.mutationError = null;
-        if (!state.entries.some((entry) => sameItem(entry, action.meta.arg))) {
-          state.entries.unshift({ ...action.meta.arg, addedAt: new Date().toISOString() });
-        }
+        const entry = { ...action.meta.arg, addedAt: new Date().toISOString() };
+        notePress(state, entry, true);
+        if (!state.entries.some((existing) => sameItem(existing, entry))) state.entries.unshift(entry);
       })
       .addCase(addToWishlist.fulfilled, (state, action) => {
         const index = state.entries.findIndex((entry) => sameItem(entry, action.payload.data));
@@ -115,17 +131,20 @@ const wishlistSlice = createSlice({
         state.source = action.payload.source;
       })
       .addCase(addToWishlist.rejected, (state, action) => {
+        state.pressedWhileLoading = state.pressedWhileLoading.filter((press) => !sameItem(press.item, action.meta.arg));
         state.entries = state.entries.filter((entry) => !sameItem(entry, action.meta.arg));
         state.mutationError = action.payload ?? 'เพิ่มสินค้าในรายการโปรดไม่สำเร็จ';
       })
       .addCase(removeFromWishlist.pending, (state, action) => {
         state.mutationError = null;
+        notePress(state, action.meta.arg, false);
         state.entries = state.entries.filter((entry) => !sameItem(entry, action.meta.arg));
       })
       .addCase(removeFromWishlist.fulfilled, (state, action) => {
         state.source = action.payload.source;
       })
       .addCase(removeFromWishlist.rejected, (state, action) => {
+        state.pressedWhileLoading = state.pressedWhileLoading.filter((press) => !sameItem(press.item, action.meta.arg));
         if (!state.entries.some((entry) => sameItem(entry, action.meta.arg))) {
           state.entries.push(action.meta.arg);
           state.entries.sort((a, b) => b.addedAt.localeCompare(a.addedAt));

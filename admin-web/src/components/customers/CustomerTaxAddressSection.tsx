@@ -11,6 +11,7 @@ import {
   type CustomerTaxAddress,
   type CustomerTaxAddressInput,
 } from '../../services/customerTaxAddress.service'
+import { typed } from '../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -63,7 +64,7 @@ export function CustomerTaxAddressSection({ customerId }: { customerId: string }
   }
 
   const handleDelete = async (address: CustomerTaxAddress) => {
-    if (!(await confirm(`ลบที่อยู่ใบกำกับภาษีของ "${address.name}" นี้?`))) return
+    if (!(await confirm(`ลบที่อยู่ใบกำกับภาษีของ "${typed(address.name)}" นี้?`))) return
     setAddresses(await deleteCustomerTaxAddress(customerId, address.id))
   }
 
@@ -94,7 +95,7 @@ export function CustomerTaxAddressSection({ customerId }: { customerId: string }
           <div key={address.id} className="flex items-start gap-3 rounded-xl border border-gray-200 px-4 py-3">
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <span className="font-medium text-gray-800">{address.name}</span>
+                <span className="font-medium text-gray-800">{typed(address.name)}</span>
                 <span className="text-xs text-gray-400">{address.payerType === 'company' ? 'นิติบุคคล' : 'บุคคลธรรมดา'}</span>
                 {address.isDefault && (
                   <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-500">ค่าเริ่มต้น</span>
@@ -102,7 +103,7 @@ export function CustomerTaxAddressSection({ customerId }: { customerId: string }
               </div>
               <p className="text-sm text-gray-500">เลขผู้เสียภาษี: {address.taxId}</p>
               <p className="mt-1 text-sm text-gray-500">
-                {address.addressLine} ต.{address.subdistrict} อ.{address.district} จ.{address.province} {address.postalCode}
+                {typed(address.addressLine)} ต.{typed(address.subdistrict)} อ.{typed(address.district)} จ.{typed(address.province)} {address.postalCode}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1">

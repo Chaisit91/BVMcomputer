@@ -8,6 +8,9 @@ interface StoredSession {
 }
 
 const KEY = 'bvm.session';
+// Set while a not-remembered sign-in is open in some tab, so a new tab knows to ask the backend who is signed
+// in (the session cookie is shared by every tab; sessionStorage isn't). Holds no customer data.
+const OPEN_ELSEWHERE_KEY = 'bvm.session.open';
 
 /**
  * Dev only: a session saved during an earlier `npm run dev` run doesn't count, so every dev run
@@ -48,11 +51,21 @@ export function loadSession(): StoredSession | null {
   return null;
 }
 
+/** No session stored in this tab, but one was opened in another tab of this browser. */
+export function sessionOpenElsewhere(): boolean {
+  try {
+    return window.localStorage.getItem(OPEN_ELSEWHERE_KEY) === (__DEV_RUN_ID__ || '1');
+  } catch {
+    return false;
+  }
+}
+
 export function saveSession(session: StoredSession, remember: boolean): void {
   clearSession();
   try {
     const stored: StoredSession = __DEV_RUN_ID__ ? { ...session, devRunId: __DEV_RUN_ID__ } : session;
     (remember ? window.localStorage : window.sessionStorage).setItem(KEY, JSON.stringify(stored));
+    if (!remember) window.localStorage.setItem(OPEN_ELSEWHERE_KEY, __DEV_RUN_ID__ || '1');
   } catch {
     // Session just won't survive a reload.
   }
@@ -62,10 +75,21 @@ export function clearSession(): void {
   for (const store of stores()) {
     try {
       store.removeItem(KEY);
+      store.removeItem(OPEN_ELSEWHERE_KEY);
     } catch {
       // Nothing to clear.
     }
   }
+}
+
+/** Calls back when another tab has logged out (and not signed straight back in). */
+export function onSignedOutElsewhere(callback: () => void): void {
+  window.addEventListener('storage', (event) => {
+    if ((event.key !== KEY && event.key !== OPEN_ELSEWHERE_KEY) || event.newValue !== null) return;
+    if (window.localStorage.getItem(KEY) || window.localStorage.getItem(OPEN_ELSEWHERE_KEY)) return;
+    clearSession();
+    callback();
+  });
 }
 
 export function getStoredToken(): string | null {

@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { customerAuthMiddleware, type CustomerAuthenticatedRequest } from '../../middleware/customerAuthMiddleware'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { assertValidComputerUpgradeSubmission } from '../../schemas/computerUpgradePublic.schema'
 import { computerUpgradeService } from './computer-upgrade.service'
 
@@ -11,7 +12,8 @@ export const computerUpgradePublicRouter = Router()
 // by the server, never taken from the request, no matter what a caller sends.
 computerUpgradePublicRouter.use(customerAuthMiddleware)
 
-computerUpgradePublicRouter.post('/', async (req: CustomerAuthenticatedRequest, res) => {
+const submissions = ipRateLimit(20, 60 * 60_000, 'ส่งคำขอบ่อยเกินไป กรุณารอสักครู่')
+computerUpgradePublicRouter.post('/', submissions, async (req: CustomerAuthenticatedRequest, res) => {
   const data = assertValidComputerUpgradeSubmission(req.body)
 
   const created = await computerUpgradeService.create({

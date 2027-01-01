@@ -76,6 +76,7 @@ function PageSlot({ outlet, location, navigationType, path, leaving, scrolled = 
   return (
     <div
       ref={ref}
+      inert={leaving}
       aria-hidden={leaving || undefined}
       data-live-page={leaving ? undefined : ''}
       style={leaving ? { transform: `translateY(${-scrolled}px)` } : undefined}

@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto'
 import { z } from 'zod'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
@@ -29,7 +30,8 @@ const productPricingSchema = z
 // @unique with no DB default — every create path must assign one itself
 // rather than trust whatever the client sent (or didn't).
 export function generateSku(prefix: string): string {
-  return `${prefix}-${Date.now().toString(36).toUpperCase()}`
+  // The random tail keeps two made in the same millisecond apart.
+  return `${prefix}-${Date.now().toString(36)}${randomInt(36 ** 3).toString(36).padStart(3, '0')}`.toUpperCase()
 }
 
 export function assertValidProductPricing(data: Record<string, unknown>) {

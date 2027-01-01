@@ -43,25 +43,12 @@ export function UpgradeHeroBanner({
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <div className="relative mb-5 box-border flex w-full flex-col justify-center overflow-hidden rounded-2xl border border-red-100 bg-gradient-to-br from-white via-white to-red-50 px-6 py-6 sm:min-h-[304px] sm:px-12 sm:py-10">
-      {/* Background only — soft pink glow + a thin abstract reflection, no text baked in. */}
-      <span
-        className="pointer-events-none absolute -right-10 -top-24 h-72 w-72 rounded-full bg-brand/10 blur-[90px]"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute -bottom-16 right-1/3 h-56 w-56 rounded-full bg-rose-200/40 blur-[80px]"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-white/40 to-transparent sm:block"
-        aria-hidden="true"
-      />
+    <div className="relative mb-5 box-border flex w-full flex-col justify-center overflow-hidden rounded-2xl blueprint-light border border-slate-200 px-6 py-6 sm:min-h-[304px] sm:px-12 sm:py-10">
 
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         {/* Left ~51% */}
         <div className="flex flex-col justify-center sm:w-[51%]">
-          <span className="inline-block w-fit rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">
+          <span className="inline-block w-fit rounded-md bg-brand/10 px-2.5 py-1 text-[10px] font-bold text-brand">
             {badge}
           </span>
           <h1 className="mt-2 text-[32px] font-extrabold leading-[1.1] sm:text-[38px]">

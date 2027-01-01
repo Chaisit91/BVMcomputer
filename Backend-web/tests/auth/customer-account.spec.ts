@@ -4,6 +4,7 @@ import { OAuth2Client } from 'google-auth-library'
 import { test, expect } from '@playwright/test'
 import { errorMiddleware } from '../../src/middleware/errorMiddleware'
 import { customerAuthRouter } from '../../src/modules/customer-auth/customer-auth.router'
+import { hashPassword } from '../../src/utils/password'
 import { createPasswordSetupToken } from '../../src/utils/passwordSetupToken'
 import { createFixtureCustomer, deleteFixtureCustomer, prisma } from '../support/fixtures'
 
@@ -90,14 +91,14 @@ test.describe('Google sign-in and "forgot password"', () => {
   let close = () => {}
   const mail = { key: process.env.MAILJET_API_KEY, google: process.env.GOOGLE_CLIENT_ID }
   const verify = OAuth2Client.prototype.verifyIdToken
-  let google: { sub: string; email: string; name?: string } | null = null
+  let google: { sub: string; email: string; name?: string; email_verified?: boolean } | null = null
 
   test.beforeAll(async () => {
     delete process.env.MAILJET_API_KEY
     process.env.GOOGLE_CLIENT_ID = 'pw-client-id'
     OAuth2Client.prototype.verifyIdToken = (async () => {
       if (!google) throw new Error('bad signature')
-      return { getPayload: () => google }
+      return { getPayload: () => ({ email_verified: true, ...google }) }
     }) as never
     const app = express().use(express.json()).use(customerAuthRouter).use(errorMiddleware)
     const server = await new Promise<import('node:http').Server>((done) => {
@@ -135,6 +136,30 @@ test.describe('Google sign-in and "forgot password"', () => {
         expect((await res.json()).user).toMatchObject({ id: customer.id, name: customer.fullName })
       }
       expect(await prisma.customer.count({ where: { email: { equals: customer.email, mode: 'insensitive' } } })).toBe(1)
+    } finally {
+      await deleteFixtureCustomer(customer.id)
+    }
+  })
+
+  test('linking Google removes a password set by whoever registered the email first, and their sessions', async ({ request }) => {
+    const customer = await createFixtureCustomer()
+    const password = 'stranger1234'
+    try {
+      await prisma.customer.update({ where: { id: customer.id }, data: { passwordHash: await hashPassword(password), passwordResetTokenHash: `pw-${stamp()}` } })
+      const login = () => request.post(`${AUTH}/login`, { headers: { 'X-Client': 'mobile' }, data: { email: customer.email, password } })
+      const { token } = await (await login()).json()
+      const me = () => request.get(`${AUTH}/me`, { headers: { 'X-Client': 'mobile', Authorization: `Bearer ${token}`, Cookie: '' } })
+      expect((await me()).status()).toBe(200)
+
+      google = { sub: `pw-${stamp()}`, email: customer.email, email_verified: false }
+      expect((await signIn(request)).status()).toBe(401)
+      expect((await prisma.customer.findUniqueOrThrow({ where: { id: customer.id } })).googleId).toBeNull()
+
+      google = { ...google, email_verified: true }
+      expect((await signIn(request)).status()).toBe(200)
+      expect((await login()).status()).toBe(401)
+      expect((await me()).status()).toBe(401)
+      expect(await prisma.customer.findUniqueOrThrow({ where: { id: customer.id } })).toMatchObject({ passwordHash: null, passwordResetTokenHash: null })
     } finally {
       await deleteFixtureCustomer(customer.id)
     }

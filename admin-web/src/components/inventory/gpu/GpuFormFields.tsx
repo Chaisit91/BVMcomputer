@@ -97,6 +97,7 @@ export function GpuFormFields({
                 className={inputClass}
                 {...register('sellingPrice', { valueAsNumber: true })}
               />
+              {errors.sellingPrice && <p className="mt-1 text-xs text-red-500">{errors.sellingPrice.message}</p>}
             </div>
             <div className="flex items-center justify-between border-t border-gray-50 pt-4">
               <div>
@@ -130,6 +131,7 @@ export function GpuFormFields({
                 className={inputClass}
                 {...register('stock', { valueAsNumber: true })}
               />
+              {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">สถานะ (Status)</label>

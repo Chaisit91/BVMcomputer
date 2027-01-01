@@ -44,12 +44,13 @@ test.describe('Banner — schedule with time, and image upload', () => {
 
       await prisma.banner.update({ where: { id: created.id }, data: { targetLink: '/keep-me' } })
       await page.goto(`/manage/banners/${created.id}/edit`)
-      await expect(page.locator('#banner-end')).toHaveValue('31/12/2573 18:45')
-      await page.locator('#banner-end').fill('31/12/2030 20:00')
+      // The edit page no longer shows dates; saving keeps the banner's own.
+      await expect(page.getByRole('button', { name: 'บันทึกการเปลี่ยนแปลง' })).toBeVisible()
+      await expect(page.locator('#banner-end')).toHaveCount(0)
       await page.getByRole('button', { name: 'บันทึกการเปลี่ยนแปลง' }).click()
       await expect(page).toHaveURL(/\/manage\/banners$/)
       const edited = await prisma.banner.findUniqueOrThrow({ where: { id: created.id } })
-      expect(edited.endDate).toEqual(new Date('2030-12-31T20:00'))
+      expect(edited.endDate).toEqual(new Date('2030-12-31T18:45'))
       expect(edited.targetLink).toBe('/keep-me')
     } finally {
       if (bannerId) await prisma.banner.deleteMany({ where: { id: bannerId } })

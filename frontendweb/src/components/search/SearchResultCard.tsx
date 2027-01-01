@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiShoppingCart } from 'react-icons/fi';
 import { useAppDispatch } from '../../app/hooks';
 import { addToCart } from '../../features/cart/cartSlice';
-import { toCartCategoryKey } from '../../data/productLookup';
+import { toCartCategoryKey } from '../../data/catalog/productLookup';
 import { productCategoryIcons } from '../shared/productCategoryIcons';
 import { formatTHB } from '../../lib/format';
 import type { ProductSummary } from '../../api/productApi';

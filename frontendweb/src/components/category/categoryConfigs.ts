@@ -2,8 +2,9 @@ import type { IconType } from 'react-icons';
 import { BsCpu, BsDeviceSsd, BsGpuCard, BsHdd, BsMemory, BsMotherboard, BsPcDisplay, BsPlug, BsShieldCheck, BsDropletHalf, BsFan, BsSnow2, BsWindow } from 'react-icons/bs';
 import { FiActivity, FiLayout, FiZap } from 'react-icons/fi';
 import { PiComputerTower } from 'react-icons/pi';
+import { joinFilled } from '../../lib/format';
 import type { CategoryIconKey } from '../../types';
-import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog';
+import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog/catalog';
 import {
   applyCpuFilters,
   cpuProcessorLine,
@@ -12,36 +13,36 @@ import {
   CPU_PRICE_CEILING,
   defaultCpuFilters,
   type CpuFilterState,
-} from '../../data/cpuProducts';
-import { applyGpuFilters, defaultGpuFilters, GPU_PRICE_CEILING, type GpuFilterState } from '../../data/gpuProducts';
+} from '../../data/products/cpuProducts';
+import { applyGpuFilters, defaultGpuFilters, GPU_PRICE_CEILING, type GpuFilterState } from '../../data/products/gpuProducts';
 import {
   applyMotherboardFilters,
   defaultMotherboardFilters,
   MOTHERBOARD_PRICE_CEILING,
   type MotherboardFilterState,
-} from '../../data/motherboardProducts';
-import { applyRamFilters, defaultRamFilters, RAM_PRICE_CEILING, type RamFilterState } from '../../data/ramProducts';
+} from '../../data/products/motherboardProducts';
+import { applyRamFilters, defaultRamFilters, RAM_PRICE_CEILING, type RamFilterState } from '../../data/products/ramProducts';
 import {
   applyStorageFilters,
   defaultStorageFilters,
   STORAGE_PRICE_CEILING,
   type StorageFilterState,
-} from '../../data/storageProducts';
-import { applyPsuFilters, defaultPsuFilters, PSU_PRICE_CEILING, type PsuFilterState } from '../../data/psuProducts';
-import { applyCaseFilters, CASE_PRICE_CEILING, defaultCaseFilters, type CaseFilterState } from '../../data/caseProducts';
-import { applyCoolingFilters, COOLING_PRICE_CEILING, defaultCoolingFilters, type CoolingFilterState } from '../../data/coolingProducts';
+} from '../../data/products/storageProducts';
+import { applyPsuFilters, defaultPsuFilters, PSU_PRICE_CEILING, type PsuFilterState } from '../../data/products/psuProducts';
+import { applyCaseFilters, CASE_PRICE_CEILING, defaultCaseFilters, type CaseFilterState } from '../../data/products/caseProducts';
+import { applyCoolingFilters, COOLING_PRICE_CEILING, defaultCoolingFilters, type CoolingFilterState } from '../../data/products/coolingProducts';
 import {
   applyDesktopPcFilters,
   DESKTOP_PC_PRICE_CEILING,
   defaultDesktopPcFilters,
   type DesktopPcFilterState,
-} from '../../data/desktopPcProducts';
+} from '../../data/products/desktopPcProducts';
 import {
   applyPcSetFilters,
   defaultPcSetFilters,
   PC_SET_PRICE_CEILING,
   type PcSetFilterState,
-} from '../../data/pcSetProducts';
+} from '../../data/products/pcSetProducts';
 
 /** Filter state shape per category slug (each category's own `XxxFilterState`). */
 export interface CategoryFilterMap {
@@ -134,9 +135,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       description:
         'พลังประมวลผลที่มากกว่า เพื่อทุกการใช้งาน เล่นเกม ทำงาน สตรีมมิ่ง ไม่มีสะดุด เลือกซีพียู Intel และ AMD ของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.cores}C/${p.threads}T | ${p.clock}`,
-    cardMeta: (p) => `${p.socket} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.series}`,
+    cardSpec: (p) => joinFilled(' | ', `${p.cores}C/${p.threads}T`, p.clock),
+    cardMeta: (p) => joinFilled(' · ', p.socket, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.series),
     rowChips: (p) => [
       { icon: BsCpu, label: `${p.cores}C/${p.threads}T` },
       { icon: FiZap, label: p.clock },
@@ -166,9 +167,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       description:
         'ภาพลื่นไหล คมชัด เฟรมเรตสูง เพื่อทุกการเล่นเกมและงานกราฟิก เลือกการ์ดจอ NVIDIA และ AMD ของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.memorySize} | ${p.boostClock}`,
-    cardMeta: (p) => `${p.model} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.model}`,
+    cardSpec: (p) => joinFilled(' | ', p.memorySize, p.boostClock),
+    cardMeta: (p) => joinFilled(' · ', p.model, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.model),
     rowChips: (p) => [
       { icon: BsMemory, label: p.memorySize },
       { icon: FiActivity, label: p.boostClock },
@@ -199,9 +200,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       description:
         'รองรับซีพียูและอุปกรณ์รุ่นใหม่ล่าสุด เสถียร ทนทาน ขยายได้เต็มศักยภาพ เลือกเมนบอร์ดของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.chipset} | ${p.memoryType}`,
-    cardMeta: (p) => `${p.socket} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.socket}`,
+    cardSpec: (p) => joinFilled(' | ', p.chipset, p.memoryType),
+    cardMeta: (p) => joinFilled(' · ', p.socket, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.socket),
     rowChips: (p) => [
       { icon: BsMotherboard, label: p.chipset },
       { icon: BsMemory, label: p.memoryType },
@@ -234,7 +235,7 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       subtitle: 'Speed Up Every Task',
       description: 'เพิ่มความเร็วในการประมวลผล รองรับมัลติทาสก์ได้ลื่นไหล เลือกแรม DDR4 และ DDR5 ของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.capacity} ${p.memoryType} | ${p.speed}`,
+    cardSpec: (p) => joinFilled(' | ', joinFilled(' ', p.capacity, p.memoryType), p.speed),
     cardMeta: (p) => p.brand,
     rowMeta: (p) => p.brand,
     rowChips: (p) => [
@@ -266,9 +267,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       subtitle: 'Store More, Load Faster',
       description: 'บันทึกข้อมูลได้มากขึ้น เปิดไฟล์และเกมได้เร็วขึ้น เลือก SSD และ HDD ของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.capacity} | ${p.readSpeed}`,
-    cardMeta: (p) => `${p.type} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.type}`,
+    cardSpec: (p) => joinFilled(' | ', p.capacity, p.readSpeed),
+    cardMeta: (p) => joinFilled(' · ', p.type, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.type),
     rowChips: (p) => [
       { icon: BsHdd, label: p.capacity },
       { icon: FiZap, label: p.readSpeed },
@@ -296,8 +297,8 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       subtitle: 'Reliable Power, Every Time',
       description: 'จ่ายไฟเสถียร ปลอดภัย รองรับการ์ดจอและซีพียูรุ่นใหม่ เลือกพาวเวอร์ซัพพลายของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.wattage} | ${p.modular}`,
-    cardMeta: (p) => `${p.certification} · ${p.brand}`,
+    cardSpec: (p) => joinFilled(' | ', p.wattage, p.modular),
+    cardMeta: (p) => joinFilled(' · ', p.certification, p.brand),
     rowMeta: (p) => p.brand,
     rowChips: (p) => [
       { icon: BsPlug, label: p.wattage },
@@ -325,9 +326,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       subtitle: 'Build the Perfect Home',
       description: 'ระบายอากาศดี พื้นที่ติดตั้งครบ ดีไซน์สวยงาม เลือกเคสของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.caseType} | ${p.sidePanel}`,
-    cardMeta: (p) => `${p.formFactor} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.formFactor}`,
+    cardSpec: (p) => joinFilled(' | ', p.caseType, p.sidePanel),
+    cardMeta: (p) => joinFilled(' · ', p.formFactor, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.formFactor),
     rowChips: (p) => [
       { icon: PiComputerTower, label: p.caseType },
       { icon: FiLayout, label: p.formFactor },
@@ -427,9 +428,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       description:
         'คอมพิวเตอร์ตั้งโต๊ะประกอบพร้อมใช้งาน เลือกสเปคที่เหมาะกับคุณ ทั้งเล่นเกม ทำงาน และสร้างสรรค์ผลงาน ของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.cpu} | ${p.gpu}`,
-    cardMeta: (p) => `${p.ram} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.usageType}`,
+    cardSpec: (p) => joinFilled(' | ', p.cpu, p.gpu),
+    cardMeta: (p) => joinFilled(' · ', p.ram, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.usageType),
     rowChips: (p) => [
       { icon: BsCpu, label: p.cpu },
       { icon: BsGpuCard, label: p.gpu },
@@ -458,9 +459,9 @@ export const categoryConfigs: { [K in ProductCategorySlug]: CategoryConfig<K> } 
       description:
         'คอมพิวเตอร์เซตจัดโปรราคาพิเศษ สเปคครบ พร้อมใช้งานทันที คุ้มค่าที่สุดในราคานี้ ของแท้ ประกันศูนย์ไทย',
     },
-    cardSpec: (p) => `${p.cpu} | ${p.gpu}`,
-    cardMeta: (p) => `${p.ram} · ${p.brand}`,
-    rowMeta: (p) => `${p.brand} | ${p.usageType}`,
+    cardSpec: (p) => joinFilled(' | ', p.cpu, p.gpu),
+    cardMeta: (p) => joinFilled(' · ', p.ram, p.brand),
+    rowMeta: (p) => joinFilled(' | ', p.brand, p.usageType),
     rowChips: (p) => [
       { icon: BsCpu, label: p.cpu },
       { icon: BsGpuCard, label: p.gpu },

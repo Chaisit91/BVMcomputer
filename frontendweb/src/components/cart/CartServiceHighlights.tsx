@@ -9,7 +9,7 @@ export interface ServiceHighlight {
   icon: IconType;
 }
 
-// Cart-page copy only — the homepage strip keeps its own data in data/serviceBadges.ts.
+// Cart-page copy only — the homepage strip keeps its own data in data/content/serviceBadges.ts.
 const cartServiceHighlights: ServiceHighlight[] = [
   { id: 'free-shipping', title: 'ส่งฟรีทั่วไทย', description: 'เมื่อซื้อครบ 5,000 บาทขึ้นไป', icon: LuTruck },
   { id: 'easy-return', title: 'เปลี่ยนคืนสินค้าง่าย', description: 'เปลี่ยนใหม่ได้ภายใน 7 วัน', icon: LuRefreshCw },
@@ -27,18 +27,18 @@ export function CartServiceHighlights({ items = cartServiceHighlights, className
   return (
     <section
       aria-labelledby="cart-services-heading"
-      className={cn('rounded-2xl border border-[#F1F5F9] bg-white p-5 shadow-sm', className)}
+      className={cn('rounded-2xl border border-slate-100 bg-white p-5 shadow-sm', className)}
     >
-      <h2 id="cart-services-heading" className="mb-3 text-base font-bold text-[#18181B]">
+      <h2 id="cart-services-heading" className="mb-3 text-base font-bold text-ink">
         บริการของเรา
       </h2>
       <ul className="flex flex-col gap-1.5">
         {items.map((item) => (
           <li
             key={item.id}
-            className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-transparent bg-white px-3 py-2.5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#F1F5F9] hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-transparent bg-white px-3 py-2.5 transition duration-300 ease-out hover:-translate-y-1 hover:border-slate-100 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626] transition-all duration-300 ease-out group-hover:bg-[#DC2626] group-hover:text-white group-hover:shadow-[0_5px_14px_-4px_rgba(220,38,38,0.45)] motion-reduce:transition-none">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-brand transition duration-300 ease-out group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_5px_14px_-4px_rgba(220,38,38,0.45)] motion-reduce:transition-none">
               <item.icon
                 size={20}
                 strokeWidth={2}
@@ -47,8 +47,8 @@ export function CartServiceHighlights({ items = cartServiceHighlights, className
               />
             </span>
             <span className="flex min-w-0 flex-col text-left">
-              <span className="text-sm font-semibold leading-snug text-[#18181B]">{item.title}</span>
-              <span className="mt-0.5 text-xs leading-snug text-[#71717A]">{item.description}</span>
+              <span className="text-sm font-semibold leading-snug text-ink">{item.title}</span>
+              <span className="mt-0.5 text-xs leading-snug text-slate-500">{item.description}</span>
             </span>
           </li>
         ))}

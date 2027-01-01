@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom';
 import { FiEye, FiFileText } from 'react-icons/fi';
-import type { Article } from '../../data/articles';
+import type { Article } from '../../data/content/articles';
 
-/** Image card with a dark gradient footer (title/date/views) — the 3 highlighted posts above the grid. */
+/**
+ * Image card with a dark gradient footer (title/date/views) — the 3 highlighted posts above the grid.
+ * The image is absolutely positioned so the card's size comes only from its className/grid cell,
+ * never from the photo's own pixel size.
+ */
 export function ArticleFeaturedCard({ article, className = '' }: { article: Article; className?: string }) {
   return (
     <Link
@@ -13,10 +17,10 @@ export function ArticleFeaturedCard({ article, className = '' }: { article: Arti
         <img
           src={article.imageUrl}
           alt={article.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-slate-700">
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-700">
           <FiFileText size={48} className="text-slate-500" aria-hidden="true" />
         </div>
       )}

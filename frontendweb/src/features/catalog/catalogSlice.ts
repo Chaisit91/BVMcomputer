@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { getCategoryProducts } from '../../api/productApi';
 import { getErrorMessage } from '../../api/apiError';
-import { productCategorySlugs, type CategoryProductMap, type ProductCategorySlug } from '../../data/catalog';
+import { productCategorySlugs, type CategoryProductMap, type ProductCategorySlug } from '../../data/catalog/catalog';
 import type { RequestStatus } from '../../types/api';
 
 export interface CategoryListState<T> {

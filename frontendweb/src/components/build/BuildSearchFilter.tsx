@@ -1,5 +1,5 @@
 import { FiSearch, FiX } from 'react-icons/fi';
-import { buildSortOptions, type BuildSort } from '../../data/buildFilters';
+import { buildSortOptions, type BuildSort } from '../../data/catalog/buildFilters';
 import { FilterDropdown } from '../ui/FilterDropdown';
 
 export interface BuildFilterField {

@@ -1,8 +1,8 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { getCategoryProduct, getCategoryProducts } from '../../api/productApi';
 import { getErrorMessage } from '../../api/apiError';
-import { isProductCategorySlug } from '../../data/catalog';
-import { buildProductDetail, type ProductDetailData } from '../../data/productLookup';
+import { isProductCategorySlug } from '../../data/catalog/catalog';
+import { buildProductDetail, type ProductDetailData } from '../../data/catalog/productLookup';
 import type { RequestStatus } from '../../types/api';
 import type { CatalogState } from '../catalog/catalogSlice';
 

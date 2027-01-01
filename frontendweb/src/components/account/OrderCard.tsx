@@ -28,10 +28,10 @@ export function OrderCard({ order, onCancelled }: { order: OrderSummary; onCance
         )}
         <h2 className="truncate text-base font-bold text-ink">#{order.orderNumber}</h2>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-          <FiCalendar size={14} className="shrink-0 text-[#7D879C]" aria-hidden="true" />
+          <FiCalendar size={14} className="shrink-0 text-slate-400" aria-hidden="true" />
           สั่งซื้อเมื่อ {formatOrderDateTime(order.placedAt)}
         </p>
-        <p className="mt-2 line-clamp-2 text-sm text-[#2B3445]">{summarizeOrderItems(order.items)}</p>
+        <p className="mt-2 line-clamp-2 text-sm text-slate-800">{summarizeOrderItems(order.items)}</p>
       </div>
 
       <div className="col-span-2 flex items-end justify-between gap-3 md:col-span-1 md:flex-col md:items-start md:justify-center">

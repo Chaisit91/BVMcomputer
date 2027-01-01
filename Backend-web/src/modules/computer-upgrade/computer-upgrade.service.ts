@@ -9,7 +9,7 @@ export const computerUpgradeService = {
   remove: (id: string) => computerUpgradeRepository.remove(id),
   setItemPhoto: (upgradeId: string, slot: string, photoUrl: string) =>
     computerUpgradeRepository.setItemPhoto(upgradeId, slot, photoUrl),
-  verifyItem: (upgradeId: string, slot: string, adminId: string) =>
-    computerUpgradeRepository.verifyItem(upgradeId, slot, adminId),
+  verifyItem: (upgradeId: string, slot: string, adminId: string, seen?: { description?: unknown; photoUrl?: unknown }) =>
+    computerUpgradeRepository.verifyItem(upgradeId, slot, adminId, seen),
   countMyVerificationsToday: (adminId: string) => computerUpgradeRepository.countVerifiedToday(adminId),
 }

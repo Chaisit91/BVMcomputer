@@ -45,9 +45,13 @@ export const pickProvince = (province: string): AddressParts => ({ province, dis
 
 export const pickDistrict = (parts: AddressParts, district: string): AddressParts => ({ ...parts, district, subdistrict: '', postalCode: '' });
 
+/** What is listed under this name; nothing for names every object inherits, such as "constructor". */
+export const listed = <T,>(record: Record<string, T> | null | undefined, name: string): T | undefined =>
+  record && Object.hasOwn(record, name) ? record[name] : undefined;
+
 /** Choosing the subdistrict fills in its postal code. */
 export function pickSubdistrict(tree: AddressTree | null, parts: AddressParts, subdistrict: string): AddressParts {
-  const zip = tree?.[parts.province]?.[parts.district]?.find(([name]) => name === subdistrict)?.[1];
+  const zip = listed(listed(tree, parts.province), parts.district)?.find(([name]) => name === subdistrict)?.[1];
   return { ...parts, subdistrict, postalCode: zip ?? parts.postalCode };
 }
 

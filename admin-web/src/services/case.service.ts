@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoEnabled, toPromoPriceField } from '../lib/promoPrice'
 import type { CaseFormValues } from '../schemas/case.schema'
 import type { Case, ExtraSpec } from '../types/case'
@@ -24,7 +24,7 @@ export function getCaseDetail(id: string): Promise<Case | null> {
   return api
     .get<Case>(`/cases/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveCase(

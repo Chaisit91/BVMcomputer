@@ -21,6 +21,7 @@ import {
 import type { ConvertToOrderInput } from '../../../services/customBuild.service'
 import { COMPONENT_SLOTS, COMPONENT_SLOT_LABELS, COMPONENT_SLOT_TO_API_CATEGORY, type ComponentSlot } from '../../../types/componentSlots'
 import { computerUpgradeStatusMeta, type ComputerUpgrade, type ComputerUpgradeStatus } from '../../../types/computerUpgrade'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -34,11 +35,13 @@ const statusOptions = (Object.keys(computerUpgradeStatusMeta) as ComputerUpgrade
   label: computerUpgradeStatusMeta[value].label,
 }))
 
-export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boolean }) {
+export function ComputerUpgradeEditPage({ readOnly: viewOnly = false }: { readOnly?: boolean }) {
   const { upgradeId = '' } = useParams()
   const navigate = useNavigate()
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [detail, setDetail] = useState<ComputerUpgrade | null>(null)
+  // Already an order: from here it is changed in the order itself.
+  const readOnly = viewOnly || Boolean(detail?.orderId)
   const [uploadingSlot, setUploadingSlot] = useState<ComponentSlot | null>(null)
   const [uploadError, setUploadError] = useState('')
   const [verifyingSlot, setVerifyingSlot] = useState<ComponentSlot | null>(null)
@@ -144,7 +147,8 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
   const handleVerify = async (slot: ComponentSlot) => {
     setVerifyingSlot(slot)
     try {
-      const updated = await verifyOldItem(upgradeId, slot)
+      const item = detail?.items.find((i) => i.slot === slot)
+      const updated = await verifyOldItem(upgradeId, slot, item && { description: item.oldItemDescription, photoUrl: item.oldItemPhotoUrl ?? '' })
       setDetail(updated)
     } finally {
       setVerifyingSlot(null)
@@ -243,8 +247,8 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
               const isUpgrading = Boolean(items?.[index]?.newProductId)
               const existing = detail.items.find((item) => item.slot === slot)
               const effectiveItem = isUpgrading
-                ? (existing?.newProductName ?? 'กำลังเลือกสินค้าใหม่...')
-                : items?.[index]?.oldItemDescription || 'ไม่ทราบของเดิม'
+                ? (typed(existing?.newProductName) ?? 'กำลังเลือกสินค้าใหม่...')
+                : typed(items?.[index]?.oldItemDescription) || 'ไม่ทราบของเดิม'
               return (
                 <div key={slot} className="flex items-center gap-2 text-sm">
                   <span className="w-20 shrink-0 font-medium text-gray-500">{COMPONENT_SLOT_LABELS[slot]}</span>
@@ -292,7 +296,7 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
                     {existing?.verifiedByAdmin ? (
                       <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-600">
                         <FiCheckCircle size={12} />
-                        ตรวจสอบแล้วโดย {existing.verifiedByName} · {formatDateTime(existing.verifiedAt)}
+                        ตรวจสอบแล้วโดย {typed(existing.verifiedByName)} · {formatDateTime(existing.verifiedAt)}
                       </span>
                     ) : (
                       !readOnly && (
@@ -311,13 +315,13 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
 
                   <div className="mb-3 flex flex-wrap items-center gap-1.5 text-sm">
                     <span className="text-gray-600">
-                      {items?.[index]?.oldItemDescription || <span className="italic text-gray-400">ยังไม่ระบุของเดิม</span>}
+                      {typed(items?.[index]?.oldItemDescription) || <span className="italic text-gray-400">ยังไม่ระบุของเดิม</span>}
                     </span>
                     {isUpgrading && (
                       <>
                         <FiArrowRight className="text-gray-300" size={13} />
                         <span className="font-medium text-rose-600">
-                          {existing?.newProductName ?? 'กำลังเลือกสินค้าใหม่...'}
+                          {typed(existing?.newProductName) ?? 'กำลังเลือกสินค้าใหม่...'}
                         </span>
                       </>
                     )}
@@ -421,7 +425,7 @@ export function ComputerUpgradeEditPage({ readOnly = false }: { readOnly?: boole
             className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
           >
             <FiX size={16} />
-            {readOnly ? 'ปิด' : 'ยกเลิก'}
+            {viewOnly ? 'ปิด' : readOnly ? 'กลับไปหน้ารายการ' : 'ยกเลิก'}
           </button>
           {!readOnly && (
             <>

@@ -29,7 +29,7 @@ export function CardBrandLogo({ brand, className }: { brand: CardBrand; classNam
       )}
       {brand === 'jcb' && <SiJcb size={34} className="text-[#0B4EA2]" aria-hidden="true" />}
       {brand === 'amex' && <SiAmericanexpress size={34} className="text-[#2E77BC]" aria-hidden="true" />}
-      {brand === 'unknown' && <FiCreditCard size={24} className="text-[#7D879C]" aria-hidden="true" />}
+      {brand === 'unknown' && <FiCreditCard size={24} className="text-slate-400" aria-hidden="true" />}
     </span>
   );
 }

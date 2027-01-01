@@ -23,6 +23,9 @@ export async function apiPut<T>(url: string, body?: unknown): Promise<T> {
 // In "auto" mode, once the backend has proven unreachable, skip straight to mocks
 // for the rest of the session instead of waiting on a failed request every time.
 let backendUnreachable = false;
+// Once it has answered even once, a later hiccup is a real error to show — never a reason to
+// swap in made-up products or accept a pretend order.
+let backendAnswered = false;
 const warnedEndpoints = new Set<string>();
 
 /**
@@ -35,10 +38,14 @@ export async function withMockFallback<T>(label: string, call: () => Promise<T>,
   }
 
   try {
-    return await call();
+    const result = await call();
+    backendAnswered = true;
+    return result;
   } catch (error) {
     const apiError = toApiError(error);
-    if (API_MODE === 'auto' && apiError.isNetworkError) {
+    if (!apiError.isNetworkError) backendAnswered = true;
+    // Slow is not the same as absent: a timed-out order may well have been saved.
+    if (API_MODE === 'auto' && apiError.isNetworkError && !apiError.isTimeout && !backendAnswered) {
       backendUnreachable = true;
       if (!warnedEndpoints.has(label)) {
         warnedEndpoints.add(label);

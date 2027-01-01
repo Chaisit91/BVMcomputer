@@ -11,6 +11,8 @@ export type CpuStatus = 'active' | 'inactive' | 'preorder' | 'discontinued' | 'l
 
 export interface Cpu {
   id: string
+  badge: 'sale' | 'bestseller' | 'new' | 'hot' | null
+  isRecommended: boolean
   specs: Record<string, string>
   sku: string
   name: string

@@ -97,7 +97,7 @@ export function BannerPreview({ type, name, imageUrl, categorySlug = '' }: Props
               {photo}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="relative">
-                <p className="line-clamp-2 text-xl font-bold leading-snug text-white">{title}</p>
+                <p translate="no" className="line-clamp-2 text-xl font-bold leading-snug text-white">{title}</p>
                 <p className="mt-2.5 flex items-center text-sm font-medium text-white/85">
                   ดูเพิ่มเติม <FiChevronRight size={15} />
                 </p>

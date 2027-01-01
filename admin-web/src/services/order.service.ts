@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { OrderFormValues } from '../schemas/order.schema'
 import type { Order, OrderLineItem } from '../types/order'
 
@@ -27,6 +27,7 @@ function mapOrderFromApi(raw: any): Order {
     shippingFee: Number(raw.shippingFee ?? 0),
     discount: Number(raw.discount ?? 0),
     couponCode: raw.couponCode ?? '',
+    taxInvoice: raw.taxInvoice ?? null,
     paymentSlipFilename: raw.paymentSlipFilename ?? '',
     paymentSlipUploadedAt: raw.paymentSlipUploadedAt ?? '',
     carrierName: raw.carrierName ?? '',
@@ -59,7 +60,7 @@ export function getOrderDetail(id: string): Promise<Order | null> {
   return api
     .get(`/orders/${id}`)
     .then((res) => mapOrderFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function addOrderUpdate(id: string, description: string, location: string): Promise<Order['updates'][number]> {

@@ -1,6 +1,6 @@
 import { FiShoppingCart } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog';
+import type { CategoryProductMap, ProductCategorySlug } from '../../data/catalog/catalog';
 import { formatTHB } from '../../lib/format';
 import { FavoriteButton } from '../ui/FavoriteButton';
 import { PriceTag } from '../ui/PriceTag';
@@ -49,7 +49,7 @@ export function CategoryProductCard<K extends ProductCategorySlug>({ slug, produ
           {config.originalPrice ? (
             <PriceTag price={product.price} originalPrice={config.originalPrice(product)} size="sm" />
           ) : (
-            <span className="text-base font-bold text-brand">{formatTHB(product.price)}</span>
+            <span className="font-display text-base font-bold tabular-nums text-brand">{formatTHB(product.price)}</span>
           )}
           <button
             type="button"

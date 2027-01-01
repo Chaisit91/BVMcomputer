@@ -7,9 +7,9 @@ interface PriceTagProps {
 }
 
 const priceSizes: Record<NonNullable<PriceTagProps['size']>, string> = {
-  xs: 'text-sm font-bold text-brand',
-  sm: 'text-base font-bold text-brand',
-  lg: 'text-xl font-bold text-brand',
+  xs: 'text-sm font-display font-bold tabular-nums text-brand',
+  sm: 'text-base font-display font-bold tabular-nums text-brand',
+  lg: 'text-xl font-display font-bold tabular-nums text-brand',
 };
 
 export function PriceTag({ price, originalPrice, size = 'sm' }: PriceTagProps) {

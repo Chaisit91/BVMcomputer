@@ -30,7 +30,7 @@ export function ConfirmDeleteCardDialog({ method, deleting, error, onCancel, onC
                 <>
                   <CardBrandLogo brand={method.brand} className="h-10 w-16" />
                   <span className="min-w-0">
-                    <span className="block truncate font-semibold text-[#2B3445]">{method.holderName}</span>
+                    <span className="block truncate font-semibold text-slate-800">{method.holderName}</span>
                     XXXX-XXXX-XXXX-{method.last4}
                   </span>
                 </>
@@ -52,7 +52,7 @@ export function ConfirmDeleteCardDialog({ method, deleting, error, onCancel, onC
               type="button"
               onClick={onCancel}
               disabled={deleting}
-              className="flex h-11 items-center justify-center rounded-xl border border-slate-200 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50 disabled:opacity-50"
+              className="flex h-11 items-center justify-center rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-50"
             >
               ยกเลิก
             </button>

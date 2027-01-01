@@ -11,6 +11,12 @@ export const api = axios.create({
   withCredentials: true,
 })
 
+/** For detail pages: 404 means "not found"; any other failure stays an error. */
+export function nullIfNotFound(error: unknown): null {
+  if (axios.isAxiosError(error) && error.response?.status === 404) return null
+  throw error
+}
+
 let refreshPromise: Promise<unknown> | null = null
 
 api.interceptors.response.use(
@@ -46,3 +52,10 @@ api.interceptors.response.use(
     }
   },
 )
+
+// Ids in page addresses go into API paths. A crafted link such as /gpu/..%2F..%2Fadmins%2Fx/edit must not turn
+// this page's Save or Delete into one on something else, so a path that climbs or carries its own query is refused.
+api.interceptors.request.use((config) => {
+  if (/(^|[\/\\])(\.|%2e){1,2}([\/\\?#]|$)|[?#]|%2f|%5c/i.test(config.url ?? '')) return Promise.reject(new Error('ที่อยู่ของรายการไม่ถูกต้อง'))
+  return config
+})

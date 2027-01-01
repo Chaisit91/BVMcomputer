@@ -100,6 +100,7 @@ test.describe('Buying requires signing in', () => {
     // log out from the account menu (it goes home and offers the login dialog)
     await page.getByRole('button', { name: 'pw-user@test.local' }).click()
     await page.getByRole('menuitem', { name: 'ออกจากระบบ' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'ออกจากระบบ' }).click()
     await expect(loginDialog(page)).toBeVisible()
     await closeLogin(page)
 

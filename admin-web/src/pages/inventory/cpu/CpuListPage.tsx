@@ -11,6 +11,7 @@ import { deleteCpu, getCpus } from '../../../services/cpu.service'
 import type { Cpu, CpuStatus } from '../../../types/cpu'
 import { cpuFacetOptions, cpuFacetValue, LEGACY_CPU_SERIES, matchesCpuFacet } from '../../../lib/cpuFilters'
 import { matchesSearchText } from '../../../lib/textSearch'
+import { typed } from '../../../i18n'
 
 const statusMap: Record<CpuStatus, { label: string; variant: 'success' | 'warning' | 'danger' | 'neutral' }> = {
   active: { label: 'พร้อมจำหน่าย', variant: 'success' },
@@ -26,7 +27,7 @@ type LoadStatus = 'loading' | 'error' | 'success'
 
 function getStockStatusLabel(stock: number) {
   if (stock === 0) return 'สินค้าหมด'
-  if (stock <= 20) return 'ใกล้หมด (≤20)'
+  if (stock <= 5) return 'ใกล้หมด (≤5)'
   return 'มีสินค้า'
 }
 
@@ -103,7 +104,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -155,7 +156,7 @@ export function CpuListPage() {
     () => ({
       total: cpus.length,
       totalStock: cpus.reduce((sum, cpu) => sum + cpu.stock, 0),
-      lowStock: cpus.filter((cpu) => cpu.stock > 0 && cpu.stock <= 20).length,
+      lowStock: cpus.filter((cpu) => cpu.stock > 0 && cpu.stock <= 5).length,
       outOfStock: cpus.filter((cpu) => cpu.stock === 0).length,
     }),
     [cpus],
@@ -401,11 +402,11 @@ export function CpuListPage() {
                   {visibleCpus.map((cpu) => (
                     <tr key={cpu.id} className="whitespace-nowrap hover:bg-gray-50/80">
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
-                        <p className="break-words font-medium text-gray-800">{cpu.name}</p>
+                        <p className="break-words font-medium text-gray-800">{typed(cpu.name)}</p>
                         <span className="text-xs text-gray-400">{cpu.sku}</span>
                       </td>
                       <td className="py-3 pr-4">
-                        <Badge variant={cpu.brand === 'AMD' ? 'danger' : 'info'}>{cpu.brand}</Badge>
+                        <Badge variant={cpu.brand === 'AMD' ? 'danger' : 'info'}>{typed(cpu.brand)}</Badge>
                       </td>
                       <td className="py-3 pr-4 text-gray-500">{cpuFacetValue(cpu, 'series')}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">฿{cpu.sellingPrice.toLocaleString()}</td>
@@ -416,8 +417,8 @@ export function CpuListPage() {
                             สินค้าหมด
                           </span>
                         ) : (
-                          <span className={`flex items-center gap-1.5 ${cpu.stock <= 20 ? 'text-amber-500' : 'text-emerald-500'}`}>
-                            <span className={`h-1.5 w-1.5 rounded-full ${cpu.stock <= 20 ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+                          <span className={`flex items-center gap-1.5 ${cpu.stock <= 5 ? 'text-amber-500' : 'text-emerald-500'}`}>
+                            <span className={`h-1.5 w-1.5 rounded-full ${cpu.stock <= 5 ? 'bg-amber-500' : 'bg-emerald-500'}`} />
                             {cpu.stock} ชิ้น
                           </span>
                         )}

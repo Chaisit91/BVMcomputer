@@ -12,6 +12,7 @@ import { motherboardPlatform } from '../../../lib/catalogGroups'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { deleteMotherboard, getMotherboards } from '../../../services/motherboard.service'
 import type { Motherboard } from '../../../types/motherboard'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -88,7 +89,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -445,11 +446,11 @@ export function MotherboardListPage() {
                     <tr key={mb.id} className="whitespace-nowrap hover:bg-gray-50/80">
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
                         <Link to={`/inventory/motherboard/${mb.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
-                          {mb.name}
+                          {typed(mb.name)}
                         </Link>
                         <span className="text-xs text-gray-400">{mb.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{mb.brand}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(mb.brand)}</td>
                       <td className="py-3 pr-4 text-gray-600">{mb.specs.chipset}</td>
                       <td className="py-3 pr-4 text-gray-600">{mb.specs.socket}</td>
                       <td className="py-3 pr-4 font-medium text-gray-800">{mb.sellingPrice.toLocaleString()} ฿</td>

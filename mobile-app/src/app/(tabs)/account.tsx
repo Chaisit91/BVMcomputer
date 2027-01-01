@@ -23,6 +23,9 @@ export default function AccountScreen() {
         <View style={{ gap: 12, alignSelf: 'stretch' }}>
           <Button title="เข้าสู่ระบบ" onPress={() => router.push('/login')} />
           <Button title="สมัครสมาชิก" variant="outline" onPress={() => router.push('/register')} />
+          <View style={{ marginHorizontal: -24 }}>
+            <Shortcuts links={INFO_LINKS} />
+          </View>
         </View>
       </Empty>
     );
@@ -37,7 +40,11 @@ export default function AccountScreen() {
   return (
     <View style={styles.screen}>
       <View style={[styles.card, styles.row, { margin: 12, gap: 12 }]}>
-        <Icon name="personCircle" size={48} color={colors.primary} />
+        {user.avatarUrl ? (
+          <Image source={{ uri: user.avatarUrl }} style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: colors.bg }} contentFit="cover" transition={250} />
+        ) : (
+          <Icon name="personCircle" size={48} color={colors.primary} />
+        )}
         <View style={{ flex: 1 }}>
           <Text style={styles.h2}>{user.name || 'สมาชิก'}</Text>
           <Text style={styles.muted}>{user.email}</Text>
@@ -46,9 +53,37 @@ export default function AccountScreen() {
           <Icon name="log-out" size={24} color={colors.danger} />
         </Pressable>
       </View>
-      <Text style={[styles.h2, { marginHorizontal: 12, marginBottom: 8 }]}>คำสั่งซื้อของฉัน</Text>
+      <Shortcuts links={[...ACCOUNT_LINKS, ...INFO_LINKS]} />
+      <Text style={[styles.h2, { marginHorizontal: 12, marginVertical: 8 }]}>คำสั่งซื้อของฉัน</Text>
       <OrderList />
     </View>
+  );
+}
+
+const ACCOUNT_LINKS = [
+  { label: 'ข้อมูลส่วนตัว', icon: 'user', href: '/profile' },
+  { label: 'ที่อยู่จัดส่ง', icon: 'map-pin', href: '/addresses' },
+  { label: 'ใบกำกับภาษี', icon: 'file-text', href: '/tax-addresses' },
+  { label: 'รายการโปรด', icon: 'heart', href: '/wishlist' },
+  { label: 'แชทกับร้าน', icon: 'message-circle', href: '/chat' },
+] as const;
+const INFO_LINKS = [
+  { label: 'ช่วยเหลือ', icon: 'help-circle', href: '/info/help' },
+  { label: 'บริการของเรา', icon: 'tools', href: '/info/services' },
+  { label: 'ข้อตกลง', icon: 'book-open', href: '/info/terms' },
+  { label: 'นโยบายส่วนตัว', icon: 'shieldCheck', href: '/info/privacy' },
+] as const;
+
+function Shortcuts({ links }: { links: readonly ((typeof ACCOUNT_LINKS)[number] | (typeof INFO_LINKS)[number])[] }) {
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0 }} contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 8, gap: 8, flexGrow: 1, justifyContent: 'center' }}>
+      {links.map((l) => (
+        <Pressable key={l.href} accessibilityRole="button" onPress={() => router.push(l.href)} style={{ width: 84, alignItems: 'center', gap: 6, paddingVertical: 10, borderRadius: 14, backgroundColor: '#fff', borderWidth: 1, borderColor: colors.border }}>
+          <Icon name={l.icon} size={22} color={colors.primary} />
+          <Text numberOfLines={1} style={{ fontSize: 11, color: colors.text }}>{l.label}</Text>
+        </Pressable>
+      ))}
+    </ScrollView>
   );
 }
 

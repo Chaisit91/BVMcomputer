@@ -64,7 +64,7 @@ function SummaryThumb({ row }: { row: BuildSummaryRow }) {
 
 function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['build']; loading: boolean }) {
   if (result.status === 'empty' && result.issues.length === 0) return null;
-  const verdict = result.status === 'empty' ? verdicts.unknown : verdicts[result.status];
+  const verdict = result.status === 'empty' || (result.status === 'pass' && result.skipped?.length) ? verdicts.unknown : verdicts[result.status];
   return (
     <div className={cn('rounded-xl border border-slate-200 bg-white p-4', loading && 'opacity-60')}>
       <h3 className="text-sm font-bold text-ink">ตรวจความเข้ากันได้</h3>
@@ -73,6 +73,18 @@ function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['b
         {verdict.text}
       </p>
       {result.passedCount > 0 && <p className="mt-2 text-xs text-slate-500">ผ่านการตรวจ {result.passedCount} ข้อ</p>}
+      {result.skipped && result.skipped.length > 0 && (
+        <details className="mt-2 text-xs text-slate-500">
+          <summary className="cursor-pointer text-amber-700">ยังไม่ได้ตรวจ {result.skipped.length} ข้อ เพราะไม่มีข้อมูลสเปค</summary>
+          <ul className="mt-1 flex flex-col gap-1">
+            {result.skipped.map((check) => (
+              <li key={check.title + check.detail}>
+                <span className="font-semibold">{check.title}</span> {check.detail}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {result.issues.length > 0 && (
         <ul className="mt-2 flex flex-col gap-2">
           {result.issues.map((issue) => (
@@ -136,7 +148,7 @@ export function BuildSummarySidebar({
               /* One container per category, three states told apart by background only (no movement, no scale):
                  - resting: flat grey
                  - open category (props.active, kept until another is opened): white + a soft grey glow centred on it (no offset), so it shows evenly on every side; while the pointer is on it the glow eases down to ~40% (never zero, so the edge stays readable; no border) over a slower 450ms ease-in-out, and eases back on leave
-                 - hover on a grey row (CSS only, never changes which category is open): the grey softens a touch (#F8F8FA, still
+                 - hover on a grey row (CSS only, never changes which category is open): the grey softens a touch (row-hover, still
                    clearly grey, never white) and gains a soft centred glow, 450ms ease-in-out, then eases back to flat grey */
               <div
                 key={row.id}
@@ -145,7 +157,7 @@ export function BuildSummarySidebar({
                   'rounded-lg transition-[background-color,box-shadow] duration-[250ms] ease-out',
                   row.active
                     ? 'bg-white shadow-[0_0_16px_rgba(15,23,42,0.13),0_0_3px_rgba(15,23,42,0.07)] duration-[450ms] ease-in-out hover:shadow-[0_0_16px_rgba(15,23,42,0.052),0_0_3px_rgba(15,23,42,0.028)]'
-                    : 'bg-[#F4F5F7] duration-[450ms] ease-in-out hover:bg-[#F8F8FA] hover:shadow-[0_0_14px_rgba(15,23,42,0.1),0_0_3px_rgba(15,23,42,0.05)]',
+                    : 'bg-row duration-[450ms] ease-in-out hover:bg-row-hover hover:shadow-[0_0_14px_rgba(15,23,42,0.1),0_0_3px_rgba(15,23,42,0.05)]',
                 )}
               >
                 <button
@@ -160,7 +172,7 @@ export function BuildSummarySidebar({
                 >
                   {/* A picked category shows its name only (the card below carries the photo); an empty one keeps its icon. */}
                   {!picked && <row.icon size={22} className="shrink-0 text-slate-700" aria-hidden="true" />}
-                  <span className={cn('truncate font-semibold text-[#111827]', picked ? 'text-[13px] leading-[18px]' : 'text-sm leading-5')}>{row.label}</span>
+                  <span className={cn('truncate font-semibold text-ink', picked ? 'text-[13px] leading-[18px]' : 'text-sm leading-5')}>{row.label}</span>
                 </button>
 
                 {picked && (

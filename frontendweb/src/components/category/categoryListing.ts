@@ -15,10 +15,11 @@ export interface CategoryFilterSidebarProps<F> {
   onClear: () => void;
 }
 
-export function sortByPrice<T extends { price: number }>(products: T[], sort: CategorySort): T[] {
+/** "ยอดนิยม" = most units sold first; products that sold the same keep the shop's own order. */
+export function sortProducts<T extends { price: number; soldCount?: number }>(products: T[], sort: CategorySort): T[] {
   if (sort === 'price-asc') return [...products].sort((a, b) => a.price - b.price);
   if (sort === 'price-desc') return [...products].sort((a, b) => b.price - a.price);
-  return products;
+  return [...products].sort((a, b) => (b.soldCount ?? 0) - (a.soldCount ?? 0));
 }
 
 /**

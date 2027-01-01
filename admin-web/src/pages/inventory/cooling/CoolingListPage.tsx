@@ -12,6 +12,7 @@ import { coolingFamily } from '../../../lib/catalogGroups'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { deleteCooling, getCoolers } from '../../../services/cooling.service'
 import type { Cooling } from '../../../types/cooling'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -80,7 +81,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -349,12 +350,12 @@ export function CoolingListPage() {
                             <FiWind size={16} />
                           </span>
                           <span>
-                            <span className="block break-words font-medium">{item.name}</span>
+                            <span className="block break-words font-medium">{typed(item.name)}</span>
                             <span className="text-xs text-gray-400">{item.sku}</span>
                           </span>
                         </Link>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{item.brand}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(item.brand)}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.fanType}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.fanSize}</td>
                       <td className="py-3 pr-4 text-gray-600">{item.specs.fanAirflow}</td>

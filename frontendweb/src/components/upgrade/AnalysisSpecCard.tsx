@@ -2,7 +2,7 @@ import { FiTrash2 } from 'react-icons/fi';
 import { categoryIcons } from '../home/categoryIcons';
 import { cn } from '../../lib/cn';
 import { splitProductName } from '../../lib/productName';
-import { upgradeSpecRows } from '../../data/upgradeSpecRows';
+import { upgradeSpecRows } from '../../data/upgrade/upgradeSpecRows';
 import type { UpgradeComponentKey, UpgradeSelection } from '../../types/upgrade';
 
 interface AnalysisSpecCardProps {

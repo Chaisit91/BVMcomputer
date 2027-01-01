@@ -33,6 +33,7 @@ export interface AuthUser {
   id: string;
   email: string;
   name?: string;
+  avatarUrl?: string;
 }
 
 export interface CartItem {
@@ -42,10 +43,25 @@ export interface CartItem {
   price: number;
   imageUrl?: string | null;
   quantity: number;
+  /** Unticked: stays in the cart but isn't part of the order. */
+  unselected?: boolean;
+  /** Units the shop has, from the last check. Absent = not checked yet. */
+  stock?: number;
+  /** What the last check changed. */
+  notice?: string;
+}
+
+/** Today's price and stock of one product (POST /products/cart-check); not available = no longer sold. */
+export interface CartCheck {
+  id: string;
+  available: boolean;
+  price: number;
+  stock: number;
 }
 
 export type ShippingMethodId = 'standard' | 'express';
-export type PaymentMethodId = 'qr' | 'cod';
+/** The only one the storefront offers; others stay possible on orders staff made. */
+export type PaymentMethodId = 'qr';
 
 export interface ShippingAddress {
   fullName: string;
@@ -68,6 +84,56 @@ export interface SavedAddress {
   province: string;
   postalCode: string;
   isDefault: boolean;
+}
+
+/** A saved tax-invoice address (GET /account/tax-addresses). */
+export interface TaxAddress {
+  id: string;
+  payerType: 'individual' | 'company';
+  name: string;
+  taxId: string;
+  phone: string;
+  addressLine: string;
+  subdistrict: string;
+  district: string;
+  province: string;
+  postalCode: string;
+  isDefault: boolean;
+}
+/** What an order keeps of it. */
+export type TaxInvoice = Omit<TaxAddress, 'id' | 'isDefault'>;
+
+export type Gender = 'male' | 'female' | 'other';
+export interface UserProfile {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  /** YYYY-MM-DD */
+  birthDate?: string;
+  gender?: Gender;
+  avatarUrl?: string;
+}
+
+export interface WishlistEntry {
+  category: string;
+  productId: string;
+  addedAt: string;
+}
+
+/** Support chat with the shop's staff (/support). */
+export interface SupportStatus {
+  availability: 'online' | 'offline';
+  replyTimeMinutes?: number;
+}
+export interface ChatMessage {
+  id: string;
+  sender: 'customer' | 'admin';
+  createdAt: string;
+  text?: string;
+  spec?: { field: string; label: string; value: string }[];
+  attachments?: { url: string; fileName: string; contentType: string; fileSizeBytes: number }[];
 }
 
 export interface CreateOrderResponse {
@@ -132,6 +198,8 @@ export interface OrderDetail extends OrderSummary {
   trackingUpdates?: { at: string; description: string; location?: string | null }[];
   estimatedDeliveryBy?: string | null;
   shippingAddress: { recipientName: string; phone: string; address: string } | null;
+  /** Tax invoice asked for at checkout. */
+  taxInvoice?: TaxInvoice | null;
 }
 
 /** A custom build or upgrade that staff are putting together (GET /account/service-requests). */
@@ -232,6 +300,9 @@ export interface UpgradeSet {
 /** The shop's rules on the parts picked so far (`build` of POST /build/compatibility). */
 export interface BuildCheck {
   status: 'pass' | 'fail' | 'unknown' | 'empty';
+  passedCount?: number;
+  /** Checks the shop has no spec data for, so nobody has confirmed them. */
+  skipped?: { title: string; detail: string }[];
   issues: { id: string; status: 'incompatible' | 'warning'; title: string; detail: string; fix?: string }[];
 }
 

@@ -1,6 +1,6 @@
 import { Container } from '../ui/Container';
 import { SectionHeader } from '../ui/SectionHeader';
-import { categoryMenuItems } from '../../data/categoryMenuItems';
+import { categoryMenuItems } from '../../data/catalog/categoryMenuItems';
 import { CategoryFeatureCard, type CategoryFeatureItem } from './CategoryFeatureCard';
 import {
   AirCoolerIcon,
@@ -39,7 +39,7 @@ const categories: CategoryFeatureItem[] = homepageCategories.flatMap((category) 
 
 export function CategorySection() {
   return (
-    <section className="bg-[#F8FAFC] py-10" aria-labelledby="home-categories-title">
+    <section className="bg-slate-50 py-10" aria-labelledby="home-categories-title">
       <Container>
         <SectionHeader icon={CategoryGridMark} title="หมวดหมู่สินค้า" titleId="home-categories-title" />
 

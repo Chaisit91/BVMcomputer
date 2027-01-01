@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FiBox, FiTrash2, FiUpload, FiX } from 'react-icons/fi'
 import { useConfirm } from '../../hooks/useConfirmDialog'
+import { typed } from '../../i18n'
 
 interface FileItem {
   id: string
@@ -126,7 +127,7 @@ export function ProductFileSection<T>({
               {staging
                 ? (stagedFiles ?? []).map((file, index) => (
                     <div key={`${file.name}-${index}`} className="group relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
-                      <Thumb url={URL.createObjectURL(file)} label={file.name} onOpen={setViewing} />
+                      <Thumb url={URL.createObjectURL(file)} label={typed(file.name)} onOpen={setViewing} />
                       {!readOnly && (
                         <button
                           type="button"
@@ -141,7 +142,7 @@ export function ProductFileSection<T>({
                   ))
                 : items.map((item) => (
                     <div key={item.id} className="group relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
-                      <Thumb url={item.url} label={item.label} onOpen={setViewing} />
+                      <Thumb url={item.url} label={typed(item.label)} onOpen={setViewing} />
                       {!readOnly && (
                         <button
                           type="button"
@@ -163,10 +164,10 @@ export function ProductFileSection<T>({
                     <FiBox className="shrink-0 text-gray-400" size={16} />
                     {item.url ? (
                       <a href={item.url} target="_blank" rel="noreferrer" className="flex-1 truncate text-sm text-gray-600 hover:underline">
-                        {item.label}
+                        {typed(item.label)}
                       </a>
                     ) : (
-                      <span className="flex-1 truncate text-sm text-gray-600">{item.label}</span>
+                      <span className="flex-1 truncate text-sm text-gray-600">{typed(item.label)}</span>
                     )}
                     {!readOnly && (
                       <button

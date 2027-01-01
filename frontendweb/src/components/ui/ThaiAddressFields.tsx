@@ -1,7 +1,7 @@
 import { useController, type Control, type FieldValues, type Path } from 'react-hook-form';
-import { thaiProvinces } from '../../data/thaiProvinces';
+import { thaiProvinces } from '../../data/address/thaiProvinces';
 import {
-  addressLabels,
+  addressLabels, listed,
   pickDistrict,
   pickProvince,
   pickSubdistrict,
@@ -52,8 +52,8 @@ interface ThaiAddressInputsProps {
 export function ThaiAddressInputs({ value, errors = {}, onChange }: ThaiAddressInputsProps) {
   const { tree, failed } = useThaiAddressTree();
   const labels = addressLabels(value.province);
-  const districts = Object.keys(tree?.[value.province] ?? {});
-  const subdistricts = (tree?.[value.province]?.[value.district] ?? []).map(([name]) => name);
+  const districts = Object.keys(listed(tree, value.province) ?? {});
+  const subdistricts = (listed(listed(tree, value.province), value.district) ?? []).map(([name]) => name);
   const loading = !tree && !failed;
   const waiting = (needs: string, prompt: string) => (loading ? 'กำลังโหลดรายชื่อ...' : needs ? prompt : `เลือก${prompt}ก่อน`);
 

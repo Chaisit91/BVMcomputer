@@ -9,6 +9,7 @@ import { Button, Card, colors, styles } from '../components/ui';
 import { api } from '../lib/api';
 import { formatBaht } from '../lib/format';
 import type { AdvisorSlot, UpgradeAnalysis, UpgradePart, UpgradeSelection, UpgradeSet } from '../lib/types';
+import { useAuth } from '../state/auth';
 import { useCart } from '../state/cart';
 
 // The values are the storefront's; the buttons drop the English part.
@@ -18,6 +19,7 @@ const MIN_BUDGET = 500;
 /** The storefront's upgrade flow on one screen: the current PC, budget and use, then the parts to change. */
 export default function UpgradeScreen() {
   const cart = useCart();
+  const { user } = useAuth();
   const scroll = useRef<ScrollViewInstance>(null);
   const [current, setCurrent] = useState<UpgradeSelection>({});
   const [budget, setBudget] = useState('');
@@ -57,6 +59,8 @@ export default function UpgradeScreen() {
     setAnalysis(null);
   };
   const run = async (kind: 'sets' | 'analyze', work: () => Promise<void>) => {
+    // The AI is for members, as on the web.
+    if (!user) return router.push('/login');
     setBusy(kind);
     setError(null);
     try {

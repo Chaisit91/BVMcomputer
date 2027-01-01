@@ -1,15 +1,18 @@
 import { z } from 'zod'
 import { productBadgeSchema } from './productBadge.schema'
 
+// A slot may stay empty: a set without a graphics card uses the CPU's own graphics, and some parts
+// are only listed as text under "อุปกรณ์เสริม".
+const slot = z.string().nullish().transform((id) => id ?? '')
 const componentsSchema = z.object({
-  cpu: z.string().min(1, 'กรุณาเลือก CPU'),
-  motherboard: z.string().min(1, 'กรุณาเลือก Mainboard'),
-  gpu: z.string().min(1, 'กรุณาเลือก GPU'),
-  ram: z.string().min(1, 'กรุณาเลือก RAM'),
-  storage: z.string().min(1, 'กรุณาเลือก Storage'),
-  psu: z.string().min(1, 'กรุณาเลือก PSU'),
-  case: z.string().min(1, 'กรุณาเลือก Case'),
-  cooling: z.string().min(1, 'กรุณาเลือก Cooling'),
+  cpu: slot,
+  motherboard: slot,
+  gpu: slot,
+  ram: slot,
+  storage: slot,
+  psu: slot,
+  case: slot,
+  cooling: slot,
 })
 
 // One schema for both create and edit (mirrors desktopPc.schema.ts) — the old

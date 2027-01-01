@@ -54,17 +54,36 @@ export async function setLanguage(next: Language) {
   }
 }
 
-export function t(text: string): string {
+// Invisible marks around text someone typed, so it is told apart from the interface's own words.
+const OPEN = '\u2068'
+const CLOSE = '\u2069'
+const MARKED = /\u2068([^\u2069]*)\u2069/g
+
+/**
+ * Text that people wrote (a product, a customer, an address, a note): shown exactly as typed in every
+ * language, also inside a sentence such as `ลบ ${typed(name)}`. Only for what is put on screen; the marks
+ * are taken out again as the element is created. Without it a product called "ยกเลิก" would read "Cancel".
+ */
+export function typed<T extends string | null | undefined>(text: T): T {
+  return current === 'th' || !text ? text : (`${OPEN}${text}${CLOSE}` as T)
+}
+export const hasTyped = (text: string) => text.includes(OPEN)
+export const unmark = (text: string) => text.replace(MARKED, '$1')
+
+export function t(text: string, depth = 0): string {
   if (current === 'th' || !exact || !THAI.test(text)) return text
+  // Nothing but typed text (and maybe punctuation): there is no interface text in it to translate.
+  if (hasTyped(text) && !THAI.test(text.replace(MARKED, ''))) return text
   const known = cache.get(text)
   if (known !== undefined) return known
   const key = text.trim()
   let english = exact.get(key)
   if (english === undefined) {
-    for (const pattern of patterns) {
+    // Interface sentences nest a level or two; without a limit, typed text could match over and over and freeze the page.
+    for (const pattern of depth < 3 && key.length <= 1000 ? patterns : []) {
       const match = pattern.test.exec(key)
       if (!match) continue
-      english = pattern.english.replace(/\{(\d)\}/g, (_, slot) => t(match[Number(slot) + 1]))
+      english = pattern.english.replace(/\{(\d)\}/g, (_, slot) => t(match[Number(slot) + 1], depth + 1))
       break
     }
   }

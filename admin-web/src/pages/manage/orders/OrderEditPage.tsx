@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { FiCheck, FiCreditCard, FiDownload, FiEye, FiImage, FiShoppingBag, FiTrash2, FiUser } from 'react-icons/fi'
+import { FiCheck, FiCreditCard, FiDownload, FiEye, FiFileText, FiImage, FiShoppingBag, FiTrash2, FiUser } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { OrderUpdatesCard } from '../../../components/OrderUpdatesCard'
 import { formatDateTime } from '../../../lib/formatDate'
@@ -9,6 +9,7 @@ import { orderFormSchema, type OrderFormValues } from '../../../schemas/order.sc
 import { getOrderDetail, saveOrder, getOrderTotal } from '../../../services/order.service'
 import { orderStatusMeta, paymentStatusMeta, type Order, type OrderLineItem, type OrderStatus, type PaymentStatus } from '../../../types/order'
 import { ThaiAddressFields } from '../../../components/ui/ThaiAddressFields'
+import { typed } from '../../../i18n'
 
 function getItemsTotal(items: OrderLineItem[]) {
   return items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
@@ -108,8 +109,13 @@ export function OrderEditPage() {
   }, [orderId, reset])
 
   const paymentStatus = watch('paymentStatus')
+  const [itemsError, setItemsError] = useState('')
 
   const onSubmit = handleSubmit(async (values) => {
+    if (items.length === 0 && detail?.items.length) {
+      setItemsError('ต้องมีสินค้าอย่างน้อย 1 รายการ ถ้าไม่ต้องการคำสั่งซื้อนี้แล้วให้เปลี่ยนสถานะเป็นยกเลิก')
+      return
+    }
     await saveOrder(orderId, { ...values, items })
     navigate('/manage/orders')
   })
@@ -197,6 +203,29 @@ export function OrderEditPage() {
                     }}
                   />
                 </div>
+                {detail.taxInvoice && (
+                  <section aria-label="ใบกำกับภาษี" className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+                    <h3 className="mb-2 flex items-center gap-2 font-semibold text-gray-800">
+                      <FiFileText className="text-rose-500" />
+                      ลูกค้าขอใบกำกับภาษี
+                    </h3>
+                    <p>
+                      <span className="font-medium text-gray-900">{typed(detail.taxInvoice.name)}</span>{' '}
+                      <span className="text-gray-500">({detail.taxInvoice.payerType === 'company' ? 'นิติบุคคล' : 'บุคคลธรรมดา'})</span>
+                    </p>
+                    <p>
+                      <span>เลขประจำตัวผู้เสียภาษี</span> <span>{detail.taxInvoice.taxId}</span>
+                    </p>
+                    {detail.taxInvoice.phone && (
+                      <p>
+                        <span>เบอร์โทรศัพท์</span> <span>{detail.taxInvoice.phone}</span>
+                      </p>
+                    )}
+                    <p>
+                      {(['addressLine', 'subdistrict', 'district', 'province', 'postalCode'] as const).map((key) => detail.taxInvoice?.[key]).filter(Boolean).map((part) => typed(part)).join(' ')}
+                    </p>
+                  </section>
+                )}
               </div>
             </div>
 
@@ -353,6 +382,7 @@ export function OrderEditPage() {
             </h2>
             <p className="text-xs text-gray-400">แก้ไขได้เฉพาะจำนวนหรือลบรายการ — สินค้าและราคาถูกล็อกไว้ตามข้อมูล ณ วันที่สั่งซื้อ</p>
           </div>
+          {itemsError && items.length === 0 && <p className="mb-3 text-sm text-red-500">{itemsError}</p>}
           {items.length === 0 ? (
             <p className="py-8 text-center text-sm text-gray-400">ไม่มีรายการสินค้าในคำสั่งซื้อนี้</p>
           ) : (
@@ -373,7 +403,7 @@ export function OrderEditPage() {
                     <tr key={`${item.name}-${index}`}>
                       <td className="py-3 pr-4 text-gray-500">{index + 1}</td>
                       <td className="py-3 pr-4">
-                        <p className="font-medium text-gray-800">{item.name}</p>
+                        <p className="font-medium text-gray-800">{typed(item.name)}</p>
                         <p className="text-xs text-gray-400">{item.category}</p>
                       </td>
                       <td className="py-3 pr-4 text-right">

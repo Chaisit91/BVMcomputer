@@ -73,7 +73,7 @@ export const ChatComposer = forwardRef<HTMLTextAreaElement, ChatComposerProps>((
           {files.map((file, index) => (
             <span
               key={`${file.name}-${index}`}
-              className="flex max-w-[160px] items-center gap-1 rounded-full bg-slate-100 py-1 pl-2.5 pr-1.5 text-xs text-ink"
+              className="flex max-w-[160px] items-center gap-1 rounded-md bg-slate-100 py-1 pl-2.5 pr-1.5 text-xs text-ink"
             >
               <span className="truncate">{file.name}</span>
               <button

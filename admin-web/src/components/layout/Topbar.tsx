@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 import { LanguageSwitch } from '../ui/LanguageSwitch'
 import { useEffect, useRef, useState } from 'react'
 import { FiBell, FiChevronDown, FiLogOut, FiMenu, FiMonitor, FiUser, FiX } from 'react-icons/fi'
@@ -13,6 +14,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { adminRoleMeta } from '../../types/admin'
 import { InventoryMenu } from './InventoryMenu'
 import { ManageMenu } from './ManageMenu'
+import { typed } from '../../i18n'
 
 const managePaths = ['/manage/orders', '/manage/users', '/manage/banners', '/manage/chats']
 
@@ -88,7 +90,10 @@ export function Topbar() {
     try {
       await logout()
     } catch {
-      // ponytail: no real backend yet — clear local session regardless of the call's outcome
+      // The session cookie is still there, so don't pretend to be signed out.
+      window.alert(t('ออกจากระบบไม่สำเร็จ กรุณาลองใหม่'))
+      setLoggingOut(false)
+      return
     }
     dispatch(clearUser())
     navigate('/login', { replace: true })
@@ -193,11 +198,7 @@ export function Topbar() {
                 </span>
               )}
             </Link>
-          ) : (
-            <button type="button" className="rounded-md p-1.5 text-gray-400 hover:bg-white/5 hover:text-gray-200" aria-label="การแจ้งเตือน">
-              <FiBell size={20} />
-            </button>
-          )}
+          ) : null}
 
           <div ref={userMenuRef} className="relative">
             <button
@@ -212,7 +213,7 @@ export function Topbar() {
                 size={32}
               />
               <span className="hidden text-right sm:block">
-                <span className="block text-sm font-medium text-gray-200">{user?.name ?? 'แอดมิน'}</span>
+                <span className="block text-sm font-medium text-gray-200">{typed(user?.name) ?? 'แอดมิน'}</span>
                 <span className="block text-xs text-gray-500">{roleLabel}</span>
               </span>
               <FiChevronDown
@@ -234,7 +235,7 @@ export function Topbar() {
                   size={40}
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-gray-100">{user?.name ?? 'แอดมิน'}</p>
+                  <p className="truncate text-sm font-semibold text-gray-100">{typed(user?.name) ?? 'แอดมิน'}</p>
                   <p className="truncate text-xs text-gray-500">{user?.email ?? 'ผู้ดูแลระบบ'}</p>
                 </div>
               </div>

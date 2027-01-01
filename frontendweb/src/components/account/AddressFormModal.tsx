@@ -172,7 +172,7 @@ export function AddressFormModal({ open, address, isFirst, onClose, onSaved }: A
                 type="button"
                 onClick={onClose}
                 disabled={isSaving}
-                className="flex h-11 items-center justify-center rounded-xl border border-slate-200 px-6 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50 disabled:opacity-50"
+                className="flex h-11 items-center justify-center rounded-xl border border-slate-200 px-6 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 ยกเลิก
               </button>

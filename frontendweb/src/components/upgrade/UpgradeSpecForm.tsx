@@ -11,7 +11,7 @@ import {
   specFields,
   validateUpgradeSpec,
   type UpgradeSpecFieldId,
-} from '../../data/upgradeSpecFields';
+} from '../../data/upgrade/upgradeSpecFields';
 import type { UpgradeComponentKey, UpgradeProduct, UpgradeSelection } from '../../types/upgrade';
 
 /** Quick picks under the budget box — the customer can still type any amount. */
@@ -124,8 +124,8 @@ export function UpgradeSpecForm({
               autoComplete="off"
               placeholder="15,000"
               value={budget ? Number(budget).toLocaleString('en-US') : ''}
-              // Digits only, kept without commas; shown with them.
-              onChange={(e) => onBudgetChange(e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 7))}
+              // Whole baht only ("15000.50" → 15000), kept without commas; shown with them.
+              onChange={(e) => onBudgetChange(e.target.value.replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '').slice(0, 7))}
               aria-required="true"
               aria-invalid={errors.budget ? true : undefined}
               className="h-full w-full min-w-0 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-slate-300"

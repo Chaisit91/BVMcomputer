@@ -60,7 +60,7 @@ export function ProductPagination({
   const rangeEnd = Math.min(currentPage * pageSize, totalItems);
   const tokens = buildPageTokens(currentPage, totalPages);
   const styles = variantClasses[variant];
-  const arrowClass = `flex h-8 w-8 items-center justify-center rounded-full transition-colors disabled:pointer-events-none ${styles.arrow}`;
+  const arrowClass = `flex h-8 w-8 items-center justify-center rounded-md transition-colors disabled:pointer-events-none ${styles.arrow}`;
 
   return (
     <div className={`mt-6 flex flex-col items-center gap-3 ${styles.wrapper}`}>
@@ -93,7 +93,7 @@ export function ProductPagination({
               aria-label={`หน้า ${token}`}
               aria-current={token === currentPage ? 'page' : undefined}
               onClick={() => onPageChange(token)}
-              className={`flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors ${
+              className={`flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors ${
                 token === currentPage ? styles.current : styles.page
               }`}
             >

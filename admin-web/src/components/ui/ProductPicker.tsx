@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../lib/api'
+import { typed } from '../../i18n'
 
 interface CatalogProduct {
   id: string
@@ -76,7 +77,7 @@ export function ProductPicker({
       <option value="">{status === 'loading' ? 'กำลังโหลดสินค้า...' : '-- เลือกสินค้า --'}</option>
       {options.map((product) => (
         <option key={product.id} value={product.id}>
-          {product.sku ? `${product.name} (${product.sku})` : product.name}
+          {product.sku ? `${typed(product.name)} (${product.sku})` : typed(product.name)}
           {currentPrice(product) > 0 && ` — ฿${currentPrice(product).toLocaleString()}`}
           {product.stock === 0 && ' (สินค้าหมด)'}
         </option>

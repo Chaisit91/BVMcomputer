@@ -1,3 +1,5 @@
+import { readVerification, sendVerification } from '../../utils/emailVerification'
+import { assertProfileLengths } from '../../lib/profileLimits'
 import type { Response } from 'express'
 import { Router } from 'express'
 import { OAuth2Client } from 'google-auth-library'
@@ -7,10 +9,12 @@ import { passwordPolicyError } from '../../lib/passwordPolicy'
 import {
   CUSTOMER_SESSION_COOKIE,
   customerAuthMiddleware,
+  customerToken,
   type CustomerAuthenticatedRequest,
 } from '../../middleware/customerAuthMiddleware'
 import { sendCustomerPasswordResetEmail, sendGoogleOnlyAccountNoticeEmail } from '../../utils/email'
-import { signToken } from '../../utils/jwt'
+import { failedLoginLimit, ipRateLimit } from '../../middleware/ipRateLimit'
+import { passwordMark, revokeToken, signToken } from '../../utils/jwt'
 import { comparePassword, hashPassword } from '../../utils/password'
 import { createPasswordSetupToken, hashPasswordSetupToken } from '../../utils/passwordSetupToken'
 
@@ -59,15 +63,18 @@ function mobileToken(req: { headers: Record<string, unknown> }, token: string) {
   return req.headers['x-client'] === 'mobile' ? { token } : {}
 }
 
-customerAuthRouter.post('/register', async (req, res) => {
-  const { password, name, phone, birthDate } = req.body
+customerAuthRouter.post('/register', ipRateLimit(60, 60 * 60_000, 'สมัครสมาชิกถี่เกินไป กรุณาลองใหม่ภายหลัง'), async (req, res) => {
+  const { password, name, phone, birthDate } = req.body ?? {}
   if (typeof req.body?.email !== 'string' || !req.body.email.trim()) throw new ValidationError('email is required')
   const email = normalizeEmail(req.body.email)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ValidationError('รูปแบบอีเมลไม่ถูกต้อง')
   if (typeof password !== 'string') throw new ValidationError('password is required')
   const passwordError = passwordPolicyError(password)
   if (passwordError) throw new ValidationError(passwordError)
   if (typeof name !== 'string' || !name.trim()) throw new ValidationError('name is required')
   if (typeof phone !== 'string' || !phone.trim()) throw new ValidationError('phone is required')
+  assertProfileLengths({ name, phone })
+  if (birthDate && Number.isNaN(Date.parse(String(birthDate)))) throw new ValidationError('วันเกิดไม่ถูกต้อง')
 
   const existing = await prisma.customer.findUnique({ where: { email } })
   if (existing) {
@@ -88,7 +95,8 @@ customerAuthRouter.post('/register', async (req, res) => {
     },
   })
 
-  const token = signToken({ id: customer.id, role: 'customer' }, '1d')
+  void sendVerification(customer)
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, '1d')
   setSessionCookie(res, token, false)
   res.status(201).json({ user: toAuthUser(customer), ...mobileToken(req, token) })
 })
@@ -98,7 +106,7 @@ customerAuthRouter.post('/register', async (req, res) => {
 // (signature, audience, expiry) is what proves the request actually came from
 // that Google account, not just a client claiming it did.
 customerAuthRouter.post('/google', async (req, res) => {
-  const { credential } = req.body ?? {}
+  const { credential, remember } = req.body ?? {}
   if (typeof credential !== 'string' || !credential) throw new ValidationError('credential is required')
 
   const client = getGoogleClient()
@@ -111,7 +119,7 @@ customerAuthRouter.post('/google', async (req, res) => {
   try {
     const ticket = await client.verifyIdToken({ idToken: credential, audience: process.env.GOOGLE_CLIENT_ID })
     const data = ticket.getPayload()
-    if (!data?.email) throw new Error('missing email claim')
+    if (!data?.email || !data.email_verified) throw new Error('missing or unconfirmed email')
     payload = { sub: data.sub, email: normalizeEmail(data.email), name: data.name, picture: data.picture }
   } catch {
     res.status(401).json({ message: 'ยืนยันตัวตนกับ Google ไม่สำเร็จ' })
@@ -125,8 +133,21 @@ customerAuthRouter.post('/google', async (req, res) => {
     (await prisma.customer.findUnique({ where: { googleId: payload.sub } })) ??
     (await prisma.customer.findUnique({ where: { email: payload.email } }))
 
+  // Same address, different Google account (a re-issued mailbox): the old owner's account is not this person's.
+  if (customer?.googleId && customer.googleId !== payload.sub) {
+    res.status(401).json({ message: 'อีเมลนี้ผูกกับบัญชี Google อื่นอยู่ กรุณาติดต่อร้าน' })
+    return
+  }
+
   if (customer) {
-    if (!customer.googleId) customer = await prisma.customer.update({ where: { id: customer.id }, data: { googleId: payload.sub } })
+    // We never check that whoever registered with a password owns the email, but Google just did. So the old password
+    // goes (and every session opened with it): otherwise a stranger who registered first could still get in.
+    if (!customer.googleId) {
+      customer = await prisma.customer.update({
+        where: { id: customer.id },
+        data: { googleId: payload.sub, passwordHash: null, passwordResetTokenHash: null, passwordResetExpiresAt: null },
+      })
+    }
   } else {
     customer = await prisma.customer.create({
       data: {
@@ -141,16 +162,22 @@ customerAuthRouter.post('/google', async (req, res) => {
     })
   }
 
-  await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date() } })
+  if (customer.status === 'suspended') {
+    res.status(403).json({ message: 'บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อร้าน' })
+    return
+  }
 
-  const token = signToken({ id: customer.id, role: 'customer' }, '30d')
-  setSessionCookie(res, token, true)
+  await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date(), emailVerifiedAt: customer.emailVerifiedAt ?? new Date() } })
+
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, remember ? '30d' : '1d')
+  setSessionCookie(res, token, Boolean(remember))
   res.json({ user: toAuthUser(customer) })
 })
 
-customerAuthRouter.post('/login', async (req, res) => {
-  const { password, remember } = req.body
-  const email = typeof req.body?.email === 'string' ? normalizeEmail(req.body.email) : req.body?.email
+customerAuthRouter.post('/login', failedLoginLimit('email'), async (req, res) => {
+  const { password, remember, email: rawEmail } = req.body ?? {}
+  if (typeof rawEmail !== 'string' || typeof password !== 'string') throw new ValidationError('กรุณากรอกอีเมลและรหัสผ่าน')
+  const email = normalizeEmail(rawEmail)
   const customer = await prisma.customer.findUnique({ where: { email } })
   const valid = customer?.passwordHash ? await comparePassword(password, customer.passwordHash) : false
   if (!customer || !valid) {
@@ -158,9 +185,14 @@ customerAuthRouter.post('/login', async (req, res) => {
     return
   }
 
+  if (customer.status === 'suspended') {
+    res.status(403).json({ message: 'บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อร้าน' })
+    return
+  }
+
   await prisma.customer.update({ where: { id: customer.id }, data: { lastActiveAt: new Date() } })
 
-  const token = signToken({ id: customer.id, role: 'customer' }, remember ? '30d' : '1d')
+  const token = signToken({ id: customer.id, role: 'customer', pv: passwordMark(customer.passwordHash) }, remember ? '30d' : '1d')
   setSessionCookie(res, token, Boolean(remember))
   res.json({ user: toAuthUser(customer), ...mobileToken(req, token) })
 })
@@ -169,7 +201,12 @@ customerAuthRouter.post('/login', async (req, res) => {
 // whether or not the email matched an account: unlike the admin panel's own version of this,
 // this endpoint is reachable by anyone on the public internet, so it must not reveal which
 // emails are registered.
-customerAuthRouter.post('/forgot-password', async (req, res) => {
+// Two limits: per visitor, and per address so nobody's inbox (or the shop's email quota) can be flooded. The second
+// counts whatever was typed, registered or not, so the refusal says nothing about who has an account.
+const forgotByIp = ipRateLimit(20, 15 * 60_000, 'ขอลิงก์ถี่เกินไป กรุณาลองใหม่ในอีกสักครู่')
+const forgotByEmail = ipRateLimit(3, 60 * 60_000, 'ส่งลิงก์ให้อีเมลนี้หลายครั้งแล้ว กรุณาตรวจกล่องข้อความ หรือลองใหม่ในอีก 1 ชั่วโมง', (req) => String(req.body?.email ?? '').trim().toLowerCase().slice(0, 200))
+
+customerAuthRouter.post('/forgot-password', forgotByIp, forgotByEmail, async (req, res) => {
   const { email: rawEmail } = req.body ?? {}
   if (typeof rawEmail !== 'string' || !rawEmail.trim()) throw new ValidationError('email is required')
 
@@ -218,9 +255,29 @@ customerAuthRouter.post('/reset-password', async (req, res) => {
       // One-time use: clear the token so the same link can't be replayed.
       passwordResetTokenHash: null,
       passwordResetExpiresAt: null,
+      // The reset link only reached them because the address is theirs.
+      emailVerifiedAt: customer.emailVerifiedAt ?? new Date(),
     },
   })
 
+  res.status(204).send()
+})
+
+customerAuthRouter.post('/verify-email', ipRateLimit(30, 15 * 60_000, 'ลองถี่เกินไป กรุณารอสักครู่'), async (req, res) => {
+  const link = readVerification(String(req.body?.token ?? ''))
+  const customer = link && (await prisma.customer.findUnique({ where: { id: link.id }, select: { email: true, emailVerifiedAt: true } }))
+  if (!link || !customer || customer.email !== link.email) {
+    res.status(400).json({ message: 'ลิงก์ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่จากหน้าชำระเงิน' })
+    return
+  }
+  if (!customer.emailVerifiedAt) await prisma.customer.update({ where: { id: link.id }, data: { emailVerifiedAt: new Date() } })
+  res.status(204).send()
+})
+
+const resends = ipRateLimit(3, 60 * 60_000, 'ส่งลิงก์หลายครั้งแล้ว กรุณาตรวจกล่องข้อความ หรือลองใหม่ในอีก 1 ชั่วโมง', (req) => (req as CustomerAuthenticatedRequest).customer!.id)
+customerAuthRouter.post('/resend-verification', customerAuthMiddleware, resends, async (req: CustomerAuthenticatedRequest, res) => {
+  const customer = await prisma.customer.findUniqueOrThrow({ where: { id: req.customer!.id } })
+  if (!customer.emailVerifiedAt) void sendVerification(customer)
   res.status(204).send()
 })
 
@@ -233,7 +290,9 @@ customerAuthRouter.get('/me', customerAuthMiddleware, async (req: CustomerAuthen
   res.json({ user: toAuthUser(customer) })
 })
 
-customerAuthRouter.post('/logout', (_req, res) => {
+customerAuthRouter.post('/logout', (req, res) => {
+  const token = customerToken(req)
+  if (token) revokeToken(token)
   res.clearCookie(CUSTOMER_SESSION_COOKIE)
   res.status(204).send()
 })

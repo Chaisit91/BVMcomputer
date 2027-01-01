@@ -151,7 +151,7 @@ export function TaxAddressFormModal({ open, address, isFirst, onClose, onSaved }
                         key={type.value}
                         className={cn(
                           'flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-colors',
-                          checked ? 'border-brand bg-red-50 text-brand' : 'border-slate-200 text-[#2B3445] hover:border-slate-300',
+                          checked ? 'border-brand bg-red-50 text-brand' : 'border-slate-200 text-slate-800 hover:border-slate-300',
                         )}
                       >
                         <input type="radio" value={type.value} className="h-4 w-4 accent-brand" {...register('payerType')} />
@@ -229,7 +229,7 @@ export function TaxAddressFormModal({ open, address, isFirst, onClose, onSaved }
                 type="button"
                 onClick={onClose}
                 disabled={isSaving}
-                className="flex h-11 items-center justify-center rounded-xl border border-slate-200 px-6 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50 disabled:opacity-50"
+                className="flex h-11 items-center justify-center rounded-xl border border-slate-200 px-6 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 ยกเลิก
               </button>

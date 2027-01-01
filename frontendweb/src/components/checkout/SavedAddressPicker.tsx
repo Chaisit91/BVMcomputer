@@ -72,12 +72,12 @@ export function SavedAddressPicker({
                 onChange={() => setPendingId(option.id)}
                 className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
               />
-              <span className="flex min-w-0 flex-col gap-1 text-sm text-[#2B3445]">
+              <span className="flex min-w-0 flex-col gap-1 text-sm text-slate-800">
                 {option.lines.map((line, index) => (
                   <span key={index}>{line}</span>
                 ))}
                 {option.isDefault && (
-                  <span className="w-fit rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">ที่อยู่หลัก</span>
+                  <span className="w-fit rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">ที่อยู่หลัก</span>
                 )}
               </span>
             </label>

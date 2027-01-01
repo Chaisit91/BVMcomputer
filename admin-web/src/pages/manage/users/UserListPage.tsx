@@ -4,9 +4,11 @@ import { FiDownload, FiPlus, FiUserCheck, FiUserMinus, FiUserX, FiUsers } from '
 import { Link } from 'react-router-dom'
 import { Badge } from '../../../components/ui/Badge'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
+import { downloadCsv } from '../../../lib/csv'
 import { formatDateTime } from '../../../lib/formatDate'
 import { getCustomers, updateCustomerStatus } from '../../../services/customer.service'
 import type { Customer, CustomerStatus, CustomerSummary } from '../../../types/customer'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -68,7 +70,7 @@ export function UserListPage() {
 
   const toggleSuspend = async (customer: Customer) => {
     const nextStatus: CustomerStatus = customer.status === 'suspended' ? 'active' : 'suspended'
-    if (nextStatus === 'suspended' && !(await confirm(`ยืนยันการระงับบัญชีของ ${customer.fullName}?`))) return
+    if (nextStatus === 'suspended' && !(await confirm(`ยืนยันการระงับบัญชีของ ${typed(customer.fullName)}?`))) return
     await updateCustomerStatus(customer.id, nextStatus)
     setCustomers((prev) => prev.map((item) => (item.id === customer.id ? { ...item, status: nextStatus } : item)))
   }
@@ -86,6 +88,24 @@ export function UserListPage() {
       return matchesSearch && matchesStatus
     })
   }, [customers, search, statusFilter])
+
+  const exportCsv = () => {
+    downloadCsv(
+      `customers-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['รหัสลูกค้า', 'ชื่อ-นามสกุล', 'Username', 'อีเมล', 'เบอร์โทร', 'สถานะ', 'วันที่สมัคร', 'เข้าใช้งานล่าสุด', 'หมายเหตุ'],
+      visibleCustomers.map((customer) => [
+        customer.customerCode,
+        typed(customer.fullName),
+        typed(customer.username) ?? '',
+        customer.email,
+        customer.phone ?? '',
+        getStatusBadge(customer.status).label,
+        formatDateTime(customer.registeredAt),
+        formatDateTime(customer.lastActiveAt),
+        customer.note ?? '',
+      ]),
+    )
+  }
 
   if (status === 'loading') {
     return (
@@ -140,18 +160,12 @@ export function UserListPage() {
             </option>
           ))}
         </select>
-        <select
-          disabled
-          className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-400 outline-none"
-        >
-          <option>ทุกช่วงเวลาสมัคร</option>
-        </select>
       </div>
 
       <div className="card p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-gray-800">ข้อมูลลูกค้า / สมาชิกทั้งหมด</h2>
-          <button type="button" className="flex items-center gap-1.5 text-sm font-medium text-rose-500 hover:underline">
+          <button type="button" onClick={exportCsv} disabled={visibleCustomers.length === 0} className="flex items-center gap-1.5 text-sm font-medium text-rose-500 hover:underline disabled:opacity-50">
             <FiDownload size={14} />
             ส่งออกรายงาน (Export CSV)
           </button>
@@ -187,11 +201,11 @@ export function UserListPage() {
                           to={`/manage/users/${customer.id}/edit`}
                           className="font-medium text-gray-800 hover:text-rose-500"
                         >
-                          {customer.fullName}
+                          {typed(customer.fullName)}
                         </Link>
                       </div>
                     </td>
-                    <td className="py-3 pr-4 text-gray-600">{customer.username}</td>
+                    <td className="py-3 pr-4 text-gray-600">{typed(customer.username)}</td>
                     <td className="py-3 pr-4 text-gray-600">{customer.email}</td>
                     <td className="py-3 pr-4 text-gray-600">{customer.phone}</td>
                     <td className="py-3 pr-4 text-gray-600">{formatDateTime(customer.registeredAt)}</td>

@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { AdminCreateFormValues, AdminEditFormValues } from '../schemas/admin.schema'
 import type { AdminAccount, AdminStatus } from '../types/admin'
 
@@ -16,13 +16,20 @@ export function getAdminDetail(id: string): Promise<AdminAccount | null> {
   return api
     .get<AdminAccount>(`/admins/${id}`)
     .then((res) => res.data)
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
-export function saveAdmin(id: string, data: AdminEditFormValues): Promise<void> {
-  const { active, confirmPassword, password, ...rest } = data
+/** Sends only what was changed on screen: a form left open must not undo someone else's later change. */
+export function saveAdmin(id: string, data: AdminEditFormValues, changed: Partial<Record<keyof AdminEditFormValues, unknown>>): Promise<void> {
+  const { active, confirmPassword, password, currentPassword, ...rest } = data
+  const edited = Object.fromEntries(Object.entries(rest).filter(([key]) => changed[key as keyof AdminEditFormValues]))
   return api
-    .put(`/admins/${id}`, { ...rest, status: active ? 'active' : 'inactive', ...(password ? { password } : {}) })
+    .put(`/admins/${id}`, {
+      ...edited,
+      ...(changed.active ? { status: active ? 'active' : 'inactive' } : {}),
+      ...(password ? { password } : {}),
+      ...(currentPassword ? { currentPassword } : {}),
+    })
     .then(() => undefined)
 }
 
@@ -30,9 +37,9 @@ export function saveAdmin(id: string, data: AdminEditFormValues): Promise<void> 
 // fallback the admin can copy/send while automatic email delivery isn't
 // reliable yet (see email.ts).
 export function createAdmin(data: AdminCreateFormValues): Promise<{ id: string; passwordSetupLink?: string }> {
-  const { active, confirmPassword, ...rest } = data
+  const { active, confirmPassword, currentPassword, ...rest } = data
   return api
-    .post<AdminAccount & { passwordSetupLink?: string }>('/admins', { ...rest, status: active ? 'active' : 'inactive' })
+    .post<AdminAccount & { passwordSetupLink?: string }>('/admins', { ...rest, status: active ? 'active' : 'inactive', ...(currentPassword ? { currentPassword } : {}) })
     .then((res) => ({ id: res.data.id, passwordSetupLink: res.data.passwordSetupLink }))
 }
 
@@ -63,7 +70,7 @@ export function setPasswordWithToken(token: string, newPassword: string): Promis
 // Public endpoint (no auth) — lets the set-password page show which login
 // email the token belongs to, before the admin sets their password.
 export function getPasswordSetupAccount(token: string): Promise<{ email: string }> {
-  return api.get<{ email: string }>(`/public/admin-password-setup/${token}`).then((res) => res.data)
+  return api.post<{ email: string }>('/public/admin-password-setup/check', { token }).then((res) => res.data)
 }
 
 // Public endpoint (no auth) — "forgot password" self-service. Always

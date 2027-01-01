@@ -38,7 +38,7 @@ export function ConfirmDeleteAddressDialog({ address, deleting, error, onCancel,
           <Dialog.Description className="mt-2 text-sm leading-relaxed text-slate-500">
             {address && (
               <>
-                <span className="font-semibold text-[#2B3445]">{address.name}</span>
+                <span className="font-semibold text-slate-800">{address.name}</span>
                 <br />
                 {formatAddress(address)}
               </>
@@ -59,7 +59,7 @@ export function ConfirmDeleteAddressDialog({ address, deleting, error, onCancel,
               type="button"
               onClick={onCancel}
               disabled={deleting}
-              className="flex h-11 items-center justify-center rounded-xl border border-slate-200 text-sm font-semibold text-[#2B3445] transition-colors hover:bg-slate-50 disabled:opacity-50"
+              className="flex h-11 items-center justify-center rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-50"
             >
               ยกเลิก
             </button>

@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { CustomerFormValues } from '../schemas/customer.schema'
 import type { Customer, CustomerOrder, CustomerStatus } from '../types/customer'
 
@@ -49,11 +49,13 @@ export function getCustomerDetail(id: string): Promise<Customer | null> {
   return api
     .get(`/customers/${id}`)
     .then((res) => mapCustomerFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
-export function saveCustomer(id: string, data: CustomerFormValues): Promise<void> {
-  return api.put(`/customers/${id}`, data).then(() => undefined)
+/** Sends only what was changed on screen: a form left open must not lift someone else's suspension. */
+export function saveCustomer(id: string, data: CustomerFormValues, changed: Partial<Record<keyof CustomerFormValues, unknown>>): Promise<void> {
+  const edited = Object.fromEntries(Object.entries(data).filter(([key]) => changed[key as keyof CustomerFormValues]))
+  return api.put(`/customers/${id}`, edited).then(() => undefined)
 }
 
 export function createCustomer(data: CustomerFormValues): Promise<{ id: string }> {

@@ -29,11 +29,11 @@ const navLinks: TopNavLink[] = [
 // the main content doesn't paint over the shadow). StickyHeader uses the same line and shadow.
 export function CategoryNav() {
   return (
-    <div className="relative z-10 border-b border-black/[0.04] bg-white pb-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.07)] [clip-path:inset(0_0_-40px_0)]">
+    <div className="relative z-10 border-b border-slate-200 bg-white pb-2.5 shadow-card [clip-path:inset(0_0_-40px_0)]">
       <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 md:h-12 md:flex-nowrap md:py-0">
         <CategoryMenuDropdown
           trigger={
-            <button className="flex items-center gap-2 rounded-lg bg-[#f6f9fc] px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
+            <button className="flex items-center gap-2 rounded-lg bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
               <FiGrid size={20} className="text-ink" aria-hidden="true" />
               หมวดหมู่สินค้า
               <FiChevronRight size={14} className="text-slate-400" aria-hidden="true" />

@@ -11,6 +11,7 @@ export const adminEditSchema = z
     role: z.enum(['super_admin', 'inventory_manager', 'sales_staff', 'content_moderator']),
     isTeamLead: z.boolean(),
     active: z.boolean(),
+    currentPassword: z.string(),
     password: z.string(),
     confirmPassword: z.string(),
   })
@@ -39,6 +40,7 @@ export const adminCreateSchema = z
     password: z.string().min(8, 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'),
     confirmPassword: z.string(),
     notes: z.string(),
+    currentPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'รหัสผ่านไม่ตรงกัน',

@@ -52,6 +52,8 @@ export function AirCoolerEditPage({ readOnly = false }: { readOnly?: boolean }) 
           publishImmediately: result.publishImmediately,
           specs: result.specs,
           description: result.description,
+          badge: result.badge,
+          isRecommended: result.isRecommended,
         })
         setStatus('success')
       })

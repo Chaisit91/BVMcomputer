@@ -101,9 +101,8 @@ export function PromoCardsSection() {
                     to={banner.href || '#'}
                     // Off-screen banners can't be tabbed to (focusing them would scroll the clipped track).
                     inert={!onScreen}
-                    aria-hidden={!onScreen}
                     className={cn(
-                      'group relative flex aspect-[414/241] min-h-[156px] shrink-0 basis-[calc((100%-(var(--visible)-1)*var(--gap))/var(--visible))] items-end overflow-hidden rounded-2xl border border-transparent bg-gradient-to-br px-6 py-5 lg:aspect-auto lg:h-[241px] shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_32px_-12px_rgba(15,23,42,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/40 focus-visible:ring-offset-2',
+                      'group relative flex aspect-[414/241] min-h-[156px] shrink-0 basis-[calc((100%-(var(--visible)-1)*var(--gap))/var(--visible))] items-end overflow-hidden rounded-2xl border border-transparent bg-gradient-to-br px-6 py-5 lg:aspect-auto lg:h-[241px] shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_32px_-12px_rgba(15,23,42,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2',
                       banner.gradient,
                     )}
                   >
@@ -114,13 +113,13 @@ export function PromoCardsSection() {
 
                     <div className="relative flex min-w-0 flex-1 flex-col items-start">
                       {banner.tag && (
-                        <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white">
+                        <span className="rounded-md bg-white/15 px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white">
                           {banner.tag}
                         </span>
                       )}
-                      <h3 className="mt-2 line-clamp-2 text-lg font-bold leading-snug text-white sm:text-xl lg:text-lg xl:text-xl">
+                      {banner.title && <h3 className="mt-2 line-clamp-2 text-lg font-bold leading-snug text-white sm:text-xl lg:text-lg xl:text-xl">
                         {banner.title}
-                      </h3>
+                      </h3>}
                       <span className="mt-2.5 inline-flex items-center gap-0.5 text-sm font-medium text-white/85 transition-transform duration-300 ease-out group-hover:translate-x-1">
                         ดูเพิ่มเติม
                         <FiChevronRight size={15} aria-hidden="true" />
@@ -134,9 +133,10 @@ export function PromoCardsSection() {
 
           {maxIndex > 0 && (
             <>
-              {/* 20px past the edge so they never cover card text; phones (narrow side padding) swipe instead. */}
-              <SliderArrow side="left" label="โปรโมชั่นก่อนหน้า" disabled={current === 0} onClick={() => goTo(current - 1)} className="-left-5 max-md:hidden" />
-              <SliderArrow side="right" label="โปรโมชั่นถัดไป" disabled={current === maxIndex} onClick={() => goTo(current + 1)} className="-right-5 max-md:hidden" />
+              {/* 20px past the edge so they never cover card text; phones (narrow side padding) swipe instead.
+                  Never greyed out: at an end there is nowhere further to go, so the arrow bounces back one card. */}
+              <SliderArrow side="left" label="โปรโมชั่นก่อนหน้า" onClick={() => goTo(current === 0 ? 1 : current - 1)} className="-left-5 max-md:hidden" />
+              <SliderArrow side="right" label="โปรโมชั่นถัดไป" onClick={() => goTo(current === maxIndex ? maxIndex - 1 : current + 1)} className="-right-5 max-md:hidden" />
             </>
           )}
         </div>

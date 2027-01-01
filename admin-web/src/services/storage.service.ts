@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoEnabled, toPromoPriceField } from '../lib/promoPrice'
 import type { StorageFormValues } from '../schemas/storage.schema'
 import type { ExtraSpec, Storage } from '../types/storage'
@@ -24,7 +24,7 @@ export function getStorageDetail(id: string): Promise<Storage | null> {
   return api
     .get<Storage>(`/storages/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveStorage(

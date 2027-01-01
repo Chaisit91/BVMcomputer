@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api, setSessionToken, setUnauthorizedHandler } from '../lib/api';
@@ -6,6 +7,9 @@ import type { AuthUser } from '../lib/types';
 const TOKEN_KEY = 'bvm_session_token';
 const USER_KEY = 'bvm_session_user';
 
+/** The parts picked in the PC builder. Forgotten when the customer leaves, as on the web. */
+export const BUILD_KEY = 'bvm_build';
+
 interface AuthState {
   user: AuthUser | null;
   /** False until the saved session has been read from secure storage. */
@@ -13,6 +17,8 @@ interface AuthState {
   login: (email: string, password: string) => Promise<void>;
   register: (body: { name: string; email: string; phone: string; password: string }) => Promise<void>;
   logout: () => Promise<void>;
+  /** After the customer edits their name or picture. */
+  updateUser: (changes: Partial<AuthUser>) => void;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -24,7 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clear = useCallback(async () => {
     setSessionToken(null);
     setUser(null);
-    await Promise.all([SecureStore.deleteItemAsync(TOKEN_KEY), SecureStore.deleteItemAsync(USER_KEY)]);
+    await Promise.all([SecureStore.deleteItemAsync(TOKEN_KEY), SecureStore.deleteItemAsync(USER_KEY), AsyncStorage.removeItem(BUILD_KEY)]);
   }, []);
 
   useEffect(() => {
@@ -61,7 +67,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ready,
       login: async (email, password) => save(await api.login(email.trim(), password)),
       register: async (body) => save(await api.register({ ...body, email: body.email.trim() })),
-      logout: clear,
+      logout: async () => {
+        // Ends the session on the server too; offline, signing out of this phone still works.
+        await api.logout().catch(() => {});
+        await clear();
+      },
+      updateUser: (changes) => {
+        if (!user) return;
+        const next = { ...user, ...changes };
+        setUser(next);
+        SecureStore.setItemAsync(USER_KEY, JSON.stringify(next)).catch(() => {});
+      },
     }),
     [user, ready, save, clear],
   );

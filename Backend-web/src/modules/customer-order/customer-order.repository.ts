@@ -1,10 +1,14 @@
+import { randomUUID } from 'crypto'
+import { z } from 'zod'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
 import { CANCELLED_TEXT, moveStock } from '../order/order.repository'
 import { couponService } from '../coupon/coupon.service'
 import { generateSku } from '../product/product.model'
 import { maskPromptpayId, promptpayPayload, shopPromptpay } from '../../lib/promptpay'
-import { uploadImage } from '../../utils/uploadImage'
+import { realImage } from '../../utils/realImage'
+import { removeUploaded } from '../../utils/uploadImage'
+import { uploadPrivate } from '../../utils/privateFiles'
 
 // Payment methods the customer settles by transferring money themselves and
 // then sending a slip as proof — an admin checks it and marks the order paid.
@@ -74,6 +78,7 @@ function toDetail(order: any) {
     trackingEvents: order.trackingEvents.map((e: any) => ({ step: e.step, at: e.at.toISOString() })),
     trackingUpdates: customerHistory(order),
     estimatedDeliveryBy: order.estimatedDeliveryBy?.toISOString() ?? null,
+    taxInvoice: order.taxInvoice ?? null,
     shippingAddress: {
       recipientName: order.customerName,
       phone: order.customerPhone,
@@ -99,8 +104,113 @@ function withTotal(order: any) {
   return { ...order, total: subtotal + Number(order.shippingFee) - Number(order.discount) }
 }
 
+const text = (max: number) => z.string().trim().max(max)
+const optionalText = (max: number) => text(max).nullish().transform((value) => value ?? '')
+const area = { subdistrict: optionalText(100), district: optionalText(100), province: optionalText(100), postalCode: optionalText(10) }
+
+const orderSchema = z.object({
+  items: z
+    .array(z.object({ productId: z.string().min(1), quantity: z.number('จำนวนสินค้าไม่ถูกต้อง').int('จำนวนสินค้าต้องเป็นจำนวนเต็ม').min(1, 'จำนวนสินค้าต้องอย่างน้อย 1').max(999, 'จำนวนสินค้ามากเกินไป') }))
+    .min(1, 'ไม่มีสินค้าในคำสั่งซื้อ')
+    .max(100, 'สินค้าในคำสั่งซื้อมากเกินไป'),
+  shippingAddress: z.object(
+    {
+      fullName: text(200).min(1, 'กรุณากรอกชื่อผู้รับ'),
+      phone: text(30).refine((value) => value.replace(/\D/g, '').length >= 9, 'เบอร์โทรศัพท์ไม่ถูกต้อง'),
+      address: text(500).min(1, 'กรุณากรอกที่อยู่จัดส่ง'),
+      ...area,
+    },
+    'กรุณากรอกที่อยู่จัดส่ง',
+  ),
+  shippingMethod: z.enum(['standard', 'express'], 'กรุณาเลือกวิธีจัดส่ง'),
+  paymentMethod: z.enum(['bank', 'card', 'qr', 'cod'], 'กรุณาเลือกวิธีชำระเงิน'),
+  couponCode: z.string().max(50).nullish(),
+  taxInvoice: z
+    .object({ payerType: z.enum(['individual', 'company']), name: text(200).min(1), taxId: text(20).min(1), phone: optionalText(30), addressLine: optionalText(500), ...area })
+    .nullish(),
+})
+type OrderInput = z.infer<typeof orderSchema>
+
+function parseOrder(body: unknown): OrderInput {
+  const result = orderSchema.safeParse(body)
+  if (!result.success) throw new ValidationError([...new Set(result.error.issues.map((issue) => issue.message))].join(', '))
+  return result.data
+}
+
+/** Keeps the checkout's addresses for next time, unless the same one is already saved. */
+async function saveToAddressBook(customerId: string, address: OrderInput['shippingAddress'] | null, tax: OrderInput['taxInvoice']) {
+  if (address) {
+    const { fullName: recipientName, address: addressLine, ...rest } = address
+    const row = { customerId, recipientName, addressLine, ...rest }
+    if (!(await prisma.customerAddress.count({ where: row }))) await prisma.customerAddress.create({ data: { ...row, isDefault: false } })
+  }
+  if (tax) {
+    const row = { customerId, ...tax }
+    if (!(await prisma.customerTaxAddress.count({ where: row }))) await prisma.customerTaxAddress.create({ data: { ...row, isDefault: false } })
+  }
+}
+
+// A checkout retried after a lost answer sends the same key: it gets the first order back, not a second one.
+// ponytail: in this process's memory for ten minutes; a unique column on Order if there are ever several instances.
+const RETRY_MS = 10 * 60_000
+const attempts = new Map<string, { result: Promise<unknown>; at: number }>()
+
+export function oncePerKey<T>(key: string | undefined, run: () => Promise<T>): Promise<T> {
+  if (!key) return run()
+  const now = Date.now()
+  for (const [old, entry] of attempts) if (now - entry.at > RETRY_MS) attempts.delete(old)
+  const known = attempts.get(key)
+  if (known) return known.result as Promise<T>
+  const result = run()
+  attempts.set(key, { result, at: now })
+  // A refused order may be tried again with the same key.
+  result.catch(() => attempts.delete(key))
+  return result
+}
+
 /** Storefront pages an order can be placed from; anything else is stored as empty (unknown). */
 export const ORDER_ORIGINS = ['build', 'upgrade', 'category', 'product', 'search', 'home', 'other'] as const
+
+// An order nobody pays for would hold its stock and its coupon use for ever.
+export const UNPAID_HOURS = 48
+// Orders placed before the rule existed are left to the staff.
+const EXPIRY_SINCE = new Date('2026-12-31T00:00:00+07:00')
+
+/**
+ * Cancels storefront orders still unpaid after UNPAID_HOURS: no slip sent, nothing started. Cash on delivery and
+ * orders staff put together from a build or upgrade request are left alone. Returns how many were cancelled.
+ * `scope` narrows it to some orders (tests share the database with real ones).
+ */
+export async function cancelUnpaidOrders(now = new Date(), scope: { customerId?: string } = {}) {
+  const unpaid = {
+    status: 'pending' as const,
+    paymentStatus: 'pending' as const,
+    paymentSlipFilename: '',
+    paymentMethod: { in: ['qr', 'bank', 'card'] },
+    tracksStock: true,
+    customerId: scope.customerId ?? { not: null },
+    customBuild: { is: null },
+    computerUpgrade: { is: null },
+    orderedAt: { gte: EXPIRY_SINCE, lt: new Date(now.getTime() - UNPAID_HOURS * 60 * 60_000) },
+  }
+  let cancelled = 0
+  for (const { id } of await prisma.order.findMany({ where: unpaid, select: { id: true } })) {
+    cancelled += await prisma.$transaction(
+      async (tx) => {
+        // Locked and read again: a slip may have arrived since the list was made.
+        await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`
+        const order = await tx.order.findFirst({ where: { ...unpaid, id }, include: { items: true } })
+        if (!order) return 0
+        await moveStock(tx, order.items, [])
+        const description = `${CANCELLED_TEXT} อัตโนมัติ เพราะไม่ได้รับการชำระเงินภายใน ${UNPAID_HOURS} ชั่วโมง`
+        await tx.order.update({ where: { id }, data: { status: 'cancelled', trackingUpdates: { create: { at: now, description } } } })
+        return 1
+      },
+      { timeout: 15_000 },
+    )
+  }
+  return cancelled
+}
 
 export const customerOrderRepository = {
   listForCustomer: async (customerId: string) => {
@@ -118,21 +228,23 @@ export const customerOrderRepository = {
   // Order.customerId nullable in the schema anyway, since admin-side flows
   // (e.g. walk-in custom-build conversion) still create orders without one.
   create: async (customerId: string, body: any) => {
-    const { items, shippingAddress, shippingMethod, paymentMethod, couponCode, taxInvoice } = body
+    const { shippingAddress, shippingMethod, paymentMethod, couponCode, taxInvoice } = parseOrder(body)
     const placedFrom = (ORDER_ORIGINS as readonly string[]).includes(body.placedFrom) ? body.placedFrom : ''
-    if (!Array.isArray(items) || items.length === 0) throw new ValidationError('items must be a non-empty array')
+    // The same product sent on two lines is one line of the total quantity.
+    const quantities = new Map<string, number>()
+    for (const item of body.items) quantities.set(item.productId, (quantities.get(item.productId) ?? 0) + item.quantity)
 
     // Re-priced from the real catalog, never trusted from the client —
     // `items[].unitPrice` in the request is for the client's own cart math only.
-    const products = await prisma.product.findMany({ where: { id: { in: items.map((i: any) => i.productId) } } })
+    const products = await prisma.product.findMany({ where: { id: { in: [...quantities.keys()] } } })
     const byId = new Map(products.map((p) => [p.id, p]))
 
-    const lineItems = items.map((item: any) => {
-      const product = byId.get(item.productId)
-      if (!product) throw new ValidationError(`Product ${item.productId} not found`)
-      if (product.stock < item.quantity) throw new ValidationError(`${product.name} มีสินค้าไม่เพียงพอ`)
+    const lineItems = [...quantities].map(([productId, quantity]) => {
+      const product = byId.get(productId)
+      if (!product || product.status !== 'active') throw new ValidationError(`${product?.name ?? 'สินค้าบางรายการ'} ไม่มีจำหน่ายแล้ว กรุณานำออกจากตะกร้า`)
+      if (product.stock < quantity) throw new ValidationError(`${product.name} มีสินค้าไม่เพียงพอ`)
       const unitPrice = product.promoPrice ? Number(product.promoPrice) : Number(product.sellingPrice)
-      return { productId: product.id, name: product.name, category: product.category, quantity: item.quantity, unitPrice }
+      return { productId: product.id, name: product.name, category: product.category, quantity, unitPrice }
     })
 
     const subtotal = lineItems.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)
@@ -140,9 +252,8 @@ export const customerOrderRepository = {
 
     const order = await prisma.$transaction(async (tx) => {
       const coupon = couponCode ? await couponService.redeem(tx, String(couponCode), subtotal, customerId) : null
-      for (const item of lineItems) {
-        await tx.product.update({ where: { id: item.productId }, data: { stock: { decrement: item.quantity } } })
-      }
+      // Checked again as it is taken: someone else may have bought the last one since the read above.
+      await moveStock(tx, [], lineItems)
       return tx.order.create({
         data: {
           orderCode: generateSku('ORD'),
@@ -161,46 +272,18 @@ export const customerOrderRepository = {
           couponCode: coupon?.code ?? '',
           tracksStock: true,
           placedFrom,
+          taxInvoice: taxInvoice ?? undefined,
           items: { create: lineItems },
         },
         include,
       })
-    })
+    }, { timeout: 15_000 })
 
-    // Saved separately from the order write above — a failed address-save
-    // shouldn't roll back an otherwise-successful order.
-    if (body.saveAddress) {
-      await prisma.customerAddress.create({
-        data: {
-          customerId,
-          recipientName: shippingAddress.fullName,
-          phone: shippingAddress.phone,
-          addressLine: shippingAddress.address,
-          subdistrict: shippingAddress.subdistrict,
-          district: shippingAddress.district,
-          province: shippingAddress.province,
-          postalCode: shippingAddress.postalCode,
-          isDefault: false,
-        },
-      })
-    }
-    if (taxInvoice) {
-      await prisma.customerTaxAddress.create({
-        data: {
-          customerId,
-          payerType: taxInvoice.payerType,
-          name: taxInvoice.name,
-          taxId: taxInvoice.taxId,
-          phone: taxInvoice.phone,
-          addressLine: taxInvoice.addressLine,
-          subdistrict: taxInvoice.subdistrict,
-          district: taxInvoice.district,
-          province: taxInvoice.province,
-          postalCode: taxInvoice.postalCode,
-          isDefault: false,
-        },
-      })
-    }
+    // Saved separately from the order write above: the order stands even if these fail, so a failure
+    // must not be answered as one (the customer would order again).
+    await saveToAddressBook(customerId, body.saveAddress ? shippingAddress : null, taxInvoice).catch((error) =>
+      console.error(`[orders] ${order.orderCode}: address book not updated`, error),
+    )
 
     const total = withTotal(order).total
     return { orderId: order.id, orderNumber: order.orderCode, status: 'pending', total, paymentMethod: order.paymentMethod }
@@ -259,16 +342,16 @@ export const customerOrderRepository = {
     if (order.status === 'cancelled') throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกแล้ว')
     if (order.paymentStatus === 'paid') throw new ValidationError('คำสั่งซื้อนี้ชำระเงินเรียบร้อยแล้ว')
 
-    const ext = (file.originalname.match(/\.(jpe?g|png|webp|heic)$/i)?.[1] ?? file.mimetype.split('/')[1] ?? 'jpg').toLowerCase()
-    const contentType = file.mimetype.startsWith('image/') ? file.mimetype : `image/${ext === 'jpg' ? 'jpeg' : ext}`
-    const url = await uploadImage(`payment-slips/${order.id}/${Date.now()}.${ext}`, file.buffer, contentType)
+    const { ext, mime } = await realImage(file)
+    const url = await uploadPrivate(`payment-slips/${order.id}/${randomUUID()}.${ext}`, file.buffer, mime)
     const uploadedAt = new Date()
-    // Checked again here: the order may have been cancelled while the file was uploading.
+    // Checked again here: the order may have been cancelled or marked paid while the file was uploading.
     const saved = await prisma.order.updateMany({
-      where: { id: order.id, status: { not: 'cancelled' } },
+      where: { id: order.id, status: { not: 'cancelled' }, paymentStatus: { not: 'paid' } },
       data: { paymentSlipFilename: url, paymentSlipUploadedAt: uploadedAt },
     })
-    if (saved.count === 0) throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกแล้ว')
+    if (saved.count === 0) throw new ValidationError('คำสั่งซื้อนี้ถูกยกเลิกหรือชำระเงินแล้ว')
+    await removeUploaded(order.paymentSlipFilename)
     return { url, uploadedAt: uploadedAt.toISOString() }
   },
 }

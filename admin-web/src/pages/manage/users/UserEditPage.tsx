@@ -12,6 +12,7 @@ import { customerFormSchema, type CustomerFormValues } from '../../../schemas/cu
 import { getCustomerDetail, saveCustomer } from '../../../services/customer.service'
 import type { Customer, CustomerOrder } from '../../../types/customer'
 import { orderStatusMeta } from '../../../types/order'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -47,7 +48,7 @@ export function UserEditPage() {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, dirtyFields },
   } = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
   })
@@ -83,7 +84,7 @@ export function UserEditPage() {
   }, [userId, reset])
 
   const onSubmit = handleSubmit(async (values) => {
-    await saveCustomer(userId, values)
+    await saveCustomer(userId, values, dirtyFields)
     navigate('/manage/users')
   })
 
@@ -131,15 +132,6 @@ export function UserEditPage() {
                 <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-rose-500 text-lg font-semibold text-white">
                   {getInitials(detail.fullName)}
                 </span>
-                <div>
-                  <button
-                    type="button"
-                    className="rounded-xl border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
-                  >
-                    เปลี่ยนรูปโปรไฟล์
-                  </button>
-                  <p className="mt-1 text-xs text-gray-400">แนะนำรูปขนาดสี่เหลี่ยมจัตุรัส JPG, PNG ไม่เกิน 2MB</p>
-                </div>
               </div>
 
               <div className="space-y-4">
@@ -227,9 +219,9 @@ export function UserEditPage() {
               <FiPackage className="text-rose-500" />
               ประวัติการสั่งซื้อล่าสุด (Recent Orders)
             </h2>
-            <button type="button" className="text-sm font-medium text-rose-500 hover:underline">
+            <Link to={`/manage/orders?q=${encodeURIComponent(detail.fullName)}`} className="text-sm font-medium text-rose-500 hover:underline">
               ดูคำสั่งซื้อทั้งหมด →
-            </button>
+            </Link>
           </div>
           {detail.recentOrders.length === 0 ? (
             <p className="py-8 text-center text-sm text-gray-400">ยังไม่มีประวัติการสั่งซื้อ</p>
@@ -329,7 +321,7 @@ export function UserEditPage() {
                 <tbody className="divide-y divide-gray-100">
                   {selectedOrder.items.map((item, index) => (
                     <tr key={`${selectedOrder.id}-${index}`}>
-                      <td className="px-3 py-2 text-gray-800">{item.name}</td>
+                      <td className="px-3 py-2 text-gray-800">{typed(item.name)}</td>
                       <td className="px-3 py-2 text-right text-gray-600">{item.quantity}</td>
                       <td className="px-3 py-2 text-right text-gray-600">{item.price.toLocaleString()}</td>
                       <td className="px-3 py-2 text-right font-medium text-gray-800">

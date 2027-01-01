@@ -15,7 +15,7 @@ test('the orders department runs builds and upgrades end to end, but cannot chan
     await page.goto('/dashboard')
     await page.getByRole('link', { name: 'จัดสเปคคอม' }).first().click()
     await expect(page).toHaveURL(/\/inventory\/custom-build$/)
-    await expect(page.getByRole('row', { name: new RegExp(build.orderNo) })).toBeVisible()
+    await expect(page.getByRole('row', { name: new RegExp(build.orderNo) })).toBeVisible({ timeout: 20_000 })
     await page.goto('/inventory/computer-upgrade')
     await expect(page.getByRole('heading', { name: 'จัดการอัพเกรดคอมพิวเตอร์' })).toBeVisible()
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../../lib/api'
+import { typed } from '../../i18n'
 
 interface CustomerOption {
   id: string
@@ -7,10 +8,6 @@ interface CustomerOption {
   phone: string
   email: string
 }
-
-// Module-scoped like ProductPicker's cache — this list rarely changes within
-// one admin session.
-let cache: CustomerOption[] | null = null
 
 /**
  * Text input that doubles as: search an existing customer (sets customerId,
@@ -33,18 +30,15 @@ export function CustomerPicker({
   disabled?: boolean
 }) {
   const [query, setQuery] = useState(customerName)
-  const [options, setOptions] = useState<CustomerOption[]>(cache ?? [])
+  const [options, setOptions] = useState<CustomerOption[]>([])
   const [open, setOpen] = useState(false)
   const [creating, setCreating] = useState(false)
   const [newPhone, setNewPhone] = useState('')
   const containerRef = useRef<HTMLDivElement>(null)
 
+  // Asked for each time the field appears: customer details must not stay in memory past a logout.
   useEffect(() => {
-    if (cache) return
-    api.get<CustomerOption[]>('/customer-lookup').then((res) => {
-      cache = res.data
-      setOptions(res.data)
-    })
+    api.get<CustomerOption[]>('/customer-lookup').then((res) => setOptions(res.data))
   }, [])
 
   useEffect(() => {
@@ -85,8 +79,7 @@ export function CustomerPicker({
   async function handleCreate() {
     if (!query.trim()) return
     const res = await api.post<CustomerOption>('/customer-lookup', { fullName: query.trim(), phone: newPhone })
-    cache = [...(cache ?? []), res.data]
-    setOptions(cache)
+    setOptions((list) => [...list, res.data])
     selectCustomer(res.data)
     setNewPhone('')
   }
@@ -119,7 +112,7 @@ export function CustomerPicker({
               onClick={() => selectCustomer(customer)}
               className="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50"
             >
-              <span className="font-medium text-gray-800">{customer.fullName}</span>
+              <span className="font-medium text-gray-800">{typed(customer.fullName)}</span>
               {customer.phone && <span className="ml-2 text-xs text-gray-400">{customer.phone}</span>}
             </button>
           ))}

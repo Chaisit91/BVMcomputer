@@ -1,8 +1,9 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { FiAlertCircle, FiEye, FiEyeOff, FiLock, FiMail, FiX } from 'react-icons/fi';
+import { GOOGLE_CLIENT_ID } from '../../api/config';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { clearLoginError, loginUser } from '../../features/auth/authSlice';
 import { useGoogleSignIn } from '../../hooks/useGoogleSignIn';
@@ -28,12 +29,14 @@ interface LoginModalProps {
 /** Login dialog rendered inside the AccountMenu's Dialog.Root. */
 export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
   const dispatch = useAppDispatch();
+  const { pathname, search } = useLocation();
   const loginError = useAppSelector((state) => state.auth.loginError);
   const [showPassword, setShowPassword] = useState(false);
-  const googleButtonRef = useGoogleSignIn(onLoggedIn);
+  const googleButtonRef = useGoogleSignIn(onLoggedIn, () => getValues('remember'));
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     // Validate on blur first (no error until the field has been touched and
@@ -70,7 +73,7 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
         <div className="relative px-5 pb-7 pt-9 sm:px-10 sm:pb-8 sm:pt-10">
           <Dialog.Close
             aria-label="ปิด"
-            className="absolute right-4 top-4 rounded-full p-1 sm:right-5 sm:top-5 text-slate-400 outline-none hover:bg-slate-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
+            className="absolute right-4 top-4 rounded-md p-1 sm:right-5 sm:top-5 text-slate-400 outline-none hover:bg-slate-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
           >
             <FiX size={18} aria-hidden="true" />
           </Dialog.Close>
@@ -80,39 +83,39 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
           <form onSubmit={onSubmit} className="mt-7 flex flex-col gap-3.5" noValidate autoComplete="off">
             <div
               className={cn(
-                'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.email ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiMail size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiMail size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type="email"
                 placeholder="อีเมล"
                 autoComplete="off"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('email', { required: true, pattern: EMAIL_PATTERN })}
               />
             </div>
 
             <div
               className={cn(
-                'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-[25px] border px-4',
+                'auth-input-wrap flex h-[46px] w-full items-center gap-2 rounded-xl border px-4',
                 errors.password ? 'border-red-500' : 'border-slate-200',
               )}
             >
-              <FiLock size={18} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />
+              <FiLock size={18} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="รหัสผ่าน"
                 autoComplete="new-password"
-                className="auth-input h-full w-full appearance-none rounded-[25px] border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0"
+                className="auth-input h-full w-full appearance-none rounded-xl border-0 bg-transparent text-[15px] font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 {...register('password', { required: true })}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
                 aria-label={showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#7C8DA6] transition-colors hover:bg-slate-100"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-400 transition-colors hover:bg-slate-100"
               >
                 {showPassword ? <FiEyeOff size={16} aria-hidden="true" /> : <FiEye size={16} aria-hidden="true" />}
               </button>
@@ -137,20 +140,23 @@ export function LoginModal({ onLoggedIn, onClose }: LoginModalProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-1 flex h-[46px] w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
+              className="mt-1 flex h-[46px] w-full items-center justify-center gap-2 rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting && <Spinner />}
               {isSubmitting ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-slate-400">หรือเข้าสู่ระบบด้วย</p>
-
-          <div ref={googleButtonRef} className="mx-auto mt-3.5 w-full max-w-[400px]" />
+          {GOOGLE_CLIENT_ID && (
+            <>
+              <p className="mt-4 text-center text-sm text-slate-400">หรือเข้าสู่ระบบด้วย</p>
+              <div ref={googleButtonRef} className="mx-auto mt-3.5 w-full max-w-[400px]" />
+            </>
+          )}
 
           <p className="mt-4 text-center text-sm text-slate-500">
             ไม่ใช่สมาชิก?{' '}
-            <Link to="/register" onClick={onClose} className="font-medium text-brand hover:text-brand-dark">
+            <Link to="/register" state={{ from: pathname + search }} onClick={onClose} className="font-medium text-brand hover:text-brand-dark">
               สมัครสมาชิก
             </Link>
           </p>

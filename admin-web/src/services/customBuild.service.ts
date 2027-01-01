@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import type { CustomBuildCreateFormValues, CustomBuildEditFormValues } from '../schemas/customBuild.schema'
 import { COMPONENT_SLOTS, type ComponentSlot } from '../types/componentSlots'
 import type { CustomBuild, CustomBuildPrices } from '../types/customBuild'
@@ -31,7 +31,7 @@ export function getCustomBuildDetail(id: string): Promise<CustomBuild | null> {
   return api
     .get<any>(`/custom-builds/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 // ponytail: CustomBuild.orderNo is required + unique with no backend default

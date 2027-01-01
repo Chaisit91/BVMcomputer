@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { AnnouncementBrief } from '../../types/dashboard'
+import { typed } from '../../i18n'
 
 function timeAgo(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime()
@@ -22,7 +23,7 @@ export function AnnouncementFeed({ announcements }: { announcements: Announcemen
       {announcements.map((item) => (
         <li key={item.id} className="py-3">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-gray-800">{item.authorName}</p>
+            <p className="text-sm font-medium text-gray-800">{typed(item.authorName)}</p>
             <p className="text-xs text-gray-400">{timeAgo(item.createdAt)}</p>
           </div>
           <p translate="no" className="mt-1 line-clamp-2 text-sm text-gray-600">{item.content}</p>

@@ -65,8 +65,8 @@ export function BoltGradientIcon({ className }: SectionIconProps) {
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#DC2626" />
-          <stop offset="100%" stopColor="#F97316" />
+          <stop offset="0%" stopColor="rgb(var(--brand))" />
+          <stop offset="100%" stopColor="rgb(var(--brand))" />
         </linearGradient>
       </defs>
       {/* Optical offset: centred on the cap height of "Special deals" (Latin caps sit higher than Thai letters). Optically sized against the category grid (18.3px solid square): narrow shapes are drawn taller so they read as the same size. */}

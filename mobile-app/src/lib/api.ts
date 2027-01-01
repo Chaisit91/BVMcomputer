@@ -9,6 +9,8 @@ import type {
   Banner,
   BuildCheck,
   Category,
+  CartCheck,
+  ChatMessage,
   CouponResult,
   CreateOrderResponse,
   OrderDetail,
@@ -23,9 +25,14 @@ import type {
   ShippingMethodId,
   OrderStatus,
   SpecialDeal,
+  SupportStatus,
+  TaxAddress,
+  TaxInvoice,
   UpgradeAnalysis,
   UpgradeSelection,
   UpgradeSet,
+  UserProfile,
+  WishlistEntry,
 } from './types';
 
 export class ApiError extends Error {
@@ -107,6 +114,20 @@ export interface UpgradeRequest {
 
 const json = (body: unknown) => JSON.stringify(body);
 
+export type AddressBook = 'addresses' | 'tax-addresses';
+export interface UploadFile {
+  uri: string;
+  name: string;
+  type: string;
+}
+function formWith(field: string, files: UploadFile[], values: Record<string, string> = {}) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(values)) form.append(key, value);
+  // React Native's FormData takes a { uri, name, type } file descriptor.
+  for (const file of files) form.append(field, file as unknown as Blob);
+  return form;
+}
+
 export const api = {
   categories: () => request<Category[]>('/categories'),
   products: (category: string) => request<ProductSummary[]>(`/products?category=${encodeURIComponent(category)}`),
@@ -132,6 +153,15 @@ export const api = {
   register: (body: { name: string; email: string; phone: string; password: string }) =>
     request<{ user: AuthUser; token?: string }>('/auth/register', { method: 'POST', body: json(body) }),
 
+  forgotPassword: (email: string) =>
+    request<{ message: string }>('/auth/forgot-password', { method: 'POST', body: json({ email }) }),
+
+  logout: () => request<unknown>('/auth/logout', { method: 'POST', timeoutMs: 5_000 }),
+  resendVerification: () => request<unknown>('/auth/resend-verification', { method: 'POST' }),
+
+  cartCheck: (ids: string[]) => request<CartCheck[]>('/products/cart-check', { method: 'POST', body: json({ ids }) }),
+
+  /** `attemptKey` stays the same when the same order is sent again, so a retry can't create a second one. */
   createOrder: (body: {
     items: { productId: string; category: string; quantity: number; unitPrice: number }[];
     shippingAddress: ShippingAddress;
@@ -139,10 +169,38 @@ export const api = {
     paymentMethod: PaymentMethodId;
     saveAddress: boolean;
     couponCode?: string;
-  }) => request<CreateOrderResponse>('/orders', { method: 'POST', body: json(body) }),
+    taxInvoice?: TaxInvoice;
+  }, attemptKey: string) =>
+    request<CreateOrderResponse>('/orders', { method: 'POST', body: json(body), headers: { 'Idempotency-Key': attemptKey }, timeoutMs: 30_000 }),
   validateCoupon: (code: string, subtotal: number) =>
     request<CouponResult>('/coupons/validate', { method: 'POST', body: json({ code, subtotal }) }),
   addresses: () => request<SavedAddress[]>('/account/addresses'),
+  taxAddresses: () => request<TaxAddress[]>('/account/tax-addresses'),
+  /** Both address books work alike; every change answers with the whole list. */
+  saveAddress: (book: AddressBook, body: object, id?: string) =>
+    request<unknown>(`/account/${book}${id ? `/${encodeURIComponent(id)}` : ''}`, { method: id ? 'PUT' : 'POST', body: json(body) }),
+  defaultAddress: (book: AddressBook, id: string) => request<unknown>(`/account/${book}/${encodeURIComponent(id)}/default`, { method: 'PUT' }),
+  removeAddress: (book: AddressBook, id: string) => request<unknown>(`/account/${book}/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  profile: () => request<UserProfile>('/account/profile'),
+  updateProfile: (body: object) => request<UserProfile>('/account/profile', { method: 'PUT', body: json(body) }),
+  uploadAvatar: (file: UploadFile) => request<{ avatarUrl: string }>('/account/profile/avatar', { method: 'POST', body: formWith('avatar', [file]), timeoutMs: 60_000 }),
+
+  wishlist: () => request<WishlistEntry[]>('/wishlist'),
+  addWish: (category: string, productId: string) => request<WishlistEntry>('/wishlist', { method: 'POST', body: json({ category, productId }) }),
+  removeWish: (category: string, productId: string) =>
+    request<unknown>(`/wishlist/${encodeURIComponent(category)}/${encodeURIComponent(productId)}`, { method: 'DELETE' }),
+
+  supportStatus: () => request<SupportStatus>('/support/status'),
+  openConversation: () => request<{ id: string }>('/support/conversations', { method: 'POST', body: json({}) }),
+  chatMessages: (id: string, after?: string) =>
+    request<ChatMessage[]>(`/support/conversations/${encodeURIComponent(id)}/messages${after ? `?after=${encodeURIComponent(after)}` : ''}`),
+  sendChat: (id: string, text: string, file?: UploadFile) =>
+    request<ChatMessage>(`/support/conversations/${encodeURIComponent(id)}/messages`, {
+      method: 'POST',
+      body: file ? formWith('files', [file], text ? { text } : {}) : json({ text }),
+      timeoutMs: file ? 60_000 : 20_000,
+    }),
   orders: () => request<OrderSummary[]>('/account/orders').then((list) => list.map((o) => withStage(o))),
   order: (id: string) => request<OrderDetail>(`/account/orders/${encodeURIComponent(id)}`).then((o) => withStage(o)),
   cancelOrder: (id: string) => request<unknown>(`/account/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
@@ -150,16 +208,8 @@ export const api = {
   cancelServiceRequest: (id: string) =>
     request<unknown>(`/account/service-requests/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
   payment: (orderId: string) => request<OrderPaymentInfo>(`/account/orders/${encodeURIComponent(orderId)}/payment`),
-  uploadSlip: (orderId: string, file: { uri: string; name: string; type: string }) => {
-    const form = new FormData();
-    // React Native's FormData takes a { uri, name, type } file descriptor.
-    form.append('slip', file as unknown as Blob);
-    return request<OrderPaymentInfo>(`/account/orders/${encodeURIComponent(orderId)}/slip`, {
-      method: 'POST',
-      body: form,
-      timeoutMs: 60_000,
-    });
-  },
+  uploadSlip: (orderId: string, file: UploadFile) =>
+    request<OrderPaymentInfo>(`/account/orders/${encodeURIComponent(orderId)}/slip`, { method: 'POST', body: formWith('slip', [file]), timeoutMs: 60_000 }),
 
   // One OpenAI call per message — the backend can take a while to answer.
   advisor: (messages: AdvisorMessage[]) =>

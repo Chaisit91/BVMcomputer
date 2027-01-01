@@ -1,4 +1,5 @@
-import { Router } from 'express'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
+import { Router, type NextFunction, type Response } from 'express'
 import type { BuildStatus, ComputerUpgradeStatus } from '../../../generated/prisma'
 import { catalogCategoryToSlug } from '../../lib/catalogSlug'
 import { ValidationError } from '../../lib/errors'
@@ -124,7 +125,22 @@ customerServiceRequestRouter.get('/', async (req: CustomerAuthenticatedRequest, 
   res.json([...buildRequests, ...upgradeRequests].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
 })
 
-customerServiceRequestRouter.post('/', async (req: CustomerAuthenticatedRequest, res) => {
+// The open-request limit is a count followed by a create: one request at a time per customer keeps parallel ones from
+// all passing it, and the hourly limit keeps cancel-and-resend from filling the staff queue.
+const creating = new Set<string>()
+const submissions = ipRateLimit(20, 60 * 60_000, 'ส่งคำขอบ่อยเกินไป กรุณาลองใหม่ภายหลัง', (req) => (req as CustomerAuthenticatedRequest).customer!.id)
+const oneAtATime = (req: CustomerAuthenticatedRequest, res: Response, next: NextFunction) => {
+  const id = req.customer!.id
+  if (creating.has(id)) {
+    res.status(429).json({ message: 'กำลังส่งคำขอก่อนหน้าอยู่ กรุณารอสักครู่' })
+    return
+  }
+  creating.add(id)
+  res.once('close', () => creating.delete(id))
+  next()
+}
+
+customerServiceRequestRouter.post('/', submissions, oneAtATime, async (req: CustomerAuthenticatedRequest, res) => {
   const data = parseServiceRequest(req.body)
   const customerId = req.customer!.id
   const open =

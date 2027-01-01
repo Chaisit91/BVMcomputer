@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BsRobot, BsStars, BsXLg } from 'react-icons/bs';
 import { FiSend } from 'react-icons/fi';
 import { getErrorMessage } from '../../api/apiError';
+import { useRequireLogin } from '../../hooks/useRequireLogin';
 import {
   askBuildAdvisor,
   type AdvisorChatMessage,
@@ -44,6 +45,7 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const requireLogin = useRequireLogin();
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -71,7 +73,8 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
 
   const submit = (text: string) => {
     const content = text.trim();
-    if (!content || sending) return;
+    // The AI is for members: the login dialog opens and what was typed stays in the box.
+    if (!content || sending || !requireLogin()) return;
     // An unanswered proposal is passed over once the customer writes something else.
     const history: ChatEntry[] = [
       ...entries.map((e) => (e.proposal && !e.decision ? { ...e, decision: 'dismissed' as const } : e)),
@@ -98,9 +101,9 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
     <>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => (open || requireLogin()) && setOpen((v) => !v)}
         aria-expanded={open}
-        className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-rose-500 px-4 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30"
+        className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30"
       >
         <BsStars size={16} aria-hidden="true" />
         ปรึกษา AI
@@ -112,7 +115,7 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
           aria-label="ปรึกษา AI จัดสเปคคอม"
           className="fixed inset-x-3 bottom-3 z-50 flex h-[min(600px,80dvh)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
         >
-          <div className="flex items-center gap-3 border-b border-slate-100 bg-gradient-to-r from-brand to-rose-500 px-4 py-3 text-white">
+          <div className="flex items-center gap-3 border-b border-slate-100 blueprint px-4 py-3 text-white">
             <BsRobot size={22} aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="font-semibold leading-tight">ปรึกษา AI จัดสเปคคอม</p>
@@ -132,7 +135,7 @@ export function BuildAdvisorChat({ selected, onApply }: BuildAdvisorChatProps) {
                     key={s}
                     type="button"
                     onClick={() => submit(s)}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 transition hover:border-brand hover:text-brand"
+                    className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 transition hover:border-brand hover:text-brand"
                   >
                     {s}
                   </button>

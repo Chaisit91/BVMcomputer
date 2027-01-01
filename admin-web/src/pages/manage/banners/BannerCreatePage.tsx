@@ -9,7 +9,8 @@ import { DateTimeField } from '../../../components/ui/DateTimeField'
 import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
-import { createBanner, uploadBannerImage } from '../../../services/banner.service'
+import { createBanner, saveBanner, uploadBannerImage } from '../../../services/banner.service'
+import { typed } from '../../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -94,10 +95,14 @@ export function BannerCreatePage() {
   const isCategoryHero = type === 'category_hero'
   const stagedImageUrl = useMemo(() => (stagedImage ? URL.createObjectURL(stagedImage) : null), [stagedImage])
 
+  const savedId = useRef<string | null>(null)
+
   const onSubmit = handleSubmit(async (values) => {
     try {
-      const created = await createBanner(values)
-      if (stagedImage) await uploadBannerImage(created.id, stagedImage)
+      // A second try after a failed picture upload updates the banner already saved, not adds another.
+      if (savedId.current) await saveBanner(savedId.current, values)
+      else savedId.current = (await createBanner(values)).id
+      if (stagedImage) await uploadBannerImage(savedId.current, stagedImage)
       navigate('/manage/banners')
     } catch (err) {
       const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined
@@ -123,7 +128,7 @@ export function BannerCreatePage() {
               <div className="space-y-4">
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    ชื่อแบนเนอร์ <span className="text-rose-500">*</span>
+                    ชื่อแบนเนอร์ <span className="font-normal text-gray-400">(ไม่บังคับ — เว้นว่างแล้วหน้าร้านจะไม่มีตัวหนังสือชื่อ)</span>
                   </label>
                   <input type="text" placeholder="เช่น โปรโมชั่น Summer Sale 2024" className={inputClass} {...register('name')} />
                   {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
@@ -201,7 +206,7 @@ export function BannerCreatePage() {
               {stagedImage ? (
                 <img
                   src={URL.createObjectURL(stagedImage)}
-                  alt={stagedImage.name}
+                  alt={typed(stagedImage.name)}
                   className="h-56 w-full rounded-2xl object-cover"
                 />
               ) : (

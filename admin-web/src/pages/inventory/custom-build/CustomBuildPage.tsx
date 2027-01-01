@@ -8,6 +8,7 @@ import { matchesSearchText } from '../../../lib/textSearch'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { deleteCustomBuild, getCustomBuilds } from '../../../services/customBuild.service'
 import { buildStage, type CustomBuild } from '../../../types/customBuild'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -24,7 +25,7 @@ export function CustomBuildPage() {
   const confirm = useConfirm()
 
   const handleDelete = async (build: CustomBuild) => {
-    if (!(await confirm(`ยืนยันการลบรายการจัดสเปคของ ${build.customer}?`))) return
+    if (!(await confirm(`ยืนยันการลบรายการจัดสเปคของ ${typed(build.customer)}?`))) return
     await deleteCustomBuild(build.id)
     setBuilds((rows) => rows.filter((row) => row.id !== build.id))
   }

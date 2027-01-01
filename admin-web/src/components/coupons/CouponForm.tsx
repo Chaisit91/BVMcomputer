@@ -35,7 +35,7 @@ interface Props {
   initial?: CouponFormValues
   usedCount?: number
   submitLabel: string
-  onSave: (values: CouponFormValues) => Promise<unknown>
+  onSave: (values: CouponFormValues, changed: Partial<Record<keyof CouponFormValues, unknown>>) => Promise<unknown>
 }
 
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
@@ -59,7 +59,7 @@ export function CouponForm({ initial, usedCount = 0, submitLabel, onSave }: Prop
     watch,
     setValue,
     setError,
-    formState: { errors, isSubmitting, isSubmitted },
+    formState: { errors, isSubmitting, isSubmitted, dirtyFields },
   } = useForm<CouponFormValues>({
     resolver: formResolver(couponFormSchema),
     defaultValues: initial ?? {
@@ -87,7 +87,7 @@ export function CouponForm({ initial, usedCount = 0, submitLabel, onSave }: Prop
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await onSave(data)
+      await onSave(data, dirtyFields)
       navigate('/manage/coupons')
     } catch (err) {
       const message = axios.isAxiosError(err) ? (err.response?.data as { message?: string })?.message : undefined

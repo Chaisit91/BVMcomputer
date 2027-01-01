@@ -19,7 +19,7 @@ export const cpuFormSchema = z
     tdpWatts: z.number().int().min(0, 'TDP ต้องไม่ติดลบ'),
     warrantyYears: z.number().min(0, 'ระยะประกันต้องไม่ติดลบ'),
     sellingPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
-    costPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ'),
+    costPrice: z.number().min(0, 'ราคาต้องไม่ติดลบ').nullable(),
     promoEnabled: z.boolean(),
     promoPrice: z.number().min(0, 'ราคาโปรโมชันต้องไม่ติดลบ'),
     stock: z.number().int('จำนวนต้องเป็นจำนวนเต็ม').min(0, 'จำนวนต้องไม่ติดลบ'),

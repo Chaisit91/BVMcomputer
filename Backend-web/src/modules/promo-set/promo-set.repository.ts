@@ -1,3 +1,4 @@
+import { publicationFields } from '../../lib/catalogPresentation'
 import { Product, PromoSetComponent, PromoSetExtraPart, PromoSetHighlight, PromoSetVideoLink, assertValidProductPricing } from './promo-set.model'
 import { prisma } from '../../lib/prisma'
 import { generateSku } from '../product/product.model'
@@ -114,7 +115,7 @@ export const promoSetRepository = {
   // ponytail: expects `components` as { <slot>: productId } — see desktop-pc.repository.ts
   create: async (data: any) => {
     const { components, extraParts, highlights, videoLinks, ...body } = data
-    const { product, promoSet } = split(body)
+    const { product, promoSet } = split(publicationFields(body))
     await assertNoDuplicateProductName('promo_set', product.name)
     // code and sku are kept equal — PromoSet.code doubles as its Product's
     // sku (see promoSet.service.ts on the frontend) — both system-generated.
@@ -143,7 +144,7 @@ export const promoSetRepository = {
 
   update: async (id: string, data: any) => {
     const { components, extraParts, highlights, videoLinks, ...body } = data
-    const { product, promoSet } = split(body)
+    const { product, promoSet } = split(publicationFields(body))
     assertValidProductPricing(product)
 
     await Product.update({

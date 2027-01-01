@@ -1,3 +1,4 @@
+import { t } from '../../i18n'
 import { LanguageSwitch } from '../ui/LanguageSwitch'
 import { useEffect, useRef, useState } from 'react'
 import { FiChevronDown, FiLogOut, FiMenu, FiMonitor, FiUser, FiUsers, FiX } from 'react-icons/fi'
@@ -13,6 +14,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { adminRoleMeta } from '../../types/admin'
 import { inventoryMenuItems } from './InventoryMenu'
 import { manageMenuItems } from './ManageMenu'
+import { typed } from '../../i18n'
 
 // Every non-super_admin role (one department each) gets this persistent
 // sidebar with just their own department's pages pulled in directly, instead
@@ -62,7 +64,10 @@ export function Sidebar() {
     try {
       await logout()
     } catch {
-      // ponytail: clear local session regardless of the call's outcome
+      // The session cookie is still there, so don't pretend to be signed out.
+      window.alert(t('ออกจากระบบไม่สำเร็จ กรุณาลองใหม่'))
+      setLoggingOut(false)
+      return
     }
     dispatch(clearUser())
     navigate('/login', { replace: true })
@@ -181,7 +186,7 @@ export function Sidebar() {
         >
           <Avatar key={user?.avatarUrl ?? 'none'} url={user?.avatarUrl} initials={getInitials(user?.name ?? 'แอดมิน')} size={34} />
           <div className="min-w-0 flex-1 text-left">
-            <p className="truncate text-sm font-medium text-gray-200">{user?.name ?? 'แอดมิน'}</p>
+            <p className="truncate text-sm font-medium text-gray-200">{typed(user?.name) ?? 'แอดมิน'}</p>
             <p className="truncate text-xs text-gray-500">{roleLabel}</p>
           </div>
           <FiChevronDown size={14} className={`shrink-0 text-gray-500 transition-transform ${profileMenuOpen ? '' : 'rotate-180'}`} />

@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { ValidationError } from '../../lib/errors'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { cached } from '../../lib/responseCache'
 import { productCatalogRepository } from './product-catalog.repository'
 
@@ -28,13 +29,21 @@ productCatalogRouter.get('/new-arrivals', async (req, res) => {
   res.json(await cached(req, 'new-arrivals', productCatalogRepository.newArrivals))
 })
 
-productCatalogRouter.get('/search', async (req, res) => {
-  const q = typeof req.query.q === 'string' ? req.query.q.trim() : ''
+productCatalogRouter.get('/search', ipRateLimit(120, 60_000, 'ค้นหาบ่อยเกินไป กรุณารอสักครู่'), async (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 200) : ''
   if (!q) {
     res.json([])
     return
   }
   res.json(await productCatalogRepository.search(q))
+})
+
+productCatalogRouter.post('/cart-check', async (req, res) => {
+  const ids: unknown = req.body?.ids
+  if (!Array.isArray(ids) || ids.length > 200 || !ids.every((id) => typeof id === 'string' && id.length <= 100)) {
+    throw new ValidationError('ids must be a list of at most 200 product ids')
+  }
+  res.json(await productCatalogRepository.cartCheck([...new Set(ids as string[])]))
 })
 
 // GET /products?category=cpu

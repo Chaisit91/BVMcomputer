@@ -18,6 +18,7 @@ import {
 } from '../../../services/customBuild.service'
 import { COMPONENT_SLOTS, COMPONENT_SLOT_LABELS, COMPONENT_SLOT_TO_API_CATEGORY } from '../../../types/componentSlots'
 import type { BuildStatus, CustomBuild } from '../../../types/customBuild'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -35,11 +36,13 @@ const statusBadgeVariant: Record<BuildStatus, 'success' | 'warning' | 'info' | '
   cancelled: 'danger',
 }
 
-export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }) {
+export function CustomBuildEditPage({ readOnly: viewOnly = false }: { readOnly?: boolean }) {
   const { orderId = '' } = useParams()
   const navigate = useNavigate()
   const [status, setStatus] = useState<LoadStatus>('loading')
   const [detail, setDetail] = useState<CustomBuild | null>(null)
+  // Already an order: from here it is changed in the order itself.
+  const readOnly = viewOnly || Boolean(detail?.orderId)
   const [uploadingImage, setUploadingImage] = useState(false)
   const [uploadError, setUploadError] = useState('')
   const imageInputRef = useRef<HTMLInputElement>(null)
@@ -175,7 +178,7 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             <p className="mt-1 text-sm text-gray-500">
               ออเดอร์: <span className="font-medium text-gray-700">{detail.orderNo}</span>
               {'   '}
-              ลูกค้า: <span className="font-medium text-gray-700">{detail.customer}</span>
+              ลูกค้า: <span className="font-medium text-gray-700">{typed(detail.customer)}</span>
             </p>
           </div>
 
@@ -260,7 +263,8 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             {!readOnly && <p className="-mt-3 mb-4 text-xs text-gray-400">ขึ้นตามราคาขายของสินค้าที่เลือก แก้ได้ถ้าต้องการลดให้ลูกค้า</p>}
             <div className="space-y-3">
               {COMPONENT_SLOTS.map((slot) => (
-                <div key={slot} className="flex items-center justify-between gap-3">
+                <div key={slot}>
+                <div className="flex items-center justify-between gap-3">
                   <p className="min-w-0 flex-1 truncate text-sm text-gray-600">{COMPONENT_SLOT_LABELS[slot]}</p>
                   <div className="flex shrink-0 items-center gap-1">
                     <span className="text-xs text-gray-400">฿</span>
@@ -271,6 +275,8 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
                       {...register(`prices.${slot}`, { valueAsNumber: true })}
                     />
                   </div>
+                </div>
+                  {errors.prices?.[slot] && <p className="mt-1 text-right text-xs text-red-500">{errors.prices[slot]?.message}</p>}
                 </div>
               ))}
             </div>
@@ -294,7 +300,7 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             {detail.aiPreviewImageUrl ? (
               <img
                 src={detail.aiPreviewImageUrl}
-                alt={`รูปตัวอย่าง AI ของ ${detail.customer}`}
+                alt={`รูปตัวอย่าง AI ของ ${typed(detail.customer)}`}
                 className="h-48 w-48 rounded-xl border border-gray-100 object-cover"
               />
             ) : (
@@ -326,7 +332,7 @@ export function CustomBuildEditPage({ readOnly = false }: { readOnly?: boolean }
             className="flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
           >
             <FiX size={16} />
-            {readOnly ? 'ปิด' : 'ยกเลิก'}
+            {viewOnly ? 'ปิด' : readOnly ? 'กลับไปหน้ารายการ' : 'ยกเลิก'}
           </button>
           {!readOnly && (
             <button

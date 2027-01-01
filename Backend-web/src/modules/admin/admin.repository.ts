@@ -3,7 +3,7 @@ import { AdminAccount } from './admin.model'
 const include = {
   createdBy: { select: { firstName: true, lastName: true } },
   roleHistory: { orderBy: { date: 'desc' as const } },
-  loginHistory: { orderBy: { date: 'desc' as const } },
+  loginHistory: { orderBy: { date: 'desc' as const }, take: 50 },
 }
 
 // admin-web's AdminAccount.createdBy expects a display name, not the raw FK —

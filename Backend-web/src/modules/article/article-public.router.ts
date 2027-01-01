@@ -1,9 +1,11 @@
 import { Router } from 'express'
+import { cached } from '../../lib/responseCache'
+import { ipRateLimit } from '../../middleware/ipRateLimit'
 import { articleRepository } from './article.repository'
 
 export const articlePublicRouter = Router()
 
-// Shaped to match frontendweb's Article contract (see data/articles.ts's
+// Shaped to match frontendweb's Article contract (see data/content/articles.ts's
 // mock type, which this replaces) — date/views as display-ready values.
 function toPublicSummary(article: {
   id: string
@@ -25,8 +27,8 @@ function toPublicSummary(article: {
   }
 }
 
-articlePublicRouter.get('/', async (_req, res) => {
-  const articles = await articleRepository.findPublished()
+articlePublicRouter.get('/', async (req, res) => {
+  const articles = await cached(req, 'articles', () => articleRepository.findPublished())
   res.json(articles.map(toPublicSummary))
 })
 
@@ -39,7 +41,7 @@ articlePublicRouter.get('/:slug', async (req, res) => {
   res.json({ ...toPublicSummary(article), content: article.content })
 })
 
-articlePublicRouter.post('/:slug/view', async (req, res) => {
-  await articleRepository.addView(req.params.slug)
+articlePublicRouter.post('/:slug/view', ipRateLimit(60, 60_000, 'Too many requests'), async (req, res) => {
+  await articleRepository.addView(String(req.params.slug))
   res.status(204).send()
 })

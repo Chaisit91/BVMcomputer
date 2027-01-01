@@ -12,6 +12,7 @@ import { capacityGroup } from '../../../lib/catalogGroups'
 import { SummaryCard } from '../../../components/ui/SummaryCard'
 import { deleteRam, getRams } from '../../../services/ram.service'
 import type { Ram } from '../../../types/ram'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 
@@ -81,7 +82,7 @@ function FilterGroup({
               onChange={() => onToggle(option)}
               className="h-4 w-4 rounded border-gray-300 text-rose-500 focus:ring-rose-400"
             />
-            {option}
+            {typed(option)}
           </label>
         ))}
       </div>
@@ -365,11 +366,11 @@ export function RamListPage() {
                     <tr key={ram.id} className="whitespace-nowrap hover:bg-gray-50/80">
                       <td className="max-w-xs whitespace-normal py-3 pr-4">
                         <Link to={`/inventory/ram/${ram.id}`} className="block break-words font-medium text-gray-800 hover:text-rose-500">
-                          {ram.name}
+                          {typed(ram.name)}
                         </Link>
                         <span className="text-xs text-gray-400">{ram.sku}</span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">{ram.brand}</td>
+                      <td className="py-3 pr-4 text-gray-600">{typed(ram.brand)}</td>
                       <td className="py-3 pr-4 text-gray-600">{ram.specs.memoryType}</td>
                       <td className="py-3 pr-4 text-gray-600">{ram.specs.capacity}</td>
                       <td className="py-3 pr-4 text-gray-600">{ram.specs.speed}</td>

@@ -4,6 +4,7 @@ import { RequestSourceBadge, RequestStageCell } from '../RequestCells'
 import { formatDateTime } from '../../../lib/formatDate'
 import { COMPONENT_SLOT_LABELS } from '../../../types/componentSlots'
 import { upgradeStage, type ComputerUpgrade } from '../../../types/computerUpgrade'
+import { typed } from '../../../i18n'
 
 const columns = ['ลำดับ', 'ชื่อลูกค้า', 'ที่มา', 'ตอนนี้อยู่ขั้นไหน', 'วันที่บันทึก', 'ของเดิม → ของใหม่', 'ตรวจสอบแล้ว', 'การจัดการ']
 
@@ -30,7 +31,7 @@ export function ComputerUpgradeTable({ upgrades, onDelete }: { upgrades: Compute
             return (
               <tr key={upgrade.id} className="whitespace-nowrap">
                 <td className="py-3 pr-4 text-gray-500">{index + 1}</td>
-                <td className="py-3 pr-4 font-medium text-gray-800">{upgrade.customerName}</td>
+                <td className="py-3 pr-4 font-medium text-gray-800">{typed(upgrade.customerName)}</td>
                 <td className="py-3 pr-4">
                   <RequestSourceBadge fromCustomer={upgrade.requestedByCustomer} />
                 </td>
@@ -49,11 +50,11 @@ export function ComputerUpgradeTable({ upgrades, onDelete }: { upgrades: Compute
                             {COMPONENT_SLOT_LABELS[item.slot]}
                           </span>
                           <span className="min-w-0 flex-1 truncate text-gray-600">
-                            {item.oldItemDescription || 'ไม่ทราบของเดิม'}
+                            {typed(item.oldItemDescription) || 'ไม่ทราบของเดิม'}
                           </span>
                           <FiArrowRight className="shrink-0 text-gray-300" size={11} />
                           <span className="min-w-0 flex-1 truncate font-medium text-gray-800">
-                            {item.newProductName ?? 'ยังไม่เลือก'}
+                            {typed(item.newProductName) ?? 'ยังไม่เลือก'}
                           </span>
                         </li>
                       ))}
@@ -83,7 +84,7 @@ export function ComputerUpgradeTable({ upgrades, onDelete }: { upgrades: Compute
                       type="button"
                       onClick={() => onDelete(upgrade)}
                       className="rounded-lg p-1.5 text-gray-400 hover:bg-rose-50 hover:text-rose-500"
-                      aria-label={`ลบรายการของ ${upgrade.customerName}`}
+                      aria-label={`ลบรายการของ ${typed(upgrade.customerName)}`}
                     >
                       <FiTrash2 size={16} />
                     </button>

@@ -2,7 +2,7 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import type { ReactNode } from 'react';
 import { FiChevronRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import { categoryMenuItems } from '../../data/categoryMenuItems';
+import { categoryMenuItems } from '../../data/catalog/categoryMenuItems';
 
 const menuItemClassName =
   'flex cursor-pointer select-none items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm text-ink outline-none hover:bg-slate-50 focus:bg-slate-50';
@@ -31,7 +31,7 @@ export function CategoryMenuDropdown({ trigger, align = 'start' }: CategoryMenuD
             const content = (
               <>
                 <span className="flex min-w-0 items-center gap-3">
-                  <item.icon size={item.iconSize ?? 18} className="shrink-0 text-[#2B3445]" aria-hidden="true" />
+                  <item.icon size={item.iconSize ?? 18} className="shrink-0 text-slate-800" aria-hidden="true" />
                   <span className="truncate">{item.label}</span>
                 </span>
                 {item.hasSubmenu && <FiChevronRight size={14} className="shrink-0 text-slate-300" aria-hidden="true" />}

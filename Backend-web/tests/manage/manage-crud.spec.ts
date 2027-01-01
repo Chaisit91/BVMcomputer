@@ -77,6 +77,7 @@ test.describe('Orders — CRUD + RBAC', () => {
           district: 'Fixture District',
           subdistrict: 'Fixture Subdistrict',
           paymentMethod: 'bank_transfer',
+          items: [{ name: 'Fixture item', category: 'case', quantity: 1, unitPrice: 100 }],
         },
       })
       expect(createRes.status()).toBe(201)

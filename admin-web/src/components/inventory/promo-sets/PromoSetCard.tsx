@@ -2,6 +2,7 @@ import { FiMonitor } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { Badge } from '../../ui/Badge'
 import type { PromoSet, PromoSetStatus } from '../../../types/promoSet'
+import { typed } from '../../../i18n'
 
 const statusMap: Record<PromoSetStatus, { label: string; variant: 'success' | 'warning' | 'danger' | 'info' | 'neutral' }> = {
   active: { label: 'กำลังขาย', variant: 'success' },
@@ -29,14 +30,14 @@ export function PromoSetCard({ set }: { set: PromoSet }) {
         </span>
         {cover ? (
           // contain, not cover: the whole picture shows, never cropped or spilling out of the card.
-          <img src={cover.url} alt={cover.altText || set.name} loading="lazy" decoding="async" className="h-full w-full object-contain p-3" />
+          <img src={cover.url} alt={typed(cover.altText) || typed(set.name)} loading="lazy" decoding="async" className="h-full w-full object-contain p-3" />
         ) : (
           <FiMonitor className="text-gray-300" size={56} />
         )}
       </div>
       <div className="p-4">
-        <h3 className="truncate text-sm font-semibold text-gray-900">{set.name}</h3>
-        <p className="mt-1 truncate text-xs text-gray-400">สเปคย่อ: {set.specSummary}</p>
+        <h3 className="truncate text-sm font-semibold text-gray-900">{typed(set.name)}</h3>
+        <p className="mt-1 truncate text-xs text-gray-400">สเปคย่อ: {typed(set.specSummary)}</p>
         <div className="mt-3 flex items-center gap-2 border-t border-gray-50 pt-3">
           <span className="text-xs text-gray-300 line-through">฿{set.regularPrice.toLocaleString()}</span>
           {discountPercent > 0 && (

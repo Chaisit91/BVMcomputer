@@ -3,7 +3,7 @@ import { categoryIcons } from '../home/categoryIcons';
 import { cn } from '../../lib/cn';
 import { splitProductName } from '../../lib/productName';
 import { formatTHB } from '../../lib/format';
-import { upgradeSpecRows as specRows } from '../../data/upgradeSpecRows';
+import { upgradeSpecRows as specRows } from '../../data/upgrade/upgradeSpecRows';
 import type { UpgradeComponentKey, UpgradeSelection } from '../../types/upgrade';
 
 interface UpgradeCurrentSpecSidebarProps {
@@ -193,7 +193,7 @@ export function UpgradeCurrentSpecSidebar({
           type="button"
           disabled={upgradeCount === 0}
           onClick={onContinue}
-          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           วิเคราะห์และดูคำแนะนำ →
         </button>

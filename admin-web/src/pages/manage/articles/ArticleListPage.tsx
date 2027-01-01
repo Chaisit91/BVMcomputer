@@ -1,4 +1,4 @@
-import { locale } from '../../../i18n'
+import { locale, typed } from '../../../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useConfirm } from '../../../hooks/useConfirmDialog'
 import { useScheduleDelete } from '../../../hooks/usePendingDelete'
@@ -62,9 +62,9 @@ export function ArticleListPage() {
   const scheduleDelete = useScheduleDelete()
 
   const handleDelete = async (article: Article) => {
-    if (!(await confirm(`ยืนยันการลบบทความ "${article.title}"?`))) return
+    if (!(await confirm(`ยืนยันการลบบทความ "${typed(article.title)}"?`))) return
     setArticles((prev) => prev.filter((item) => item.id !== article.id))
-    scheduleDelete(`ลบบทความ "${article.title}" สำเร็จ`, () => deleteArticle(article.id), () => {
+    scheduleDelete(`ลบบทความ "${typed(article.title)}" สำเร็จ`, () => deleteArticle(article.id), () => {
       setArticles((prev) => [...prev, article])
     })
   }
@@ -156,7 +156,7 @@ export function ArticleListPage() {
                   <tr key={article.id} className="hover:bg-gray-50/80">
                     <td className="py-3 pr-4">
                       {article.coverImageUrl ? (
-                        <img src={article.coverImageUrl} alt={article.title} className="h-10 w-16 rounded-lg object-cover" />
+                        <img src={article.coverImageUrl} alt={typed(article.title)} className="h-10 w-16 rounded-lg object-cover" />
                       ) : (
                         <div className="flex h-10 w-16 items-center justify-center rounded-lg bg-gray-100 text-gray-300">
                           <FiFileText size={18} />
@@ -168,7 +168,7 @@ export function ArticleListPage() {
                         to={`/manage/articles/${article.id}/edit`}
                         className="block break-words font-medium text-gray-800 hover:text-rose-500"
                       >
-                        {article.title}
+                        {typed(article.title)}
                       </Link>
                     </td>
                     <td className="whitespace-nowrap py-3 pr-4 text-gray-600">{article.views.toLocaleString()}</td>

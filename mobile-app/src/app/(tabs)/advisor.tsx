@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, ScrollView, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { Appear, Dots, Pressable } from '../../components/motion';
@@ -6,6 +7,7 @@ import { ProductCard } from '../../components/ProductCard';
 import { colors, styles } from '../../components/ui';
 import { api } from '../../lib/api';
 import { formatBaht } from '../../lib/format';
+import { useAuth } from '../../state/auth';
 import type { AdvisorAnswer, AdvisorMessage, AdvisorSlot, ProductSummary } from '../../lib/types';
 import { Text, TextInput } from '../../components/text';
 
@@ -43,6 +45,7 @@ async function resolvePicks(proposal: NonNullable<AdvisorAnswer['proposal']>): P
 
 export default function AdvisorScreen() {
   const { width } = useWindowDimensions();
+  const { user } = useAuth();
   const [messages, setMessages] = useState<AdvisorMessage[]>([]);
   const [input, setInput] = useState('');
   const [thinking, setThinking] = useState(false);
@@ -53,6 +56,12 @@ export default function AdvisorScreen() {
   const send = async (text: string) => {
     const content = text.trim();
     if (!content || thinking) return;
+    // The AI is for members, as on the website. What was typed stays in the box.
+    if (!user) {
+      setInput(content);
+      router.push('/login');
+      return;
+    }
     const next = [...messages, { role: 'user' as const, content }].slice(-MAX_HISTORY);
     // The backend wants the conversation to start with the customer.
     while (next.length && next[0].role !== 'user') next.shift();

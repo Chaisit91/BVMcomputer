@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { LowStockItem } from '../../types/dashboard'
+import { typed } from '../../i18n'
 
 export function LowStockList({ items }: { items: LowStockItem[] }) {
   if (items.length === 0) {
@@ -10,8 +11,8 @@ export function LowStockList({ items }: { items: LowStockItem[] }) {
     <ul className="-my-3 divide-y divide-gray-100">
       {items.map((item) => (
         <li key={item.id} className="py-3">
-          <p title={item.name} className="line-clamp-2 break-words text-sm font-medium leading-snug text-gray-800">
-            {item.name}
+          <p title={typed(item.name)} className="line-clamp-2 break-words text-sm font-medium leading-snug text-gray-800">
+            {typed(item.name)}
           </p>
           <div className="mt-2 flex items-center gap-2 text-xs">
             <span

@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toLocalInput } from '../lib/localDateTime'
 import { deriveBannerStatus } from '../lib/bannerStatus'
 import type { BannerFormValues } from '../schemas/banner.schema'
@@ -17,7 +17,7 @@ function mapBannerFromApi(raw: any): Banner {
     startDate: toLocalInput(raw.startDate),
     endDate: toLocalInput(raw.endDate),
     active: raw.active,
-    status: deriveBannerStatus(raw.active, raw.endDate),
+    status: deriveBannerStatus(raw.active),
     tag: raw.tag,
     tagColor: raw.tagColor,
     subtitle: raw.subtitle,
@@ -40,7 +40,7 @@ export function getBannerDetail(id: string): Promise<Banner | null> {
   return api
     .get(`/banners/${id}`)
     .then((res) => mapBannerFromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function saveBanner(id: string, data: BannerFormValues): Promise<void> {
@@ -49,10 +49,6 @@ export function saveBanner(id: string, data: BannerFormValues): Promise<void> {
 
 export function createBanner(data: BannerFormValues): Promise<{ id: string }> {
   return api.post('/banners', toApi(data)).then((res) => ({ id: res.data.id }))
-}
-
-export function updateBannerActive(id: string, active: boolean): Promise<void> {
-  return api.put(`/banners/${id}`, { active }).then(() => undefined)
 }
 
 export function deleteBanner(id: string): Promise<void> {
@@ -67,4 +63,9 @@ export function uploadBannerImage(id: string, file: File): Promise<void> {
 
 export function deleteBannerImage(id: string): Promise<void> {
   return api.delete(`/banners/${id}/image`).then(() => undefined)
+}
+
+/** Moves one banner within its slider (ascending, like the storefront) without touching anything else. */
+export function updateBannerSortOrder(id: string, sortOrder: number): Promise<void> {
+  return api.put(`/banners/${id}`, { sortOrder }).then(() => undefined)
 }

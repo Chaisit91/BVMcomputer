@@ -42,12 +42,12 @@ export function ServiceRequestCard({ request, onCancelled }: { request: ServiceR
           <h3 className="text-xl font-bold text-brand">{TYPE_LABELS[request.type]}</h3>
           <p className="mt-0.5 break-all text-sm font-semibold text-ink">#{request.reference}</p>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-            <FiCalendar size={14} className="shrink-0 text-[#7D879C]" aria-hidden="true" />
+            <FiCalendar size={14} className="shrink-0 text-slate-400" aria-hidden="true" />
             {formatOrderDateTime(request.createdAt)}
           </p>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className={cn('whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold', badge.className)}>{badge.label}</span>
+          <span className={cn('whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold', badge.className)}>{badge.label}</span>
           {request.total > 0 && <p className="text-lg font-bold text-brand">{formatBaht(request.total)}</p>}
         </div>
       </div>
@@ -75,18 +75,18 @@ export function ServiceRequestCard({ request, onCancelled }: { request: ServiceR
         </ol>
       )}
 
-      <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-[#2B3445]">{badge.message}</p>
+      <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-800">{badge.message}</p>
 
       <div className="mt-4 border-t border-slate-100 pt-3">
         {request.request && (
           <div className="mb-3">
-            <p className="text-sm font-semibold text-[#2B3445]">สิ่งที่คุณขอ</p>
+            <p className="text-sm font-semibold text-slate-800">สิ่งที่คุณขอ</p>
             <p className="mt-1 whitespace-pre-line text-sm text-slate-600">{request.request}</p>
           </div>
         )}
         {items.length > 0 ? (
           <details>
-            <summary className="cursor-pointer text-sm font-semibold text-[#2B3445] hover:text-brand">ดูรายการชิ้นส่วน ({items.length} รายการ)</summary>
+            <summary className="cursor-pointer text-sm font-semibold text-slate-800 hover:text-brand">ดูรายการชิ้นส่วน ({items.length} รายการ)</summary>
             <ul className="mt-2 divide-y divide-slate-100">
               {items.map((item) => (
                 <PartRow key={item.slot} item={item} />
@@ -95,7 +95,7 @@ export function ServiceRequestCard({ request, onCancelled }: { request: ServiceR
           </details>
         ) : (
           <div>
-            <p className="text-sm font-semibold text-[#2B3445]">รายการชิ้นส่วน</p>
+            <p className="text-sm font-semibold text-slate-800">รายการชิ้นส่วน</p>
             <p className="mt-1 text-sm text-slate-500">
               {request.status === 'cancelled' ? 'ไม่มีชิ้นส่วนในคำขอนี้' : 'ยังไม่มี เพราะตอนส่งคำขอไม่ได้เลือกชิ้นส่วนไว้ เมื่อแอดมินเลือกให้แล้วจะแสดงที่นี่'}
             </p>
@@ -126,7 +126,7 @@ function PartRow({ item }: { item: ServiceRequestItem }) {
       {product && <OrderThumbnail src={product.imageUrl} alt="" className="h-12 w-12" />}
       <div className="min-w-0 flex-1">
         <p className="text-xs text-slate-500">{SLOT_LABELS[item.slot] ?? item.slot}</p>
-        {item.oldItem && <p className="text-[#2B3445]">{product ? `ของเดิม: ${item.oldItem}` : item.oldItem}</p>}
+        {item.oldItem && <p className="text-slate-800">{product ? `ของเดิม: ${item.oldItem}` : item.oldItem}</p>}
         {product &&
           (product.categorySlug ? (
             <Link to={`/product/${product.categorySlug}/${product.id}`} className="font-semibold text-ink hover:text-brand">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getArticles } from '../api/articleApi';
-import type { Article } from '../data/articles';
+import type { Article } from '../data/content/articles';
 
 type LoadStatus = 'loading' | 'error' | 'success';
 

@@ -126,3 +126,13 @@ export async function createFixtureOrder() {
 export async function deleteFixtureOrder(id: string) {
   await prisma.order.deleteMany({ where: { id } })
 }
+
+/** A CPU of the test's own: uploading to or deleting from a real product could cost the shop its files. */
+export function createFixtureCpu() {
+  return prisma.product.create({
+    data: {
+      category: 'cpu', name: `PW Fixture CPU ${uniqueSuffix()}`, sku: `PW-CPU-${uniqueSuffix()}`, sellingPrice: 100, stock: 1, status: 'inactive',
+      cpu: { create: { series: 'x', processorLine: 'x', socket: 'AM5', processorNumber: 'x', cores: 1, threads: 1, baseFrequencyGhz: 1, maxTurboFrequencyGhz: 1, l2CacheMb: 1, l3CacheMb: 1, graphics: 'x', tdpWatts: 1, maxTdpWatts: 1, warrantyMonths: 12 } },
+    },
+  })
+}

@@ -9,6 +9,7 @@ import { deleteAnnouncement, getAnnouncements, markAnnouncementsSeen, postAnnoun
 import { useAppSelector } from '../../store/hooks'
 import { adminRoleMeta, type AdminRole } from '../../types/admin'
 import type { Announcement, AnnouncementAttachment } from '../../types/announcement'
+import { typed } from '../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'success'
 type TargetDepartment = AdminRole | 'all'
@@ -248,7 +249,7 @@ export function AnnouncementsPage() {
                   {files.map((file, index) => (
                     <li key={`${file.name}-${index}`} className="flex max-w-full items-center gap-2 rounded-lg bg-gray-100 py-1.5 pl-3 pr-2 text-xs text-gray-600">
                       <FiFileText size={13} className="shrink-0 text-gray-400" />
-                      <span className="truncate">{file.name}</span>
+                      <span className="truncate">{typed(file.name)}</span>
                       <span className="shrink-0 text-gray-400">{formatFileSize(file.size)}</span>
                       <button
                         type="button"
@@ -376,7 +377,7 @@ export function AnnouncementsPage() {
                     <Avatar name={announcement.authorName} tone={isFromSuperAdmin ? 'bg-rose-500' : 'bg-blue-500'} />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="truncate text-sm font-semibold text-gray-800">{announcement.authorName}</p>
+                        <p className="truncate text-sm font-semibold text-gray-800">{typed(announcement.authorName)}</p>
                         <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${isFromSuperAdmin ? 'bg-rose-50 text-rose-600' : 'bg-blue-50 text-blue-600'}`}>
                           {isFromSuperAdmin ? 'ผู้ดูแลระบบ' : 'หัวหน้าแผนก'}
                         </span>
@@ -417,15 +418,15 @@ export function AnnouncementsPage() {
                     className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1.5 text-sm text-blue-600 hover:bg-blue-100"
                   >
                     <FiLink size={14} className="shrink-0" />
-                    <span className="truncate">{announcement.linkUrl}</span>
+                    <span className="truncate">{typed(announcement.linkUrl)}</span>
                   </a>
                 )}
 
                 {images.length > 0 && (
                   <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {images.map((image) => (
-                      <a key={image.id} href={image.url} target="_blank" rel="noreferrer" title={image.fileName}>
-                        <img src={image.url} alt={image.fileName} loading="lazy" className="aspect-video w-full rounded-xl border border-gray-100 object-cover" />
+                      <a key={image.id} href={image.url} target="_blank" rel="noreferrer" title={typed(image.fileName)}>
+                        <img src={image.url} alt={typed(image.fileName)} loading="lazy" className="aspect-video w-full rounded-xl border border-gray-100 object-cover" />
                       </a>
                     ))}
                   </div>
@@ -442,7 +443,7 @@ export function AnnouncementsPage() {
                           className="flex items-center gap-2 rounded-lg border border-gray-100 px-3 py-2 text-xs text-gray-600 hover:border-rose-200 hover:text-rose-500"
                         >
                           <FiFileText size={14} className="shrink-0" />
-                          <span className="truncate">{attachment.fileName}</span>
+                          <span className="truncate">{typed(attachment.fileName)}</span>
                           <span className="shrink-0 text-gray-400">({formatFileSize(attachment.fileSizeBytes)})</span>
                         </a>
                       </li>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { fetchCategoriesProducts } from '../features/catalog/catalogSlice';
-import type { CategoryProductMap, ProductCategorySlug } from '../data/catalog';
+import type { CategoryProductMap, ProductCategorySlug } from '../data/catalog/catalog';
 import type { RequestStatus } from '../types/api';
 
 interface UseCatalogsResult<K extends ProductCategorySlug> {

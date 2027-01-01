@@ -26,7 +26,7 @@ export function HomeArticlesSection() {
           action={
             <Link
               to="/articles"
-              className="group/all flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-[#DC2626]"
+              className="group/all flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand"
             >
               ดูทั้งหมด
               <FiArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1" />
@@ -35,7 +35,7 @@ export function HomeArticlesSection() {
         />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {status === 'loading'
-            ? Array.from({ length: VISIBLE_COUNT }).map((_, i) => <Skeleton key={i} className="h-[360px] rounded-[18px]" />)
+            ? Array.from({ length: VISIBLE_COUNT }).map((_, i) => <Skeleton key={i} className="h-[360px] rounded-xl" />)
             : articles.map((article) => <ArticleHighlightCard key={article.id} article={article} />)}
         </div>
       </Container>

@@ -43,6 +43,7 @@ export function AdminCreatePage() {
       active: true,
       password: '',
       confirmPassword: '',
+      currentPassword: '',
       notes: '',
     },
   })
@@ -125,25 +126,6 @@ export function AdminCreatePage() {
 
       <form onSubmit={onSubmit} noValidate className="space-y-6 card p-6">
         <div>
-          <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
-            <FiUser className="text-rose-500" />
-            รูปโปรไฟล์
-          </h2>
-          <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-gray-200 text-gray-300">
-              <FiUser size={22} />
-            </span>
-            <div>
-              <p className="text-sm font-medium text-gray-800">อัปโหลดรูปโปรไฟล์</p>
-              <p className="text-xs text-gray-400">ไม่บังคับ • JPG/PNG • ขนาดไม่เกิน 2MB</p>
-              <button type="button" className="mt-1 text-sm font-medium text-rose-500 hover:underline">
-                อัปโหลดรูป
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-100 pt-6">
           <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-800">
             <FiUser className="text-rose-500" />
             ข้อมูลส่วนตัว
@@ -269,6 +251,14 @@ export function AdminCreatePage() {
             {...register('notes')}
           />
         </div>
+
+        {selectedRole === 'super_admin' && (
+          <div className="sm:w-1/2 sm:pr-2">
+            <label htmlFor="currentPassword" className="mb-1.5 block text-sm font-medium text-gray-700">รหัสผ่านของคุณเอง</label>
+            <input id="currentPassword" type="password" autoComplete="current-password" className={inputClass} {...register('currentPassword')} />
+            <p className="mt-1 text-xs text-gray-400">ต้องยืนยันก่อนสร้างผู้ดูแลระบบสูงสุด</p>
+          </div>
+        )}
 
         {errors.root && <p className="text-sm text-red-500">{errors.root.message}</p>}
 

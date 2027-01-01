@@ -1,7 +1,10 @@
 import { CustomBuild, CustomBuildComponent } from './custom-build.model'
+import { pick } from '../../lib/pick'
 import { prisma } from '../../lib/prisma'
 import { ValidationError } from '../../lib/errors'
 import { createOrderFromBundle, requestOrderSelect, toRequestOrder } from '../../lib/bundleOrder'
+
+const BUILD_FIELDS = ['orderNo', 'customerId', 'customerNameSnapshot', 'status', 'notes']
 
 const withNames = { include: { product: { select: { name: true } } } }
 
@@ -35,10 +38,10 @@ export const customBuildRepository = {
   // ponytail: expects `components` as { <slot>: productId } and `prices` as
   // { <slot>: number } (snapshotted per component) — see desktop-pc.repository.ts
   create: async (data: any) => {
-    const { components, prices, ...own } = data
+    const { components, prices } = data
     const created = await CustomBuild.create({
       data: {
-        ...own,
+        ...pick(data, BUILD_FIELDS),
         components: {
           create: Object.entries(components ?? {}).filter(([, productId]) => productId).map(([slot, productId]) => ({
             slot,
@@ -52,8 +55,8 @@ export const customBuildRepository = {
   },
 
   update: async (id: string, data: any) => {
-    const { components, prices, ...own } = data
-    await CustomBuild.update({ where: { id }, data: own })
+    const { components, prices } = data
+    await CustomBuild.update({ where: { id }, data: pick(data, BUILD_FIELDS) })
 
     if (components) {
       await CustomBuildComponent.deleteMany({ where: { customBuildId: id } })

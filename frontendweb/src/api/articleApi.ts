@@ -1,7 +1,7 @@
 import { ApiError } from './apiError';
 import { apiGet, apiPost, withMockFallback } from './request';
-import { articles as mockArticles, getMockArticleDetail } from '../data/articles';
-import type { Article, ArticleDetail } from '../data/articles';
+import { articles as mockArticles, getMockArticleDetail } from '../data/content/articles';
+import type { Article, ArticleDetail } from '../data/content/articles';
 
 export function getArticles(): Promise<Article[]> {
   return withMockFallback('GET /articles', () => apiGet<Article[]>('/articles'), () => mockArticles);
@@ -12,7 +12,7 @@ export async function getArticleDetail(slug: string): Promise<ArticleDetail | nu
   try {
     return await withMockFallback(
       `GET /articles/${slug}`,
-      () => apiGet<ArticleDetail>(`/articles/${slug}`),
+      () => apiGet<ArticleDetail>(`/articles/${encodeURIComponent(slug)}`),
       () => getMockArticleDetail(slug) ?? null,
     );
   } catch (error) {
@@ -30,5 +30,5 @@ export function recordArticleView(slug: string): void {
   } catch {
     // Storage blocked: still count the visit.
   }
-  void withMockFallback(`POST /articles/${slug}/view`, () => apiPost<void>(`/articles/${slug}/view`), () => undefined).catch(() => {});
+  void withMockFallback(`POST /articles/${slug}/view`, () => apiPost<void>(`/articles/${encodeURIComponent(slug)}/view`), () => undefined).catch(() => {});
 }

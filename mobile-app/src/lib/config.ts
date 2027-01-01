@@ -19,3 +19,6 @@ function resolveApiUrl(): string {
 
 export const API_URL = resolveApiUrl();
 export const API_BASE = `${API_URL}/api/public`;
+
+/** The storefront's address, for the 3D view of a build. Without EXPO_PUBLIC_STORE_URL the app leaves that button out. */
+export const STORE_URL = process.env.EXPO_PUBLIC_STORE_URL?.replace(/\/+$/, '') || null;

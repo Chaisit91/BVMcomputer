@@ -66,7 +66,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
       }}
     >
       <div
-        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-[18px] bg-zinc-900 shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[365px]"
+        className="relative h-[176px] w-full touch-pan-y overflow-hidden rounded-xl bg-chrome shadow-md md:h-[190px] lg:h-auto lg:aspect-[636.48/290] xl:aspect-auto xl:h-[365px]"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -77,7 +77,8 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
               key={slide.id}
               to={slide.href || '#'}
               inert={!active}
-              aria-hidden={!active}
+              // A picture-only slide still needs a name for screen readers.
+              aria-label={slide.title || slide.linkLabel ? undefined : 'โปรโมชั่น'}
               className={cn(
                 'absolute inset-0 flex items-center overflow-hidden bg-gradient-to-br pb-11 transition-opacity duration-[600ms] ease-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70',
                 slide.gradient,
@@ -99,18 +100,18 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
                 )}
               >
                 {slide.tag && (
-                  <span className="inline-block rounded-full bg-[#DC2626] px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
+                  <span className="inline-block rounded-md bg-brand px-3 py-1 text-[11px] font-semibold leading-none tracking-wide text-white xl:px-3.5 xl:py-1.5 xl:text-xs">
                     {slide.tag}
                   </span>
                 )}
-                <h3 className="mt-2 text-lg font-bold leading-snug text-white lg:text-xl xl:mt-2.5 xl:text-2xl">
+                {slide.title && <h3 className="mt-2 text-lg font-bold leading-snug text-white lg:text-xl xl:mt-2.5 xl:text-2xl">
                   {/* Each part between '|' stays whole; a line can only break between parts. */}
                   {slide.title.split('|').map((part, i) => (
                     <span key={i} className="inline-block">
                       {part}
                     </span>
                   ))}
-                </h3>
+                </h3>}
                 {slide.subtitle && <p className="mt-1 line-clamp-1 text-sm text-white/75 xl:line-clamp-2">{slide.subtitle}</p>}
                 {slide.linkLabel && (
                   <span className="mt-2 inline-flex items-center gap-0.5 text-sm font-semibold text-white xl:mt-3">
@@ -129,7 +130,7 @@ export function MiniPromoSlider({ slides, label, intervalMs }: MiniPromoSliderPr
           activeIndex={index}
           onSelect={goTo}
           label={(i) => `${label} แคมเปญที่ ${i + 1}`}
-          className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2"
+          className="absolute bottom-1.5 left-1/2 z-20 -translate-x-1/2"
         />
       </div>
     </div>

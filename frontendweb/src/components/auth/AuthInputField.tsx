@@ -40,7 +40,7 @@ export const AuthInputField = forwardRef<HTMLInputElement, AuthInputFieldProps>(
           error ? 'border-red-500' : valid ? 'border-emerald-500' : 'border-slate-200 focus-within:border-brand',
         )}
       >
-        {Icon && <Icon size={17} strokeWidth={1.8} className="shrink-0 text-[#64748B]" aria-hidden="true" />}
+        {Icon && <Icon size={17} strokeWidth={1.8} className="shrink-0 text-slate-500" aria-hidden="true" />}
         <input
           id={inputId}
           ref={ref}
@@ -48,7 +48,7 @@ export const AuthInputField = forwardRef<HTMLInputElement, AuthInputFieldProps>(
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           className={cn(
-            'auth-input h-full w-full min-w-0 appearance-none border-0 bg-transparent text-sm text-ink placeholder:text-sm placeholder:text-[#7C8DA6] focus:outline-none focus:ring-0',
+            'auth-input h-full w-full min-w-0 appearance-none border-0 bg-transparent text-sm text-ink placeholder:text-sm placeholder:text-slate-400 focus:outline-none focus:ring-0',
             className,
           )}
           {...input}
@@ -80,7 +80,7 @@ export const AuthPasswordField = forwardRef<HTMLInputElement, Omit<AuthInputFiel
             type="button"
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#7C8DA6] transition-colors hover:bg-slate-100 hover:text-ink"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-ink"
           >
             {visible ? <FiEyeOff size={16} aria-hidden="true" /> : <FiEye size={16} aria-hidden="true" />}
           </button>

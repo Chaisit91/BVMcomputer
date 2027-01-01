@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { RichTextEditor } from '../../../components/ui/RichTextEditor'
 import { articleFormSchema, type ArticleFormValues } from '../../../schemas/article.schema'
 import { createArticle, uploadArticleImage } from '../../../services/article.service'
+import { typed } from '../../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
@@ -84,7 +85,7 @@ export function ArticleCreatePage() {
               ภาพหน้าปก (Cover Image)
             </h2>
             {stagedImage ? (
-              <img src={URL.createObjectURL(stagedImage)} alt={stagedImage.name} className="h-56 w-full rounded-2xl object-cover" />
+              <img src={URL.createObjectURL(stagedImage)} alt={typed(stagedImage.name)} className="h-56 w-full rounded-2xl object-cover" />
             ) : (
               <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-xs text-gray-400">
                 <FiFileText size={28} />

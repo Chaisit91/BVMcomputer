@@ -11,6 +11,7 @@ import { coolingFormSchema, type CoolingFormValues } from '../../../schemas/cool
 import { deleteCooling, getCoolingDetail, saveCooling } from '../../../services/cooling.service'
 import { useAppSelector } from '../../../store/hooks'
 import type { Cooling, ExtraSpec } from '../../../types/cooling'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
@@ -58,6 +59,8 @@ export function CoolingEditPage({ readOnly = false }: { readOnly?: boolean }) {
           status: toEditableStatus(result.status),
           specs: result.specs,
           description: result.description,
+          badge: result.badge,
+          isRecommended: result.isRecommended,
         })
         setStatus('success')
       })
@@ -116,7 +119,7 @@ export function CoolingEditPage({ readOnly = false }: { readOnly?: boolean }) {
         <div>
           <h1 className="text-xl font-bold text-gray-900">{pageTitle}</h1>
           <p className="text-sm text-gray-400">
-            รหัสระบบ: {detail.sku} • {detail.name}
+            รหัสระบบ: {detail.sku} • {typed(detail.name)}
           </p>
         </div>
 
@@ -136,7 +139,7 @@ export function CoolingEditPage({ readOnly = false }: { readOnly?: boolean }) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-6">
           {!readOnly && (
             <p className="text-xs text-gray-400">
-              แก้ไขล่าสุดโดย {currentUser?.name ?? 'แอดมิน'} • อัปเดตเมื่อ {formatDateTime(detail.updatedAt)}
+              แก้ไขล่าสุดโดย {typed(currentUser?.name) ?? 'แอดมิน'} • อัปเดตเมื่อ {formatDateTime(detail.updatedAt)}
             </p>
           )}
           <div className="ml-auto flex items-center gap-3">

@@ -4,7 +4,6 @@ import { FiBox, FiImage, FiShoppingCart } from 'react-icons/fi'
 import { useAppSelector } from '../../store/hooks'
 import type { AdminAccount, AdminRole } from '../../types/admin'
 import type { ActionItem, AnnouncementBrief, CategoryStat, LowStockItem, RecentOrder } from '../../types/dashboard'
-import type { Banner } from '../../types/banner'
 import { ActionQueueList } from '../../components/dashboard/ActionQueueList'
 import { AnnouncementFeed } from '../../components/dashboard/AnnouncementFeed'
 import { LowStockList } from '../../components/dashboard/LowStockList'
@@ -25,17 +24,8 @@ import { getComputerUpgrades, getMyUpgradeVerificationsToday } from '../../servi
 import { getOrders } from '../../services/order.service'
 import { getMyChatRepliesToday, getUnreadChatSummary } from '../../services/chat.service'
 import { getBanners } from '../../services/banner.service'
-import { formatDateTime } from '../../lib/formatDate'
 import { getTeam } from '../../services/admin.service'
-
-// Banners expiring within this many days still show "active" — this is the
-// one thing on content_moderator's single table that's genuinely actionable
-// (a banner nobody renews just quietly goes dark on its endDate).
-const EXPIRING_SOON_DAYS = 7
-
-function daysUntil(dateStr: string): number {
-  return Math.ceil((new Date(dateStr).getTime() - Date.now()) / 86_400_000)
-}
+import { typed } from '../../i18n'
 
 type DepartmentRole = Exclude<AdminRole, 'super_admin'>
 
@@ -84,7 +74,6 @@ interface OverviewData {
   categories: CategoryStat[]
   recentOrders: RecentOrder[]
   bannerSummary: { active: number; total: number } | null
-  expiringBanners: Banner[]
   // What THIS admin personally did today — a shared-pool system (any
   // teammate can answer any chat/verify any upgrade, see chat.repository.ts)
   // has no "assigned to me" concept, so this is a personal count, not a
@@ -96,13 +85,12 @@ interface OverviewData {
 // Backend-web/src/index.ts's requireRole wiring) — sales_staff can't reach
 // catalog endpoints and content_moderator can't reach orders, so this is
 // deliberately three separate small fetches rather than one shared loader.
-const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories' | 'recentOrders' | 'bannerSummary' | 'expiringBanners'> = {
+const emptyOverview: Pick<OverviewData, 'actionItems' | 'lowStock' | 'categories' | 'recentOrders' | 'bannerSummary'> = {
   actionItems: [],
   lowStock: [],
   categories: [],
   recentOrders: [],
   bannerSummary: null,
-  expiringBanners: [],
 }
 
 async function loadOverviewData(role: DepartmentRole): Promise<OverviewData> {
@@ -144,7 +132,6 @@ async function loadOverviewData(role: DepartmentRole): Promise<OverviewData> {
   return {
     ...emptyOverview,
     bannerSummary: { active: banners.filter((b) => b.status === 'active').length, total: banners.length },
-    expiringBanners: banners.filter((b) => b.status === 'active' && daysUntil(b.endDate) <= EXPIRING_SOON_DAYS),
     myToday: [],
   }
 }
@@ -161,6 +148,7 @@ export function DepartmentOverviewPage() {
   const [overview, setOverview] = useState<OverviewData | null>(null)
   const [announcements, setAnnouncements] = useState<AnnouncementBrief[]>([])
   const [postedToday, setPostedToday] = useState(0)
+  const [failed, setFailed] = useState(false)
   const [team, setTeam] = useState<AdminAccount[] | null>(null)
 
   useEffect(() => {
@@ -177,7 +165,7 @@ export function DepartmentOverviewPage() {
       setAnnouncements(computeLatestAnnouncements(allAnnouncements))
       setPostedToday(allAnnouncements.filter((a) => a.authorId === currentUser.id && isToday(a.createdAt)).length)
       if (teamList) setTeam(teamList.filter((a) => a.id !== currentUser.id))
-    })
+    }).catch(() => !cancelled && setFailed(true))
 
     return () => {
       cancelled = true
@@ -191,6 +179,7 @@ export function DepartmentOverviewPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-6 py-10">
+      {failed && <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-600">โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่</p>}
       <div className="flex items-center gap-4">
         <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${info.color}`}>{info.icon}</span>
         <div>
@@ -241,22 +230,6 @@ export function DepartmentOverviewPage() {
         </div>
       )}
 
-      {overview && overview.expiringBanners.length > 0 && (
-        <div className="card p-6">
-          <h2 className="mb-4 text-sm font-semibold text-gray-800">แบนเนอร์ใกล้หมดอายุ (ภายใน {EXPIRING_SOON_DAYS} วัน)</h2>
-          <ul className="divide-y divide-gray-50">
-            {overview.expiringBanners.map((banner) => (
-              <li key={banner.id} className="flex items-center justify-between py-3">
-                <p className="text-sm font-medium text-gray-800">{banner.name}</p>
-                <Link to="/manage/banners" className="text-xs font-medium text-rose-500 hover:text-rose-600">
-                  หมดอายุ {formatDateTime(banner.endDate)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
       {overview?.bannerSummary && (
         <div className="card flex items-center justify-between p-6">
           <div>
@@ -303,10 +276,10 @@ export function DepartmentOverviewPage() {
                 <li key={member.id} className="flex items-center justify-between py-3">
                   <div>
                     <p className="text-sm font-medium text-gray-800">
-                      {member.firstName} {member.lastName}
+                      {typed(member.firstName)} {typed(member.lastName)}
                       {member.isTeamLead && <span className="ml-2 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-600">หัวหน้าทีม</span>}
                     </p>
-                    <p className="text-xs text-gray-400">{member.jobTitle || '-'}</p>
+                    <p className="text-xs text-gray-400">{typed(member.jobTitle) || '-'}</p>
                   </div>
                   <span
                     className={`rounded px-2 py-1 text-xs font-medium ${

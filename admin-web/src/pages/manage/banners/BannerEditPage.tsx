@@ -5,28 +5,31 @@ import { useForm } from 'react-hook-form'
 import { FiImage, FiMonitor, FiSliders, FiTrash2, FiUpload } from 'react-icons/fi'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BannerPreview } from '../../../components/BannerPreview'
-import { DateTimeField } from '../../../components/ui/DateTimeField'
 import { OrderStepper } from '../../../components/ui/OrderStepper'
 import { Toggle } from '../../../components/ui/Toggle'
 import { bannerFormSchema, type BannerFormValues } from '../../../schemas/banner.schema'
 import { deleteBannerImage, getBannerDetail, saveBanner, uploadBannerImage } from '../../../services/banner.service'
 import type { Banner } from '../../../types/banner'
+import { typed } from '../../../i18n'
 
 type LoadStatus = 'loading' | 'error' | 'not_found' | 'success'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
 
-const typeOptions = [
-  { value: 'hero', label: 'Hero Banner (แบนเนอร์ใหญ่บนสุด)' },
-  { value: 'promo', label: 'Banner โปรโมชั่น (แถบการ์ดใต้ Hero)' },
-  { value: 'mini_promo_left', label: 'สไลด์กล่องซ้าย — โปรโมชั่นชิ้นส่วนคอม' },
-  { value: 'mini_promo_right', label: 'สไลด์กล่องขวา — โปรโมชั่นคอมพร้อมใช้' },
-  { value: 'category_hero', label: 'แบนเนอร์หัวหน้าเพจ (หมวดหมู่สินค้า / จัดสเปค / อัปเกรด)' },
-  { value: 'image_banner_left', label: 'กล่องภาพซ้าย — ระหว่างคอมเซ็ตแนะนำกับสินค้ามาใหม่' },
-  { value: 'image_banner_right', label: 'กล่องภาพขวา — ระหว่างคอมเซ็ตแนะนำกับสินค้ามาใหม่' },
-  { value: 'wide_banner', label: 'แบนเนอร์เต็มความกว้าง — ระหว่างสินค้าขายดีกับบทความและรีวิว' },
-]
+// Where the banner sits, in the page map's words. Shown read-only: the spot is chosen on the map when the
+// picture is placed, and moving a banner to another spot would crop its picture to the wrong shape.
+const placeLabels: Record<string, string> = {
+  hero: 'แบนเนอร์ใหญ่บนสุด (Hero)',
+  promo: 'การ์ดโปรโมชั่นใต้แบนเนอร์ใหญ่',
+  mini_promo_left: 'กล่องโปรโมชั่นคู่ — กล่องซ้าย',
+  mini_promo_right: 'กล่องโปรโมชั่นคู่ — กล่องขวา',
+  category_hero: 'แบนเนอร์หัวหน้าหมวดสินค้า',
+  image_banner_left: 'กล่องภาพคู่ — ภาพซ้าย',
+  image_banner_right: 'กล่องภาพคู่ — ภาพขวา',
+  wide_banner: 'แบนเนอร์ยาวเต็มความกว้าง',
+  popup: 'Popup โปรโมชั่น',
+}
 
 const MINI_PROMO_TYPES = ['mini_promo_left', 'mini_promo_right']
 
@@ -63,7 +66,7 @@ export function BannerEditPage() {
     setValue,
     setError,
     reset,
-    formState: { errors, isSubmitting, isSubmitted },
+    formState: { errors, isSubmitting },
   } = useForm<BannerFormValues>({
     resolver: formResolver(bannerFormSchema),
   })
@@ -107,15 +110,15 @@ export function BannerEditPage() {
 
   const name = watch('name')
   const active = watch('active')
-  const startDate = watch('startDate')
   const sortOrder = watch('sortOrder')
-  const endDate = watch('endDate')
   const type = watch('type')
+  const categorySlug = watch('categorySlug')
   const isMiniPromo = MINI_PROMO_TYPES.includes(type)
   const isCategoryHero = type === 'category_hero'
 
   const onSubmit = handleSubmit(async (values) => {
     try {
+      // No dates here: a banner shows while its switch is on and never expires; its stored dates are kept as they are.
       await saveBanner(bannerId, values)
       navigate('/manage/banners')
     } catch (err) {
@@ -184,22 +187,18 @@ export function BannerEditPage() {
               <div className="space-y-4">
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    ชื่อแบนเนอร์ <span className="text-rose-500">*</span>
+                    ชื่อแบนเนอร์ <span className="font-normal text-gray-400">(ไม่บังคับ — เว้นว่างแล้วหน้าร้านจะไม่มีตัวหนังสือชื่อ)</span>
                   </label>
                   <input type="text" className={inputClass} {...register('name')} />
                   {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                    ประเภท <span className="text-rose-500">*</span>
-                  </label>
-                  <select className={inputClass} {...register('type')}>
-                    {typeOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
+                  <p className="mb-1.5 text-sm font-medium text-gray-700">ตำแหน่งบนหน้าเว็บ</p>
+                  <p data-testid="banner-place" className="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-800">
+                    {placeLabels[type] ?? type}
+                    {isCategoryHero && ` — ${CATEGORY_HERO_SLUGS.find((option) => option.value === categorySlug)?.label ?? categorySlug}`}
+                  </p>
+                  <p className="mt-1 text-xs text-gray-400">ถ้าต้องการรูปนี้ในตำแหน่งอื่น ให้วางรูปใหม่ในตำแหน่งนั้นบนแผนผัง แล้วลบอันนี้</p>
                 </div>
                 {isMiniPromo && (
                   <div className="rounded-xl border border-rose-100 bg-rose-50/50 p-4">
@@ -208,42 +207,6 @@ export function BannerEditPage() {
                     <OrderStepper value={Number(sortOrder) || 0} onChange={(v) => setValue('sortOrder', v)} />
                   </div>
                 )}
-                {isCategoryHero && (
-                  <div className="rounded-xl border border-rose-100 bg-rose-50/50 p-3">
-                    <p className="mb-3 text-xs font-medium text-rose-500">ช่องสำหรับแบนเนอร์หัวหน้าเพจเท่านั้น</p>
-                    <div>
-                      <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                        หน้าเพจ <span className="text-rose-500">*</span>
-                      </label>
-                      <select className={inputClass} {...register('categorySlug')}>
-                        <option value="">เลือกหน้าเพจ...</option>
-                        {CATEGORY_HERO_SLUGS.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.categorySlug && <p className="mt-1 text-xs text-red-500">{errors.categorySlug.message}</p>}
-                      <p className="mt-1 text-xs text-gray-400">รูปนี้จะแสดงเป็นพื้นหลังแบนเนอร์บนสุดของหน้านั้นเพจเดียว</p>
-                    </div>
-                  </div>
-                )}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="banner-start" className="mb-1.5 block text-sm font-medium text-gray-700">
-                      วันและเวลาเริ่มต้น <span className="text-rose-500">*</span>
-                    </label>
-                    <DateTimeField id="banner-start" value={startDate} onChange={(v) => setValue('startDate', v, { shouldValidate: isSubmitted })} defaultTime={[0, 0]} invalid={Boolean(errors.startDate)} />
-                    {errors.startDate && <p className="mt-1 text-xs text-red-500">{errors.startDate.message}</p>}
-                  </div>
-                  <div>
-                    <label htmlFor="banner-end" className="mb-1.5 block text-sm font-medium text-gray-700">
-                      วันและเวลาสิ้นสุด <span className="text-rose-500">*</span>
-                    </label>
-                    <DateTimeField id="banner-end" value={endDate} onChange={(v) => setValue('endDate', v, { shouldValidate: isSubmitted })} defaultTime={[23, 59]} invalid={Boolean(errors.endDate)} />
-                    {errors.endDate && <p className="mt-1 text-xs text-red-500">{errors.endDate.message}</p>}
-                  </div>
-                </div>
                 <div>
                   <p className="mb-1.5 text-sm font-medium text-gray-700">สถานะการแสดงผล</p>
                   <div className="flex items-center gap-3">
@@ -262,12 +225,12 @@ export function BannerEditPage() {
               {detail.imageUrl ? (
                 <img
                   src={detail.imageUrl}
-                  alt={detail.name}
+                  alt={typed(detail.name)}
                   className="h-56 w-full rounded-2xl object-cover"
                 />
               ) : (
                 <div className={`relative flex h-56 items-center justify-center overflow-hidden rounded-2xl ${detail.previewTone}`}>
-                  <span className="rounded-lg bg-black/60 px-4 py-2 text-sm font-semibold text-white">{detail.name}</span>
+                  {detail.name && <span className="rounded-lg bg-black/60 px-4 py-2 text-sm font-semibold text-white">{typed(detail.name)}</span>}
                 </div>
               )}
               <p className="mt-2 text-xs text-gray-500">
@@ -311,9 +274,9 @@ export function BannerEditPage() {
             ตัวอย่างการแสดงผลบนหน้าร้าน (Live Preview)
           </h2>
           <p className="mb-3 text-xs text-gray-400">
-            จะแสดงเป็น: {typeOptions.find((option) => option.value === type)?.label}
+            จะแสดงเป็น: {placeLabels[type] ?? type}
           </p>
-          <BannerPreview type={type} name={name} imageUrl={detail.imageUrl} categorySlug={watch('categorySlug')} />
+          <BannerPreview type={type} name={name} imageUrl={detail.imageUrl} categorySlug={categorySlug} />
         </div>
 
         {errors.root && <p className="text-sm text-rose-500">{errors.root.message}</p>}

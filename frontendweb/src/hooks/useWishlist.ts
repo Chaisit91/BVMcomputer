@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { addToWishlist, fetchWishlist, removeFromWishlist } from '../features/wishlist/wishlistSlice';
-import type { ProductCategorySlug } from '../data/catalog';
+import type { ProductCategorySlug } from '../data/catalog/catalog';
 
 export const WISHLIST_PATH = '/account/wishlist';
 

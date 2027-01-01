@@ -13,6 +13,18 @@ export function toAppHref(path: string): Href | null {
     '/deals': '/list/deals',
     '/new-arrivals': '/list/new-arrivals',
     '/cart': '/cart',
+    '/search': '/search',
+    '/register': '/register',
+    '/forgot-password': '/forgot-password',
+    '/services': '/info/services',
+    '/help': '/info/help',
+    '/terms': '/info/terms',
+    '/privacy': '/info/privacy',
+    '/account/orders': '/account',
+    '/account/profile': '/profile',
+    '/account/addresses': '/addresses',
+    '/account/tax-addresses': '/tax-addresses',
+    '/account/wishlist': '/wishlist',
   };
   return fixed[clean] ?? null;
 }

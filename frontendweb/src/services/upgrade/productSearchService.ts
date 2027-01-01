@@ -1,6 +1,6 @@
 import { getCategoryProducts } from '../../api/productApi';
-import { skuFromId } from '../../data/productLookup';
-import type { CategoryProductMap } from '../../data/catalog';
+import { skuFromId } from '../../data/catalog/productLookup';
+import type { CategoryProductMap } from '../../data/catalog/catalog';
 import type { UpgradeComponentKey, UpgradeProduct } from '../../types/upgrade';
 
 // Same spec-line formulas as the PC-builder (BuildCategoryPage), so a part

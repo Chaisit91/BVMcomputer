@@ -10,6 +10,7 @@ import { facetValues } from '../../../lib/catalogFilters'
 import { getStorages } from '../../../services/storage.service'
 import type { StorageFormValues } from '../../../schemas/storage.schema'
 import type { ExtraSpec } from '../../../types/storage'
+import { typed } from '../../../i18n'
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-rose-400 focus:ring-2 focus:ring-rose-100 disabled:cursor-default disabled:text-gray-500'
@@ -157,6 +158,7 @@ export function StorageFormFields({
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700">จำนวนคงเหลือในคลัง (Stock)</label>
               <input type="number" disabled={readOnly} onFocus={(e) => e.target.select()} className={inputClass} {...register('stock', { valueAsNumber: true })} />
+              {errors.stock && <p className="mt-1 text-xs text-red-500">{errors.stock.message}</p>}
             </div>
 
             <div>
@@ -197,8 +199,8 @@ export function StorageFormFields({
               {extraSpecs.map((spec) => (
                 <div key={spec.id} className="flex items-start gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-gray-700">{spec.name}</p>
-                    <p className="text-sm text-gray-500">{spec.detail}</p>
+                    <p className="text-sm font-medium text-gray-700">{typed(spec.name)}</p>
+                    <p className="text-sm text-gray-500">{typed(spec.detail)}</p>
                   </div>
                   {!readOnly && (
                     <button

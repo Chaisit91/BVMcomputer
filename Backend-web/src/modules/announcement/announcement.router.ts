@@ -1,8 +1,10 @@
+import { randomUUID } from 'crypto'
 import { Router } from 'express'
 import multer from 'multer'
 import type { AuthenticatedRequest } from '../../middleware/authMiddleware'
 import { ValidationError } from '../../lib/errors'
-import { uploadImage } from '../../utils/uploadImage'
+import { removeUploaded, safeExtension } from '../../utils/uploadImage'
+import { uploadPrivate } from '../../utils/privateFiles'
 import { announcementService } from './announcement.service'
 
 export const announcementRouter = Router()
@@ -25,12 +27,13 @@ announcementRouter.get('/unread-count', async (req: AuthenticatedRequest, res) =
   res.json({ count })
 })
 
-announcementRouter.post('/', upload.array('files', 5), async (req: AuthenticatedRequest, res) => {
-  // Only super_admin or a department's team lead may broadcast.
-  if (req.user!.role !== 'super_admin' && !req.user!.isTeamLead) {
-    res.status(403).json({ message: 'Forbidden' })
-    return
-  }
+// Only super_admin or a department's team lead may broadcast. Asked before the files are read into memory.
+function mayBroadcast(req: AuthenticatedRequest, res: import('express').Response, next: import('express').NextFunction) {
+  if (req.user!.role === 'super_admin' || req.user!.isTeamLead) return next()
+  res.status(403).json({ message: 'Forbidden' })
+}
+
+announcementRouter.post('/', mayBroadcast, upload.array('files', 5), async (req: AuthenticatedRequest, res) => {
   const content = typeof req.body?.content === 'string' ? req.body.content.trim() : ''
   if (!content) throw new ValidationError('content is required')
 
@@ -44,11 +47,10 @@ announcementRouter.post('/', upload.array('files', 5), async (req: Authenticated
 
   let linkUrl: string | null = null
   if (typeof req.body?.link === 'string' && req.body.link.trim()) {
-    try {
-      linkUrl = new URL(req.body.link.trim()).toString()
-    } catch {
-      throw new ValidationError('invalid link')
-    }
+    const link = URL.canParse(req.body.link.trim()) ? new URL(req.body.link.trim()) : null
+    // Web pages only: a javascript: address would run in whoever clicks it.
+    if (!link || !['http:', 'https:'].includes(link.protocol)) throw new ValidationError('ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://')
+    linkUrl = link.toString()
   }
 
   const announcement = await announcementService.create(req.user!.id, req.user!.role as any, content, linkUrl, targetDepartment)
@@ -57,9 +59,9 @@ announcementRouter.post('/', upload.array('files', 5), async (req: Authenticated
   if (files.length > 0) {
     const uploaded = await Promise.all(
       files.map(async (file, index) => {
-        const ext = file.originalname.split('.').pop() ?? 'bin'
-        const path = `announcement-attachments/${announcement.id}-${Date.now()}-${index}.${ext}`
-        const url = await uploadImage(path, file.buffer, file.mimetype)
+        const ext = safeExtension(file.originalname)
+        const path = `announcement-attachments/${announcement.id}-${randomUUID()}.${ext}`
+        const url = await uploadPrivate(path, file.buffer, file.mimetype)
         return { url, fileName: file.originalname, contentType: file.mimetype, fileSizeBytes: file.size }
       }),
     )
@@ -92,5 +94,6 @@ announcementRouter.delete('/:id', async (req: AuthenticatedRequest, res) => {
   }
 
   await announcementService.remove(announcement.id)
+  await removeUploaded(...((announcement as { attachments?: { url: string }[] }).attachments ?? []).map((a) => a.url))
   res.status(204).send()
 })

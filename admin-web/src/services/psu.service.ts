@@ -1,4 +1,4 @@
-import { api } from '../lib/api'
+import { api, nullIfNotFound } from '../lib/api'
 import { toPromoEnabled, toPromoPriceField } from '../lib/promoPrice'
 import type { PsuFormValues } from '../schemas/psu.schema'
 import type { ExtraSpec, Psu } from '../types/psu'
@@ -24,7 +24,7 @@ export function getPsuDetail(id: string): Promise<Psu | null> {
   return api
     .get<Psu>(`/psus/${id}`)
     .then((res) => fromApi(res.data))
-    .catch(() => null)
+    .catch(nullIfNotFound)
 }
 
 export function savePsu(
