@@ -15,6 +15,7 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 
 import gen_case as g
+import gen_case_detail as dt
 from gen_common import FACE, Mats, bevel, box, boolean, cyl, empty, mesh_from_bm, pipe, prism, rounded_rect, text, torus
 
 HP = math.pi / 2
@@ -114,12 +115,11 @@ def ex5(job):
     perforated panel with three fans, outlined by a light line."""
     m = g.palette(job)
     g._tiles.clear()
-    add_mats(m, {'Metal_Dark': ('#43464c', 0.6, 0.40), 'Edge': ('#6c7077', 0.8, 0.3)})
+    add_mats(m, {'Metal_Dark': ('#26282c', 0.6, 0.40), 'Edge': ('#5a5e65', 0.8, 0.3)})
     lit = [bpy.data.materials.new(f'Line_RGB{k}') for k in range(14)]
     h0, h1 = job['shape'].get('hues', (0.80, 0.50))   # the colours of its lights in the photos
     for k in range(8):
         add_mats(m, {f'Fan_RGB{k}': (hexcol((h0 + (h1 - h0) * k / 7) % 1, 0.75), 0.0, 0.3, 1.8)})
-    add_mats(m, {'Fan_Blades': (hexcol((h0 * 0.6 + h1 * 0.4) % 1, 0.6), 0.0, 0.35, 0.7)})
     for k, mat in enumerate(lit):
         mat.use_nodes = True
         b = mat.node_tree.nodes['Principled BSDF']
@@ -131,7 +131,7 @@ def ex5(job):
     D, W, H = job['d'], job['w'], job['h']
     hw, hd = W / 2, D / 2
     form = job.get('form', 'ATX')
-    fans = g.Fans(m, root, True)
+    fans = dt.Fans(m, root, 'disc+ring+hub', {'all': [f'{hexcol(h0 % 1, 0.75)}>{hexcol(h1 % 1, 0.75)}']})
     # planes, from the side photo (491 px = 449 mm)
     zb = 0.023                                       # underside
     core = -0.060                                    # the glass chamber's side
@@ -518,7 +518,7 @@ def vixta(c):
     for yy in (hd - 0.05, -hd + 0.06):
         for xx in (-hw + 0.035, hw - 0.035):
             bevel(box('Foot', xx - 0.018, xx + 0.018, yy - 0.012, yy + 0.012, 0, z0 + 0.001, m['Rubber'], root), 0.001, 1)
-    for o in [o for o in root.children_recursive if o.name.startswith(('Front_IO', 'IO_'))]:
+    for o in [o for o in root.children_recursive if o.name.startswith('Front_IO') or (o.name.startswith('IO_') and o.parent.name.startswith('Front_IO'))]:
         bpy.data.objects.remove(o, do_unlink=True)
     f = g.frame_at('Front_IO', (-hw - 0.0005, -hd + 0.13, zp - 0.006), (0, -1, 0), (-1, 0, 0), root)
     for k in range(5):

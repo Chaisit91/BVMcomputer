@@ -28,8 +28,8 @@ import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Vector
 
-from gen_common import (FACE, Mats, bevel, box, boolean, case_fan, cyl, empty, join, link, mesh_from_bm, pipe, prism,
-                        rgba, rounded_rect, select_only, text, torus)
+from gen_common import (FACE, Mats, bevel, box, boolean, cyl, empty, join, mesh_from_bm, pipe, prism, rgba, rounded_rect,
+                        select_only, text, torus)
 
 X0, ZT = -0.139, 0.305
 PCIE_SLOT_Z = 0.1278
@@ -64,7 +64,7 @@ def _pattern(kind):
         a = hexes(w, h, 0.0029)
     elif kind == 'fine':
         w, h = 0.0030, 0.0030
-        a = dots(w, h, 0.00070)
+        a = dots(w, h, 0.00088)
     elif kind == 'sq':
         w = h = 0.0055
         a = np.where((np.abs(x - .5) < .34) & (np.abs(y - .5) < .34), 0.0, 1.0)
@@ -85,6 +85,50 @@ def _pattern(kind):
         yy = (y * 2) % 1
         xx = np.where(y < .5, x, (x + .5) % 1)
         a[(np.abs(xx - .5) < (0.40 * (1 - yy) - 0.02)) & (yy > .14)] = 0
+    elif kind == 'dot':           # round holes in a square grid
+        w = h = 0.0062
+        a = np.where(((x - .5) * w) ** 2 + ((y - .5) * h) ** 2 < 0.0023 ** 2, 0.0, 1.0)
+    elif kind == 'bigsq':
+        w = h = 0.0085
+        a = np.where((np.abs(x - .5) < .36) & (np.abs(y - .5) < .36), 0.0, 1.0)
+    elif kind == 'slant':         # leaning capsules
+        w, h = 0.0090, 0.0165
+        a = np.ones_like(x)
+        for cx, cy in ((.5, .5), (0, 0), (1, 0), (0, 1), (1, 1)):
+            dx, dy = (x - cx) * w, (y - cy) * h
+            t = np.clip(dx * .42 + dy * .907, -.0036, .0036)
+            a[np.hypot(dx - t * .42, dy - t * .907) < .0017] = 0
+    elif kind == 'brick':         # short rectangular slots, staggered
+        w, h = 0.0150, 0.0110
+        a = np.ones_like(x)
+        a[(np.abs(x - .5) < .40) & (np.abs(y - .25) < .15)] = 0
+        a[(np.abs(((x + .5) % 1) - .5) < .40) & (np.abs(y - .75) < .15)] = 0
+    elif kind == 'pill':          # big round-ended slots, staggered
+        w, h = 0.030, 0.019
+        a = np.ones_like(x)
+        for cx, cy in ((.5, .25), (0, .75), (1, .75)):
+            dx, dy = (x - cx) * w, (y - cy) * h
+            a[np.hypot(dx - np.clip(dx, -.0085, .0085), dy) < .0031] = 0
+    elif kind == 'long':          # long round-ended slots, staggered
+        w, h = 0.052, 0.0135
+        a = np.ones_like(x)
+        for cx, cy in ((.5, .25), (0, .75), (1, .75)):
+            dx, dy = (x - cx) * w, (y - cy) * h
+            a[np.hypot(dx - np.clip(dx, -.0205, .0205), dy) < .0021] = 0
+    elif kind == 'ribs':          # fine horizontal ribs
+        w, h = 0.010, 0.0040
+        a = np.where(np.abs(y - .5) < .26, 0.0, 1.0)
+    elif kind == 'vribs':
+        w, h = 0.0052, 0.010
+        a = np.where(np.abs(x - .5) < .28, 0.0, 1.0)
+    elif kind == 'weave':         # a fabric look
+        w = h = 0.0026
+        a = 0.62 + 0.38 * np.sign(np.sin(2 * np.pi * x) * np.sin(2 * np.pi * y))
+        a = np.clip(a, 0.35, 1.0)
+    elif kind == 'lattice':       # crossing diagonals
+        w = h = 0.030
+        d = np.minimum(np.abs((x + y) % 1 - .5), np.abs((x - y) % 1 - .5))
+        a = np.where(d > .11, 0.0, 1.0)
     else:
         raise ValueError(kind)
     a = a.reshape(n, 2, n, 2).mean(axis=(1, 3))      # antialias
@@ -233,61 +277,6 @@ class Outline:
 
 
 # --------------------------------------------------------------------------- fans
-class Fans:
-    """One modelled fan per size, placed as many times as needed (the .glb stores it once)."""
-
-    def __init__(self, m, root, argb, glow=None):
-        self.m, self.root, self.argb, self.glow, self.made, self.count = m, root, argb, glow, {}, 0
-
-    def _make(self, size):
-        m = self.m
-        before = set(bpy.data.objects)
-        case_fan('Fan', (0, 0, 0), size, 'Y', 0.025, m, None, frame='Fan_Frame', blades='Fan_Blades', hub='Fan_Hub', front_sign=-1,
-                 blade_count=9, cable=False)
-        if self.argb:
-            r = size * 0.47
-            n = 48
-            hues = [f'Fan_RGB{k}' for k in range(8)]
-            for face, y in (('F', -0.0129), ('B', 0.0129)):
-                for ring, (r0, r1) in (('Outer', (r - 0.001, r + 0.0035)), ('Hub', (r * 0.30, r * 0.345))):
-                    yy = y if ring == 'Outer' else (-0.0125 if face == 'F' else 0.0127)
-                    bm = bmesh.new()
-                    for k in range(n):
-                        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-                        bm.faces.new([bm.verts.new((rr * math.cos(a), yy, rr * math.sin(a)))
-                                      for rr, a in ((r0, a0), (r1, a0), (r1, a1), (r0, a1))])
-                    o = mesh_from_bm(f'Fan_{ring}{face}', bm, None, None)
-                    o.data.materials.clear()
-                    for h in hues:
-                        o.data.materials.append(m[h])
-                    for k, poly in enumerate(o.data.polygons):
-                        poly.material_index = int(k * 8 / n)
-        parts = [o for o in bpy.data.objects if o not in before and o.type == 'MESH']
-        bpy.ops.object.select_all(action='DESELECT')
-        for o in parts:
-            o.select_set(True)
-        bpy.context.view_layer.objects.active = parts[0]
-        bpy.ops.object.convert(target='MESH')
-        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-        fan = join(parts, f'FanModel{int(size * 1000)}')
-        mesh = fan.data
-        mesh.use_fake_user = True
-        bpy.data.objects.remove(fan, do_unlink=True)
-        return mesh
-
-    def add(self, loc, size, face, parent=None):
-        """face: the side its blades show on, '-X', '-Y', '+Y', '+Z', '-Z' (or an Euler)."""
-        if size not in self.made:
-            self.made[size] = self._make(size)
-        rot = {'-Y': (0, 0, 0), '+Y': (0, 0, math.pi), '-X': (0, 0, -HP), '+X': (0, 0, HP), '+Z': (-HP, 0, 0), '-Z': (HP, 0, 0)}.get(face, face)
-        self.count += 1
-        o = bpy.data.objects.new(f'Fan_{self.count}', self.made[size])
-        bpy.context.collection.objects.link(o)
-        o.parent = parent or self.root
-        o.location, o.rotation_euler = loc, rot
-        return o
-
-
 def evenly(lo, hi, n, size):
     """Centres of n things of a size, side by side, centred in lo..hi (as many as fit)."""
     n = min(n, max(0, int((hi - lo + 0.004) / size)))
@@ -305,28 +294,6 @@ def frame_at(name, origin, u, normal, root):
 
 
 # --------------------------------------------------------------------------- small assemblies
-def io_strip(m, root, origin, u, normal, compact=False):
-    """Front I/O in a row along u: power, reset, audio, 2 x USB-A, USB-C."""
-    f = frame_at('Front_IO', origin, u, normal, root)
-    z = 0.0004
-    cyl('IO_Power', (0, 0, 0.0005), 0.0058, 0.0016, 'Z', m['Gloss'], f, verts=32)
-    torus('IO_Power_Ring', (0, 0, 0.0012), 0.0061, 0.0006, 'Z', m['LED'], f, segs=32)
-    x = 0.014
-    if not compact:
-        cyl('IO_Reset', (x, 0, 0.0004), 0.0024, 0.0012, 'Z', m['Gloss'], f, verts=20)
-        x += 0.011
-    cyl('IO_Audio', (x, 0, z), 0.0027, 0.0008, 'Z', m['Metal'], f, verts=24)
-    cyl('IO_Audio_Hole', (x, 0, z + 0.0003), 0.0017, 0.0006, 'Z', m['Hole'], f, verts=20)
-    x += 0.014
-    for k in range(2):
-        prism(f'IO_USB{k}', rounded_rect(0.0142, 0.0066, 0.0006, x, 0), 0, 0.0005, 'Z', m['Metal'], f)
-        prism(f'IO_USB_Hole{k}', rounded_rect(0.0125, 0.0050, 0.0003, x, 0), 0.0003, 0.0007, 'Z', m['Hole'], f)
-        box(f'IO_USB_Tongue{k}', x - 0.0055, x + 0.0055, 0.0002, 0.0018, 0.0006, 0.0009, m['USB_Blue'], f)
-        x += 0.0185
-    prism('IO_TypeC', rounded_rect(0.0098, 0.0040, 0.0019, x, 0), 0, 0.0005, 'Z', m['Metal'], f)
-    prism('IO_TypeC_Hole', rounded_rect(0.0084, 0.0028, 0.0013, x, 0), 0.0003, 0.0007, 'Z', m['Hole'], f)
-
-
 def tray(m, bf, x1, z0, z1, form, dual, routes=True):
     """The motherboard tray in the board's frame, from the I/O wall to x1: cut for the CPU
     backplate and cables, with grommets, standoffs, tie loops and SSD mounts."""
@@ -380,7 +347,7 @@ def tray(m, bf, x1, z0, z1, form, dual, routes=True):
         xx += 0.040
 
 
-def io_wall(m, bf, y0, y1, z0, z1, form, slots, fan, psu=None, body='Inner'):
+def io_wall(m, bf, y0, y1, z0, z1, form, slots, fan, psu=None, body='Inner', pat='hex', cover='slot'):
     """The wall with the rear I/O, in the board's frame: y runs from the glass side (y0 < 0)
     to the right-hand side (y1), z along the board. fan = (y, z, size) or None."""
     xo, xi = X0 - 0.0070, X0 - 0.0070 + WALL
@@ -405,16 +372,17 @@ def io_wall(m, bf, y0, y1, z0, z1, form, slots, fan, psu=None, body='Inner'):
         vents.append(v)
     if psu:
         cuts.append(box('cut', xo - 0.01, xi + 0.01, *psu, None, bf))
-    boolean(w, cuts)
+    for c in cuts:                                   # one by one: some overlap each other
+        boolean(w, [c])
     for k, (a, b, c, d) in enumerate(vents):
         x = xo + 0.0004
-        sheet(f'IO_Wall_Vent{k}', ((x, a, c), (x, b, c), (x, b, d), (x, a, d)), perf(m, 'hex', body), bf)
+        sheet(f'IO_Wall_Vent{k}', ((x, a, c), (x, b, c), (x, b, d), (x, a, d)), perf(m, pat, body), bf)
     # slot covers: vented blanks held by thumbscrews on a ledge
     if zs:
         for k, z in enumerate(zs):
             x = xo + 0.0006
             sheet(f'Slot_Cover{k}', ((x, sy0, z - 0.0086), (x, sy1, z - 0.0086), (x, sy1, z + 0.0086), (x, sy0, z + 0.0086)),
-                  perf(m, 'slot', 'SlotCover'), bf)
+                  perf(m, cover, 'SlotCover'), bf)
             for s in (-1, 1):
                 box(f'Slot_Edge{k}{s}', xo, xi + 0.0006, sy0, sy1, z + s * 0.0088 - 0.0007, z + s * 0.0088 + 0.0007, m['SlotCover'], bf)
             cyl(f'Slot_Screw{k}', (xo - 0.0012, sy1 + 0.0050, z), 0.0033, 0.0026, 'X', m['Metal'], bf, verts=18)
@@ -457,7 +425,7 @@ def bars_in(m, root, name, lines, width, x0, x1, z0, z1, y, depth, mat):
     return bevel(o, 0.0008, 1) if o else None
 
 
-def screen_image(name, w, h):
+def screen_image(name, w, h, style='dials'):
     """A picture for a case's own display: a colour sweep with dials, bright on dark."""
     H, W = 256, max(32, int(256 * w / h) // 4 * 4)
     if W > 512:
@@ -470,6 +438,18 @@ def screen_image(name, w, h):
     px[..., 1] = 0.08 + 0.30 * (1 - base)
     px[..., 2] = 0.30 + 0.60 * base
     asp = w / h
+    if style == 'tunnel':                            # nested white lozenges between two columns of figures
+        d = np.abs(u - 0.5) * asp + np.abs(v - 0.5) * 1.5
+        k = np.clip(1.4 * np.cos(d * 22) - 0.35, 0, 1) * np.exp(-d * 0.35)
+        px[..., 0], px[..., 1], px[..., 2] = 0.04 + 0.75 * k, 0.08 + 0.85 * k, 0.20 + 0.80 * k
+        side = np.abs(u - 0.5) > 0.37
+        rows = (np.sin(v * 40) > 0.1) & (np.sin(u * 130) > -0.3)
+        px[side] = (0.02, 0.03, 0.08, 1)
+        px[side & rows] = (0.75, 0.88, 1, 1)
+        img = bpy.data.images.new(name, W, H, alpha=False)
+        img.pixels.foreach_set(np.clip(px, 0, 1).ravel())
+        img.pack()
+        return img
     dials = [(0.5, c) for c in (0.24, 0.5)] if asp < 1 else [(c, 0.5) for c in (0.2, 0.5, 0.8)]
     r = 0.30 * min(asp, 1) if asp < 1 else 0.34
     for i, (cu, cv) in enumerate(dials):
@@ -486,7 +466,7 @@ def screen_image(name, w, h):
     return img
 
 
-def screen(m, root, name, origin, u, normal, w, h, label=None):
+def screen(m, root, name, origin, u, normal, w, h, label=None, style='dials'):
     """A lit display w x h centred on origin."""
     f = frame_at(name, origin, u, normal, root)
     prism(f'{name}_Bezel', rounded_rect(w + 0.005, h + 0.005, 0.002), -0.002, 0.0, 'Z', m['Gloss'], f)
@@ -496,7 +476,7 @@ def screen(m, root, name, origin, u, normal, w, h, label=None):
     b.inputs['Base Color'].default_value = (0, 0, 0, 1)
     b.inputs['Roughness'].default_value = 0.2
     t = mat.node_tree.nodes.new('ShaderNodeTexImage')
-    t.image = screen_image(f'{name}_img', w, h)
+    t.image = screen_image(f'{name}_img', w, h, style)
     mat.node_tree.links.new(t.outputs['Color'], b.inputs['Emission Color'])
     b.inputs['Emission Strength'].default_value = 1.0
     o = sheet(f'{name}_Panel', ((-w / 2, -h / 2, 0.0004), (w / 2, -h / 2, 0.0004), (w / 2, h / 2, 0.0004), (-w / 2, h / 2, 0.0004)), mat, f)
@@ -511,25 +491,26 @@ def palette(job):
     s = job['shape']
     white = job.get('white')
     pick = lambda b, w: w if white else b  # noqa: E731
-    body = s.get('body') or pick('#1f2125', '#eff1f3')
-    inner = s.get('inner') or s.get('body') or pick('#282a2f', '#e4e7eb')
+    body = s.get('body') or pick('#18191c', '#eff1f3')
+    inner = s.get('inner') or s.get('body') or pick('#222327', '#e4e7eb')
     lum = sum(c * k for c, k in zip(rgba(body)[:3], (0.21, 0.72, 0.07)))
     dark = lum < 0.18
-    fan = pick('#1b1c1f', '#f2f3f4')
-    argb = job.get('argb')
+    fan = s.get('fanframe') or pick('#1b1c1f', '#f2f3f4')
     glow = s.get('glow')
     d = {
         'Body': (body, 0.25, 0.48), 'Inner': (inner, 0.2, 0.55), 'Trim': (s.get('trim') or body, 0.3, 0.4),
         'Front': (s.get('front_col') or body, 0.25, 0.5),
         'SlotCover': (inner, 0.3, 0.45), 'Shadow': ('#0b0c0e' if dark else '#6d7278', 0.0, 0.9), 'Hole': ('#050505', 0.0, 0.85),
-        'Border': ('#0b0c0e' if dark else '#f4f5f6', 0.1, 0.25),
+        'Band_Back': ('#0b0c0e' if dark else '#c3c8cd' if lum > 0.6 else '#6d7278', 0.0, 0.9),     # behind a perforated band: white metal shows through white mesh
+        'Border': (s.get('bordercol') or (body if s.get('lay') == 'tower' else '#0b0c0e' if dark else '#f4f5f6'), 0.1, 0.25),
         'Glass': ('#5b6470' if dark else '#c9d6de', 0.0, 0.05), 'Metal': ('#b9bdc3', 1.0, 0.3), 'Brass': ('#c79a45', 1.0, 0.35),
         'Rubber': ('#17181a' if dark else '#a9adb3', 0.0, 0.9), 'Gloss': ('#0a0a0b', 0.3, 0.15), 'USB_Blue': ('#2b62d9', 0.0, 0.5),
         'LED': ('#ffffff', 0.0, 0.3, 2.0), 'Print': ('#e6e8ea' if dark else '#33363b', 0.0, 0.5),
         'Wood': (s.get('wood') or pick('#6b4327', '#c08a52'), 0.0, 0.65), 'Wood2': (s.get('wood2') or pick('#7a4e2f', '#cd9a63'), 0.0, 0.65),
         'Strip': (glow or '#a9c4ff', 0.0, 0.3, 2.2), 'Strip2': (glow or '#ff5fd0', 0.0, 0.3, 2.2),
-        'Fan_Frame': (fan, 0.0, 0.5), 'Fan_Hub': (fan, 0.0, 0.45), 'Fan_Hub_Cap': ('#8d929a', 0.8, 0.3), 'Fan_Rubber': (pick('#2a2b2e', '#c3c6ca'), 0.0, 0.9),
-        'Fan_Blades': ((glow or '#dfe6f5'), 0.0, 0.35, 0.22) if argb else (pick('#232529', '#f5f6f7'), 0.0, 0.4), 'Screw': ('#7c8087', 0.9, 0.35),
+        'Fan_Frame': (fan, 0.0, 0.5), 'Fan_Hub': (fan, 0.0, 0.45), 'Fan_Hub_Cap': (s.get('hubcol') or pick('#2b2c30', '#d9dce0'), 0.3, 0.35), 'Fan_Rubber': (pick('#2a2b2e', '#c3c6ca'), 0.0, 0.9),
+        'Fan_Blades': (s.get('blades') or pick('#232529', '#f5f6f7'), 0.0, 0.4), 'Screw': ('#7c8087', 0.9, 0.35),
+        'Brushed': (s.get('brushed') or pick('#3a3c41', '#dfe2e6'), 0.55, 0.38),
     }
     for k in range(8):
         r, g, b = colorsys.hsv_to_rgb(k / 8, 0.78, 1.0)
@@ -538,8 +519,11 @@ def palette(job):
 
 
 def build_case(job):
-    import gen_case_custom as custom                 # (it uses this module's parts)
+    import gen_case_custom as custom                 # (they use this module's parts)
+    import gen_case_detail as dt
     s = job['shape']
+    if not job.get('white'):
+        s.update(s.pop('dark', {}))                  # what only the black version has
     if s.get('custom'):
         return custom.BUILD[s['custom']](job)
     m = palette(job)
@@ -553,12 +537,16 @@ def build_case(job):
     upright = lay in ('tower', 'chimney')
     brand = job.get('brand')
     hw, hd = W / 2, D / 2
-    fans = Fans(m, root, job.get('argb'))
+    look = s.get('fan') or ('ring' if job.get('argb') else 'plain')
+    fans = dt.Fans(m, root, look, s.get('fc'), s.get('hub'))
+    bt, bl, bs = [v / 1000 for v in s.get('border', (9, 11, 9))]        # the glass's printed border
+    rear_pat = s.get('rear', 'hex')
+    cover = s.get('cover_pat') or {'hex': 'slot', 'sq': 'slot'}.get(rear_pat, rear_pat)
     n_front, n_side, n_bottom, n_top = (s.get(k, 0) for k in ('ff', 'fs', 'fb', 'ft'))
     n_rear = s.get('fr', 0)
     fan_size = s.get('size', 0.12)
     rgb = s.get('rgb', '').split(',')
-    feet_h = {'none': 0.004}.get(s.get('feet'), 0.018 if H > 0.36 else 0.012)
+    feet_h = s.get('feet_h') or {'none': 0.004}.get(s.get('feet'), 0.018 if H > 0.36 else 0.012)
     front = s.get('front', 'glass')
     stage = s.get('stage', 0.0)
 
@@ -643,6 +631,8 @@ def build_case(job):
             bevel(b, 0.003, 2)
             for sx in (-1, 1):
                 box('Skid_Post', sx * (hw - 0.040) - 0.012, sx * (hw - 0.040) + 0.012, y - 0.010, y + 0.010, 0.006, zf + 0.001, m['Trim'], root)
+    elif foot in ('loop', 'puck', 'leg', 'plate', 'bar', 'blade'):
+        dt.feet(m, root, foot, places, zf, hw, hd, walls.cl[0][1], walls.cr[-1][1])
     elif foot != 'none':
         for k, (x, y) in enumerate(places):
             if foot == 'round':
@@ -650,15 +640,15 @@ def build_case(job):
                 torus(f'Foot_Ring{k}', (x, y, zf * 0.62), 0.0157, 0.0008, 'Z', m['Metal'], root, segs=36)
                 cyl(f'Foot_Pad{k}', (x, y, 0.0008), 0.0135, 0.0016, 'Z', m['Rubber'], root, verts=32)
             else:
-                lx, ly = (0.030, 0.040) if foot == 'wide' else (0.019, 0.027)
+                lx, ly = (0.026, 0.046) if foot == 'wide' else (0.019, 0.027)
                 if y < 0 and not upright:
                     y = max(y, front_at((x if x < 0 else -x) - lx, 0.002) + ly)
                 sx, sy = math.copysign(1, x), math.copysign(1, y)
-                b = box(f'Foot{k}', x - lx, x + lx, y - ly, y + ly, 0.0015, zf + 0.001, m['Body'], root)
+                b = box(f'Foot{k}', x - lx, x + lx, y - ly, y + ly, 0.0015, zf + 0.001, m['Trim' if foot == 'wide' else 'Body'], root)
                 for v in b.data.vertices:           # tapers to the ground
                     if v.co.z < 0:
                         v.co.x -= sx * 0.004 * (1 if v.co.x * sx > 0 else -1)
-                        v.co.y -= sy * 0.007 * (1 if v.co.y * sy > 0 else -1)
+                        v.co.y -= sy * (0.011 if foot == 'wide' else 0.007) * (1 if v.co.y * sy > 0 else -1)
                 bevel(b, 0.002, 2)
                 box(f'Foot_Pad{k}', x - lx + 0.007, x + lx - 0.007, y - ly + 0.010, y + ly - 0.010, 0.0, 0.0018, m['Rubber'], root)
     # the slide-out dust filter underneath
@@ -682,14 +672,26 @@ def build_case(job):
         deck = offset(full.path, 0.0021) if not stage else full.path
         prism('Plinth_Deck', deck, zp - 0.0022, zp - 0.0002, 'Z', m['Inner' if not stage else 'Body'], root)
         a, b = (-hd + 0.05, hd - 0.075) if not left[0] else (full.left[1][1] + 0.012, hd - 0.075)
+        if s.get('plinth_span'):                     # the vented stretch, front to rear, 0..1 of the depth
+            a, b = (-hd + D * v for v in s['plinth_span'])
+        if plinth_kind in ('ribs', 'weave', 'band'): # wraps round onto the front
+            pts = [(-hw, hd - 0.006), *walls.cl, (walls.front[1][0] - 0.004, -hd)] if front == 'glass' else [(-hw, hd - 0.006), (-hw, -hd + 0.032)]
+            dt.band(m, root, 'Plinth_Ribs', pts, floor + 0.004, zp - 0.007, {'band': 'fine'}.get(plinth_kind, plinth_kind), 'Front' if s.get('front_col') else 'SlotCover')
         z0, z1 = floor + 0.016, zp - (0.022 if lay == 'tower' else 0.018)
-        if plinth_kind in ('mesh', 'louver', 'tt'):
-            pat = {'mesh': 'fine', 'louver': 'vslot', 'tt': 'slot'}[plinth_kind]
+        if plinth_kind in ('mesh', 'louver', 'tt', 'slant', 'sq', 'vribs', 'long', 'hex', 'tri'):
+            pat = {'mesh': 'fine', 'louver': 'vslot', 'tt': 'pill'}.get(plinth_kind, plinth_kind)
             dark = box('Plinth_Dark', -hw - 0.0002, -hw, a, b, z0, z1, m['Shadow'], root)  # noqa: F841
             pm = perf(m, pat, 'Trim')
             sheet('Plinth_Vent', ((-hw - 0.0006, b, z0), (-hw - 0.0006, a, z0), (-hw - 0.0006, a, z1), (-hw - 0.0006, b, z1)), pm, root)
             for za, zb in ((z0 - 0.0025, z0), (z1, z1 + 0.0025)):
                 box('Plinth_Vent_Edge', -hw - 0.0012, -hw, a - 0.002, b + 0.002, za, zb, m['Trim'], root)
+            if lay == 'tower':                      # on the cut corners as well
+                for side in (walls.cl, walls.cr):
+                    p, q = Vector(side[0]), Vector(side[-1])
+                    e = (q - p).normalized() * 0.014
+                    pts = [tuple(p + e), tuple(q - e)]
+                    ribbon_sheet('Plinth_Dark_Cut', offset(pts, -0.0003), z0, z1, m['Shadow'], root)
+                    ribbon_sheet('Plinth_Vent_Cut', offset(pts, -0.0007), z0, z1, pm, root)
             if lay == 'tower' or s.get('plinth_front'):
                 xa, xb = walls.front[0][0] + 0.02, walls.front[1][0] - 0.02
                 box('Plinth_Dark_Front', xa, xb, -hd - 0.0002, -hd, z0, z1, m['Shadow'], root)
@@ -703,9 +705,6 @@ def build_case(job):
                    m['Strip' if dz < 0.5 else 'Strip2'], root)
     if 'gap' in rgb:
         ribbon('Gap_Light', offset(visible, -0.0008), 0.0020, zp - 0.013, zp - 0.008, m['Strip'], root)
-    if 'under' in rgb:
-        ribbon('Under_Light', offset(visible, 0.006), 0.0020, zf - 0.0035, zf - 0.0005, m['Strip'], root)
-        ribbon('Under_Light2', offset(visible, 0.0085), 0.0020, zf - 0.0035, zf - 0.0005, m['Strip2'], root)
 
     # ---- PSU shroud inside a single-chamber case
     fpan = 0.030 if front != 'glass' else 0.0       # depth of a front panel module
@@ -716,6 +715,8 @@ def build_case(job):
             cut = max(cut, 0.07)
         elif left[0] == 'round':
             cut = max(cut, size * 0.45)
+        if s.get('sgap') is not None:                # a PSU box that stops short of the front
+            cut = max(cut, D * s['sgap'])
         ys = -hd + stage + cut
         if not plinth_kind:
             box('Shroud_Side', glass_in + 0.002, glass_in + 0.0032, ys, hd - 0.003, floor, shroud, m['Inner'], root)
@@ -734,7 +735,7 @@ def build_case(job):
         for k, y in enumerate((hd - 0.09, hd - 0.17)):
             b = box(f'Shroud_Pass{k}', tray_x - 0.030, tray_x - 0.012, y - 0.020, y + 0.020, shroud, shroud + 0.0010, m['Rubber'], root)
             bevel(b, 0.0004, 1)
-        if brand and not plinth_kind:
+        if brand and not plinth_kind and not s.get('prints'):
             text('Shroud_Brand', brand, 0.016, (glass_in + 0.0011, hd - 0.075, (floor + shroud) / 2), m['Print'], root, rot=FACE['-X'],
                  max_w=0.10, max_h=0.018, extrude=0.0002)
     if psu_top:                                     # PSU chamber above the board, at the rear
@@ -756,11 +757,11 @@ def build_case(job):
             za, zb = -hw + 0.004 - bpos.x, hw - 0.004 - bpos.x
             tray(m, bf, xmax, za, zb, form, True)
             # the deck stops short of the cut corners
-            io_wall(m, bf, walls.cl[0][1] + 0.004 - bpos.y, hd - 0.004 - bpos.y, za, zb, form, slots, None)
+            io_wall(m, bf, walls.cl[0][1] + 0.004 - bpos.y, hd - 0.004 - bpos.y, za, zb, form, slots, None, pat=rear_pat, cover=cover)
         else:
             za, zb = bpos.y - (hd - 0.004), bpos.y + hd - 0.004
             tray(m, bf, xmax, za, zb, form, False)
-            io_wall(m, bf, -hw + 0.004 - bpos.x, hw - 0.004 - bpos.x, za, zb, form, slots, None)
+            io_wall(m, bf, -hw + 0.004 - bpos.x, hw - 0.004 - bpos.x, za, zb, form, slots, None, pat=rear_pat, cover=cover)
     else:
         tray_front = -hd + stage + fpan + (0.012 if front == 'glass' else 0.004)
         x1 = -(tray_front - bpos.y)                  # board x runs towards the front
@@ -790,10 +791,10 @@ def build_case(job):
             pz1 = pz0 + 0.149
         # in the board's frame: y = x - tray_x, z = z - bpos.z
         io_wall(m, bf, -hw - tray_x, hw - tray_x, floor - 0.001 - bpos.z, zc + 0.002 - bpos.z, form, slots, (fy, fz, rs),
-                psu=(px0 - tray_x, px1 - tray_x, pz0 - bpos.z, pz1 - bpos.z), body='Body' if s.get('body') else 'Inner')
+                psu=(px0 - tray_x, px1 - tray_x, pz0 - bpos.z, pz1 - bpos.z), body='Body' if s.get('body') else 'Inner', pat=rear_pat, cover=cover)
         psu_frame(m, root, hd, px0, px1, pz0, pz1)
         if n_rear:
-            fans.add((tray_x + fy, hd - 0.0070 + 0.0058 - 0.0135, bpos.z + fz), rs, '-Y')
+            fans.add((tray_x + fy, hd - 0.0070 + 0.0058 - 0.0135, bpos.z + fz), rs, '-Y', at='r')
         # a cable cover between the board and the front, or side fans on their bracket
         if side_hole:
             yb, ya = side_hole
@@ -813,8 +814,8 @@ def build_case(job):
             holes = [cyl('cut', (xx, yc, z), fsz * 0.475, 0.05, 'X', None, root, verts=48) for z in zs]
             br = box('Side_Bracket', xx - 0.0006 + 0.0128, xx + 0.0006 + 0.0128, ya, yb, floor, zc, m['Inner'], root)
             boolean(br, holes)
-            for z in zs:
-                fans.add((xx, yc, z), fsz, '-X')
+            for z in reversed(zs):                   # colours are listed from the top down
+                fans.add((xx, yc, z), fsz, '-X', at='s')
             for y in (ya + 0.001, yb - 0.001):       # the bracket's upright rails
                 box('Side_Rail', tray_x + 0.0062, xx + 0.0134, y - 0.001, y + 0.001, floor, zc, m['Inner'], root)
         elif lay in ('single', 'dual') and bpos.y - (X0 + bw) - tray_front > 0.075:
@@ -830,27 +831,25 @@ def build_case(job):
 
     # ---- skins: right side, then glass
     ribbon('Right_Panel', offset(walls.right, 0.0), 0.0016, floor, zg if upright else H - 0.004, m['Body'], root)
-    if not upright or lay == 'chimney':
-        ra, rb = hd - 0.03, max(-hd + stage + 0.03, hd - (0.24 if lay != 'dual' else 0.22))
-        z0, z1 = floor + 0.02, floor + (0.16 if lay == 'dual' else 0.075)
-        rp = perf(m, 'hex', 'Body')
-        for k, (ya, yb, za, zb) in enumerate(((ra, rb, z0, z1), *([(side_zone[0], side_zone[1], z1 + 0.03, zc - 0.03)] if n_side and side_zone[0] - side_zone[1] > 0.06 else []))):
-            box(f'Right_Vent_Dark{k}', hw, hw + 0.0002, min(ya, yb), max(ya, yb), za, zb, m['Shadow'], root)
-            sheet(f'Right_Vent{k}', ((hw + 0.0006, yb, za), (hw + 0.0006, ya, za), (hw + 0.0006, ya, zb), (hw + 0.0006, yb, zb)), rp, root)
+    if lay != 'tower':
+        kind_r = s.get('right') or ('strip' if n_side else 'low')
+        dt.right_panel(m, root, kind_r, s.get('rpat', 'hex'), hw, (walls.right[0][1] if right[0] else -hd + stage) + (fpan if front != 'glass' else 0.0), hd, floor,
+                       H - 0.006, lay == 'dual')
     seam = s.get('window', 0.0)
 
-    def glazing(name, pts, z0, z1, edge=0.007):
-        """A pane with its printed border along the top and bottom."""
+    def glazing(name, pts, z0, z1, a=0.0, b=0.0):
+        """A pane with its printed border: a and b wide at its ends, rounded inside where it is flat."""
         ribbon(f'Glass_{name}', pts, 0.0035, z0, z1, m['Glass'], root)
-        inner = offset(pts, 0.0037)
-        for nm, a, b in (('Low', z0, z0 + edge), ('Top', z1 - edge, z1)):
-            ribbon(f'Border_{name}_{nm}', inner, 0.0004, a, b, m['Border'], root)
-
-    def upright_border(name, x, y, along, z0, z1, w=0.007):
-        if along == 'y':
-            box(f'Border_{name}', x + 0.0037, x + 0.0041, min(y, y + w), max(y, y + w), z0, z1, m['Border'], root)
-        else:
-            box(f'Border_{name}', min(x, x + w), max(x, x + w), y + 0.0037, y + 0.0041, z0, z1, m['Border'], root)
+        if len(pts) == 2 and (abs(pts[0][0] - pts[1][0]) < 1e-6 or abs(pts[0][1] - pts[1][1]) < 1e-6):
+            along_x = abs(pts[0][1] - pts[1][1]) < 1e-6
+            i = 0 if along_x else 1
+            (u0, a), (u1, b) = sorted(((pts[0][i], a), (pts[1][i], b)))
+            r = 0.007 if a or b else 0.0005
+            dt.border(m, root, name, 'y' if along_x else 'x', pts[0][1] - 0.0002 if along_x else pts[0][0] - 0.0002, u0, u1, z0, z1, bt, bl, a, b, r)
+            return
+        skin = offset(pts, -0.0002)
+        for nm, lo, hi in (('Low', z0, z0 + bl), ('Top', z1 - bt, z1)):
+            ribbon_sheet(f'Border_{name}_{nm}', skin, lo, hi, m['Border'], root)
 
     yfr = -hd + stage                                # the glass's own front plane
     if lay == 'tower':                               # glass on the front and both cut corners, vented sides
@@ -863,7 +862,7 @@ def build_case(job):
             sgn = -1 if nm == 'L' else 1
             ribbon(f'Side_{nm}', [a, b], 0.0016, zp, zg, m['Body'], root) if nm == 'L' else None
             sheet(f'Side_Vent_{nm}', ((x + sgn * 0.0006, ya - 0.018, zp + 0.02), (x + sgn * 0.0006, yb + 0.014, zp + 0.02),
-                                      (x + sgn * 0.0006, yb + 0.014, zg - 0.02), (x + sgn * 0.0006, ya - 0.018, zg - 0.02)), perf(m, 'hex', 'Trim'), root)
+                                      (x + sgn * 0.0006, yb + 0.014, zg - 0.02), (x + sgn * 0.0006, ya - 0.018, zg - 0.02)), perf(m, s.get('sidepat', 'dot'), 'Trim'), root)
             box(f'Side_Vent_Dark_{nm}', x - 0.0002 if sgn < 0 else x, x if sgn < 0 else x + 0.0002, yb + 0.015, ya - 0.019, zp + 0.021, zg - 0.021, m['Shadow'], root)
         for p in (walls.cl[0], walls.cl[-1], walls.cr[0], walls.cr[-1]):       # posts between the panes
             box('Post', p[0] - 0.0022, p[0] + 0.0022, p[1] - 0.0008, p[1] + 0.0036, zp, zg, m['Trim'], root)
@@ -881,6 +880,7 @@ def build_case(job):
             ribbon_sheet('Left_Mesh', lpts, zp, zg, perf(m, 'fine', 'Body'), root)
             for y in (hd - 0.010, ly):
                 box('Left_Edge', -hw, -hw + 0.003, y, y + 0.010, zp, zg, m['Body'], root)
+            dt.vent(m, root, 'Left_Crown', 'x', -hw, -1, ly + 0.010, hd - 0.010, zg, H - 0.010, 'fine', dark=False)
         elif seam:                                   # a metal panel with a window in it
             pl = box('Side_Panel', -hw - 0.0002, -hw + 0.0018, ly, hd, zp, zg, m['Body'], root)
             wz0 = max(zp, shroud if not plinth_kind else zp) + (seam if plinth_kind or lay != 'single' else 0.006)
@@ -889,10 +889,7 @@ def build_case(job):
             prism('Glass_Left', rounded_rect(hd - ly - 2 * seam + 0.008, zg - seam - wz0 + 0.008, 0.012, (hd + ly) / 2, (zg - seam + wz0) / 2),
                   -hw + 0.0020, -hw + 0.0048, 'X', m['Glass'], root)
         else:
-            glazing('Left', lpts, zp, zg)
-            upright_border('Left_Rear', -hw, hd - 0.0072, 'y', zp, zg)
-            if front != 'glass':
-                upright_border('Left_Front', -hw, ly + 0.0002, 'y', zp, zg)
+            glazing('Left', lpts, zp, zg, bs, 0.004 if front == 'glass' and not left[0] else 0.0 if front == 'glass' else bs)
         if not seam:                                 # rear edge post and the panel's thumbscrews
             box('Post_Rear', -hw, -hw + 0.0045, hd - 0.0035, hd, floor, zg, m['Body'], root)
         for z in (zp + 0.028, zg - 0.028):
@@ -912,17 +909,16 @@ def build_case(job):
             if left[0] == 'cut':                     # slim joints where the panes meet
                 for p in (walls.cl[0], walls.cl[-1]):
                     box('Joint', p[0] - 0.0007, p[0] + 0.0010, p[1] - 0.0006, p[1] + 0.0036, zp, zg, m['Border'], root)
-            glazing('Front', [(fx0, yfr), (fx1, yfr)], zp, zg)
+            glazing('Front', [(fx0, yfr), (fx1, yfr)], zp, zg, 0.0 if left[0] else 0.026 if s.get('post') else 0.004, bs)
             if s.get('post'):                        # a real post at the corner (not a frameless one)
                 b = box('Corner_Post', -hw, -hw + 0.012, yfr, yfr + 0.012, floor, H - 0.004, m['Body'], root)
                 bevel(b, 0.002, 2)
-        upright_border('Front_Right', fx1 - 0.007, yfr, 'x', zp, zg)
         # the opaque part right of the glass: a slim pillar, or a dual-chamber case's own panel
         pane = s.get('pane', 'solid')
         ptop = zg if s.get('crown', 0) > 0.03 else H - 0.004
         far = [(fx1, yfr), *walls.cr] if not right[0] or lay == 'single' else [(fx1, yfr), walls.cr[0]]
         width = far[-1][0] - fx1
-        if pane in ('mesh', 'hex', 'vslot', 'tri') and width > 0.03:
+        if pane != 'solid' and pane != 'brushed' and width > 0.03:
             pat = {'mesh': 'fine'}.get(pane, pane)
             ribbon('Pane_Frame_L', [(fx1, yfr), (fx1 + 0.006, yfr)], 0.010, floor, ptop, m['Body'], root)
             ribbon('Pane_Frame_R', [(far[-1][0] - 0.006, yfr), far[-1]], 0.010, floor, ptop, m['Body'], root)
@@ -931,21 +927,21 @@ def build_case(job):
             ribbon_sheet('Pane_Mesh', [(fx1, yfr + 0.002), (far[-1][0], yfr + 0.002)], zp, ptop - 0.008, perf(m, pat, 'Trim'), root)
             box('Pane_Dark', fx1 + 0.002, far[-1][0] - 0.002, yfr + 0.012, yfr + 0.013, zp, ptop - 0.01, m['Shadow'], root)
         else:
-            o = ribbon('Pane', far, 0.010 if width < 0.03 else 0.003, floor, ptop, m['Body'], root)
+            ribbon('Pane', far, 0.010 if width < 0.03 else 0.003, floor, ptop, m['Brushed' if pane == 'brushed' else 'Body'], root)
             if width > 0.03:
                 ribbon('Pane_Seam', [(fx1 + 0.0004, yfr - 0.0003), (fx1 + 0.0016, yfr - 0.0003)], 0.001, zp, ptop, m['Shadow'], root)
         if right[0] and lay != 'single':             # an angled right-hand corner (NZXT H6): mesh with fans behind it
             a, b = Vector((*walls.cr[0], 0)), Vector((*walls.cr[-1], 0))
             if s.get('rcorner_mesh'):
-                ribbon_sheet('Angle_Mesh', walls.cr, zp, ptop - 0.004, perf(m, 'fine', 'Trim'), root)
+                ribbon_sheet('Angle_Mesh', walls.cr, zp, ptop - 0.004, perf(m, s.get('apat', 'fine'), 'Trim'), root)
                 for q0, q1 in ((floor, zp + 0.004), (ptop - 0.008, ptop)):
                     ribbon('Angle_Frame', walls.cr, 0.004, q0, q1, m['Body'], root)
                 mid, d = (a + b) / 2, (b - a).normalized()
                 n = Vector((-d.y, d.x, 0))
                 ang = math.atan2(d.y, d.x)
-                for z in evenly(zp + 0.01, zc - 0.01, s.get('fa', 0), 0.1205):
+                for z in reversed(evenly(zp + 0.01, zc - 0.01, s.get('fa', 0), 0.1205)):
                     # seen through the front glass: the blades show inwards
-                    fans.add(tuple(mid + n * 0.018 + Vector((0, 0, z))), 0.12, (0, 0, ang + math.pi))
+                    fans.add(tuple(mid + n * 0.018 + Vector((0, 0, z))), 0.12, (0, 0, ang + math.pi), at='a')
             else:
                 ribbon('Angle', walls.cr, 0.003, floor, ptop, m['Body'], root)
     elif lay != 'tower':
@@ -958,8 +954,9 @@ def build_case(job):
         ix0, ix1, iz0, iz1 = x0 + fr, x1 - fr, z0 + lowlip, z1 - s.get('brow', fr)
         boolean(body, [prism('cut', rounded_rect(ix1 - ix0, iz1 - iz0, max(0.002, r * 0.6), (ix0 + ix1) / 2, (iz0 + iz1) / 2), -hd - 0.01, -hd + 0.05, 'Y', None, root)])
         bevel(body, 0.0014, 2)
-        back = {'mesh': 'sq', 'holes': 'big', 'tri': 'tri', 'fine': 'fine', 'hex': 'hex'}.get(front, 'fine')
-        depth = {'mesh': 0.003, 'holes': 0.002, 'tri': 0.002, 'fine': 0.002, 'hex': 0.003}.get(front, 0.016)
+        sheets = {'mesh': 'sq', 'holes': 'big', 'tri': 'tri', 'fine': 'fine', 'hex': 'hex', 'dot': 'dot', 'weave': 'weave'}
+        back = sheets.get(front, 'sq' if s.get('backsq') else 'fine')
+        depth = 0.0025 if front in sheets else 0.016
         if front == 'solid':
             p = prism('Front_Solid', rounded_rect(ix1 - ix0 + 0.002, iz1 - iz0 + 0.002, max(0.002, r * 0.6), (ix0 + ix1) / 2, (iz0 + iz1) / 2), -hd + 0.0016, -hd + 0.006, 'Y',
                       m['Front'], root)
@@ -970,12 +967,51 @@ def build_case(job):
         else:
             y = -hd + depth
             sheet('Front_Mesh', ((ix0 - 0.001, y, iz0 - 0.001), (ix1 + 0.001, y, iz0 - 0.001), (ix1 + 0.001, y, iz1 + 0.001), (ix0 - 0.001, y, iz1 + 0.001)),
-                  perf(m, back, 'Front' if front in ('mesh', 'holes', 'tri', 'fine', 'hex') else 'Inner'), root)
+                  perf(m, back, 'Front' if front in sheets else 'Inner'), root)
+        if front == 'weave':                         # cloth: the fans don't show through
+            sheet('Front_Cloth_Back', ((ix0, y + 0.0008, iz0), (ix1, y + 0.0008, iz0), (ix1, y + 0.0008, iz1), (ix0, y + 0.0008, iz1)), m['Band_Back'], root)
+        if s.get('dome') and front in sheets:        # a cushion of mesh standing proud of its frame
+            d = s['dome']
+            for o in [o for o in root.children if o.name.startswith('Front_Mesh')]:
+                bpy.data.objects.remove(o, do_unlink=True)
+            e = 0.012
+            rows = [((ix0, 0.0), (ix0 + e, d), (ix1 - e, d), (ix1, 0.0))]
+            pts = [(x, -hd + 0.004 - q) for x, q in rows[0]]
+            ribbon_sheet('Front_Mesh', pts, iz0 + e * 0.6, iz1 - e * 0.6, perf(m, back, 'Front'), root)
+            for za, zb in ((iz0, iz0 + e * 0.6), (iz1, iz1 - e * 0.6)):
+                sheet('Front_Mesh_End', ((ix0, -hd + 0.004, za), (ix1, -hd + 0.004, za), (ix1 - e, -hd + 0.004 - d, zb), (ix0 + e, -hd + 0.004 - d, zb)), perf(m, back, 'Front'), root)
         cxf, czf, iw, ih = (ix0 + ix1) / 2, (iz0 + iz1) / 2, ix1 - ix0, iz1 - iz0
-        if front == 'slats':
+        if s.get('wrap'):                            # slats carried round both front corners under a rounded cap
+            w = Outline(W, -hd - 0.004, -hd + 0.034, ('round', s['wrap']), ('round', s['wrap'])).path
+            for o in [o for o in root.children if o.name.startswith(('Front_Frame', 'Front_Mesh'))]:
+                bpy.data.objects.remove(o, do_unlink=True)
+            ribbon('Front_Back', offset(w, 0.010), 0.001, z0 + 0.004, z1 - 0.010, m['Shadow'], root)
+            bevel(prism('Front_Cap', offset(w, -0.002), z1 - 0.022, z1 + 0.0015, 'Z', m['Body'], root), 0.003, 3)
+            prism('Front_Sole', offset(w, 0.002), z0, z0 + 0.006, 'Z', m['Body'], root)
+            seg, total = [], 0.0
+            for a, b in zip(w, w[1:]):
+                seg.append((total, a, b))
+                total += math.dist(a, b)
+            n = round(total / s.get('pitch', 0.02))
+            for k in range(n):
+                at = total * (k + 0.5) / n
+                t0, a, b = [q for q in seg if q[0] <= at][-1]
+                L = math.dist(a, b)
+                ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+                c = (a[0] + ux * (at - t0), a[1] + uy * (at - t0))
+                e = s.get('slat', 0.011) / 2
+                q = [(c[0] + ux * i - uy * j, c[1] + uy * i + ux * j) for i, j in ((-e, 0), (e, 0), (e, 0.009), (-e, 0.009))]
+                bevel(prism(f'Slat{k}', q, z0 + 0.006, z1 - 0.022, 'Z', m[('Wood', 'Wood2')[k % 2]], root), 0.0014, 2)
+        elif front == 'slats':
             slats(m, root, ix0, ix1, iz0, iz1, -hd + 0.0008, 0.012, s.get('pitch', 0.012), s.get('slat', 0.0045), ['Trim'])
         elif front == 'wood':
-            slats(m, root, ix0, ix1, iz0, iz1, -hd - 0.001, 0.013, s.get('pitch', 0.020), s.get('slat', 0.0125), ['Wood', 'Wood2'])
+            slats(m, root, ix0, ix1, iz0, iz1, -hd - 0.001, 0.009, s.get('pitch', 0.020), s.get('slat', 0.0125), ['Wood', 'Wood2'])
+        elif front == 'pills':                       # a plate with a row of long round-ended openings
+            n = s.get('slots_n', 8)
+            pl = prism('Front_Plate', rounded_rect(iw + 0.002, ih + 0.002, max(0.002, r * 0.6), cxf, czf), -hd + 0.001, -hd + 0.007, 'Y', m['Front'], root)
+            wid = iw / (n + 0.4)
+            boolean(pl, [prism('cut', rounded_rect(wid * 0.60, ih * 0.94, wid * 0.30, ix0 + wid * (k + 0.7), czf), -hd - 0.01, -hd + 0.03, 'Y', None, root) for k in range(n)])
+            bevel(pl, 0.0015, 3)
         elif front == 'chevron':
             lines = []
             for k in range(-14, 40):
@@ -986,18 +1022,23 @@ def build_case(job):
             lines = [((ix0, iz0 - iw + k * 0.0125), (ix1, iz0 + k * 0.0125)) for k in range(int((ih + iw) / 0.0125) + 1)]
             bars_in(m, root, 'Front_Diagonals', lines, 0.0050, ix0, ix1, iz0, iz1, -hd + 0.0008, 0.008, 'Trim')
         if front == 'x' or s.get('xbars'):           # a braced front (HAF, Hyperion, Warthog)
-            lines = [((ix0, iz1), (cxf, czf)), ((ix1, iz1), (cxf, czf)), ((ix0, iz0), (cxf, czf)), ((ix1, iz0), (cxf, czf))]
+            if s.get('xbars') and front == 'slats' and n_front == 2:       # two X's meeting round a hexagon (HAF)
+                a, b, e, f = czf + ih * 0.22, czf - ih * 0.22, 0.016, ih * 0.10
+                half = [((ix0, iz1), (cxf - e, a)), ((cxf - e, a), (ix0, czf + f)), ((ix0, czf + f), (ix0, czf - f)), ((ix0, czf - f), (cxf - e, b)), ((cxf - e, b), (ix0, iz0))]
+                lines = half + [tuple((2 * cxf - x, z) for x, z in ln) for ln in half] + [((cxf - e, a), (cxf + e, a)), ((cxf - e, b), (cxf + e, b))]
+            else:
+                lines = [((ix0, iz1), (cxf, czf)), ((ix1, iz1), (cxf, czf)), ((ix0, iz0), (cxf, czf)), ((ix1, iz0), (cxf, czf))]
             bars_in(m, root, 'Front_Brace', lines, s.get('xbars') or 0.020, ix0 - 0.004, ix1 + 0.004, iz0 - 0.004, iz1 + 0.004, -hd - 0.010, 0.016, 'Trim')
             bevel(cyl('Front_Brace_Hub', (cxf, -hd - 0.004, czf), 0.019, 0.016, 'Y', m['Trim'], root, verts=6), 0.002, 2)
         if 'edge' in rgb:
             for x in (ix0 - 0.004, ix1 + 0.004):
                 box('Front_Light', x - 0.0011, x + 0.0011, -hd - 0.0007, -hd + 0.001, iz0, iz1, m['Strip'], root)
-        for z in evenly(iz0 - 0.004, iz1 + 0.004, n_front, fan_size + 0.001):
-            fans.add((0 if W < 0.26 else cxf, -hd + fpan + 0.0125, z), fan_size, '-Y')
+        for z in reversed(evenly(iz0 - 0.004, iz1 + 0.004, n_front, fan_size + 0.001)):
+            fans.add((0 if W < 0.26 else cxf, -hd + fpan + 0.0125, z), fan_size, '-Y', at='f')
         if s.get('chin_wood'):
             b = box('Chin_Wood', ix0, ix1, -hd - 0.0016, -hd + 0.002, z0 + 0.008, iz0 - 0.006, m['Wood'], root)
             bevel(b, 0.0015, 2)
-        if brand and lowlip >= 0.024 and s.get('io') != 'front':
+        if brand and lowlip >= 0.024 and s.get('io') != 'front' and not s.get('prints'):
             text('Front_Logo', brand, 0.010, (0, -hd - 0.0002, z0 + lowlip * 0.5), m['Print'], root, rot=FACE['-Y'], max_w=W * 0.4, max_h=0.010)
 
     # ---- bottom and top fans
@@ -1005,26 +1046,38 @@ def build_case(job):
         y0, y1 = -hd + stage + fpan + (size if left[0] == 'cut' and not isinstance(size, (list, tuple)) else 0) * 0.4 + 0.012, hd - 0.012
         zb = max(floor, shroud if lay == 'single' else floor, zp if plinth_kind else 0)
         for y in evenly(y0, y1, n_bottom, fan_size + 0.0005):
-            fans.add((cx, y, zb + 0.0140), fan_size, '+Z')
+            fans.add((cx, y, zb + 0.0140), fan_size, '+Z' if not s.get('tilt') else Euler((-HP, s['tilt'], 0)), at='b')
+    if n_top and not upright and front == 'glass':   # seen from below, through the glass
+        zt = zc - 0.0148
+        for y in evenly(front_at(glass_in + 0.02) + 0.012, hd - 0.02, n_top, fan_size + 0.001):
+            fans.add((glass_in + 0.004 + fan_size / 2, y, zt), fan_size, '-Z', at='t')
     rad = s.get('rad', {'tower': 'right', 'chimney': 'front'}.get(lay, 'top'))
     if n_top:
         if upright:
             fs = 0.14 if lay == 'tower' else 0.12
             ty = bpos.y - 0.052 - fs / 2 if lay == 'tower' else 0.0
             for c in evenly(-hw + 0.02 if lay == 'tower' else -hd + 0.01, hw - 0.02 if lay == 'tower' else hd - 0.01, n_top, fs + 0.001):
-                fans.add((c, ty, H - 0.034) if lay == 'tower' else (-hw + 0.066, c, zg - 0.018), fs, '-Z')
+                fans.add((c, ty, H - 0.034) if lay == 'tower' else (-hw + 0.066, c, zg - 0.018), fs, '-Z', at='t')
 
     # ---- crown and top
     ring = [full.rl, *full.cl, *full.cr, full.rr]
-    ribbon('Crown', ring, 0.0022, zg, H - 0.0015, m['Body'], root, closed=True)
+    ribbon('Crown', ring, 0.0022, zg, H - (0.043 if lay == 'tower' else 0.0015), m['Body'], root, closed=True)
     if crown > 0.03 and not upright:                 # a deep band hides what hangs from the top
         ribbon('Crown_Seam', offset([full.rl, *full.cl, *full.cr], -0.0004), 0.001, zg + 0.003, zg + 0.0042, m['Shadow'], root)
+    if s.get('bandpat'):                             # bands of another finish above and below the glass
+        pts = [(-hw, hd - 0.004), *full.cl, (full.front[1][0] - 0.004, -hd)]
+        for nm, za, zb in (('Top', zg + 0.002, H - 0.004), ('Low', floor + 0.001, zp - 0.002)):
+            if zb - za > 0.012:
+                if s['bandpat'] == 'brushed':
+                    ribbon_sheet(f'Band_{nm}', offset(pts, -0.0006), za, zb, m['Brushed'], root)
+                else:
+                    dt.band(m, root, f'Band_{nm}', pts, za, zb, s['bandpat'], 'Front' if s.get('front_col') else 'SlotCover')
     top_kind = s.get('top', 'mesh')
     rim = 0.012 if W < 0.3 else 0.016
     if upright and lay == 'tower':                   # sloped cap: smaller at the very top
-        lo, hi = ring, offset(ring, 0.022, True)
+        lo, hi = ring, offset(ring, 0.036, True)
         bm = bmesh.new()
-        a = [bm.verts.new((*p, H - 0.026)) for p in offset(lo, -0.0005, True)]
+        a = [bm.verts.new((*p, H - 0.044)) for p in offset(lo, -0.0005, True)]
         b = [bm.verts.new((*p, H)) for p in hi]
         for i in range(len(a)):
             j = (i + 1) % len(a)
@@ -1040,8 +1093,8 @@ def build_case(job):
         ribbon('Top_Rim', ring, rim, H - 0.0045, H, m['Body'], root, closed=True, bev=0.0012)
         # main vent over the main chamber, plain over the back of a dual-chamber case
         split = tray_x + 0.006 if lay == 'dual' else None
-        if top_kind in ('mesh', 'hex', 'slots', 'holes', 'vslot'):
-            pat = {'mesh': 'fine', 'hex': 'hex', 'slots': 'slot', 'holes': 'big', 'vslot': 'vslot'}[top_kind]
+        if top_kind not in ('glass', 'solid'):
+            pat = {'mesh': 'fine', 'slots': 'slot', 'holes': 'big'}.get(top_kind, top_kind)
             poly_sheet('Top_Mesh', inner, H - 0.0022, perf(m, pat, 'Trim'), root)
             ribbon('Top_Filter_Rim', offset(ring, rim - 0.0006, True), 0.0030, H - 0.0030, H - 0.0010, m['Trim'], root, closed=True)
         elif top_kind == 'glass':
@@ -1114,21 +1167,31 @@ def build_case(job):
     pm.matrix_world = pf.matrix_world @ Matrix.Translation((0, 0.080, 0))
 
     # ---- front I/O
-    io = s.get('io', 'top')
+    io, ports = s.get('io', 'top'), s.get('ports', 'P r a u u c')
     if lay == 'tower':
-        io_strip(m, root, (-0.045, -hd + 0.0085, H - 0.0135), (1, 0, 0), (0, -0.76, 0.65))
-    elif io == 'plinth':
-        yy = (walls.left[1][1] if front == 'glass' else yfr + fpan) + 0.105
-        io_strip(m, root, (-hw - 0.0003, yy, (floor + zp) / 2 + 0.002), (0, -1, 0), (-1, 0, 0))
-    elif io == 'front':
+        dt.io_row(m, root, (0, -hd + 0.0176, H - 0.0220), (1, 0, 0), (0, -0.774, 0.633), ports, True)
+    elif io == 'plinth':                             # on the side, by the front
+        yy = (walls.left[1][1] if front == 'glass' else yfr + fpan) - 0.012 + s.get('io_back', 0.112)
+        dt.io_row(m, root, (-hw - 0.0010, yy, (floor + zp) / 2 + s.get('io_dz', 0.0)), (0, -1, 0), (-1, 0, 0), ports)
+    elif io in ('front', 'foot'):
         zz = (zf + 0.002 + s.get('chin', 0.030) / 2) if front != 'glass' else (floor + zp) / 2
-        io_strip(m, root, (-0.036, -hd - (0.0018 if s.get('chin_wood') else 0.0003), zz), (1, 0, 0), (0, -1, 0))
-    elif io == 'pane':
-        io_strip(m, root, ((pane_x + hw) / 2, yfr - 0.0003, zc - 0.05), (0, 0, -1), (0, -1, 0), True)
+        xx = s.get('io_x', 0.0) * W if io == 'front' else (pane_x + hw) / 2
+        dt.io_row(m, root, (xx, -hd - (0.0018 if s.get('chin_wood') else 0.0012 if plinth_kind else 0.0004), zz), (1, 0, 0), (0, -1, 0), ports, True)
+    elif io == 'brow':                               # across the top of the front panel
+        dt.io_row(m, root, (0, -hd - 0.0004, H - 0.002 - s.get('brow', s.get('frame', 0.012)) / 2), (1, 0, 0), (0, -1, 0), ports, True)
+    elif io == 'cut':                                # on the cut corner's base
+        a, b = Vector((*walls.cl[0], 0)), Vector((*walls.cl[-1], 0))
+        d = (b - a).normalized()
+        p = (a + b) / 2 + Vector((d.y, -d.x, 0)) * 0.0005
+        dt.io_row(m, root, (p.x, p.y, (floor + zp) / 2), d, (d.y, -d.x, 0), ports, True)
+    elif io == 'pane':                               # upright beside the glass
+        xx = -hw + W * s['io_x'] if s.get('io_x') else (pane_x + hw) / 2
+        dt.io_row(m, root, (xx, yfr - 0.0016, zc - 0.03), (0, 0, -1), (0, -1, 0), ports)
     else:
-        io_strip(m, root, (hw - (0.030 if lay == 'dual' else 0.017) - 0.0, -hd + max(0.026, rim + 0.012) + (0.05 if right[0] else 0), H + 0.0001), (0, 1, 0), (0, 0, 1), True)
-        b = box('IO_Plate', hw - (0.040 if lay == 'dual' else 0.026), hw - (0.020 if lay == 'dual' else 0.008), -hd + 0.014 + (0.05 if right[0] else 0),
-                -hd + 0.130 + (0.05 if right[0] else 0), H - 0.0035, H, m['Trim'], root)  # noqa: F841
+        x = hw - (0.030 if lay == 'dual' else 0.017)
+        y = -hd + max(0.026, rim + 0.012) + (0.05 if right[0] else 0) + (0.018 if fpan else 0)
+        box('IO_Plate', x - 0.010, x + 0.010, y - 0.010, y + 0.118, H - 0.0035, H, m['Body'], root)
+        dt.io_row(m, root, (x, y, H + 0.0001), (0, 1, 0), (0, 0, 1), ports)
 
     # ---- signature features
     if s.get('handle') == 'bars':                    # a tube handle across the front and rear of the top
@@ -1153,13 +1216,6 @@ def build_case(job):
     if 'frame' in rgb:                               # a light line round the glass
         ribbon('Frame_Light', offset(visible, -0.0005), 0.0012, zp + 0.0005, zp + 0.0022, m['Strip'], root)
         ribbon('Frame_Light_Top', offset(visible, -0.0005), 0.0012, zg - 0.0022, zg - 0.0005, m['Strip'], root)
-    if s.get('shelf'):                               # a stepped inner deck behind the front glass
-        b = box('Inner_Deck', glass_in + 0.006, tray_x - 0.004, yfr + 0.008, yfr + 0.055, zp, zp + 0.018, m['Inner'], root)
-        bevel(b, 0.003, 2)
-        if 'shelf' in rgb:
-            for k in range(8):
-                xa = glass_in + 0.010 + k * (tray_x - glass_in - 0.018) / 8
-                box(f'Deck_Light{k}', xa, xa + (tray_x - glass_in - 0.018) / 8, yfr + 0.0072, yfr + 0.0082, zp + 0.003, zp + 0.015, m[f'Fan_RGB{k}'], root)
     scr = s.get('screen')
     if scr == 'corner':                              # a tall touch display on the cut corner
         a, b = Vector((*walls.cl[0], 0)), Vector((*walls.cl[-1], 0))
@@ -1169,9 +1225,9 @@ def build_case(job):
     elif scr == 'matrix':                            # a dot-matrix band low on the side
         z0, z1 = zp + 0.004, zp + 0.050
         box('Matrix_Band', -hw + 0.0045, -hw + 0.0060, -hd + 0.02, hd - 0.012, z0, z1, m['Gloss'], root)
-        text('Matrix_Text', 'MATRIX 900', 0.030, (-hw + 0.0043, 0.0, (z0 + z1) / 2), m['LED'], root, rot=FACE['-X'], max_w=D * 0.72, max_h=0.026)
+        text('Matrix_Text', 'MATRIX 900 EVOLV', 0.040, (-hw + 0.0043, 0.0, (z0 + z1) / 2), m['LED'], root, rot=FACE['-X'], max_w=D * 0.86, max_h=0.034)
     elif scr == 'inner':                             # a wide display on the band above the board
-        screen(m, root, 'Display', (tray_x - 0.012, bpos.y - 0.02, zc - 0.034), (0, -1, 0), (-1, 0, 0), 0.22, 0.050)
+        screen(m, root, 'Display', (tray_x - 0.013, 0.0, zc - 0.035), (0, -1, 0), (-1, 0, 0), 0.24, 0.048, style='tunnel')
     elif scr == 'front':
         screen(m, root, 'Display', ((-hw + pane_x) / 2, yfr - 0.0006, (zp + zg) / 2), (1, 0, 0), (0, -1, 0), pane_x + hw - 0.030, zg - zp - 0.030, '10:09')
     elif scr == 'mirror':
@@ -1180,15 +1236,23 @@ def build_case(job):
         screen(m, root, 'Display', (tray_x - 0.004, bpos.y - 0.06, floor + 0.026), (0, -1, 0), (-1, 0, 0), 0.055, 0.018, '35°C')
     elif scr == 'temp':                              # segments shining through the plinth
         text('Digital_Temp', '47°C   52°C', 0.014, (-hw - 0.0006, 0, (floor + zp) / 2 + 0.004), m['Strip'], root, rot=FACE['-X'], max_w=D * 0.6, max_h=0.014)
-    if s.get('emblem') and brand:                    # name down the front pillar or on the plinth
+    if s.get('emblem') and brand and not s.get('prints'):                    # name down the front pillar or on the plinth
         text('Emblem', brand, 0.013, (hw * 0.55 if lay != 'tower' else 0, -hd - 0.0003, (floor + zp) / 2 if lay != 'tower' else zp - 0.010), m['Print'], root, rot=FACE['-Y'], max_w=W * 0.3,
              max_h=min(0.012, (zp - floor) * 0.7))
-    if front == 'glass' and brand and not s.get('emblem') and lay != 'tower' and io != 'front':
+    if front == 'glass' and brand and not s.get('emblem') and not s.get('prints') and lay != 'tower' and io not in ('front', 'foot', 'cut'):
         text('Emblem', brand, 0.010, (cx, -hd - 0.0003, (floor + min(zp, floor + 0.03)) / 2 if not plinth_kind else floor + (zp - floor) * 0.45), m['Print'], root,
              rot=FACE['-Y'], max_w=W * 0.3, max_h=0.0075 if not plinth_kind else 0.011)
+    ctx = dict(m=m, root=root, s=s, job=job, D=D, W=W, H=H, hw=hw, hd=hd, zf=zf, floor=floor, zp=zp, zg=zg, zc=zc, tray_x=tray_x, glass_in=glass_in,
+               stage=stage, fpan=fpan, fans=fans, white=job.get('white'), cx=cx, shroud=shroud, pane_x=pane_x, cl=walls.cl, fx1=walls.cr[0][0], border=(bt, bl, bs),
+               yrail=min(hd - 0.02, max(-hd + 0.04, bpos.y - (X0 + bw) - 0.045)))
     if s.get('kit'):
-        custom.KITS[s['kit']](dict(m=m, root=root, s=s, job=job, D=D, W=W, H=H, hw=hw, hd=hd, zf=zf, floor=floor, zp=zp, zg=zg, zc=zc,
-                                   tray_x=tray_x, glass_in=glass_in, stage=stage, fpan=fpan, fans=fans, white=job.get('white')))
+        custom.KITS[s['kit']](ctx)
+    dt.extras(ctx, s.get('extras', ()))
+    if s.get('shelf'):
+        dt.pixel_deck(ctx)
+    dt.prints(ctx, s.get('prints', ()))
+    if s.get('art'):
+        dt.art(ctx, s['art'])
     if s.get('lift'):                                # raised off the ground by its own frame
         for o in bpy.data.objects:
             if o.parent is None:
