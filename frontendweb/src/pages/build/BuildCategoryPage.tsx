@@ -12,7 +12,7 @@ import { BuildSearchFilter } from '../../components/build/BuildSearchFilter';
 import { AdminHelpButton } from '../../components/shared/AdminHelpButton';
 import { BuildAdvisorChat } from '../../components/build/BuildAdvisorChat';
 import { BuildSummarySidebar, type BuildSummaryRow } from '../../components/build/BuildSummarySidebar';
-import { BuildCartPreviewModal, type BuildCartPreviewItem } from '../../components/build/BuildCartPreviewModal';
+import { BuildCartPreviewModal, type BuildCartPreviewItem, type BuildVerdict } from '../../components/build/BuildCartPreviewModal';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { Toast } from '../../components/ui/Toast';
 import { LoadingOverlay } from '../../components/ui/LoadingOverlay';
@@ -24,7 +24,7 @@ import { useAppDispatch } from '../../app/hooks';
 import type { RootState } from '../../app/store';
 import { useCatalogs } from '../../hooks/useCatalogs';
 import { addToCart } from '../../features/cart/cartSlice';
-import { checkBuildCompatibility, type BuildCompatibility, type OptionCompatibilityStatus } from '../../services/build/compatibilityService';
+import { runCompatibilityCheck, type BuildCompatibility, type OptionCompatibilityStatus } from '../../services/build/compatibilityService';
 import type { AdvisorProposal } from '../../services/build/advisorService';
 import type { CategoryIconKey } from '../../types';
 import type { StepId } from '../../types/build';
@@ -59,6 +59,13 @@ const sameSocket = (a: string, b: string) => {
   return !as.length || !bs.length || as.some((x) => bs.includes(x));
 };
 
+// An LGA1700 cooler fits LGA1851 too: same mounting holes.
+const coolerFits = (coolerSockets: string, cpuSocket: string) =>
+  sameSocket(coolerSockets, cpuSocket) || (normSocket(cpuSocket) === 'LGA1851' && sameSocket(coolerSockets, 'LGA1700'));
+
+// Wait before each automatic new try of a check that failed; the last one repeats.
+const RETRY_DELAYS = [5_000, 15_000, 30_000, 60_000];
+
 // Options that fit first, ones that don't last; the shop's own order is kept within each group.
 const COMPATIBILITY_ORDER: Record<OptionCompatibilityStatus, number> = {
   compatible: 0, unchecked: 1, warning: 2, unmapped: 3, incompatible: 4,
@@ -83,12 +90,12 @@ export function BuildCategoryPage() {
   const sectionRef = useRef<HTMLElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
   // "Added to / removed from <category>" notice. Only the category is shown; a new id restarts it, replacing the old one.
-  const [toast, setToast] = useState<{ id: number; kind: 'added' | 'removed'; step: StepId } | null>(null);
+  const [toast, setToast] = useState<{ id: number; kind: 'added' | 'removed'; step: StepId; dropped: StepId[] } | null>(null);
   const dismissToast = useCallback(() => setToast(null), []);
   const toastCount = useRef(0);
-  const notify = (kind: 'added' | 'removed', step: StepId) => {
+  const notify = (kind: 'added' | 'removed', step: StepId, dropped: StepId[] = []) => {
     toastCount.current += 1;
-    setToast({ id: toastCount.current, kind, step });
+    setToast({ id: toastCount.current, kind, step, dropped });
   };
   // Search / dropdown filters / sort of the step being browsed. Tagged with its step, so moving to another
   // category starts clean (empty search, no filters) without needing an effect to reset it.
@@ -104,12 +111,21 @@ export function BuildCategoryPage() {
   const [selectedCase, setSelectedCase] = useState<CaseProduct | null>(null);
   const [selectedCooling, setSelectedCooling] = useState<CoolingProduct | null>(null);
 
-  const handleSelectCpu = (product: CpuProduct) => {
+  /** Returns the parts taken out because the new CPU can't use them. */
+  const handleSelectCpu = (product: CpuProduct): StepId[] => {
     setSelectedCpu(product);
     // Picking a new CPU can make the current motherboard/cooler socket-incompatible —
     // drop them right here rather than leaving a stale, invalid pick in the summary.
-    setSelectedMotherboard((prev) => (prev && sameSocket(prev.socket, product.socket) ? prev : null));
-    setSelectedCooling((prev) => (prev && sameSocket(prev.socket, product.socket) ? prev : null));
+    const dropped: StepId[] = [];
+    if (selectedMotherboard && !sameSocket(selectedMotherboard.socket, product.socket)) {
+      setSelectedMotherboard(null);
+      dropped.push('motherboard');
+    }
+    if (selectedCooling && !coolerFits(selectedCooling.socket, product.socket)) {
+      setSelectedCooling(null);
+      dropped.push('cooling');
+    }
+    return dropped;
   };
 
   // Compatible motherboards/coolers are derived from the chosen CPU's socket — pure
@@ -126,7 +142,7 @@ export function BuildCategoryPage() {
   const airCoolerIds = useMemo(() => new Set(catalogs['air-cooler'].map((c) => c.id)), [catalogs]);
   const coolerSlug = (id: string) => (airCoolerIds.has(id) ? 'air-cooler' : 'liquid-cooler');
   const compatibleCoolers = useMemo(
-    () => (selectedCpu ? coolers.filter((c) => sameSocket(c.socket, selectedCpu.socket)) : coolers),
+    () => (selectedCpu ? coolers.filter((c) => coolerFits(c.socket, selectedCpu.socket)) : coolers),
     [selectedCpu, coolers],
   );
 
@@ -161,22 +177,32 @@ export function BuildCategoryPage() {
 
   const [compatibility, setCompatibility] = useState<BuildCompatibility | null>(null);
   const [compatibilityLoading, setCompatibilityLoading] = useState(false);
+  // The check didn't answer: says so on the page, tries again by itself, and holds back the order until it has.
+  const [compatibilityFailed, setCompatibilityFailed] = useState(false);
+  const [checkRun, setCheckRun] = useState(0);
+  const failuresRef = useRef(0);
+  const retryCheck = useCallback(() => setCheckRun((run) => run + 1), []);
   useEffect(() => {
     let cancelled = false;
+    let retryTimer: number | undefined;
     setCompatibilityLoading(true);
     const timer = window.setTimeout(() => {
       const picked = Object.fromEntries(Object.entries(selectedIds).filter(([, id]) => id)) as Partial<Record<StepId, string>>;
-      checkBuildCompatibility(picked, activeStep).then((result) => {
+      runCompatibilityCheck(picked, activeStep).then(({ result, failed }) => {
         if (cancelled) return;
         setCompatibility(result);
+        setCompatibilityFailed(failed);
         setCompatibilityLoading(false);
+        failuresRef.current = failed ? failuresRef.current + 1 : 0;
+        if (failed) retryTimer = window.setTimeout(retryCheck, RETRY_DELAYS[Math.min(failuresRef.current, RETRY_DELAYS.length) - 1]);
       });
     }, 200);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      window.clearTimeout(retryTimer);
     };
-  }, [selectedIds, activeStep]);
+  }, [selectedIds, activeStep, checkRun, retryCheck]);
 
   // Verdicts only apply to the step they were computed for (a response can lag a step change).
   const aiOptions = compatibility && compatibility.category === activeStep ? compatibility.options : null;
@@ -213,11 +239,11 @@ export function BuildCategoryPage() {
     if (step === 'cooling') return compatibleCoolers.some((c) => c.id === id);
     return true;
   };
-  const pick = (step: StepId, id: string, apply: () => void) => {
+  const pick = (step: StepId, id: string, apply: () => StepId[] | void) => {
     if (!canPick(step, id)) return;
-    apply();
-    notify('added', step);
+    notify('added', step, apply() ?? []);
   };
+  const cannotAdd = ({ id }: { id: string }) => aiOptions?.[id]?.status === 'incompatible';
 
   const totalPrice =
     (selectedCpu?.price ?? 0) +
@@ -463,7 +489,7 @@ export function BuildCategoryPage() {
   const renderStepOptions = () => {
     switch (activeStep) {
       case 'cpu':
-        return browseStep('cpu', optionsFor(catalogs.cpu, catalogs.cpu), browse).map((p) => (
+        return browseStep('cpu', optionsFor(catalogs.cpu, catalogs.cpu), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsCpu}
@@ -484,7 +510,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'motherboard':
-        return browseStep('motherboard', optionsFor(catalogs.motherboard, compatibleMotherboards), browse).map((p) => (
+        return browseStep('motherboard', optionsFor(catalogs.motherboard, compatibleMotherboards), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsMotherboard}
@@ -505,7 +531,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'gpu':
-        return browseStep('gpu', optionsFor(catalogs.gpu, catalogs.gpu), browse).map((p) => (
+        return browseStep('gpu', optionsFor(catalogs.gpu, catalogs.gpu), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsGpuCard}
@@ -526,7 +552,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'ram':
-        return browseStep('ram', optionsFor(catalogs.ram, catalogs.ram), browse).map((p) => (
+        return browseStep('ram', optionsFor(catalogs.ram, catalogs.ram), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsMemory}
@@ -547,7 +573,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'storage':
-        return browseStep('storage', optionsFor(catalogs.storage, catalogs.storage), browse).map((p) => (
+        return browseStep('storage', optionsFor(catalogs.storage, catalogs.storage), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsHdd}
@@ -568,7 +594,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'psu':
-        return browseStep('psu', optionsFor(catalogs.psu, catalogs.psu), browse).map((p) => (
+        return browseStep('psu', optionsFor(catalogs.psu, catalogs.psu), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsPlug}
@@ -589,7 +615,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'case':
-        return browseStep('case', optionsFor(catalogs.case, catalogs.case), browse).map((p) => (
+        return browseStep('case', optionsFor(catalogs.case, catalogs.case), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={PiComputerTower}
@@ -610,7 +636,7 @@ export function BuildCategoryPage() {
           />
         ));
       case 'cooling':
-        return browseStep('cooling', optionsFor(coolers, compatibleCoolers), browse).map((p) => (
+        return browseStep('cooling', optionsFor(coolers, compatibleCoolers), browse, cannotAdd).map((p) => (
           <BuildOptionCard
             key={p.id}
             icon={BsSnow2}
@@ -647,6 +673,17 @@ export function BuildCategoryPage() {
     storage: catalogs.storage, psu: catalogs.psu, case: catalogs.case, cooling: coolers,
   };
   // Dropdown choices come from the whole category (not just what survived the other filters), so they stay stable.
+  // Every part of this category clashes with what is picked: the way on is to change a pick, so say which.
+  const nothingFits = Boolean(aiOptions) && !compatibilityPending && hasSelection
+    && sourceByStep[activeStep].length > 0 && sourceByStep[activeStep].every((p) => aiOptions?.[p.id]?.status === 'incompatible');
+  const someBlocked = Boolean(aiOptions) && Object.values(aiOptions ?? {}).some((option) => option.status === 'incompatible');
+  const verdict: BuildVerdict = compatibilityLoading
+    ? { state: 'checking' }
+    : compatibilityFailed
+      ? { state: 'failed' }
+      : compatibility
+        ? { state: 'done', build: compatibility.build }
+        : { state: 'off' };
   const filterFields = filterOptionsFor(activeStep, sourceByStep[activeStep] as never[]).map((field) => ({
     ...field,
     value: browse.filters[field.key] ?? '',
@@ -674,11 +711,12 @@ export function BuildCategoryPage() {
               hasSelection={hasSelection}
               onEditStep={(id) => {
                 setActiveStep(id as StepId);
+                setBrowseState({ step: id as StepId, state: emptyBrowseState });
                 // On a phone the parts are far below the summary — go there, or the tap seems to do nothing.
                 if (!window.matchMedia('(min-width: 1024px)').matches) optionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
               onRemoveStep={handleRemoveStep}
-              onAddAllToCart={() => setShowCartPreview(true)}
+              onAddAllToCart={() => { dismissToast(); setShowCartPreview(true); }}
               onReset={handleReset}
               compatibility={compatibility?.build ?? null}
               compatibilityLoading={compatibilityLoading}
@@ -753,11 +791,28 @@ export function BuildCategoryPage() {
                   </div>
                 )}
 
+                {compatibilityFailed && (
+                  <div role="alert" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-800">
+                    <span>ตรวจความเข้ากันได้ไม่ได้ชั่วคราว รายการด้านล่างยังไม่ได้กรองตามชิ้นที่เลือก</span>
+                    <button type="button" onClick={retryCheck} disabled={compatibilityLoading} className="font-semibold underline underline-offset-2 disabled:no-underline disabled:opacity-60">
+                      {compatibilityLoading ? 'กำลังตรวจ...' : 'ตรวจอีกครั้ง'}
+                    </button>
+                  </div>
+                )}
+
+                {nothingFits && (
+                  <div role="status" className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800">
+                    ไม่มี{buildStepTitles[activeStep]}ที่ใช้กับชิ้นที่เลือกไว้ได้ ลองเปลี่ยนหรือเอาชิ้นที่ขัดกันออกก่อน (ดูเหตุผลใต้สินค้าแต่ละรุ่น)
+                  </div>
+                )}
+
                 {aiOptions ? (
                   hasSelection && (
                     <div className="mb-3 flex justify-end">
                       <span className="text-xs text-slate-400">
-                        {compatibilityLoading ? 'กำลังตรวจความเข้ากันได้...' : 'ตรวจความเข้ากันได้กับชิ้นที่เลือกแล้วจากข้อมูลสเปก'}
+                        {compatibilityLoading ? 'กำลังตรวจความเข้ากันได้...' : someBlocked && !nothingFits
+                            ? 'รุ่นที่ใช้ร่วมกันไม่ได้อยู่ท้ายรายการ ถ้าจะเลือก ต้องเอาชิ้นที่ขัดกันออกก่อน'
+                            : 'ตรวจความเข้ากันได้กับชิ้นที่เลือกแล้วจากข้อมูลสเปก'}
                       </span>
                     </div>
                   )
@@ -773,6 +828,17 @@ export function BuildCategoryPage() {
                   <ErrorState message={catalogError} onRetry={reloadCatalogs} />
                 ) : catalogStatus !== 'succeeded' ? (
                   <ProductGridSkeleton />
+                ) : stepOptions.length === 0 && !advisorFilter ? (
+                  <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-14 text-center">
+                    <p className="text-sm text-slate-500">
+                      {browse.query.trim() ? <>ไม่พบ{buildStepTitles[activeStep]}ที่ตรงกับ “{browse.query.trim()}”</> : <>ไม่พบ{buildStepTitles[activeStep]}ที่ตรงกับตัวกรอง</>}
+                    </p>
+                    {hasActiveBrowse(browse) && (
+                      <button type="button" onClick={() => updateBrowse({ ...emptyBrowseState, sort: browse.sort })} className="text-sm font-semibold text-brand hover:underline">
+                        ล้างคำค้นและตัวกรอง
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">{pageOptions}</div>
                 )}
@@ -802,6 +868,7 @@ export function BuildCategoryPage() {
             <>
               {toast.kind === 'added' ? 'เพิ่มสินค้าในหมวดหมู่ ' : 'ลบสินค้าในหมวดหมู่ '}
               <strong className="font-bold">{buildStepTitles[toast.step]}</strong> แล้ว
+              {toast.dropped.length > 0 && <> และเอา{toast.dropped.map((step) => buildStepTitles[step]).join(' กับ ')}ออก เพราะใส่กับซีพียูนี้ไม่ได้</>}
             </>
           }
           onDismiss={dismissToast}
@@ -815,6 +882,9 @@ export function BuildCategoryPage() {
           onConfirm={handleConfirmCartPreview}
           busy={cartPhase !== 'idle'}
           error={addToCartError}
+          verdict={verdict}
+          onRetryCheck={retryCheck}
+          missing={summaryRows.filter((row) => row.required && !row.selectedName).map((row) => row.label)}
         />
       )}
       <LoadingOverlay

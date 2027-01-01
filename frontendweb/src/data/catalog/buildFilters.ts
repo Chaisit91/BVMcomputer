@@ -62,7 +62,7 @@ const single = <T>(key: string, label: string, pick: (product: T) => string | un
   label,
   values: (product) => {
     const value = pick(product)?.trim();
-    return value ? [value] : [];
+    return value && !/^(n\/?a|-+)$/i.test(value) ? [value] : [];
   },
 });
 
@@ -71,6 +71,13 @@ const splitVram = (text: string) => {
   const match = text.trim().match(/^(\d+\s*(?:GB|MB))\s*(.*)$/i);
   return { size: match?.[1].replace(/\s+/g, '').toUpperCase(), type: match?.[2].trim().toUpperCase() || undefined };
 };
+
+/** "32GB  (2x 16GB)" and "32GB (16GBx2)" are the same kit, written two ways. */
+const ramCapacity = (text: string) =>
+  text.replace(/\s+/g, ' ').replace(/\(\s*(\d+)\s*x\s*(\d+\s*GB)\s*\)/i, (_, sticks: string, size: string) => `(${size.replace(/\s/g, '')}x${sticks})`);
+
+/** Shop data says "Liquid Cooler" for some and "CPU Liquid Cooler" for others. */
+const coolerType = (text: string) => text.trim().replace(/^CPU\s+/i, '');
 
 const PRICE_RANGES: { label: string; below: number }[] = [
   { label: 'ต่ำกว่า ฿5,000', below: 5_000 },
@@ -126,7 +133,7 @@ export const buildFilterDefs: { [K in StepId]: ProductFilterDef<StepProducts[K]>
     single('brand', 'Brand', (p) => p.brand),
     single('series', 'Series', (p) => p.series),
     single('memoryType', 'Memory Type', (p) => p.memoryType),
-    single('capacity', 'Capacity', (p) => p.capacity),
+    single('capacity', 'Capacity', (p) => ramCapacity(p.capacity)),
     single('speed', 'Speed', (p) => p.speed),
     priceRange(),
   ],
@@ -152,7 +159,7 @@ export const buildFilterDefs: { [K in StepId]: ProductFilterDef<StepProducts[K]>
   ],
   cooling: [
     single('brand', 'Brand', (p) => p.brand),
-    single('type', 'Type', (p) => p.type),
+    single('type', 'Type', (p) => coolerType(p.type)),
     {
       key: 'socket',
       label: 'Socket',
@@ -200,28 +207,45 @@ export function collectFilterOptions<T>(def: ProductFilterDef<T>, items: T[]): s
   return shown.sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
 }
 
-/** Search → dropdown filters → sort. "default" sort keeps the incoming order (compatibility / the shop's own). */
-export function applyBrowse<T extends BrowseItem>(items: T[], defs: ProductFilterDef<T>[], state: BrowseState): T[] {
-  const needle = state.query.trim().toLowerCase();
+/**
+ * Whether every word typed is found in the text, in any order: "i5 14400" finds "CORE I5-14400F".
+ * Spaces and dashes don't count ("9070xt" finds "9070 XT"), and a word has to match from the start of a
+ * word or number, so "am5" doesn't find "TEAM 5600". Thai has no spaces between words: it matches anywhere.
+ */
+export function matchesSearch(text: string, query: string): boolean {
+  const words = query.toLowerCase().split(/\s+/).map((word) => word.replace(/[^\p{L}\p{N}\p{M}]/gu, '')).filter(Boolean);
+  if (!words.length) return true;
+  const parts = text.toLowerCase().match(/[a-z]+|\d+|[^\p{P}\p{S}\sa-z\d]+/gu) ?? [];
+  const joined = parts.join('');
+  const starts: number[] = [];
+  parts.reduce((at, part) => (starts.push(at), at + part.length), 0);
+  const found = (word: string) =>
+    /[^a-z\d]/.test(word) ? joined.includes(word) : starts.some((at) => joined.startsWith(word, at));
+  return words.every((word) => found(word) || (word === 'matx' && found('microatx')));
+}
+
+/**
+ * Search → dropdown filters → sort. "default" sort keeps the incoming order (compatibility / the shop's own).
+ * `isLast` products stay at the end whatever the sort (parts that can't be added).
+ */
+export function applyBrowse<T extends BrowseItem>(items: T[], defs: ProductFilterDef<T>[], state: BrowseState, isLast: (item: T) => boolean = () => false): T[] {
   let result = items.filter((item) => {
     for (const def of defs) {
       const wanted = state.filters[def.key];
       if (wanted && !def.values(item).some((value) => sameValue(value) === sameValue(wanted))) return false;
     }
-    if (!needle) return true;
-    const haystack = [item.name, ...defs.flatMap((def) => def.values(item))].join(' ').toLowerCase();
-    return haystack.includes(needle);
+    return matchesSearch([item.name, ...defs.flatMap((def) => def.values(item))].join(' '), state.query);
   });
   if (state.sort !== 'default') {
     const direction = state.sort === 'price-asc' ? 1 : -1;
-    result = [...result].sort((a, b) => (a.price - b.price) * direction);
+    result = [...result].sort((a, b) => Number(isLast(a)) - Number(isLast(b)) || (a.price - b.price) * direction);
   }
   return result;
 }
 
 /** Per-step entry points so the page can stay type-safe without juggling the union of product types. */
-export function browseStep<K extends StepId>(step: K, items: StepProducts[K][], state: BrowseState): StepProducts[K][] {
-  return applyBrowse(items as BrowseItem[], buildFilterDefs[step] as ProductFilterDef<BrowseItem>[], state) as StepProducts[K][];
+export function browseStep<K extends StepId>(step: K, items: StepProducts[K][], state: BrowseState, isLast?: (item: BrowseItem) => boolean): StepProducts[K][] {
+  return applyBrowse(items as BrowseItem[], buildFilterDefs[step] as ProductFilterDef<BrowseItem>[], state, isLast) as StepProducts[K][];
 }
 
 export function filterOptionsFor<K extends StepId>(step: K, items: StepProducts[K][]): { key: string; label: string; options: string[] }[] {
@@ -229,5 +253,5 @@ export function filterOptionsFor<K extends StepId>(step: K, items: StepProducts[
     key: def.key,
     label: def.label,
     options: collectFilterOptions(def, items as BrowseItem[]),
-  }));
+  })).filter((field) => field.options.length > 0);
 }

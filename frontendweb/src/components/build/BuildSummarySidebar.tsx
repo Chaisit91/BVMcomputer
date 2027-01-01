@@ -78,7 +78,9 @@ function CompatibilityPanel({ result, loading }: { result: BuildCompatibility['b
           <summary className="cursor-pointer text-amber-700">ยังไม่ได้ตรวจ {result.skipped.length} ข้อ เพราะไม่มีข้อมูลสเปค</summary>
           <ul className="mt-1 flex flex-col gap-1">
             {result.skipped.map((check) => (
-              <li key={check.title}>{check.title}</li>
+              <li key={check.title + check.detail}>
+                <span className="font-semibold">{check.title}</span> {check.detail}
+              </li>
             ))}
           </ul>
         </details>

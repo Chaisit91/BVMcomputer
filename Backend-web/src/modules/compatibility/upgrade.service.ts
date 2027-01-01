@@ -4,7 +4,8 @@ import { prisma } from '../../lib/prisma'
 import type { Prisma } from '../../../generated/prisma'
 import { SHOP_PART_CATEGORIES, categoriesOfSlot, type ShopPartCategory } from './categories'
 import { loadPartFacts, type PartFacts } from './partFacts'
-import { checkBuild, overallStatus, type RuleCheck } from './rules'
+import { checkBuild, type Build, type RuleCheck } from './rules'
+import { planRuleUpgrade, type PoolPart } from './ruleUpgrade'
 import { askUpgradePlan, askUpgradeSets, type AiUpgradePlan } from './upgradeAi'
 
 // POST /api/public/upgrade/analyze — the storefront's upgrade advisor
@@ -79,10 +80,6 @@ const REASONS: Record<ShopPartCategory, string[]> = {
   case: ['รองรับเมนบอร์ดในชุดนี้', 'ช่วยระบายอากาศได้ดีขึ้น'],
   cooling: ['รองรับซ็อกเก็ต CPU ในชุดนี้', 'ช่วยให้ CPU ทำงานได้เต็มประสิทธิภาพ'],
 }
-const DEFAULT_PRIMARY: ShopPartCategory[] = ['cpu', 'ram', 'cooling']
-const DEFAULT_SEQUENTIAL: ShopPartCategory[] = ['gpu', 'psu']
-const PRIMARY_LABELS = ['แนะนำที่สุด', 'คุ้มค่า', 'เสริมระบบ']
-const MAX_PRIMARY = 3
 
 const productSelect = {
   id: true, name: true, brand: true, sku: true, category: true,
@@ -125,8 +122,6 @@ function toCheck(c: RuleCheck): CompatibilityCheck {
   return { id: c.code, title: c.title, detail: c.detail, status: c.skipped ? 'warning' : toStatus[c.status], components: c.parts, fix: c.fix }
 }
 
-type Build = Partial<Record<ShopPartCategory, PartFacts>>
-
 export async function analyzeUpgrade(body: unknown) {
   const parsed = upgradeAnalysisRequestSchema.safeParse(body)
   if (!parsed.success) throw new ValidationError(parsed.error.issues.map((i) => i.message).join(', '))
@@ -151,7 +146,8 @@ export async function analyzeUpgrade(body: unknown) {
     if (part && part.category === key) build[key] = part
   }
 
-  const ruleChecks = checkBuild(build)
+  // A card the customer couldn't name is still in the PC: no "nothing to show a picture" then.
+  const ruleChecks = checkBuild(build).filter((c) => c.code !== 'no_display' || !request.unknownParts.includes('gpu'))
   const checks: CompatibilityCheck[] = ruleChecks.map(toCheck)
   if (request.unknownParts.length) {
     const names = request.unknownParts.map((key) => LABELS[key]).join(', ')
@@ -224,63 +220,25 @@ export async function analyzeUpgrade(body: unknown) {
   }
 
   if (source === 'rules') {
-    // Budget left for one more primary pick in `key`: the budget minus the customer's own picks in
-    // other categories and the primary picks made so far. Infinity without a budget.
-    const roomFor = (key: ShopPartCategory) => {
-      if (!budget) return Infinity
-      const primaries = recommendations.filter((r) => r.tier === 'primary')
-      const covered = new Set(primaries.map((r) => r.category))
-      const own = chosenSlots.filter((k) => k !== key && !covered.has(k)).reduce((sum, k) => sum + chosenPrice(k), 0)
-      // Own picks already over the budget: the budget check says so; suggestions then fit the budget by themselves.
-      return budget - (own > budget ? 0 : own) - primaries.reduce((sum, r) => sum + r.product.price, 0)
+    const where = {
+      category: { in: SHOP_PART_CATEGORIES.flatMap(categoriesOfSlot) },
+      status: 'active' as const,
+      stock: { gt: 0 },
+      id: { notIn: ids },
     }
-
-    const pick = async (key: ShopPartCategory, mustFix: boolean, maxPrice = Infinity): Promise<UpgradeProduct | undefined> => {
-      const inBuild = build[key] ? byId.get(build[key]!.id) : undefined
-      const excluded = [inBuild?.id, request.currentSpec[key]?.productId].filter((id): id is string => Boolean(id))
-      const where = { category: { in: categoriesOfSlot(key) }, status: 'active' as const, id: { notIn: excluded } }
-      const [pool, poolFacts] = await Promise.all([findProducts(where), loadPartFacts(where)])
-      const poolFactsById = new Map(poolFacts.map((f) => [f.id, f]))
-      const ranked = pool
-        .filter((p) => mustFix || !inBuild || priceOf(p) > priceOf(inBuild))
-        .filter((p) => p.stock > 0 && priceOf(p) <= maxPrice)
-        .sort((a, b) => {
-          if (Boolean(a.badge) !== Boolean(b.badge)) return a.badge ? -1 : 1
-          return priceOf(a) - priceOf(b)
-        })
-      let fallback: ShopProduct | undefined
-      for (const candidate of ranked) {
-        const status = overallStatus(checkBuild({ ...build, [key]: poolFactsById.get(candidate.id) }))
-        if (status === 'pass' || status === null) return toUpgradeProduct(candidate, key)
-        if (status === 'unknown') fallback ??= candidate
-      }
-      return fallback ? toUpgradeProduct(fallback, key) : undefined
+    const [products, productFacts] = await Promise.all([findProducts(where), loadPartFacts(where)])
+    const productById = new Map(products.map((p) => [p.id, p]))
+    const pool: Partial<Record<ShopPartCategory, PoolPart[]>> = {}
+    for (const facts of productFacts) {
+      const product = productById.get(facts.id)
+      if (product) (pool[facts.category] ??= []).push({ facts, price: priceOf(product) })
     }
-
-    const primaryCount = () => recommendations.filter((r) => r.tier === 'primary').length
-
-    for (const c of ruleChecks.filter((check) => check.status === 'fail')) {
-      const key = c.replace
-      if (!key || used.has(key)) continue
-      used.add(key)
-      const product = await pick(key, true, roomFor(key))
-      if (!product) continue
-      recommendations.push({ category: key, tier: 'primary', product, label: 'แก้ปัญหาที่พบ', reasons: [c.fix ?? c.detail, ...REASONS[key].slice(0, 1)] })
-    }
-
-    for (const key of DEFAULT_PRIMARY) {
-      if (primaryCount() >= MAX_PRIMARY || used.has(key)) continue
-      used.add(key)
-      const product = await pick(key, false, roomFor(key))
-      if (product) recommendations.push({ category: key, tier: 'primary', product, label: PRIMARY_LABELS[primaryCount()] ?? 'แนะนำ', reasons: REASONS[key] })
-    }
-
-    for (const key of DEFAULT_SEQUENTIAL) {
-      if (used.has(key)) continue
-      used.add(key)
-      // "Next round" is another round of about the same size, not anything in the shop.
-      const product = await pick(key, false, budget ?? Infinity)
-      if (product) recommendations.push({ category: key, tier: 'sequential', product, label: 'อัปเกรดลำดับถัดไป', reasons: REASONS[key] })
+    for (const pick of planRuleUpgrade({
+      build, pool, budget, usage: request.usage, unknownParts: request.unknownParts,
+      chosen: Object.fromEntries(chosenSlots.map((key) => [key, chosenPrice(key)])),
+    })) {
+      used.add(pick.slot)
+      recommendations.push({ category: pick.slot, tier: pick.tier, product: toUpgradeProduct(productById.get(pick.part.facts.id)!, pick.slot), label: pick.label, reasons: pick.reasons })
     }
 
     for (const key of ['storage', 'case', 'motherboard'] as ShopPartCategory[]) {
@@ -298,6 +256,10 @@ export async function analyzeUpgrade(body: unknown) {
     insight = `พบปัญหาความเข้ากันได้ ${problems.length} จุด — ${problems[0].title}: ${problems[0].fix ?? problems[0].detail} ควรแก้ไขก่อนสั่งซื้อ`
   } else if (warnings.length > 0) {
     insight = `ไม่พบข้อขัดแย้ง แต่มี ${warnings.length} ข้อที่ข้อมูลยังไม่พอจะยืนยัน — ${warnings[0].title}${warnings[0].fix ? ` (${warnings[0].fix})` : ''}`
+  } else if (!recommendations.some((r) => r.tier === 'primary') && !chosenSlots.length) {
+    insight = budget
+      ? `งบ ${thb(budget)} ยังไม่มีชิ้นไหนในร้านที่เปลี่ยนแล้วแรงขึ้นจนคุ้ม แนะนำเก็บงบไว้รอบหน้า`
+      : 'เครื่องนี้ใช้ร่วมกันได้ดีอยู่แล้ว ยังไม่มีชิ้นในร้านที่เปลี่ยนแล้วแรงขึ้นจนคุ้ม'
   } else {
     insight = 'ชิ้นส่วนทั้งหมดในชุดนี้ผ่านกฎที่ตรวจได้จากข้อมูลสเปค พร้อมสรุปรายการอัปเกรดได้'
   }

@@ -1,8 +1,9 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import type { IconType } from 'react-icons';
-import { FiBox, FiCheck, FiList, FiX } from 'react-icons/fi';
+import { FiAlertCircle, FiBox, FiCheck, FiList, FiRotateCcw, FiX, FiXCircle } from 'react-icons/fi';
 import { formatTHB } from '../../lib/format';
 import { buildShowroomUrl } from '../../pages/build/BuildShowroomPage';
+import type { BuildCompatibility } from '../../services/build/compatibilityService';
 import type { StepId } from '../../types/build';
 
 export interface BuildCartPreviewItem {
@@ -17,6 +18,11 @@ export interface BuildCartPreviewItem {
   unitPrice: number;
 }
 
+/** What the compatibility check says about the whole build. `off`: there is no check to wait for (mock mode). */
+export type BuildVerdict =
+  | { state: 'checking' | 'failed' | 'off' }
+  | { state: 'done'; build: BuildCompatibility['build'] };
+
 interface BuildCartPreviewModalProps {
   items: BuildCartPreviewItem[];
   onClose: () => void;
@@ -25,6 +31,60 @@ interface BuildCartPreviewModalProps {
   busy?: boolean;
   /** Shown above the buttons when adding to the cart failed (selections are kept). */
   error?: string | null;
+  verdict: BuildVerdict;
+  /** Run a check that failed again. */
+  onRetryCheck: () => void;
+  /** Required categories with nothing picked. */
+  missing: string[];
+}
+
+/** What stands between the customer and a working PC, above the list of parts. */
+function BuildNotices({ verdict, onRetryCheck, missing }: Pick<BuildCartPreviewModalProps, 'verdict' | 'onRetryCheck' | 'missing'>) {
+  const build = verdict.state === 'done' ? verdict.build : null;
+  const problems = build?.issues.filter((issue) => issue.status === 'incompatible') ?? [];
+  const warnings = build?.issues.filter((issue) => issue.status === 'warning') ?? [];
+  const skipped = build?.skipped ?? [];
+  return (
+    <div className="mb-3 flex flex-col gap-2 text-sm empty:hidden">
+      {verdict.state === 'failed' && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3.5 py-2.5 text-amber-800">
+          <span>ตรวจความเข้ากันได้ไม่สำเร็จ จึงยังยืนยันชุดนี้ไม่ได้</span>
+          <button type="button" onClick={onRetryCheck} className="flex items-center gap-1.5 font-semibold underline underline-offset-2">
+            <FiRotateCcw size={14} aria-hidden="true" />
+            ตรวจอีกครั้ง
+          </button>
+        </div>
+      )}
+      {problems.length > 0 && (
+        <div role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-red-800">
+          <p className="flex items-center gap-1.5 font-bold">
+            <FiXCircle size={16} aria-hidden="true" className="shrink-0" />
+            ชิ้นส่วนใช้ร่วมกันไม่ได้ ต้องแก้ก่อนจึงจะสั่งซื้อได้
+          </p>
+          <ul className="mt-1 flex flex-col gap-1">
+            {problems.map((issue) => <li key={issue.id}>{issue.detail}{issue.fix && ` (แนะนำ: ${issue.fix})`}</li>)}
+          </ul>
+        </div>
+      )}
+      {(warnings.length > 0 || skipped.length > 0) && (
+        <div className="rounded-lg bg-amber-50 px-3.5 py-2.5 text-amber-800">
+          <p className="flex items-center gap-1.5 font-bold">
+            <FiAlertCircle size={16} aria-hidden="true" className="shrink-0" />
+            ควรเช็กก่อนสั่งซื้อ
+          </p>
+          <ul className="mt-1 flex flex-col gap-1">
+            {warnings.map((issue) => <li key={issue.id}>{issue.detail}</li>)}
+            {skipped.map((check) => <li key={check.title + check.detail}>{check.title}: {check.detail}</li>)}
+          </ul>
+        </div>
+      )}
+      {missing.length > 0 && (
+        <p className="rounded-lg bg-slate-100 px-3.5 py-2.5 text-slate-600">
+          ยังไม่ได้เลือก {missing.join(', ')} ถ้ามีอยู่แล้วสั่งซื้อต่อได้เลย
+        </p>
+      )}
+    </div>
+  );
 }
 
 const VAT_RATE = 0.07;
@@ -36,7 +96,10 @@ const VAT_RATE = 0.07;
  * new tab (BuildShowroomPage). Once confirmed,
  * this is the only place that actually dispatches the items into the cart.
  */
-export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false, error = null }: BuildCartPreviewModalProps) {
+export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false, error = null, verdict, onRetryCheck, missing }: BuildCartPreviewModalProps) {
+  // A build known not to work, or not checked yet, can't be ordered from here.
+  const blocked = verdict.state === 'checking' || verdict.state === 'failed'
+    || (verdict.state === 'done' && verdict.build.issues.some((issue) => issue.status === 'incompatible'));
   const selected = Object.fromEntries(items.map((item) => [item.categoryId, item.productId])) as Partial<Record<StepId, string>>;
 
   const itemsTotal = items.reduce((sum, item) => sum + item.unitPrice, 0);
@@ -76,6 +139,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                   <p className="py-16 text-center text-sm text-slate-400">ไม่มีสินค้าในรายการ</p>
                 ) : (
                   <>
+                    <BuildNotices verdict={verdict} onRetryCheck={onRetryCheck} missing={missing} />
                     <div>
                       <div className="sticky top-0 z-10 hidden rounded-lg bg-chrome px-4 py-3 text-xs font-semibold text-white sm:grid sm:grid-cols-[64px_1fr_70px_70px_110px] sm:items-center sm:gap-3">
                         <span>
@@ -182,7 +246,7 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                   type="button"
                   onClick={() => window.open(buildShowroomUrl(selected), '_blank', 'noopener')}
                   disabled={items.length === 0 || busy}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
+                  className="flex h-12 shrink-0 items-center sm:flex-1 justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300"
                 >
                   <FiBox size={17} aria-hidden="true" />
                   ดูเครื่องแบบ 3D
@@ -191,11 +255,11 @@ export function BuildCartPreviewModal({ items, onClose, onConfirm, busy = false,
                 <button
                   type="button"
                   onClick={onConfirm}
-                  disabled={items.length === 0 || busy}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+                  disabled={items.length === 0 || busy || blocked}
+                  className="flex h-12 shrink-0 items-center sm:flex-1 justify-center gap-2 rounded-lg bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
                 >
                   <FiCheck size={18} aria-hidden="true" />
-                  ยืนยันการสั่งซื้อ
+                  {verdict.state === 'checking' ? 'กำลังตรวจความเข้ากันได้...' : 'ยืนยันการสั่งซื้อ'}
                 </button>
               </div>
             </div>
